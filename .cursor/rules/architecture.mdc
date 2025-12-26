@@ -1,0 +1,425 @@
+---
+alwaysApply: true
+---
+
+# Архитектура проекта MobileTradersRoom
+
+## Feature-Sliced Design (FSD)
+
+Проект использует архитектуру Feature-Sliced Design для организации кода.
+
+### Структура директорий
+
+```
+src/
+├── app/          # Инициализация приложения, провайдеры, роутинг
+├── pages/        # Страницы приложения (композиция виджетов)
+├── widgets/      # Крупные самостоятельные блоки интерфейса
+├── features/     # Бизнес-логика и функциональность
+├── entities/     # Бизнес-сущности (модели данных)
+├── shared/       # Переиспользуемые компоненты, утилиты, константы
+└── assets/       # Статические ресурсы (изображения, шрифты и т.д.)
+
+main.tsx          # Точка входа в приложение
+```
+
+### Описание слоёв FSD
+
+- **app/** - Конфигурация приложения, глобальные провайдеры, роутинг
+- **pages/** - Композиция виджетов для формирования страниц
+- **widgets/** - Крупные составные блоки UI (например, хедер, сайдбар, дашборд)
+- **features/** - Бизнес-функции (например, авторизация, создание заказа)
+- **entities/** - Бизнес-сущности (User, Order, Product и т.д.)
+- **shared/** - Общие компоненты, утилиты, типы, константы
+- **assets/** - Статические файлы
+
+### Правила импорта
+
+- Слои могут импортировать только из нижележащих слоёв
+- Запрещены циклические зависимости
+- Слои: `app` → `pages` → `widgets` → `features` → `entities` → `shared`
+- Внутри одного слоя слайсы могут импортировать друг друга только через Public API (index.ts)
+
+### Структура слайсов
+
+Каждый слайс (feature, entity, widget) может содержать следующие сегменты:
+
+```
+feature-name/
+├── ui/              # UI компоненты
+├── model/           # Бизнес-логика, сторы (Zustand)
+├── api/             # API запросы, React Query хуки
+├── lib/             # Утилиты, хелперы
+├── types/           # TypeScript типы
+└── index.ts         # Public API (экспорт наружу)
+```
+
+**Сегменты:**
+- `ui/` - React компоненты, визуальная часть
+- `model/` - Бизнес-логика, Zustand сторы, обработчики событий
+- `api/` - React Query хуки, функции для работы с API
+- `lib/` - Вспомогательные функции, утилиты
+- `types/` - TypeScript типы и интерфейсы
+- `index.ts` - Public API слайса, экспортирует только то, что нужно другим слоям
+
+### Public API
+
+Каждый слайс должен иметь `index.ts`, который экспортирует только необходимый функционал для использования в других слоях.
+
+**Примеры Public API:**
+
+```typescript
+// features/auth/index.ts
+export { LoginForm } from './ui/login-form';
+export { useAuth } from './model/use-auth';
+export type { User } from './types';
+
+// entities/user/index.ts
+export { UserCard } from './ui/user-card';
+export { useUserQuery } from './api/use-user-query';
+export type { User } from './types';
+```
+
+**Запрещено:**
+- Импортировать внутренние файлы слайса напрямую (например, `features/auth/model/store`)
+- Экспортировать всё подряд из слайса
+
+**Разрешено:**
+- Импортировать только через Public API: `features/auth`, `entities/user`
+
+### Настройка алиасов для импортов
+
+**Обязательно используйте алиасы** для импортов между слоями FSD. Это упрощает импорты, делает их более читаемыми и устойчивыми к рефакторингу.
+
+**Vite конфигурация (vite.config.ts):**
+
+```typescript
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+
+export default defineConfig({
+    plugins: [react()],
+    resolve: {
+        alias: {
+            'app': path.resolve(__dirname, './src/app'),
+            'pages': path.resolve(__dirname, './src/pages'),
+            'widgets': path.resolve(__dirname, './src/widgets'),
+            'features': path.resolve(__dirname, './src/features'),
+            'entities': path.resolve(__dirname, './src/entities'),
+            'shared': path.resolve(__dirname, './src/shared'),
+            'assets': path.resolve(__dirname, './src/assets'),
+        },
+    },
+});
+```
+
+**TypeScript конфигурация (tsconfig.json):**
+
+```json
+{
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "app/*": ["src/app/*"],
+            "pages/*": ["src/pages/*"],
+            "widgets/*": ["src/widgets/*"],
+            "features/*": ["src/features/*"],
+            "entities/*": ["src/entities/*"],
+            "shared/*": ["src/shared/*"],
+            "assets/*": ["src/assets/*"]
+        }
+    }
+}
+```
+
+**Правила использования алиасов:**
+
+1. **Всегда используйте алиасы для импортов между слоями:**
+   - ✅ `import { Button } from 'shared/ui/button'`
+   - ❌ `import { Button } from '../../../shared/ui/button'`
+
+2. **Для импортов внутри одного слайса можно использовать относительные пути:**
+   - ✅ `import { useAuth } from '../model/use-auth'` (внутри features/auth)
+   - ✅ `import { useAuth } from 'features/auth'` (из другого слоя)
+
+3. **Алиасы соответствуют слоям FSD:**
+   - Используйте только алиасы для основных слоев
+   - Не создавайте дополнительные алиасы для подпапок
+
+4. **Не используйте `@/` для корня:**
+   - В FSD лучше использовать имена слоев напрямую
+   - Это делает импорты более явными и понятными
+
+## Детальное описание слоёв
+
+### app/
+
+**Назначение:** Инициализация приложения, глобальная конфигурация
+
+**Содержимое:**
+- Провайдеры (React Query, Zustand, роутинг)
+- Глобальные стили
+- Конфигурация роутинга
+- Инициализация WebSocket соединений
+
+**Структура:**
+```
+app/
+├── providers/        # Провайдеры (QueryClientProvider, RouterProvider)
+├── router/          # Конфигурация роутинга
+├── styles/          # Глобальные стили
+└── index.tsx        # Точка входа приложения
+```
+
+**Пример:** `export const App = () => (<QueryClientProvider><RouterProvider /></QueryClientProvider>);`
+
+### pages/
+
+**Назначение:** Композиция виджетов для формирования страниц
+
+**Содержимое:**
+- Компоненты страниц
+- Композиция виджетов и features
+- Роутинг на уровне страниц
+
+**Структура:**
+```
+pages/
+├── dashboard/
+│   └── index.tsx
+├── profile/
+│   └── index.tsx
+└── index.ts         # Экспорт всех страниц
+```
+
+**Пример:** Композиция виджетов и features: `import { Header } from 'widgets/header'; import { OrdersList } from 'features/orders-list';`
+
+### widgets/
+
+**Назначение:** Крупные самостоятельные блоки интерфейса
+
+**Содержимое:**
+- Составные UI блоки (хедер, сайдбар, дашборд)
+- Композиция features и entities
+- Виджеты могут содержать собственную логику
+
+**Структура:**
+```
+widgets/
+├── header/
+│   ├── ui/
+│   ├── model/
+│   └── index.ts
+├── trading-panel/
+│   ├── ui/
+│   ├── model/
+│   └── index.ts
+```
+
+**Пример:** Композиция features и shared компонентов: `import { UserMenu } from 'features/user-menu'; import { Logo } from 'shared/ui/logo';`
+
+### features/
+
+**Назначение:** Бизнес-функции приложения
+
+**Содержимое:**
+- Конкретные бизнес-функции (авторизация, создание заказа, фильтрация)
+- UI компоненты с бизнес-логикой
+- React Query хуки для работы с API
+- Zustand сторы для локального состояния
+
+**Структура:** Следует общей структуре слайсов (ui/, model/, api/, lib/, types/, index.ts)
+
+**Пример:** Использование хуков из model/ и api/, компонентов из shared: `import { useAuth } from '../model/use-auth'; import { useLogin } from '../api/use-login';`
+
+### entities/
+
+**Назначение:** Бизнес-сущности приложения
+
+**Содержимое:**
+- Модели данных (User, Order, Product)
+- UI компоненты для отображения сущностей
+- React Query хуки для получения данных сущностей
+- Типы и интерфейсы
+
+**Структура:** Следует общей структуре слайсов (ui/, model/, api/, lib/, types/, index.ts)
+
+**Пример:** React Query хуки в api/, использование в ui/: `export const useUserQuery = (userId: string) => useQuery({ queryKey: ['user', userId], queryFn: () => fetchUser(userId) });`
+
+### shared/
+
+**Назначение:** Переиспользуемые компоненты, утилиты, константы
+
+**Содержимое:**
+- UI компоненты (Button, Input, Modal)
+- Утилиты и хелперы
+- Константы
+- Типы
+- Хуки
+
+**Структура:**
+```
+shared/
+├── ui/
+│   ├── button/
+│   ├── input/
+│   └── modal/
+├── lib/
+│   ├── utils.ts
+│   └── format.ts
+├── hooks/
+│   └── use-debounce.ts
+├── constants/
+│   └── api.ts
+└── types/
+    └── common.ts
+```
+
+### Сервисы для работы с хранилищами браузера
+
+**Размещение:**
+- Сервисы для localStorage и sessionStorage в `shared/lib/storage/`
+- Типы хранилищ в `shared/lib/storage/types.ts`
+
+**Структура:**
+```
+shared/
+├── lib/
+│   └── storage/
+│       ├── storage-service.ts      # Базовый сервис или фабрика
+│       ├── local-storage.ts        # Специфичные методы для localStorage
+│       ├── session-storage.ts      # Специфичные методы для sessionStorage
+│       ├── types.ts                # Типы ILocalStorage, ISessionStorage
+│       └── index.ts                # Public API
+```
+
+**Базовый сервис:**
+
+```typescript
+// shared/lib/storage/storage-service.ts
+interface StorageService {
+    get<T>(key: string): T | null;
+    set(key: string, value: unknown): void;
+    remove(key: string): void;
+}
+
+class StorageServiceImpl implements StorageService {
+    private storage: Storage;
+    
+    constructor(type: 'local' | 'session' = 'local') {
+        this.storage = type === 'local' ? localStorage : sessionStorage;
+    }
+
+    get<T>(key: string): T | null {
+        try {
+            const item = this.storage.getItem(key);
+            return item ? JSON.parse(item) as T : null;
+        } catch (error) {
+            console.error(`Failed to parse storage key "${key}":`, error);
+            this.remove(key);
+            return null;
+        }
+    }
+
+    set(key: string, value: unknown): void {
+        try {
+            this.storage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+            console.error(`Failed to set storage key "${key}":`, error);
+            throw error;
+        }
+    }
+
+    remove(key: string): void {
+        this.storage.removeItem(key);
+    }
+}
+```
+
+**Типобезопасные сервисы:**
+
+```typescript
+// shared/lib/storage/types.ts
+export interface ILocalStorage {
+    connectionInfo: { host: string; port: number };
+    lang: 'ru' | 'en';
+    blockNotifications: boolean;
+    rememberUser: boolean;
+    usersData: Array<{ id: number; [key: string]: unknown }>;
+    lastActiveTabId: number | null;
+    webSocketsPageId: number;
+}
+
+// shared/lib/storage/local-storage.ts
+class LocalStorageService {
+    private service = createStorageService('local');
+
+    // Перегрузки для типобезопасности
+    get(key: 'lang'): ILocalStorage['lang'] | null;
+    get(key: 'connectionInfo'): ILocalStorage['connectionInfo'] | null;
+    get(key: string): unknown;
+    
+    get(key: string): unknown {
+        return this.service.get(key);
+    }
+
+    set(key: 'lang', value: ILocalStorage['lang']): void;
+    set(key: string, value: unknown): void;
+    
+    set(key: string, value: unknown): void {
+        this.service.set(key, value);
+    }
+
+    getCurrentUserData(): IUserData | null {
+        // Логика получения данных пользователя
+    }
+}
+```
+
+**Преимущества:** Типобезопасность (проверка ключей и типов, автодополнение), централизованная обработка ошибок (парсинг JSON, очистка битых данных), валидация данных, миграции, тестируемость, единый интерфейс для localStorage/sessionStorage.
+
+**Использование:**
+
+```typescript
+// В любом слое приложения
+import { localStorage, sessionStorage } from 'shared/lib/storage';
+
+// Типобезопасная работа с localStorage
+localStorage.set('lang', 'ru');
+const lang = localStorage.get('lang'); // 'ru' | 'en' | null
+
+// Работа с пользовательскими данными
+const userData = localStorage.getCurrentUserData();
+localStorage.setCurrentUserData({ theme: 'dark' });
+
+// Работа с sessionStorage
+sessionStorage.set('tempData', { id: 1 });
+const tempData = sessionStorage.get('tempData');
+```
+
+**Правила работы с хранилищами:**
+
+1. **Всегда используйте сервисы:**
+   - Не используйте `localStorage.getItem/setItem` напрямую
+   - Используйте типобезопасные сервисы из `shared/lib/storage`
+
+2. **Типизация:**
+   - Все ключи и значения должны быть типизированы
+   - Используйте перегрузки методов для типобезопасности
+   - Добавляйте новые ключи в интерфейсы `ILocalStorage`/`ISessionStorage`
+
+3. **Обработка ошибок:**
+   - Сервисы автоматически обрабатывают ошибки парсинга
+   - При ошибках данные очищаются, возвращается `null`
+   - Критические ошибки логируются
+
+4. **Разделение данных:**
+   - Постоянные данные (настройки, пользовательские данные) → localStorage
+   - Временные данные (сессионные токены, временные состояния) → sessionStorage
+
+5. **Миграции:**
+   - При изменении структуры данных добавляйте миграции
+   - Версионируйте данные через поле `_version`
+   - Обеспечивайте обратную совместимость
+

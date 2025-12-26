@@ -1,0 +1,264 @@
+---
+alwaysApply: true
+---
+
+# Централизованная обработка ошибок
+
+## Размещение
+
+- Error Boundary компоненты в `app/error-boundary/`
+- Обработчики ошибок API в `shared/lib/error-handler/`
+- Типы ошибок в `shared/types/errors.ts`
+- Утилиты для работы с ошибками в `shared/lib/errors/`
+
+## Структура
+
+```
+app/
+├── error-boundary/
+│   ├── error-boundary.tsx       # React Error Boundary
+│   └── error-fallback.tsx       # Компонент отображения ошибки
+shared/
+├── lib/
+│   ├── error-handler/
+│   │   ├── api-error-handler.ts # Обработка ошибок API
+│   │   └── error-mapper.ts      # Маппинг ошибок
+│   └── errors/
+│       └── error-utils.ts       # Утилиты для работы с ошибками
+└── types/
+    └── errors.ts                # Типы ошибок
+```
+
+## Error Boundary для React ошибок
+
+```typescript
+// app/error-boundary/error-boundary.tsx
+import { Component, ReactNode } from 'react';
+import { ErrorFallback } from './error-fallback';
+
+interface Props {
+    children: ReactNode;
+}
+
+interface State {
+    hasError: boolean;
+    error: Error | null;
+}
+
+export class ErrorBoundary extends Component<Props, State> {
+    constructor(props: Props) {
+        super(props);
+        this.state = { hasError: false, error: null };
+    }
+
+    static getDerivedStateFromError(error: Error): State {
+        return { hasError: true, error };
+    }
+
+    componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+        // Логирование ошибки в систему мониторинга
+        console.error('Error caught by boundary:', error, errorInfo);
+    }
+
+    render() {
+        if (this.state.hasError) {
+            return <ErrorFallback error={this.state.error} />;
+        }
+
+        return this.props.children;
+    }
+}
+```
+
+## Обработка ошибок API через interceptors
+
+```typescript
+// shared/lib/error-handler/api-error-handler.ts
+import { AxiosError, AxiosResponse } from 'axios';
+import { apiClient } from 'shared/api/client';
+import { showErrorNotification } from 'shared/lib/notifications';
+
+interface ApiError {
+    message: string;
+    code?: string;
+    status: number;
+}
+
+export const handleApiError = (error: AxiosError<ApiError>): void => {
+    const status = error.response?.status;
+    const message = error.response?.data?.message || error.message;
+
+    switch (status) {
+        case 401:
+            // Перенаправление на страницу входа
+            window.location.href = '/login';
+            break;
+        case 403:
+            showErrorNotification('Доступ запрещен');
+            break;
+        case 404:
+            showErrorNotification('Ресурс не найден');
+            break;
+        case 500:
+            showErrorNotification('Ошибка сервера. Попробуйте позже');
+            break;
+        default:
+            showErrorNotification(message || 'Произошла ошибка');
+    }
+};
+
+// Настройка interceptors в shared/api/client.ts
+apiClient.interceptors.response.use(
+    (response: AxiosResponse) => response,
+    (error: AxiosError) => {
+        handleApiError(error);
+        return Promise.reject(error);
+    }
+);
+```
+
+## Обработка ошибок React Query
+
+```typescript
+// app/providers/query-client-provider.tsx
+import { QueryClient } from '@tanstack/react-query';
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+
+export const queryClient = new QueryClient({
+    defaultOptions: {
+        queries: {
+            retry: (failureCount, error) => {
+                // Не повторять запрос при 4xx ошибках
+                if (error instanceof Error && 'status' in error) {
+                    const status = (error as { status: number }).status;
+                    if (status >= 400 && status < 500) {
+                        return false;
+                    }
+                }
+                return failureCount < 3;
+            },
+            onError: (error) => {
+                handleApiError(error as AxiosError);
+            },
+        },
+        mutations: {
+            onError: (error) => {
+                handleApiError(error as AxiosError);
+            },
+        },
+    },
+});
+```
+
+## Типизация ошибок
+
+```typescript
+// shared/types/errors.ts
+export interface ApiError {
+    message: string;
+    code?: string;
+    status: number;
+    errors?: Record<string, string[]>;
+}
+
+export interface ValidationError extends ApiError {
+    errors: Record<string, string[]>;
+}
+
+export class AppError extends Error {
+    constructor(
+        message: string,
+        public code?: string,
+        public status?: number
+    ) {
+        super(message);
+        this.name = 'AppError';
+    }
+}
+```
+
+## Утилиты для работы с ошибками
+
+```typescript
+// shared/lib/errors/error-utils.ts
+import { AxiosError } from 'axios';
+import { ApiError } from 'shared/types/errors';
+
+export const isApiError = (error: unknown): error is AxiosError<ApiError> => {
+    return (
+        typeof error === 'object' &&
+        error !== null &&
+        'response' in error &&
+        'data' in (error as AxiosError).response!
+    );
+};
+
+export const getErrorMessage = (error: unknown): string => {
+    if (isApiError(error)) {
+        return error.response?.data?.message || error.message;
+    }
+
+    if (error instanceof Error) {
+        return error.message;
+    }
+
+    return 'Произошла неизвестная ошибка';
+};
+
+export const getValidationErrors = (
+    error: unknown
+): Record<string, string[]> | null => {
+    if (isApiError(error)) {
+        return error.response?.data?.errors || null;
+    }
+
+    return null;
+};
+```
+
+## Использование в компонентах
+
+```typescript
+// features/create-order/ui/order-form.tsx
+import { useCreateOrder } from '../api/use-create-order-mutation';
+import { getErrorMessage, getValidationErrors } from 'shared/lib/errors/error-utils';
+
+export const OrderForm = () => {
+    const { mutate, error, isError } = useCreateOrder();
+
+    if (isError) {
+        const message = getErrorMessage(error);
+        const validationErrors = getValidationErrors(error);
+        // Отображение ошибок
+    }
+
+    return (
+        <form onSubmit={handleSubmit}>
+            {/* Форма */}
+        </form>
+    );
+};
+```
+
+## Правила обработки ошибок
+
+1. **Глобальная обработка:**
+   - Все ошибки API обрабатываются через interceptors
+   - React ошибки обрабатываются через Error Boundary
+   - Ошибки React Query обрабатываются через onError callbacks
+
+2. **Локальная обработка:**
+   - Для специфичной логики можно использовать локальные обработчики
+   - Всегда используйте утилиты из `shared/lib/errors/` для извлечения сообщений
+
+3. **Типизация:**
+   - Всегда типизируйте ошибки через `isApiError` и другие type guards
+   - Используйте типы из `shared/types/errors.ts`
+
+4. **Уведомления:**
+   - Критические ошибки показываются через систему уведомлений
+   - Ошибки валидации отображаются рядом с полями формы
+
+5. **Логирование:**
+   - Все ошибки логируются в систему мониторинга (Sentry, LogRocket и т.д.)
+   - В production не показывайте технические детали ошибок пользователю

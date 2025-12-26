@@ -1,0 +1,41 @@
+---
+description: Правила работы с WebSocket соединениями
+keywords: [websocket, ws, socket, real-time, realtime, стриминг, уведомления]
+---
+
+# WebSocket
+
+## Размещение
+
+- WebSocket подключения инициализируются в `app/providers/`
+- Хуки для работы с WebSocket в `shared/hooks/` или в соответствующем слайсе
+
+## Структура
+
+```typescript
+// shared/hooks/use-websocket.ts
+export const useWebSocket = (url: string) => {
+    // Логика WebSocket
+};
+
+// features/trading/model/use-trading-socket.ts
+import { useWebSocket } from 'shared/hooks/use-websocket';
+
+export const useTradingSocket = () => {
+    const socket = useWebSocket('/trading');
+    // Бизнес-логика для торговли
+};
+```
+
+## Правила
+
+- Централизованное управление подключениями
+- Интеграция с React Query для обновления кэша
+- Обработка переподключений
+
+## Использование
+
+WebSocket используется для:
+- Реал-тайм обновлений данных
+- Уведомлений
+- Стриминга данных
