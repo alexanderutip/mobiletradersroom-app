@@ -1,0 +1,9 @@
+======================
+mobiletradersroom-app
+======================
+
+-------------------
+1.0.0
+-------------------
+vibecoding-team#1 - Созданы в cursor/rules architecture.mdc и code-style.mdc
+vibecoding-team#5 - Подключить необходимые библиотеки, инициализировать проект, добавить eslint.config
