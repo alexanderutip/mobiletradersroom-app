@@ -1,3 +1,7 @@
+---
+alwaysApply: true
+---
+
 # Архитектура проекта MobileTradersRoom
 
 ## Feature-Sliced Design (FSD)
@@ -168,21 +172,7 @@ app/
 └── index.tsx        # Точка входа приложения
 ```
 
-**Пример:**
-```typescript
-// app/index.tsx
-import { QueryClientProvider } from '@tanstack/react-query';
-import { RouterProvider } from 'react-router-dom';
-import { router } from './router';
-
-export const App = () => {
-    return (
-        <QueryClientProvider client={queryClient}>
-            <RouterProvider router={router} />
-        </QueryClientProvider>
-    );
-};
-```
+**Пример:** `export const App = () => (<QueryClientProvider><RouterProvider /></QueryClientProvider>);`
 
 ### pages/
 
@@ -203,23 +193,7 @@ pages/
 └── index.ts         # Экспорт всех страниц
 ```
 
-**Пример:**
-```typescript
-// pages/dashboard/index.tsx
-import { Header } from 'widgets/header';
-import { TradingPanel } from 'widgets/trading-panel';
-import { OrdersList } from 'features/orders-list';
-
-export const DashboardPage = () => {
-    return (
-        <>
-            <Header />
-            <TradingPanel />
-            <OrdersList />
-        </>
-    );
-};
-```
+**Пример:** Композиция виджетов и features: `import { Header } from 'widgets/header'; import { OrdersList } from 'features/orders-list';`
 
 ### widgets/
 
@@ -243,21 +217,7 @@ widgets/
 │   └── index.ts
 ```
 
-**Пример:**
-```typescript
-// widgets/header/ui/header.tsx
-import { UserMenu } from 'features/user-menu';
-import { Logo } from 'shared/ui/logo';
-
-export const Header = () => {
-    return (
-        <header>
-            <Logo />
-            <UserMenu />
-        </header>
-    );
-};
-```
+**Пример:** Композиция features и shared компонентов: `import { UserMenu } from 'features/user-menu'; import { Logo } from 'shared/ui/logo';`
 
 ### features/
 
@@ -269,44 +229,9 @@ export const Header = () => {
 - React Query хуки для работы с API
 - Zustand сторы для локального состояния
 
-**Структура:**
-```
-features/
-├── auth/
-│   ├── ui/
-│   │   └── login-form.tsx
-│   ├── model/
-│   │   └── use-auth.ts
-│   ├── api/
-│   │   └── use-login.ts
-│   └── index.ts
-├── create-order/
-│   ├── ui/
-│   ├── model/
-│   └── index.ts
-```
+**Структура:** Следует общей структуре слайсов (ui/, model/, api/, lib/, types/, index.ts)
 
-**Пример:**
-```typescript
-// features/auth/ui/login-form.tsx
-import { useAuth } from '../model/use-auth';
-import { useLogin } from '../api/use-login';
-import { Input } from 'shared/ui/input';
-import { Button } from 'shared/ui/button';
-
-export const LoginForm = () => {
-    const { login } = useAuth();
-    const { mutate: handleLogin } = useLogin();
-
-    return (
-        <form onSubmit={handleLogin}>
-            <Input name="email" />
-            <Input name="password" type="password" />
-            <Button type="submit">Войти</Button>
-        </form>
-    );
-};
-```
+**Пример:** Использование хуков из model/ и api/, компонентов из shared: `import { useAuth } from '../model/use-auth'; import { useLogin } from '../api/use-login';`
 
 ### entities/
 
@@ -318,45 +243,9 @@ export const LoginForm = () => {
 - React Query хуки для получения данных сущностей
 - Типы и интерфейсы
 
-**Структура:**
-```
-entities/
-├── user/
-│   ├── ui/
-│   │   └── user-card.tsx
-│   ├── api/
-│   │   └── use-user-query.ts
-│   ├── types/
-│   │   └── user.ts
-│   └── index.ts
-├── order/
-│   ├── ui/
-│   ├── api/
-│   └── index.ts
-```
+**Структура:** Следует общей структуре слайсов (ui/, model/, api/, lib/, types/, index.ts)
 
-**Пример:**
-```typescript
-// entities/user/api/use-user-query.ts
-import { useQuery } from '@tanstack/react-query';
-import { fetchUser } from './api';
-
-export const useUserQuery = (userId: string) => {
-    return useQuery({
-        queryKey: ['user', userId],
-        queryFn: () => fetchUser(userId),
-    });
-};
-
-// entities/user/ui/user-card.tsx
-import { useUserQuery } from '../api/use-user-query';
-
-export const UserCard = ({ userId }: { userId: string }) => {
-    const { data: user } = useUserQuery(userId);
-
-    return <div>{user?.name}</div>;
-};
-```
+**Пример:** React Query хуки в api/, использование в ui/: `export const useUserQuery = (userId: string) => useQuery({ queryKey: ['user', userId], queryFn: () => fetchUser(userId) });`
 
 ### shared/
 
@@ -387,449 +276,6 @@ shared/
     └── common.ts
 ```
 
-**Пример:**
-```typescript
-// shared/ui/button/button.tsx
-export const Button = ({ children, ...props }) => {
-    return <button {...props}>{children}</button>;
-};
-```
-
-## Технологический стек
-
-### Основные технологии
-
-- **React** - UI библиотека
-- **TypeScript** - Типизация
-- **Vite** - Сборщик и dev-сервер
-- **Tailwind CSS** - Utility-first CSS фреймворк
-- **Headless UI** - Нестилизованные компоненты UI
-
-### Управление состоянием и данными
-
-- **React Query** - Управление серверным состоянием и кэширование
-- **Zustand** - Управление клиентским состоянием
-- **WebSocket** - Реал-тайм коммуникация
-
-### Принципы работы
-
-1. **React Query** используется для:
-   - Запросов к API
-   - Кэширования данных
-   - Синхронизации состояния с сервером
-   - Оптимистичных обновлений
-
-2. **Zustand** используется для:
-   - Локального UI состояния
-   - Глобального клиентского состояния
-   - Состояния форм (если не используется специализированная библиотека)
-
-3. **WebSocket** используется для:
-   - Реал-тайм обновлений данных
-   - Уведомлений
-   - Стриминга данных
-
-## Паттерны работы с технологиями
-
-### React Query
-
-**Размещение:**
-- React Query хуки размещаются в `api/` сегменте слайса
-- Для entities: `entities/user/api/use-user-query.ts`
-- Для features: `features/orders/api/use-orders-query.ts`
-
-**Структура:**
-```typescript
-// entities/user/api/use-user-query.ts
-import { useQuery, useMutation } from '@tanstack/react-query';
-import { fetchUser, updateUser } from './api';
-
-export const useUserQuery = (userId: string) => {
-    return useQuery({
-        queryKey: ['user', userId],
-        queryFn: () => fetchUser(userId),
-    });
-};
-
-export const useUpdateUser = () => {
-    return useMutation({
-        mutationFn: updateUser,
-        onSuccess: () => {
-            // Инвалидация кэша
-        },
-    });
-};
-```
-
-**Правила:**
-- Query keys должны быть структурированными: `['user', userId]`, `['orders', filters]`
-- Используйте `queryClient.invalidateQueries` для обновления данных
-- Оптимистичные обновления через `onMutate` в mutations
-
-### Zustand
-
-**Размещение:**
-- Zustand сторы размещаются в `model/` сегменте слайса
-- Для features: `features/auth/model/auth-store.ts`
-- Для widgets: `widgets/header/model/header-store.ts`
-
-**Структура:**
-```typescript
-// features/auth/model/auth-store.ts
-import { create } from 'zustand';
-
-interface AuthState {
-    user: User | null;
-    isAuthenticated: boolean;
-    setUser: (user: User) => void;
-    logout: () => void;
-}
-
-export const useAuthStore = create<AuthState>((set) => ({
-    user: null,
-    isAuthenticated: false,
-    setUser: (user) => set({ user, isAuthenticated: true }),
-    logout: () => set({ user: null, isAuthenticated: false }),
-}));
-```
-
-**Правила:**
-- Используйте для клиентского состояния (UI состояние, локальные данные)
-- Не дублируйте серверное состояние (используйте React Query)
-- Разделяйте сторы по доменам
-
-### WebSocket
-
-**Размещение:**
-- WebSocket подключения инициализируются в `app/providers/`
-- Хуки для работы с WebSocket в `shared/hooks/` или в соответствующем слайсе
-
-**Структура:**
-```typescript
-// shared/hooks/use-websocket.ts
-export const useWebSocket = (url: string) => {
-    // Логика WebSocket
-};
-
-// features/trading/model/use-trading-socket.ts
-import { useWebSocket } from 'shared/hooks/use-websocket';
-
-export const useTradingSocket = () => {
-    const socket = useWebSocket('/trading');
-    // Бизнес-логика для торговли
-};
-```
-
-**Правила:**
-- Централизованное управление подключениями
-- Интеграция с React Query для обновления кэша
-- Обработка переподключений
-
-### Роутинг
-
-**Размещение:**
-- Конфигурация роутера в `app/router/`
-- Страницы в `pages/`
-
-**Структура:**
-```typescript
-// app/router/index.tsx
-import { createBrowserRouter } from 'react-router-dom';
-import { DashboardPage } from 'pages/dashboard';
-import { ProfilePage } from 'pages/profile';
-
-export const router = createBrowserRouter([
-    {
-        path: '/',
-        element: <DashboardPage />,
-    },
-    {
-        path: '/profile',
-        element: <ProfilePage />,
-    },
-]);
-```
-
-### API клиенты
-
-**Размещение:**
-- Базовый API клиент в `shared/api/`
-- Специфичные API функции в `api/` сегменте слайса
-
-**Структура:**
-```typescript
-// shared/api/client.ts
-export const apiClient = axios.create({
-    baseURL: import.meta.env.VITE_API_URL,
-});
-
-// entities/user/api/api.ts
-import { apiClient } from 'shared/api/client';
-
-export const fetchUser = (userId: string) => {
-    return apiClient.get(`/users/${userId}`);
-};
-```
-
-### Централизованная обработка ошибок
-
-**Размещение:**
-- Error Boundary компоненты в `app/error-boundary/`
-- Обработчики ошибок API в `shared/lib/error-handler/`
-- Типы ошибок в `shared/types/errors.ts`
-- Утилиты для работы с ошибками в `shared/lib/errors/`
-
-**Структура:**
-```
-app/
-├── error-boundary/
-│   ├── error-boundary.tsx       # React Error Boundary
-│   └── error-fallback.tsx       # Компонент отображения ошибки
-shared/
-├── lib/
-│   ├── error-handler/
-│   │   ├── api-error-handler.ts # Обработка ошибок API
-│   │   └── error-mapper.ts      # Маппинг ошибок
-│   └── errors/
-│       └── error-utils.ts       # Утилиты для работы с ошибками
-└── types/
-    └── errors.ts                # Типы ошибок
-```
-
-**Error Boundary для React ошибок:**
-
-```typescript
-// app/error-boundary/error-boundary.tsx
-import { Component, ReactNode } from 'react';
-import { ErrorFallback } from './error-fallback';
-
-interface Props {
-    children: ReactNode;
-}
-
-interface State {
-    hasError: boolean;
-    error: Error | null;
-}
-
-export class ErrorBoundary extends Component<Props, State> {
-    constructor(props: Props) {
-        super(props);
-        this.state = { hasError: false, error: null };
-    }
-
-    static getDerivedStateFromError(error: Error): State {
-        return { hasError: true, error };
-    }
-
-    componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-        // Логирование ошибки в систему мониторинга
-        console.error('Error caught by boundary:', error, errorInfo);
-    }
-
-    render() {
-        if (this.state.hasError) {
-            return <ErrorFallback error={this.state.error} />;
-        }
-
-        return this.props.children;
-    }
-}
-```
-
-**Обработка ошибок API через interceptors:**
-
-```typescript
-// shared/lib/error-handler/api-error-handler.ts
-import { AxiosError, AxiosResponse } from 'axios';
-import { apiClient } from 'shared/api/client';
-import { showErrorNotification } from 'shared/lib/notifications';
-
-interface ApiError {
-    message: string;
-    code?: string;
-    status: number;
-}
-
-export const handleApiError = (error: AxiosError<ApiError>): void => {
-    const status = error.response?.status;
-    const message = error.response?.data?.message || error.message;
-
-    switch (status) {
-        case 401:
-            // Перенаправление на страницу входа
-            window.location.href = '/login';
-            break;
-        case 403:
-            showErrorNotification('Доступ запрещен');
-            break;
-        case 404:
-            showErrorNotification('Ресурс не найден');
-            break;
-        case 500:
-            showErrorNotification('Ошибка сервера. Попробуйте позже');
-            break;
-        default:
-            showErrorNotification(message || 'Произошла ошибка');
-    }
-};
-
-// Настройка interceptors в shared/api/client.ts
-apiClient.interceptors.response.use(
-    (response: AxiosResponse) => response,
-    (error: AxiosError) => {
-        handleApiError(error);
-        return Promise.reject(error);
-    }
-);
-```
-
-**Обработка ошибок React Query:**
-
-```typescript
-// app/providers/query-client-provider.tsx
-import { QueryClient } from '@tanstack/react-query';
-import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
-
-export const queryClient = new QueryClient({
-    defaultOptions: {
-        queries: {
-            retry: (failureCount, error) => {
-                // Не повторять запрос при 4xx ошибках
-                if (error instanceof Error && 'status' in error) {
-                    const status = (error as { status: number }).status;
-                    if (status >= 400 && status < 500) {
-                        return false;
-                    }
-                }
-                return failureCount < 3;
-            },
-            onError: (error) => {
-                handleApiError(error as AxiosError);
-            },
-        },
-        mutations: {
-            onError: (error) => {
-                handleApiError(error as AxiosError);
-            },
-        },
-    },
-});
-```
-
-**Типизация ошибок:**
-
-```typescript
-// shared/types/errors.ts
-export interface ApiError {
-    message: string;
-    code?: string;
-    status: number;
-    errors?: Record<string, string[]>;
-}
-
-export interface ValidationError extends ApiError {
-    errors: Record<string, string[]>;
-}
-
-export class AppError extends Error {
-    constructor(
-        message: string,
-        public code?: string,
-        public status?: number
-    ) {
-        super(message);
-        this.name = 'AppError';
-    }
-}
-```
-
-**Утилиты для работы с ошибками:**
-
-```typescript
-// shared/lib/errors/error-utils.ts
-import { AxiosError } from 'axios';
-import { ApiError } from 'shared/types/errors';
-
-export const isApiError = (error: unknown): error is AxiosError<ApiError> => {
-    return (
-        typeof error === 'object' &&
-        error !== null &&
-        'response' in error &&
-        'data' in (error as AxiosError).response!
-    );
-};
-
-export const getErrorMessage = (error: unknown): string => {
-    if (isApiError(error)) {
-        return error.response?.data?.message || error.message;
-    }
-
-    if (error instanceof Error) {
-        return error.message;
-    }
-
-    return 'Произошла неизвестная ошибка';
-};
-
-export const getValidationErrors = (
-    error: unknown
-): Record<string, string[]> | null => {
-    if (isApiError(error)) {
-        return error.response?.data?.errors || null;
-    }
-
-    return null;
-};
-```
-
-**Использование в компонентах:**
-
-```typescript
-// features/create-order/ui/order-form.tsx
-import { useCreateOrder } from '../api/use-create-order-mutation';
-import { getErrorMessage, getValidationErrors } from 'shared/lib/errors/error-utils';
-
-export const OrderForm = () => {
-    const { mutate, error, isError } = useCreateOrder();
-
-    if (isError) {
-        const message = getErrorMessage(error);
-        const validationErrors = getValidationErrors(error);
-        // Отображение ошибок
-    }
-
-    return (
-        <form onSubmit={handleSubmit}>
-            {/* Форма */}
-        </form>
-    );
-};
-```
-
-**Правила обработки ошибок:**
-
-1. **Глобальная обработка:**
-   - Все ошибки API обрабатываются через interceptors
-   - React ошибки обрабатываются через Error Boundary
-   - Ошибки React Query обрабатываются через onError callbacks
-
-2. **Локальная обработка:**
-   - Для специфичной логики можно использовать локальные обработчики
-   - Всегда используйте утилиты из `shared/lib/errors/` для извлечения сообщений
-
-3. **Типизация:**
-   - Всегда типизируйте ошибки через `isApiError` и другие type guards
-   - Используйте типы из `shared/types/errors.ts`
-
-4. **Уведомления:**
-   - Критические ошибки показываются через систему уведомлений
-   - Ошибки валидации отображаются рядом с полями формы
-
-5. **Логирование:**
-   - Все ошибки логируются в систему мониторинга (Sentry, LogRocket и т.д.)
-   - В production не показывайте технические детали ошибок пользователю
-
 ### Сервисы для работы с хранилищами браузера
 
 **Размещение:**
@@ -852,8 +298,6 @@ shared/
 
 ```typescript
 // shared/lib/storage/storage-service.ts
-type StorageType = 'local' | 'session';
-
 interface StorageService {
     get<T>(key: string): T | null;
     set(key: string, value: unknown): void;
@@ -862,21 +306,18 @@ interface StorageService {
 
 class StorageServiceImpl implements StorageService {
     private storage: Storage;
-
-    constructor(type: StorageType = 'local') {
+    
+    constructor(type: 'local' | 'session' = 'local') {
         this.storage = type === 'local' ? localStorage : sessionStorage;
     }
 
     get<T>(key: string): T | null {
         try {
             const item = this.storage.getItem(key);
-            if (!item) {
-                return null;
-            }
-            return JSON.parse(item) as T;
+            return item ? JSON.parse(item) as T : null;
         } catch (error) {
             console.error(`Failed to parse storage key "${key}":`, error);
-            this.remove(key); // Очистка битых данных
+            this.remove(key);
             return null;
         }
     }
@@ -894,13 +335,9 @@ class StorageServiceImpl implements StorageService {
         this.storage.removeItem(key);
     }
 }
-
-export const createStorageService = (type: StorageType): StorageService => {
-    return new StorageServiceImpl(type);
-};
 ```
 
-**Типобезопасные сервисы с перегрузками:**
+**Типобезопасные сервисы:**
 
 ```typescript
 // shared/lib/storage/types.ts
@@ -914,127 +351,33 @@ export interface ILocalStorage {
     webSocketsPageId: number;
 }
 
-export interface ISessionStorage {
-    tempData: Record<string, unknown>;
-    // ... другие типы
-}
-
 // shared/lib/storage/local-storage.ts
-import { createStorageService } from './storage-service';
-import type { ILocalStorage } from './types';
-
 class LocalStorageService {
     private service = createStorageService('local');
 
     // Перегрузки для типобезопасности
-    get(key: 'connectionInfo'): ILocalStorage['connectionInfo'] | null;
     get(key: 'lang'): ILocalStorage['lang'] | null;
-    get(key: 'blockNotifications'): ILocalStorage['blockNotifications'] | null;
-    get(key: 'rememberUser'): ILocalStorage['rememberUser'] | null;
-    get(key: 'usersData'): ILocalStorage['usersData'] | null;
-    get(key: 'lastActiveTabId'): ILocalStorage['lastActiveTabId'] | null;
-    get(key: 'webSocketsPageId'): ILocalStorage['webSocketsPageId'] | null;
+    get(key: 'connectionInfo'): ILocalStorage['connectionInfo'] | null;
     get(key: string): unknown;
-
+    
     get(key: string): unknown {
         return this.service.get(key);
     }
 
-    set(key: 'connectionInfo', value: ILocalStorage['connectionInfo']): void;
     set(key: 'lang', value: ILocalStorage['lang']): void;
-    set(key: 'blockNotifications', value: ILocalStorage['blockNotifications']): void;
-    set(key: 'rememberUser', value: ILocalStorage['rememberUser']): void;
-    set(key: 'usersData', value: ILocalStorage['usersData']): void;
-    set(key: 'webSocketsPageId', value: ILocalStorage['webSocketsPageId']): void;
     set(key: string, value: unknown): void;
-
+    
     set(key: string, value: unknown): void {
         this.service.set(key, value);
     }
 
-    remove(key: string): void {
-        this.service.remove(key);
-    }
-
-    // Специфичные методы для работы с пользовательскими данными
     getCurrentUserData(): IUserData | null {
-        const { user } = RootStorage;
-        if (user) {
-            return this.getUserData(user.id);
-        }
-        return null;
-    }
-
-    setCurrentUserData(data: Partial<IUserData>): void {
-        const { user } = RootStorage;
-        if (user) {
-            this.setUserData(user.id, data);
-        }
-    }
-
-    private getUserData(userId: number): IUserData | null {
-        const allUsersData = this.get('usersData') ?? [];
-        return allUsersData.find(({ id }) => id === userId) ?? null;
-    }
-
-    private setUserData(userId: number, data: Partial<IUserData>): void {
-        const allUsersData = this.get('usersData') ?? [];
-        const currentUserData = allUsersData.find(({ id }) => id === userId);
-
-        if (currentUserData) {
-            Object.assign(currentUserData, data);
-        } else {
-            allUsersData.push({ id: userId, ...data });
-        }
-
-        this.set('usersData', allUsersData);
+        // Логика получения данных пользователя
     }
 }
-
-export default new LocalStorageService();
 ```
 
-**Преимущества использования сервисов:**
-
-1. **Типобезопасность:**
-   - TypeScript проверяет ключи и типы значений
-   - Защита от опечаток в ключах
-   - Автодополнение в IDE
-
-2. **Централизованная обработка ошибок:**
-   - Единая обработка ошибок парсинга JSON
-   - Автоматическая очистка битых данных
-   - Логирование ошибок
-
-3. **Валидация данных:**
-   - Проверка структуры данных перед сохранением
-   - Защита от циклических ссылок
-   - Валидация типов
-
-4. **Миграции данных:**
-   - Версионирование структуры данных
-   - Автоматические миграции при изменении схемы
-   - Обратная совместимость
-
-5. **Тестируемость:**
-   - Легко мокировать Storage для тестов
-   - Изоляция тестов друг от друга
-   - Проверка вызовов методов
-
-6. **Единый интерфейс:**
-   - Одинаковый API для localStorage и sessionStorage
-   - Легко переключаться между типами хранилищ
-   - Консистентность в коде
-
-7. **Удобные методы:**
-   - Специфичные методы для работы с данными (getCurrentUserData, setUserData)
-   - Инкапсуляция сложной логики
-   - Переиспользуемые паттерны
-
-8. **Логирование и мониторинг:**
-   - Отслеживание операций с хранилищем
-   - Аналитика использования
-   - Отладка в development режиме
+**Преимущества:** Типобезопасность (проверка ключей и типов, автодополнение), централизованная обработка ошибок (парсинг JSON, очистка битых данных), валидация данных, миграции, тестируемость, единый интерфейс для localStorage/sessionStorage.
 
 **Использование:**
 
@@ -1080,57 +423,3 @@ const tempData = sessionStorage.get('tempData');
    - Версионируйте данные через поле `_version`
    - Обеспечивайте обратную совместимость
 
-## Примеры организации кода
-
-### Полный пример слайса feature
-
-```
-features/create-order/
-├── ui/
-│   ├── order-form.tsx
-│   └── order-summary.tsx
-├── model/
-│   ├── order-store.ts          # Zustand стор для формы
-│   └── use-create-order.ts     # Бизнес-логика
-├── api/
-│   ├── use-create-order-mutation.ts
-│   └── api.ts
-├── types/
-│   └── order.ts
-└── index.ts                    # Public API
-```
-
-### Полный пример слайса entity
-
-```
-entities/order/
-├── ui/
-│   ├── order-card.tsx
-│   └── order-list.tsx
-├── api/
-│   ├── use-orders-query.ts
-│   ├── use-order-query.ts
-│   └── api.ts
-├── types/
-│   └── order.ts
-└── index.ts                    # Public API
-```
-
-### Использование в компонентах
-
-```typescript
-// pages/orders/index.tsx
-import { OrdersList } from 'entities/order';
-import { CreateOrderForm } from 'features/create-order';
-import { Header } from 'widgets/header';
-
-export const OrdersPage = () => {
-    return (
-        <>
-            <Header />
-            <CreateOrderForm />
-            <OrdersList />
-        </>
-    );
-};
-```

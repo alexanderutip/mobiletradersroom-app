@@ -1,0 +1,147 @@
+---
+alwaysApply: true
+---
+
+# Технологический стек
+
+## Основные технологии
+
+- **React** - UI библиотека
+- **TypeScript** - Типизация
+- **Vite** - Сборщик и dev-сервер
+- **Tailwind CSS** - Utility-first CSS фреймворк
+- **Headless UI** - Нестилизованные компоненты UI
+
+## Управление состоянием и данными
+
+- **React Query** - Управление серверным состоянием и кэширование
+- **Zustand** - Управление клиентским состоянием
+- **WebSocket** - Реал-тайм коммуникация
+
+## Принципы работы
+
+1. **React Query** используется для:
+   - Запросов к API
+   - Кэширования данных
+   - Синхронизации состояния с сервером
+   - Оптимистичных обновлений
+
+2. **Zustand** используется для:
+   - Локального UI состояния
+   - Глобального клиентского состояния
+   - Состояния форм (если не используется специализированная библиотека)
+
+# Паттерны работы с технологиями
+
+## React Query
+
+**Размещение:**
+- React Query хуки размещаются в `api/` сегменте слайса
+- Для entities: `entities/user/api/use-user-query.ts`
+- Для features: `features/orders/api/use-orders-query.ts`
+
+**Структура:**
+```typescript
+// entities/user/api/use-user-query.ts
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { fetchUser, updateUser } from './api';
+
+export const useUserQuery = (userId: string) => {
+    return useQuery({
+        queryKey: ['user', userId],
+        queryFn: () => fetchUser(userId),
+    });
+};
+
+export const useUpdateUser = () => {
+    return useMutation({
+        mutationFn: updateUser,
+        onSuccess: () => {
+            // Инвалидация кэша
+        },
+    });
+};
+```
+
+**Правила:**
+- Query keys должны быть структурированными: `['user', userId]`, `['orders', filters]`
+- Используйте `queryClient.invalidateQueries` для обновления данных
+- Оптимистичные обновления через `onMutate` в mutations
+
+## Zustand
+
+**Размещение:**
+- Zustand сторы размещаются в `model/` сегменте слайса
+- Для features: `features/auth/model/auth-store.ts`
+- Для widgets: `widgets/header/model/header-store.ts`
+
+**Структура:**
+```typescript
+// features/auth/model/auth-store.ts
+import { create } from 'zustand';
+
+interface AuthState {
+    user: User | null;
+    isAuthenticated: boolean;
+    setUser: (user: User) => void;
+    logout: () => void;
+}
+
+export const useAuthStore = create<AuthState>((set) => ({
+    user: null,
+    isAuthenticated: false,
+    setUser: (user) => set({ user, isAuthenticated: true }),
+    logout: () => set({ user: null, isAuthenticated: false }),
+}));
+```
+
+**Правила:**
+- Используйте для клиентского состояния (UI состояние, локальные данные)
+- Не дублируйте серверное состояние (используйте React Query)
+- Разделяйте сторы по доменам
+
+## Роутинг
+
+**Размещение:**
+- Конфигурация роутера в `app/router/`
+- Страницы в `pages/`
+
+**Структура:**
+```typescript
+// app/router/index.tsx
+import { createBrowserRouter } from 'react-router-dom';
+import { DashboardPage } from 'pages/dashboard';
+import { ProfilePage } from 'pages/profile';
+
+export const router = createBrowserRouter([
+    {
+        path: '/',
+        element: <DashboardPage />,
+    },
+    {
+        path: '/profile',
+        element: <ProfilePage />,
+    },
+]);
+```
+
+## API клиенты
+
+**Размещение:**
+- Базовый API клиент в `shared/api/`
+- Специфичные API функции в `api/` сегменте слайса
+
+**Структура:**
+```typescript
+// shared/api/client.ts
+export const apiClient = axios.create({
+    baseURL: import.meta.env.VITE_API_URL,
+});
+
+// entities/user/api/api.ts
+import { apiClient } from 'shared/api/client';
+
+export const fetchUser = (userId: string) => {
+    return apiClient.get(`/users/${userId}`);
+};
+```

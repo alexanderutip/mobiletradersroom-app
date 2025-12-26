@@ -1,21 +1,13 @@
+---
+alwaysApply: true
+---
+
 # Соглашения по стилю кода
 
 ## Общие правила
 
 ### 1.1. Объявление переменных
 Каждая переменная объявляется на новой строке с помощью ключевого слова `let` или `const`.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const name = 'John';
-const age = 30;
-const isActive = true;
-
-// ❌ Неправильно
-const name = 'John', age = 30, isActive = true;
-```
 
 ### 1.2. Порядок импортов
 Импорты в модулях должны быть отсортированы в следующем порядке:
@@ -40,724 +32,97 @@ const name = 'John', age = 30, isActive = true;
 - Всегда используйте алиасы для импортов между слоями FSD
 - Для импортов внутри одного слайса можно использовать относительные пути
 - Не используйте относительные пути (`../../../`) для импортов между слоями
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-import { useState, useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Button } from 'shared/ui/button';
-import { Input } from 'shared/ui/input';
-import { User } from 'entities/user';
-import { useAuth } from 'features/auth';
-import { useAuth } from '../model/use-auth'; // относительный путь внутри слайса
-import type { User } from '../types';
-import './styles.css';
-
-// ❌ Неправильно (нарушен порядок)
-import { useAuth } from '../model/use-auth';
-import { useState } from 'react';
-import { Button } from 'shared/ui/button';
-import type { User } from '../types';
-
-// ❌ Неправильно (относительные пути между слоями)
-import { Button } from '../../../shared/ui/button';
-import { User } from '../../entities/user';
-import { useAuth } from '../features/auth';
-
-// ❌ Неправильно (импорт из вышележащего слоя)
-// В features/ нельзя импортировать из pages/
-import { DashboardPage } from 'pages/dashboard';
-
-// ❌ Неправильно (импорт внутренних файлов слайса)
-// Должен быть через Public API (index.ts)
-import { userStore } from 'entities/user/model/store';
-
-// ❌ Неправильно (циклическая зависимость)
-// features/auth импортирует features/user-profile
-// features/user-profile импортирует features/auth
-```
+- Не импортируйте из вышележащих слоев (например, из `features/` нельзя импортировать из `pages/`)
+- Импортируйте только через Public API (index.ts), не напрямую из внутренних файлов слайса
+- Запрещены циклические зависимости
 
 ### 1.3. Стрелочные функции
 Если результат выполнения стрелочной функции не предусматривает возвращаемого значения, то тело функции оборачивается в фигурные скобки с переносом строки.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const handleClick = () => {
-    console.log('Clicked');
-};
-
-const handleSubmit = (event) => {
-    event.preventDefault();
-    submitForm();
-};
-
-// ❌ Неправильно
-const handleClick = () => console.log('Clicked');
-const handleSubmit = (event) => event.preventDefault();
-```
-
 ### 1.4. Деструктуризация
 При обращении к нескольким свойствам объекта используется деструктуризация.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const { name, age, email } = user;
-const { data, isLoading, error } = useQuery();
-
-// ❌ Неправильно
-const name = user.name;
-const age = user.age;
-const email = user.email;
-```
 
 ### 1.5. Чистый код
 В финальном варианте программы не должно быть неиспользуемого либо закомментированного кода, а также `console.log` и `debugger`.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const handleSubmit = () => {
-    submitForm();
-};
-
-// ❌ Неправильно
-const handleSubmit = () => {
-    // const oldData = getData();
-    console.log('Submitting form');
-    debugger;
-    submitForm();
-};
-```
-
 ### 1.6. Блокирующие функции
 В финальном варианте программы запрещается использовать функции и методы, блокирующие выполнение основного потока (`alert`, `confirm`, `prompt`).
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно (использование модальных окон из UI библиотеки)
-import { Dialog } from '@headlessui/react';
-
-const handleDelete = () => {
-    showConfirmDialog({
-        title: 'Удалить?',
-        onConfirm: () => deleteItem(),
-    });
-};
-
-// ❌ Неправильно
-const handleDelete = () => {
-    if (confirm('Удалить?')) {
-        deleteItem();
-    }
-};
-```
 
 ### 1.7. Строгое сравнение
 Вместо операторов нестрогого сравнения `==` и `!=` используются операторы строгого сравнения `===` и `!==`.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-if (value === 0) {
-    return;
-}
-
-if (name !== '') {
-    processName(name);
-}
-
-// ❌ Неправильно
-if (value == 0) {
-    return;
-}
-
-if (name != '') {
-    processName(name);
-}
-```
-
 ### 1.8. Отступы
 Размер горизонтального отступа - 4 пробела. Запрещается использовать символ табуляции.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно (4 пробела)
-const Component = () => {
-    const [value, setValue] = useState('');
-    
-    return (
-        <div>
-            <input value={value} />
-        </div>
-    );
-};
-
-// ❌ Неправильно (табуляция или другое количество пробелов)
-const Component = () => {
-	const [value, setValue] = useState(''); // табуляция
-    return (
-      <div> // 2 пробела
-        <input value={value} />
-      </div>
-    );
-};
-```
-
 ### 1.9. Длина строки
-Максимальная длина строки - 120 символов.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно (перенос длинных строк)
-const longFunctionName = (
-    param1: string,
-    param2: number,
-    param3: boolean
-) => {
-    // ...
-};
-
-// ❌ Неправильно (строка превышает 120 символов)
-const veryLongFunctionNameWithManyParameters = (param1: string, param2: number, param3: boolean, param4: object) => {
-    // ...
-};
-```
+Максимальная длина строки - 120 символов. Длинные строки переносятся на несколько строк.
 
 ### 1.10. Вертикальные отступы
 Максимальный размер вертикального отступа - 1 пустая строка.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const Component = () => {
-    const [value, setValue] = useState('');
-    
-    const handleClick = () => {
-        setValue('new value');
-    };
-    
-    return <div>{value}</div>;
-};
-
-// ❌ Неправильно (слишком много пустых строк)
-const Component = () => {
-    const [value, setValue] = useState('');
-
-
-    const handleClick = () => {
-        setValue('new value');
-    };
-
-
-    return <div>{value}</div>;
-};
-```
-
 ### 1.11. Параметры стрелочных функций
 Параметры в стрелочных функциях всегда оборачиваются в круглые скобки (даже если параметр один).
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const handleClick = (event) => {
-    event.preventDefault();
-};
-
-const handleChange = (value) => {
-    setValue(value);
-};
-
-const processData = (data, options) => {
-    // ...
-};
-
-// ❌ Неправильно
-const handleClick = event => {
-    event.preventDefault();
-};
-
-const handleChange = value => {
-    setValue(value);
-};
-```
 
 ### 1.12. Параметры по умолчанию
 Параметр по умолчанию в функции всегда должен быть последним.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const formatDate = (date: Date, format: string = 'YYYY-MM-DD') => {
-    // ...
-};
-
-const createUser = (name: string, age: number, isActive: boolean = true) => {
-    // ...
-};
-
-// ❌ Неправильно
-const formatDate = (date: Date = new Date(), format: string) => {
-    // ...
-};
-
-const createUser = (name: string = 'Guest', age: number, isActive: boolean) => {
-    // ...
-};
-```
-
 ### 1.13. Оператор return
 Внутри функции оператор `return` всегда отделяется от остальных инструкций пустой строкой.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const calculateTotal = (items: Array<Item>) => {
-    let total = 0;
-    
-    items.forEach((item) => {
-        total += item.price;
-    });
-    
-    return total;
-};
-
-// ❌ Неправильно
-const calculateTotal = (items: Array<Item>) => {
-    let total = 0;
-    items.forEach((item) => {
-        total += item.price;
-    });
-    return total;
-};
-```
 
 ### 1.14. Точка с запятой
 В конце инструкций всегда ставится точка с запятой.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const name = 'John';
-const age = 30;
-const items = [1, 2, 3];
-
-function getValue() {
-    return 42;
-}
-
-// ❌ Неправильно
-const name = 'John'
-const age = 30
-const items = [1, 2, 3]
-
-function getValue() {
-    return 42
-}
-```
-
 ### 1.15. Магические значения
 В коде не используются «магические значения», под каждое из них определяется отдельная переменная, названная как константа.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const MAX_RETRY_ATTEMPTS = 3;
-const DEFAULT_TIMEOUT = 5000;
-const API_BASE_URL = 'https://api.example.com';
-
-const fetchData = async () => {
-    for (let i = 0; i < MAX_RETRY_ATTEMPTS; i++) {
-        try {
-            const response = await fetch(API_BASE_URL, {
-                timeout: DEFAULT_TIMEOUT,
-            });
-            return response;
-        } catch (error) {
-            // retry logic
-        }
-    }
-};
-
-// ❌ Неправильно
-const fetchData = async () => {
-    for (let i = 0; i < 3; i++) {
-        try {
-            const response = await fetch('https://api.example.com', {
-                timeout: 5000,
-            });
-            return response;
-        } catch (error) {
-            // retry logic
-        }
-    }
-};
-```
 
 ## Именование
 
 ### 2.1. React-компоненты
 Для именования React-компонентов используется `PascalCase`, а для их экземпляров - `camelCase`.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const UserCard = () => {
-    return <div>User Card</div>;
-};
-
-const UserProfile = () => {
-    return <div>Profile</div>;
-};
-
-// Использование
-const userCard = <UserCard />;
-const userProfile = <UserProfile />;
-
-// ❌ Неправильно
-const userCard = () => {
-    return <div>User Card</div>;
-};
-
-const user_profile = () => {
-    return <div>Profile</div>;
-};
-```
-
 ### 2.2. Функции и методы
 Названия функций и методов должны начинаться с глагола и соответствовать действию, которое выполняет функция или метод.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const getUserData = () => { /* ... */ };
-const calculateTotal = () => { /* ... */ };
-const validateForm = () => { /* ... */ };
-const formatDate = () => { /* ... */ };
-
-// ❌ Неправильно
-const userData = () => { /* ... */ };
-const total = () => { /* ... */ };
-const form = () => { /* ... */ };
-const date = () => { /* ... */ };
-```
 
 ### 2.3. Обработчики событий
 Названия функций и методов, выполняющих роль обработчика события, должны начинаться с `handle` и формироваться следующим образом: `handle` + (название элемента) + (название события). Допускается использовать короткую запись: `handle` + (название события).
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const handleButtonClick = () => { /* ... */ };
-const handleInputChange = () => { /* ... */ };
-const handleSubmit = () => { /* ... */ };
-const handleClick = () => { /* ... */ }; // короткая запись
-
-// ❌ Неправильно
-const onClick = () => { /* ... */ };
-const buttonClick = () => { /* ... */ };
-const onButtonClick = () => { /* ... */ };
-```
-
 ### 2.4. Callback-функции
 Названия «callback-функций» (функций обратного вызова), которые React-компонент принимает в качестве props, должны начинаться с `on` и формироваться следующим образом: `on` + (название элемента) + (название события). Допускается использовать короткую запись: `on` + (название события).
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-interface ButtonProps {
-    onButtonClick: () => void;
-    onInputChange: (value: string) => void;
-    onSubmit: () => void;
-    onClick: () => void; // короткая запись
-}
-
-const Button = ({ onButtonClick }: ButtonProps) => {
-    return <button onClick={onButtonClick}>Click</button>;
-};
-
-// ❌ Неправильно
-interface ButtonProps {
-    handleClick: () => void;
-    buttonClick: () => void;
-    click: () => void;
-}
-```
-
 ### 2.5. Props
-Объект с параметрами, передаваемыми React-компоненту, именуется только с использованием слова `props` (сокращение от «properties» - свойства).
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const UserCard = (props: UserCardProps) => {
-    const { name, age } = props;
-    return <div>{name} - {age}</div>;
-};
-
-// Или с деструктуризацией
-const UserCard = ({ name, age }: UserCardProps) => {
-    return <div>{name} - {age}</div>;
-};
-
-// ❌ Неправильно
-const UserCard = (params: UserCardProps) => {
-    // ...
-};
-
-const UserCard = (data: UserCardProps) => {
-    // ...
-};
-```
+Объект с параметрами, передаваемыми React-компоненту, именуется только с использованием слова `props` (сокращение от «properties» - свойства). Допускается деструктуризация параметров.
 
 ### 2.6. useState
 При использовании React-хука `useState` название для функции обновления состояния формируется следующим образом: `set` + (название переменной состояния).
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const [name, setName] = useState('');
-const [isActive, setIsActive] = useState(false);
-const [userData, setUserData] = useState<User | null>(null);
-const [items, setItems] = useState<Array<Item>>([]);
-
-// ❌ Неправильно
-const [name, updateName] = useState('');
-const [isActive, changeActive] = useState(false);
-const [userData, user] = useState<User | null>(null);
-```
-
 ### 2.7. Файлы
 Файлы должны быть в `kebab-case`.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-// user-card.tsx
-// login-form.tsx
-// use-auth.ts
-// api-client.ts
-
-// ❌ Неправильно
-// UserCard.tsx
-// loginForm.tsx
-// useAuth.ts
-// api_client.ts
-```
 
 ### 2.8. Компоненты
 Компоненты должны быть в `PascalCase`.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const UserCard = () => { /* ... */ };
-const LoginForm = () => { /* ... */ };
-const OrderList = () => { /* ... */ };
-
-// ❌ Неправильно
-const userCard = () => { /* ... */ };
-const login_form = () => { /* ... */ };
-const order-list = () => { /* ... */ };
-```
-
 ### 2.9. Типы
 Для именования типов используется `PascalCase`.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-type User = {
-    id: number;
-    name: string;
-};
-
-interface OrderData {
-    id: number;
-    total: number;
-}
-
-// ❌ Неправильно
-type user = {
-    id: number;
-    name: string;
-};
-
-interface order_data {
-    id: number;
-    total: number;
-}
-```
 
 ### 2.10. Типы props
 Названия для типов, описывающих «пропсы» React-компонента, формируются следующим образом: (название компонента) + `Props`.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-interface UserCardProps {
-    name: string;
-    age: number;
-}
-
-const UserCard = (props: UserCardProps) => {
-    // ...
-};
-
-interface LoginFormProps {
-    onSubmit: (data: LoginData) => void;
-}
-
-// ❌ Неправильно
-interface UserCard {
-    name: string;
-    age: number;
-}
-
-interface Props {
-    name: string;
-    age: number;
-}
-```
-
 ### 2.11. Типизация массивов
 При типизации массивов используется синтаксис `Array<T>` вместо `T[]`.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-const items: Array<Item> = [];
-const users: Array<User> = [];
-const numbers: Array<number> = [1, 2, 3];
-
-function processItems(items: Array<Item>): void {
-    // ...
-}
-
-// ❌ Неправильно
-const items: Item[] = [];
-const users: User[] = [];
-const numbers: number[] = [1, 2, 3];
-
-function processItems(items: Item[]): void {
-    // ...
-}
-```
 
 ## JSX
 
 ### 3.1. Строковые атрибуты
 Для строковых значений JSX-атрибутов используются двойные кавычки без оборачивания в фигурные скобки.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-<button type="button" className="btn-primary">
-    Click me
-</button>
-
-<input type="text" placeholder="Enter name" />
-
-// ❌ Неправильно
-<button type={'button'} className={'btn-primary'}>
-    Click me
-</button>
-
-<input type={"text"} placeholder={"Enter name"} />
-```
-
 ### 3.2. Множественные свойства
 Если количество свойств у элемента больше одного, то свойства располагаются в несколько строк, а тег закрывается на новой строке.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-<button
-    type="button"
-    className="btn-primary"
-    onClick={handleClick}
-    disabled={isLoading}
->
-    Submit
-</button>
-
-// ❌ Неправильно
-<button type="button" className="btn-primary" onClick={handleClick} disabled={isLoading}>
-    Submit
-</button>
-```
 
 ### 3.3. Ключи списков
 Запрещается использовать индексы элементов массива в качестве свойства `key` при формировании списка, за исключением случаев, когда порядок элементов не меняется.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-{items.map((item) => (
-    <div key={item.id}>{item.name}</div>
-))}
-
-{users.map((user) => (
-    <UserCard key={user.id} user={user} />
-))}
-
-// Допустимо только если порядок не меняется
-{staticItems.map((item, index) => (
-    <div key={index}>{item.name}</div>
-))}
-
-// ❌ Неправильно (порядок может измениться)
-{items.map((item, index) => (
-    <div key={index}>{item.name}</div>
-))}
-```
-
 ### 3.4. Условный рендеринг
 Для условного рендеринга вместо тернарного оператора, который возвращает `null`, используется оператор `&&`.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-{isLoading && <Spinner />}
-{user && <UserCard user={user} />}
-{error && <ErrorMessage error={error} />}
-
-// ❌ Неправильно
-{isLoading ? <Spinner /> : null}
-{user ? <UserCard user={user} /> : null}
-{error ? <ErrorMessage error={error} /> : null}
-```
 
 ### 3.5. Вложенный тернарный оператор
 В JSX не используется двойной (или вложенный) тернарный оператор.
@@ -788,144 +153,22 @@ const renderContent = () => {
 ```
 
 ### 3.6. Самозакрывающиеся теги
-В самозакрывающийся тег всегда вставляется один пробел.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-<input type="text" />
-<img src="image.jpg" alt="Image" />
-<br />
-
-// ❌ Неправильно
-<input type="text"/>
-<img src="image.jpg" alt="Image"/>
-<br/>
-```
+В самозакрывающийся тег всегда вставляется один пробел перед закрывающим слешем.
 
 ### 3.7. Фигурные скобки в JSX
 Фигурные скобки, используемые для встраивания выражений в JSX, не отделяются пробелами.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-<div className={`btn ${isActive ? 'active' : ''}`}>
-    {user.name}
-</div>
-
-{items.map((item) => (
-    <div key={item.id}>{item.name}</div>
-))}
-
-// ❌ Неправильно
-<div className={ `btn ${ isActive ? 'active' : '' }` }>
-    { user.name }
-</div>
-
-{ items.map((item) => (
-    <div key={ item.id }>{ item.name }</div>
-)) }
-```
-
 ### 3.8. Многострочные JSX-теги
 JSX-теги оборачиваются в круглые скобки, если они занимают больше одной строки. В ином случае круглые скобки не используются.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно (однострочный - без скобок)
-return <div>Content</div>;
-
-// ✅ Правильно (многострочный - со скобками)
-return (
-    <div>
-        <h1>Title</h1>
-        <p>Content</p>
-    </div>
-);
-
-// ❌ Неправильно
-return (
-    <div>Content</div>
-);
-
-return <div>
-    <h1>Title</h1>
-</div>;
-```
-
 ### 3.9. Группировка элементов
-Для группировки нескольких элементов используется `<></>`.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-return (
-    <>
-        <Header />
-        <MainContent />
-        <Footer />
-    </>
-);
-
-// ❌ Неправильно
-return (
-    <div>
-        <Header />
-        <MainContent />
-        <Footer />
-    </div>
-);
-
-// Если нужны стили или атрибуты, используйте div
-return (
-    <div className="container">
-        <Header />
-        <MainContent />
-        <Footer />
-    </div>
-);
-```
+Для группировки нескольких элементов используется `<></>`. Если нужны стили или атрибуты, используйте `div`.
 
 ### 3.10. Пустые элементы
 Если у элемента нет дочерних элементов, то используется самозакрывающийся тег.
 
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-<input type="text" value={value} />
-<img src="image.jpg" alt="Image" />
-<br />
-
-// ❌ Неправильно
-<input type="text" value={value}></input>
-<img src="image.jpg" alt="Image"></img>
-<br></br>
-```
-
 ### 3.11. Булевы свойства
-Значение свойства не указывается, когда оно явно `true`.
-
-**Примеры:**
-
-```typescript
-// ✅ Правильно
-<input type="text" disabled />
-<button disabled>Click</button>
-<Checkbox checked />
-
-// ❌ Неправильно
-<input type="text" disabled={true} />
-<button disabled={true}>Click</button>
-<Checkbox checked={true} />
-
-// Для false значение указывается явно
-<input type="text" disabled={false} />
-```
+Значение свойства не указывается, когда оно явно `true`. Для `false` значение указывается явно.
 
 ### 3.12. Безопасный условный рендеринг
 Для предотвращения рендера неожиданных значений при условном рендеринге с использованием оператора `&&`, левая часть выражения всегда приводится к типу `boolean`.
