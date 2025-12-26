@@ -1,0 +1,33 @@
+{
+    "compilerOptions": {
+        "outDir": "./dist/",
+        "sourceMap": true,
+        "noImplicitAny": true,
+        "strict": true,
+        "module": "esnext",
+        "strictNullChecks": true,
+        "moduleResolution": "node",
+        "resolveJsonModule": true,
+        "target": "es2021",
+        "jsx": "react-jsx",
+        "allowSyntheticDefaultImports": true,
+        "esModuleInterop": true,
+        "experimentalDecorators": true,
+        "baseUrl": "./",
+        "paths": {
+            "app/*": ["./src/app/*"],
+            "pages/*": ["./src/pages/*"],
+            "widgets/*": ["./src/widgets/*"],
+            "features/*": ["./src/features/*"],
+            "entities/*": ["./src/entities/*"],
+            "shared/*": ["./src/shared/*"],
+            "assets/*": ["./src/assets/*"]
+        }
+    },
+    "include": ["**/*.ts", "**/*.tsx"],
+    "exclude": [
+        "node_modules",
+        "dist",
+        "eslint-rules"
+    ]
+}

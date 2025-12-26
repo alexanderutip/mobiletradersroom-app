@@ -1,93 +1,186 @@
 # MobileTradersRoom - App
 
+Мобильное приложение для торговой комнаты.
 
+## Технологический стек
 
-## Getting started
+- **React** + **TypeScript** - UI библиотека с типизацией
+- **Vite** - Сборщик и dev-сервер
+- **Tailwind CSS** - Utility-first CSS фреймворк
+- **Headless UI** - Нестилизованные компоненты UI
+- **React Query** (@tanstack/react-query) - Управление серверным состоянием
+- **Zustand** - Управление клиентским состоянием
+- **React Router** - Роутинг
+- **Axios** - HTTP клиент
+- **Socket.io** - WebSocket коммуникация
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Установка
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+```bash
+npm install
+```
 
-## Add your files
+## Запуск
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+```bash
+npm run dev
+```
+
+## Сборка
+
+```bash
+npm run build
+```
+
+## Архитектура проекта
+
+Проект использует архитектуру **Feature-Sliced Design (FSD)** для организации кода.
+
+### Структура директорий
 
 ```
-cd existing_repo
-git remote add origin http://gitlab.utip.org/vibecoding/mobiletradersroom-app.git
-git branch -M master
-git push -uf origin master
+src/
+├── app/          # Инициализация приложения, провайдеры, роутинг
+├── pages/        # Страницы приложения (композиция виджетов)
+├── widgets/      # Крупные самостоятельные блоки интерфейса
+├── features/     # Бизнес-логика и функциональность
+├── entities/     # Бизнес-сущности (модели данных)
+├── shared/       # Переиспользуемые компоненты, утилиты, константы
+└── assets/       # Статические ресурсы (изображения, шрифты и т.д.)
+
+main.tsx          # Точка входа в приложение
 ```
 
-## Integrate with your tools
+### Описание слоёв FSD
 
-- [ ] [Set up project integrations](http://gitlab.utip.org/vibecoding/mobiletradersroom-app/-/settings/integrations)
+- **app/** - Конфигурация приложения, глобальные провайдеры, роутинг
+- **pages/** - Композиция виджетов для формирования страниц
+- **widgets/** - Крупные составные блоки UI (например, хедер, сайдбар, дашборд)
+- **features/** - Бизнес-функции (например, авторизация, создание заказа)
+- **entities/** - Бизнес-сущности (User, Order, Product и т.д.)
+- **shared/** - Общие компоненты, утилиты, типы, константы
+- **assets/** - Статические файлы
 
-## Collaborate with your team
+### Правила импорта
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+- Слои могут импортировать только из нижележащих слоёв
+- Запрещены циклические зависимости
+- Слои: `app` → `pages` → `widgets` → `features` → `entities` → `shared`
+- Внутри одного слоя слайсы могут импортировать друг друга только через Public API (index.ts)
 
-## Test and Deploy
+### Структура слайсов
 
-Use the built-in continuous integration in GitLab.
+Каждый слайс (feature, entity, widget) может содержать следующие сегменты:
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```
+feature-name/
+├── ui/              # UI компоненты
+├── model/           # Бизнес-логика, сторы (Zustand)
+├── api/             # API запросы, React Query хуки
+├── lib/             # Утилиты, хелперы
+├── types/           # TypeScript типы
+└── index.ts         # Public API (экспорт наружу)
+```
 
-***
+**Сегменты:**
+- `ui/` - React компоненты, визуальная часть
+- `model/` - Бизнес-логика, Zustand сторы, обработчики событий
+- `api/` - React Query хуки, функции для работы с API
+- `lib/` - Вспомогательные функции, утилиты
+- `types/` - TypeScript типы и интерфейсы
+- `index.ts` - Public API слайса, экспортирует только то, что нужно другим слоям
 
-# Editing this README
+### Public API
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Каждый слайс должен иметь `index.ts`, который экспортирует только необходимый функционал для использования в других слоях.
 
-## Suggestions for a good README
+**Примеры Public API:**
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```typescript
+// features/auth/index.ts
+export { LoginForm } from './ui/login-form';
+export { useAuth } from './model/use-auth';
+export type { User } from './types';
 
-## Name
-Choose a self-explaining name for your project.
+// entities/user/index.ts
+export { UserCard } from './ui/user-card';
+export { useUserQuery } from './api/use-user-query';
+export type { User } from './types';
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**Запрещено:**
+- Импортировать внутренние файлы слайса напрямую (например, `features/auth/model/store`)
+- Экспортировать всё подряд из слайса
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+**Разрешено:**
+- Импортировать только через Public API: `features/auth`, `entities/user`
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### Алиасы для импортов
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Все алиасы настроены в `vite.config.ts` и `tsconfig.app.json`:
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+- `app/*` → `src/app/*`
+- `pages/*` → `src/pages/*`
+- `widgets/*` → `src/widgets/*`
+- `features/*` → `src/features/*`
+- `entities/*` → `src/entities/*`
+- `shared/*` → `src/shared/*`
+- `assets/*` → `src/assets/*`
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+**Правила использования:**
+1. Всегда используйте алиасы для импортов между слоями
+2. Для импортов внутри одного слайса можно использовать относительные пути
+3. Алиасы соответствуют слоям FSD
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Принципы работы с технологиями
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+#### React Query
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+**Размещение:**
+- React Query хуки размещаются в `api/` сегменте слайса
+- Для entities: `entities/user/api/use-user-query.ts`
+- Для features: `features/orders/api/use-orders-query.ts`
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+**Правила:**
+- Query keys должны быть структурированными: `['user', userId]`, `['orders', filters]`
+- Используйте `queryClient.invalidateQueries` для обновления данных
+- Оптимистичные обновления через `onMutate` в mutations
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+#### Zustand
 
-## License
-For open source projects, say how it is licensed.
+**Размещение:**
+- Zustand сторы размещаются в `model/` сегменте слайса
+- Для features: `features/auth/model/auth-store.ts`
+- Для widgets: `widgets/header/model/header-store.ts`
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+**Правила:**
+- Используйте для клиентского состояния (UI состояние, локальные данные)
+- Не дублируйте серверное состояние (используйте React Query)
+- Разделяйте сторы по доменам
+
+#### API клиенты
+
+**Размещение:**
+- Базовый API клиент в `shared/api/client.ts`
+- Специфичные API функции в `api/` сегменте слайса
+
+### Сервисы для работы с хранилищами браузера
+
+**Размещение:**
+- Сервисы для localStorage и sessionStorage в `shared/lib/storage/`
+- Типы хранилищ в `shared/lib/storage/types.ts`
+
+**Преимущества:**
+- Типобезопасность (проверка ключей и типов, автодополнение)
+- Централизованная обработка ошибок
+- Валидация данных
+- Единый интерфейс для localStorage/sessionStorage
+
+**Правила:**
+- Всегда используйте сервисы из `shared/lib/storage`
+- Не используйте `localStorage.getItem/setItem` напрямую
+- Все ключи и значения должны быть типизированы
+
+## Дополнительная документация
+
+Подробное описание архитектуры и правил работы с проектом находится в `.cursor/rules/architecture.mdc`

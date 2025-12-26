@@ -1,0 +1,21 @@
+import { Navigate } from 'react-router-dom';
+import { useAuthStore } from 'features/auth';
+
+interface ProtectedRouteProps {
+    children: React.ReactNode;
+}
+
+export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
+    const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
+    if (!isAuthenticated) {
+        return (
+            <Navigate
+                to="/auth"
+                replace
+            />
+        );
+    }
+
+    return <>{children}</>;
+};
