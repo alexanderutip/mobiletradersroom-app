@@ -47,7 +47,7 @@ export default [
             ...reactPlugin.configs.recommended.rules,
             ...reactPlugin.configs['jsx-runtime'].rules,
             '@stylistic/quote-props': ['error', 'as-needed'],
-            // TODO: работает не корректно, пока отключила
+            // TODO: работает не корректно, пока отключено
             '@stylistic/indent-binary-ops': 'off',
             '@stylistic/indent': ['error', 4, {
                 SwitchCase: 1
@@ -243,6 +243,7 @@ export default [
             'eslint.config.js',
             'vite.config.ts',
             'postcss.config.js',
+            'src/settings/**/*.js',
             '*.json',
             '*.svg',
             '*.png',

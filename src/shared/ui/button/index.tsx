@@ -27,7 +27,6 @@ export const Button = ({
 
     return (
         <button
-            // eslint-disable-next-line react/button-has-type
             type={type}
             className={`${baseStyles} ${variants[variant]} ${widthClass} ${className}`}
             disabled={disabled}

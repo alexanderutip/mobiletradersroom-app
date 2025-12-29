@@ -1,5 +1,5 @@
 export interface LoginFormData {
-    username: string;
+    email: string;
     password: string;
 }
 
@@ -7,7 +7,9 @@ export interface AuthResponse {
     token: string;
     user: {
         id: string;
-        username: string;
-        email?: string;
+        email: string;
+        firstName?: string;
+        lastName?: string;
+        isEmailVerified: boolean;
     };
 }

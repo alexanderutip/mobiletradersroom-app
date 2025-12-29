@@ -12,12 +12,12 @@ dist
 dist-ssr
 *.local
 
-# Environment variables
 .env
 .env.local
 .env.*.local
 
-# Editor directories and files
+src/settings/config.js
+
 .vscode/*
 !.vscode/extensions.json
 .idea

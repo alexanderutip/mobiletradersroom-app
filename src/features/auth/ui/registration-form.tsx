@@ -1,0 +1,432 @@
+import { useState, useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+    MAX_COUNTRY_SUGGESTIONS,
+    MIN_SEARCH_QUERY_LENGTH,
+    MAX_REGISTRATION_PASSWORD_LENGTH,
+    MAX_EMAIL_LENGTH
+} from '../constants';
+import { Button, Input } from 'shared/ui';
+import { useRegister } from '../api/use-register';
+import { useVerifyEmail } from '../api/use-verify-email';
+import { useTranslation } from 'shared/lib/i18n';
+import { useCountriesSearchQuery, Country } from 'entities/country';
+import { useDocumentsQuery } from 'entities/document';
+import { configService } from 'shared/lib/config';
+import { validateRegistrationEmail, validateRegistrationPassword, isRegistrationEmailValid, isRegistrationPasswordValid } from '../lib/registration-validation';
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+
+interface RegistrationFormData {
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    country: string;
+    phone: string;
+}
+
+export const RegistrationForm = () => {
+    const navigate = useNavigate();
+    const { t } = useTranslation();
+    const [formData, setFormData] = useState<RegistrationFormData>({
+        email: '',
+        password: '',
+        firstName: '',
+        lastName: '',
+        country: '',
+        phone: ''
+    });
+    const [errors, setErrors] = useState<Partial<Record<keyof RegistrationFormData, string>>>({});
+    const [touched, setTouched] = useState<Partial<Record<keyof RegistrationFormData, boolean>>>({});
+    const [apiError, setApiError] = useState<string | null>(null);
+    const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+    const [countrySearchQuery, setCountrySearchQuery] = useState('');
+    const [showCountrySuggestions, setShowCountrySuggestions] = useState(false);
+    const [documentAgreements, setDocumentAgreements] = useState<Record<string, boolean>>({});
+
+    const registerMutation = useRegister();
+    const verifyEmailMutation = useVerifyEmail();
+    const { data: countrySuggestions } = useCountriesSearchQuery(countrySearchQuery, countrySearchQuery.length > 0);
+    const { data: documents } = useDocumentsQuery();
+
+    const blockAccessConfig = configService.getBlockAccessByCountries();
+    const blockReg = blockAccessConfig.blockReg || false;
+    const blockAccess = blockAccessConfig.blockAccess || false;
+    const blockedCountries = blockAccessConfig.countries || [];
+
+    const filteredSuggestions = useMemo(() => {
+        if (!countrySuggestions) {
+            return [];
+        }
+
+        let filtered = countrySuggestions;
+
+        if (blockReg && blockAccess) {
+            filtered = countrySuggestions.filter((country) => !blockedCountries.includes(country.code));
+        }
+
+        return filtered.slice(0, MAX_COUNTRY_SUGGESTIONS).sort((a, b) => a.name.localeCompare(b.name));
+    }, [countrySuggestions, blockReg, blockAccess, blockedCountries]);
+
+    useEffect(() => {
+        if (documents) {
+            const initialAgreements: Record<string, boolean> = {};
+            documents.forEach((doc) => {
+                initialAgreements[doc.id] = false;
+            });
+            setDocumentAgreements(initialAgreements);
+        }
+    }, [documents]);
+
+    useEffect(() => {
+        if (selectedCountry) {
+            const phoneCode = `+${selectedCountry.phoneCode}`;
+            setFormData((prev) => {
+                const currentPhone = prev.phone.trim();
+                const newPhone = currentPhone.startsWith('+') ? phoneCode : phoneCode;
+
+                return {
+                    ...prev,
+                    phone: newPhone,
+                    country: selectedCountry.name
+                };
+            });
+            setShowCountrySuggestions(false);
+            setCountrySearchQuery('');
+        }
+    }, [selectedCountry]);
+
+    const validateField = (field: keyof RegistrationFormData, value: string): string | null => {
+        if (field === 'email') {
+            if (!value.trim()) {
+                return null;
+            }
+            const error = validateRegistrationEmail(value);
+
+            return error ? t(error.key) : null;
+        }
+
+        if (field === 'password') {
+            if (!value) {
+                return null;
+            }
+            const error = validateRegistrationPassword(value);
+
+            return error ? t(error.key) : null;
+        }
+
+        if (field === 'firstName' || field === 'lastName') {
+            if (!value.trim()) {
+                return null;
+            }
+
+            return null;
+        }
+
+        return null;
+    };
+
+    const isFormValid = (): boolean => {
+        const hasRequiredFields = Boolean(
+            formData.email
+            && formData.password
+            && formData.firstName
+            && formData.lastName
+        );
+
+        const fieldsValid
+            = isRegistrationEmailValid(formData.email)
+            && isRegistrationPasswordValid(formData.password)
+            && formData.firstName.trim().length > 0
+            && formData.lastName.trim().length > 0;
+
+        const documentsValid = documents
+            ? documents.every((doc) => documentAgreements[doc.id] === true)
+            : true;
+
+        const countryValid = formData.country === 'Default' || formData.country.trim().length > 0;
+
+        return hasRequiredFields && fieldsValid && documentsValid && countryValid;
+    };
+
+    const handleBlur = (field: keyof RegistrationFormData) => () => {
+        setTouched((prev) => ({ ...prev, [field]: true }));
+        const error = validateField(field, formData[field]);
+        if (error) {
+            setErrors((prev) => ({ ...prev, [field]: error }));
+        }
+    };
+
+    const handleChange = (field: keyof RegistrationFormData) => (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        const { value } = e.target;
+        setFormData((prev) => ({ ...prev, [field]: value }));
+        setApiError(null);
+
+        if (field === 'country') {
+            setSelectedCountry(null);
+            if (value.length >= MIN_SEARCH_QUERY_LENGTH) {
+                setCountrySearchQuery(value);
+                setShowCountrySuggestions(true);
+            } else {
+                setShowCountrySuggestions(false);
+                setCountrySearchQuery('');
+            }
+        }
+
+        if (field === 'country' && selectedCountry && value !== selectedCountry.name) {
+            setFormData((prev) => ({ ...prev, phone: '' }));
+            setSelectedCountry(null);
+        }
+
+        if (errors[field]) {
+            setErrors((prev) => ({ ...prev, [field]: undefined }));
+        }
+
+        if (touched[field]) {
+            const error = validateField(field, value);
+            if (error) {
+                setErrors((prev) => ({ ...prev, [field]: error }));
+            }
+        }
+    };
+
+    const handleCountrySelect = (country: Country) => {
+        setSelectedCountry(country);
+    };
+
+    const handleDocumentToggle = (docId: string) => {
+        setDocumentAgreements((prev) => ({
+            ...prev,
+            [docId]: !prev[docId]
+        }));
+    };
+
+    const handleEmailBlur = async () => {
+        setTouched((prev) => ({ ...prev, email: true }));
+        const error = validateField('email', formData.email);
+        if (error) {
+            setErrors((prev) => ({ ...prev, email: error }));
+
+            return;
+        }
+
+        if (isRegistrationEmailValid(formData.email)) {
+            try {
+                const response = await verifyEmailMutation.mutateAsync(formData.email);
+                if (!response.available) {
+                    setErrors((prev) => ({ ...prev, email: t('auth.emailTaken') }));
+                }
+            } catch {}
+        }
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setApiError(null);
+
+        setTouched({
+            email: true,
+            password: true,
+            firstName: true,
+            lastName: true,
+            country: true
+        });
+
+        const emailError = validateField('email', formData.email);
+        const passwordError = validateField('password', formData.password);
+        const firstNameError = validateField('firstName', formData.firstName);
+        const lastNameError = validateField('lastName', formData.lastName);
+
+        if (emailError || passwordError || firstNameError || lastNameError) {
+            setErrors({
+                email: emailError || undefined,
+                password: passwordError || undefined,
+                firstName: firstNameError || undefined,
+                lastName: lastNameError || undefined
+            });
+
+            return;
+        }
+
+        if (!isFormValid()) {
+            return;
+        }
+
+        try {
+            await registerMutation.mutateAsync({
+                email: formData.email,
+                password: formData.password,
+                name: formData.firstName,
+                surname: formData.lastName,
+                country: formData.country === 'Default' ? undefined : formData.country
+            });
+
+            navigate('/email-verification', { state: { email: formData.email } });
+        } catch (error) {
+            const apiError = handleApiError(error);
+            setApiError(apiError.message);
+        }
+    };
+
+    return (
+        <form
+            onSubmit={handleSubmit}
+            className="space-y-4"
+        >
+            <Input
+                label={t('auth.email')}
+                type="email"
+                value={formData.email}
+                onChange={handleChange('email')}
+                onBlur={handleEmailBlur}
+                error={errors.email}
+                fullWidth
+                autoComplete="email"
+                autoCapitalize="none"
+                maxLength={MAX_EMAIL_LENGTH}
+            />
+
+            <Input
+                label={t('auth.password')}
+                type="password"
+                value={formData.password}
+                onChange={handleChange('password')}
+                onBlur={handleBlur('password')}
+                error={errors.password}
+                fullWidth
+                autoComplete="new-password"
+                showPasswordToggle
+                maxLength={MAX_REGISTRATION_PASSWORD_LENGTH}
+            />
+
+            <Input
+                label={t('auth.firstName')}
+                type="text"
+                value={formData.firstName}
+                onChange={handleChange('firstName')}
+                onBlur={handleBlur('firstName')}
+                error={errors.firstName}
+                fullWidth
+                autoComplete="given-name"
+            />
+
+            <Input
+                label={t('auth.lastName')}
+                type="text"
+                value={formData.lastName}
+                onChange={handleChange('lastName')}
+                onBlur={handleBlur('lastName')}
+                error={errors.lastName}
+                fullWidth
+                autoComplete="family-name"
+            />
+
+            {!blockReg && (
+                <div className="relative">
+                    <Input
+                        label={t('auth.country')}
+                        type="text"
+                        value={formData.country}
+                        onChange={handleChange('country')}
+                        onBlur={() => setShowCountrySuggestions(false)}
+                        onFocus={() => {
+                            if (formData.country.length > 0) {
+                                setShowCountrySuggestions(true);
+                            }
+                        }}
+                        error={errors.country}
+                        fullWidth
+                        autoComplete="country"
+                        placeholder="Default"
+                    />
+                    {showCountrySuggestions && filteredSuggestions.length > 0 && (
+                        <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-auto">
+                            {filteredSuggestions.map((country) => (
+                                <button
+                                    key={country.id}
+                                    type="button"
+                                    onClick={() => handleCountrySelect(country)}
+                                    className="w-full px-4 py-2 text-left hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
+                                >
+                                    {country.name}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {!blockReg && (
+                <Input
+                    label={t('auth.phone')}
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange('phone')}
+                    error={errors.phone}
+                    fullWidth
+                    autoComplete="tel"
+                />
+            )}
+
+            {!!(documents && documents.length > 0) && (
+                <div className="space-y-2">
+                    {documents.map((doc) => (
+                        <div
+                            key={doc.id}
+                            className="flex items-start"
+                        >
+                            <input
+                                type="checkbox"
+                                id={`doc-${doc.id}`}
+                                checked={documentAgreements[doc.id] || false}
+                                onChange={() => handleDocumentToggle(doc.id)}
+                                className="mt-1 mr-2"
+                            />
+                            <label
+                                htmlFor={`doc-${doc.id}`}
+                                className="text-sm text-gray-700"
+                            >
+                                <a
+                                    href={doc.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-600 hover:underline"
+                                >
+                                    {doc.title}
+                                </a>
+                            </label>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            {!!apiError && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
+                    <p className="text-sm text-red-600">
+                        {apiError}
+                    </p>
+                </div>
+            )}
+
+            <div className="flex gap-4">
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => navigate(-1)}
+                >
+                    {t('auth.back')}
+                </Button>
+                <Button
+                    type="submit"
+                    variant="primary"
+                    fullWidth
+                    disabled={registerMutation.isPending || !isFormValid()}
+                >
+                    {registerMutation.isPending ? t('auth.register') + '...' : t('auth.register')}
+                </Button>
+            </div>
+        </form>
+    );
+};

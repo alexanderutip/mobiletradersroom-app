@@ -1,0 +1,177 @@
+import { webofficeClient } from 'shared/api/weboffice-client';
+import { getAuthParams } from 'shared/lib/api-request-params';
+
+export interface LoginRequest {
+    email: string;
+    password: string;
+    wt?: boolean;
+    terminalType?: string;
+    accountId?: number;
+}
+
+export interface LoginResponseRaw {
+    result: string;
+    error_number?: number;
+    description?: string;
+    values?: {
+        user_id: number;
+        auth_token: string;
+        [key: string]: unknown;
+    };
+}
+
+export interface LoginResponse {
+    result: string;
+    token: string;
+    tokenExpire: string;
+    userId: number;
+    utipToken?: string;
+    accountId?: number;
+    utipAccountId?: number;
+    isDemo?: boolean;
+    utipServerHost?: string;
+    utipServerPort?: string;
+    utipServerPCTerminalHost?: string;
+    utipServerPCTerminalPort?: string;
+    utipServerId?: number;
+    woToken?: string;
+    m4Token?: string;
+}
+
+export interface RegisterRequest {
+    email: string;
+    password: string;
+    name: string;
+    surname: string;
+    country?: string;
+    patronymic?: string;
+    login?: string;
+    isPasswordHash?: boolean;
+}
+
+export interface RegisterResponse {
+    result: string;
+}
+
+export interface ActivateRequest {
+    email: string;
+    code: string;
+    isNotCreateAccounts?: boolean;
+    language?: number;
+}
+
+export interface ActivateResponse {
+    result: string;
+}
+
+export interface VerifyEmailCodeRequest {
+    email: string;
+    code: string;
+}
+
+export interface VerifyEmailCodeResponse {
+    token: string;
+    userId: number;
+    tokenExpire: string;
+    user: {
+        id: string;
+        email: string;
+        firstName?: string;
+        lastName?: string;
+        isEmailVerified: boolean;
+    };
+}
+
+export interface VerifyEmailRequest {
+    email: string;
+}
+
+export interface VerifyEmailResponse {
+    available: boolean;
+}
+
+export const login = async (data: LoginRequest): Promise<LoginResponse> => {
+    const authParams = getAuthParams();
+
+    const requestData = {
+        ...authParams,
+        user_email: data.email,
+        password: data.password
+    };
+
+    const response = await webofficeClient.post<LoginResponseRaw>('/api/v_2/page/Login', requestData);
+
+    if (response.data.result === 'success' && response.data.values) {
+        return {
+            result: 'success',
+            token: response.data.values.auth_token,
+            tokenExpire: '',
+            userId: response.data.values.user_id
+        } as LoginResponse;
+    }
+
+    const error = new Error(response.data.description || 'Login failed') as Error & {
+        response?: {
+            data?: {
+                result?: string;
+                error_number?: number;
+                description?: string;
+            };
+        };
+    };
+
+    error.response = {
+        data: {
+            result: response.data.result,
+            error_number: response.data.error_number,
+            description: response.data.description
+        }
+    };
+
+    throw error;
+};
+
+export const register = async (data: RegisterRequest): Promise<RegisterResponse> => {
+    const response = await webofficeClient.post<RegisterResponse>('/v3/register', data);
+
+    return response.data;
+};
+
+export const activate = async (data: ActivateRequest): Promise<ActivateResponse> => {
+    const response = await webofficeClient.post<ActivateResponse>('/v3/activate', data);
+
+    return response.data;
+};
+
+export const verifyEmailCode = async (
+    data: VerifyEmailCodeRequest & { password?: string }
+): Promise<VerifyEmailCodeResponse> => {
+    await activate({
+        email: data.email,
+        code: data.code
+    });
+
+    if (data.password) {
+        const loginResponse = await login({
+            email: data.email,
+            password: data.password
+        });
+
+        return {
+            token: loginResponse.token,
+            userId: loginResponse.userId,
+            tokenExpire: loginResponse.tokenExpire,
+            user: {
+                id: String(loginResponse.userId),
+                email: data.email,
+                isEmailVerified: true
+            }
+        };
+    }
+
+    throw new Error('Password required for login after activation');
+};
+
+export const verifyEmail = (): Promise<VerifyEmailResponse> =>
+    // TODO: Implement email verification API call
+    Promise.resolve({ available: true });

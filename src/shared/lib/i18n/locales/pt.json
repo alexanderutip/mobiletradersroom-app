@@ -1,0 +1,41 @@
+{
+    "auth": {
+        "login": "Entrar",
+        "email": "Email",
+        "password": "Senha",
+        "emailPlaceholder": "Digite o email",
+        "passwordPlaceholder": "Digite a senha",
+        "invalidEmail": "Formato de email inválido",
+        "emailMustContainAt": "O email deve conter o símbolo @",
+        "passwordMinLength": "A senha deve conter pelo menos 5 caracteres",
+        "passwordMaxLength": "A senha não deve exceder 15 caracteres",
+        "invalidCredentials": "Email ou senha inválidos",
+        "serviceUnavailable": "Serviço indisponível",
+        "register": "Registrar",
+        "firstName": "Nome",
+        "lastName": "Sobrenome",
+        "country": "País",
+        "phone": "Telefone",
+        "emailTaken": "Email já está em uso",
+        "passwordRequirements": "A senha deve ter pelo menos 8 caracteres e conter letras latinas maiúsculas e minúsculas, bem como pelo menos um dígito. Os símbolos & ? ' \" > < não são permitidos.",
+        "activateAccount": "Ative sua conta",
+        "authorizationError": "Erro de autorização",
+        "validationError": "Erro de validação",
+        "back": "Voltar",
+        "verificationCode": "Código de verificação",
+        "enterCode": "Digite o código de verificação"
+    },
+    "language": {
+        "english": "English",
+        "russian": "Русский",
+        "portuguese": "Português"
+    },
+    "nav": {
+        "home": "Início",
+        "payments": "Pagamentos",
+        "support": "Suporte",
+        "profile": "Perfil",
+        "trading": "Negociação"
+    }
+}
+

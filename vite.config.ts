@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 import path from 'path'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
@@ -35,23 +34,26 @@ export default defineConfig({
       'assets': path.resolve(__dirname, './src/assets'),
     },
   },
+  css: {
+    postcss: './postcss.config.js',
+  },
+  server: {
+    port: 3000
+  },
   build: {
     rollupOptions: {
       output: {
         assetFileNames: (assetInfo) => {
           const name = assetInfo.name || ''
           
-          // Шрифты: ./fonts/[name].[ext]
           if (/\.(woff|woff2|ttf|otf|eot)$/i.test(name)) {
             return 'fonts/[name][extname]'
           }
           
-          // Изображения: ./images/[name]-[hash:7].[ext]
           if (/\.(png|jpg|jpeg|gif|ico)$/i.test(name)) {
             return 'images/[name]-[hash:7][extname]'
           }
           
-          // Остальные ассеты
           return 'assets/[name]-[hash][extname]'
         }
       }
