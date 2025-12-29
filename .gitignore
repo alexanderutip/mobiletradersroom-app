@@ -17,6 +17,7 @@ dist-ssr
 .env.*.local
 
 src/settings/config.js
+src/settings/theme/
 
 .vscode/*
 !.vscode/extensions.json

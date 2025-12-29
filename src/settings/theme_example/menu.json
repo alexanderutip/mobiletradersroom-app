@@ -1,0 +1,23 @@
+[
+    {
+        "key": "payments",
+        "order": 1,
+        "enable": true
+    },
+    {
+        "key": "support",
+        "order": 2,
+        "enable": true
+    },
+    {
+        "key": "profile",
+        "order": 3,
+        "enable": true
+    },
+    {
+        "key": "trading",
+        "order": 4,
+        "enable": true
+    }
+]
+
