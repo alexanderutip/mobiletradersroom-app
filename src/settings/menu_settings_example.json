@@ -1,0 +1,160 @@
+{
+    "mobileTradersRoomSections": {
+        "accounts": {
+            "name" : {
+                "en": "Accounts",
+                "ru": "Счета",
+                "pl": "Konta",
+                "de": "Konten",
+                "es": "Cuentas",
+                "pt": "Contas",
+                "cs": "Účty"
+            },
+            "icon": "data:image/svg+xml;base64,PHN2ZwogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIxNiIKICAgaGVpZ2h0PSIxNiIKICAgdmlld0JveD0iMCAwIDE2IDE2IgogICB2ZXJzaW9uPSIxLjEiCj4KICA8ZwogICAgIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwMzYuMzYyMikiPgogICAgPHBhdGgKICAgICAgIGQ9Im0gMi40Nzg0OTE3LDEwMzcuMzQyOSBjIC0xLjMzNzUzMDIsMCAtMi4yNTE4NTM3OSwwLjk0NzcgLTIuMjQyNDIxNzQsMS45NTE1IGwgMCwwIGMgMCw0ZS00IDAsMCAwLDAgMCwwLjAxIC0wLjAwNjUwMSwwLjAxIC0wLjAwNjUwMSwwLjAxMiA2LjUwMWUtNSwwLjAxIDAuMDA2NTAxLDAuMDEgMC4wMDY1MDEsMC4wMTEgbCAtMC4wMTA0MDgsMTAuMDc3NSAwLDAuMDEgYyAwLjAwNzE1NiwwLjYyNTggMC4yMzE5NjM0MiwxLjIwODMgMC42NDQxNzY2NiwxLjYyIDAuNDEyMjEzMDgsMC40MTE3IDAuOTk2NDgwMDgsMC42MzUyIDEuNjIxMTQyMDgsMC42MzUyIGwgMTAuNDI5Mzc3MywwIGMgMC44ODIzODUsMCAxLjYxNjAwNCwtMC43MjgxIDEuNjE2MDA0LC0xLjYxMSBsIDAuMDA3OCwtMS42NDE1IDAsMCBjIDAuMzc5NDI5LDAgMC42ODEzMTksLTAuMTY2NiAwLjkwODQwNCwtMC4zOTEyIDAuMjI3MDg1LC0wLjIyNDggMC40MDUxMjMsLTAuNTM3MSAwLjM5MjU2OCwtMC45MzAxIGwgMCwtMi41ODE2IGMgMCwtMC4zNzk0IC0wLjE2NzY5NCwtMC42Nzg5IC0wLjM4NjI1OCwtMC45MDIgLTAuMjE4NTY0LC0wLjIyMzEgLTAuNTEwOTU3LC0wLjM5OSAtMC44OTQ0MTksLTAuMzk5IGwgLTAuMDE3NTYsMCAwLjAwNjUsLTEuNjE1OSBjIDAuMDA2NiwtMC45MDIgLTAuNzM1NywtMS42MzY1IC0xLjYzNTA2MywtMS42MzY1IGwgLTEwLjQwNzc4MTIsMCBjIC0wLjc5Mzg1MzYsMCAtMC45NjU3NzcxLC0wLjM1OTQgLTAuOTc1NzI5NSwtMC42NDkyIC0xLjMwMWUtNCwtMC4wMSAtMC4wMDY1LC0wLjAxIC0wLjAwNjUsLTAuMDEzIC0wLjAwNjUsLTAuMjkyIDAuMTI0NTAzMSwtMC42MzkyIDAuOTQ3NzU4NywtMC42MzkyIGwgMTAuNzY2MDcsMCAwLC0xLjMwMDkgLTEwLjc2NjA3LDAgeiBtIC0wLjk0Mzk4NTksMy43MDYxIGMgMC4yOTIxOTg1LDAuMTE5OCAwLjYxNTQyNTIsMC4xOTY5IDAuOTc3MDMwNiwwLjE5NjkgbCAxMC40MDc3ODE2LDAgYyAwLjE2OTMyMSwwIDAuMzM0NzQsMC4xNjY3IDAuMzM0MDg5LDAuMzMwMiBsIC0wLjAwNjUsMS42MjExIC0xLjk0MjYxMywwIGMgLTAuNjM2MTExLDAgLTEuMjgwNTQ3LDAuMjA3MyAtMS43ODI0NjI0LDAuNjUxOCAtMC41MDEwMDQ2LDAuNDQzOCAtMC44Mjg0NTk0LDEuMTM1MiAtMC44Mjk2MzAzLDEuOTQ2NCAtMC4wMTYyNjIsMS41NTI5IDEuMjkyOTcyMywyLjYwNTggMi42MTIwOTI3LDIuNjA1OCBsIDEuOTM3NTM5LDAgLTAuMDA3OCwxLjYzODkgMCwwIGMgMCwwLjE4MjYgLTAuMTI4NzMyLDAuMzEgLTAuMzE1MDMyLDAuMzEgbCAtMTAuNDI5Mzc2NywwIGMgLTAuMzI4NzU1NywwIC0wLjU0NzE4OTEsLTAuMTAwMSAtMC43MDEzNTQ0LC0wLjI1NDEgLTAuMTUzMzE5NiwtMC4xNTMyIC0wLjI1ODA0NzksLTAuMzc3NCAtMC4yNjI5OTE2LC0wLjcxMDIgbCAwLjAwOTEsLTguMzM5NCB6IG0gOS43Njg3NDQyLDMuNDQ5MyAwLDAgMy4yNDEwNDgsMCAwLjAyMDE3LDAgYyAtMC4wNDQ4OCwwIC0wLjAyMjExLDAuMDEgLTAuMDIwMTcsMC4wMSBsIDAsMi41OTY5IDAsMC4wMTIgMCwwLjAxMSBjIDAsLTAuMDQgLTAuMDA2NiwtMC4wMjMgLTAuMDA2NiwtMC4wMjIgbCAtMy4yMzcyMDksMCBjIC0wLjY1MjExMywwIC0xLjMyMjM3NDMsLTAuNDYzOSAtMS4zMTIzNTYzLC0xLjI5MjEgbCAwLC0wLjAxIDAsLTAuMDEgYyAwLC0wLjQ4NzkgMC4xNjAwMTkzLC0wLjc2OTcgMC4zOTI1NjgzLC0wLjk3NTcgMC4yMzI1NDgsLTAuMjA2IDAuNTY4NDYsLTAuMzI1MyAwLjkxODU1MSwtMC4zMjUzIHoiIC8+CiAgPC9nPgo8L3N2Zz4K",
+            "url" : "/accounts",
+            "enabled": true
+        },
+        "account_open": {
+            "name" : {
+                "en": "Open an account",
+                "ru": "Открыть счет",
+                "pl": "Otwórz konto",
+                "de": "Ein Konto eröffnen",
+                "es": "Abrir una cuenta",
+                "pt": "Abra uma conta",
+                "cs": "Otevřít účet"
+            },
+            "icon": "data:image/svg+xml;base64,PHN2ZwogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIxNiIKICAgaGVpZ2h0PSIxNiIKICAgdmlld0JveD0iMCAwIDE2IDE2IgogICB2ZXJzaW9uPSIxLjEiCj4KICA8ZwogICAgIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwMzYuMzYyMikiPgogICAgPHBhdGgKICAgICAgIGQ9Im0gMi41NTk4MzAzLDEwMzYuOTY2NSBjIC0xLjMwNzA0MzEsMCAtMi4yMDA1MjYyLDAuOTk0NCAtMi4xOTEyNDU1NywyLjA0OTEgbCAwLDAgYyAwLDRlLTQgMCwwIDAsMCA2LjM1N2UtNSwwLjAxIC0wLjAwNjM1NywwLjAxIC0wLjAwNjM1NywwLjAxMiA2LjM1NmUtNSwwLjAxIDAuMDA2MzU3LDAuMDEgMC4wMDYzNTcsMC4wMSBsIC0wLjAxMTQ0MTksMTAuNTkgMCwwLjAxIGMgMC4wMDY5OTIsMC42NTc0IDAuMjI3ODgzOTUsMS4yNjgxIDAuNjMwNzAxMzksMS43MDA3IDAuNDAyODE3NDgsMC40MzI2IDAuOTcyNDk1NTgsMC42Njg4IDEuNTgyOTE5MzgsMC42Njg4IGwgNi4zNzg5NzA4LDAgMCwtMS4zNjcgLTYuMzc4OTcwOCwwIGMgLTAuMzIxMjYyMywwIC0wLjUzMzM4MTksLTAuMTA2NiAtMC42ODQwMzMyLC0wLjI2ODIgLTAuMTUwNjUxMywtMC4xNjE5IC0wLjI1NDQ1NDYsLTAuMzk3NSAtMC4yNTgyNjg1LC0wLjc1MDMgbCAwLjAwODksLTguNzU4NSBjIDAuMjg1NzI4OCwwLjEyNjMgMC42MDIxNjAyLDAuMjA4MiAwLjk1NTk2ODMsMC4yMDgyIGwgMTAuMTcwNTUxOCwwIGMgMC4xNjU0NjIsMCAwLjMyNzExLDAuMTczOSAwLjMyNjUzOCwwLjM0NTggbCAtMC4wMDg5LDIuMzg1NSAxLjI3MTMxOSwwLjAxIDAuMDA4OSwtMi4zODU1IGMgMC4wMDY0LC0wLjk0NzggLTAuNzE4OTMxLC0xLjcxODEgLTEuNTk3ODU3LC0xLjcxODEgbCAtMTAuMTcwNTUxOCwwIGMgLTAuNzc1NzU4OSwwIC0wLjk0Mzc2MzgsLTAuMzc5IC0wLjk1MzQ4OTMsLTAuNjgzNCAtMS4yNzJlLTQsLTAuMDEgLTAuMDA2MzYsLTAuMDEgLTAuMDA2MzYsLTAuMDEyIC0wLjAwNjM2LC0wLjMwNjcgMC4xMjE2NjUzLC0wLjY3MDIgMC45MjYxNTYsLTAuNjcwMiBsIDEwLjUyMDY3MzEsMCAwLC0xLjM2NjggLTEwLjUyMDY3MzEsMCB6IG0gOS4yNDkzNTQ3LDguMjAxOCAwLDIuNzM0IC0yLjU0MjYzNzgsMCAwLDEuMzY3IDIuNTQyNjM3OCwwIDAsMi43MzM4IDEuMjcxMzE5LDAgMCwtMi43MzM4IDIuNTQyNjM4LDAgMCwtMS4zNjcgLTIuNTQyNjM4LDAgMCwtMi43MzQgLTEuMjcxMzE5LDAgeiIvPgogIDwvZz4KPC9zdmc+Cg==",
+            "url" : "/tradeAccountRegister",
+            "enabled": true
+        },
+        "payments": {
+            "name": {
+                "en": "Payments",
+                "ru": "Платежи",
+                "pl": "Płatności",
+                "de": "Zahlungen",
+                "es": "Pagos",
+                "pt": "Pagamentos",
+                "cs": "Platby"
+            },
+            "icon": "data:image/svg+xml;base64,PHN2ZwogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIxNiIKICAgaGVpZ2h0PSIxNiIKICAgdmlld0JveD0iMCAwIDE2IDE2IgogICB2ZXJzaW9uPSIxLjEiCj4KICA8ZwogICAgIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwMzYuMzYyMikiPgogICAgPHBhdGgKICAgICAgZD0ibSA4LjA3MTQyODYsMTAzNi41NzY1IGMgLTQuMjUyODIxNSwwIC03LjcxNDI4NTc0LDMuNDYxMyAtNy43MTQyODU3NCw3LjcxNDIgMCwyLjc1MzkgMS41MzExNTcwNCw1LjA2MzQgMy43MDg5NjQyNCw2LjQyODYgbCAtMy43MDg5NjQyNCwwIDAsMS4yODU4IDcuNzE0Mjg1NzQsMCA3LjcxNDI4NTQsMCAwLC0xLjI4NTggLTMuNzEwMjUsMCBjIDIuMTc4MTI4LC0xLjM2NTEgMy43MTAyNSwtMy42NzQ1IDMuNzEwMjUsLTYuNDI4NiAwLC00LjI1MjcgLTMuNDYxNDY1LC03LjcxNDIgLTcuNzE0Mjg1NCwtNy43MTQyIHogbSAwLDEuMjg1OCBjIDMuNTU3OTU2NCwwIDYuNDI4NTcxNCwyLjg3MDUgNi40Mjg1NzE0LDYuNDI4NCAwLDMuNTU4IC0yLjg3MDU1MSw2LjQyODYgLTYuNDI4NTcxNCw2LjQyODYgLTMuNTU4MDIxNSwwIC02LjQyODU3MTYsLTIuODcwNSAtNi40Mjg1NzE2LC02LjQyODYgMCwtMy41NTc5IDIuODcwNTUwMSwtNi40Mjg0IDYuNDI4NTcxNiwtNi40Mjg0IHogbSAtMC42NDI4NTcxLDEuOTI0NyAtMC4wMDY0MywxLjM4MjQgYyAtMC4zNDIxMjg1LDAuMDQzIC0wLjY4ODI0MjgsMC4wNzcgLTAuOTkwNjQyOCwwLjI0MTEgLTAuNDA2OTkyOCwwLjIyMDkgLTAuNzY2MDI4NSwwLjYwOTcgLTAuODg4OTQyOSwxLjExMjQgLTAuMDk3MzI5LDAuMzk4NyAtMC4wNzYyNDMsMC44MDE2IDAuMDc0MDU5LDEuMTM3NSAwLjE1MDM2NDEsMC4zMzYxIDAuNDA3NTcxMywwLjU3ODEgMC42NzE3ODU3LDAuNzQ0NiAwLjUyODM2NDIsMC4zMzMyIDEuMTE2OTY0MiwwLjQ0MSAxLjU4NzAyMTQsMC41Mzc0IDAuNTU2NTg1NiwwLjExNDQgMS4wOTExODU2LDAuMjUyIDEuMzIzMzg1NiwwLjM5OCAwLjExNjEwMDEsMC4wNzQgMC4xNDYzNzg2LDAuMTIgMC4xNjIsMC4xNjIgMC4wMTU0MjgsMC4wNDIgMC4wMzYsMC4xMjUxIC0wLjAzNDA3MiwwLjMzOSAtMC4wMzAyMTQsMC4wOTMgLTAuMDg2NzIyLDAuMTY0IC0wLjI2MzYzNTYsMC4yNDc0IC0wLjE3Njk3ODYsMC4wODMgLTAuNDYxMzE0MywwLjE0NDMgLTAuNzg3MjQyOSwwLjE0OTQgLTAuNjUxOTg1NywwLjAxMiAtMS40NTkyMjE0LC0wLjIwOTcgLTEuOTI4NTcxNSwtMC41MjQ5IGwgLTAuNzE1NjkyOCwxLjA2NzMgYyAwLjUyMjY0MjksMC4zNTA5IDEuMTUxMTY0MywwLjUzMTIgMS43OTA0MjE1LDAuNjM0MSBsIDAuMDA2NDMsMS4zNzg2IDEuMjg1NzE0NCwtMC4wMTEgLTAuMDA2NDMsLTEuMzQ4NCBjIDAuMzA5MTUsLTAuMDM4IDAuNjI0MTUsLTAuMDU2IDAuOTAyNzY0MywtMC4xODcyIDAuNDA1ODM2MSwtMC4xOTExIDAuNzgyMzU3MSwtMC41MzM1IDAuOTM3OTI3MSwtMS4wMTA4IDAuMTMyOTQ0LC0wLjQwNzQgMC4xNTIxNjYsLTAuODIyMyAwLjAxNzM2LC0xLjE4NTIgLTAuMTM0NjE0LC0wLjM2MjkgLTAuNDAzNDU3LC0wLjYyODMgLTAuNjgxODE0NCwtMC44MDM2IC0wLjU1NjY1LC0wLjM1MDQgLTEuMTkxNjY0NCwtMC40NTQgLTEuNzUwMjQzLC0wLjU2ODggbCAwLDAgYyAtMC40NTYyMzU2LC0wLjA5NCAtMC45Mjg2MDcsLTAuMjE4NyAtMS4xNTg5NDI4LC0wLjM2NCAtMC4xMTUxMzU3LC0wLjA3MiAtMC4xNjE4MDcxLC0wLjEzMTIgLTAuMTg0NTY0MywtMC4xODIxIC0wLjAyMjUsLTAuMDUxIC0wLjA0NDM1NywtMC4xMjE1IDAsLTAuMzA3NiAwLjAzMDg1OCwtMC4xMjUzIDAuMDg2MDE0LC0wLjE5NzMgMC4yNTIzMjE0LC0wLjI4NzUgMC4xNjYzNzE2LC0wLjA5IDAuNDQxMzg1OCwtMC4xNjEgMC43NjA4ODU4LC0wLjE3MDggMC42MzkwNjQzLC0wLjAxOSAxLjQzNjc4NTcsMC4yMTIxIDEuODg0NjY0MiwwLjU1MjUgbCAwLjc3ODQzNjEsLTEuMDIzMyBjIC0wLjUwODA1MDQsLTAuMzg2MiAtMS4xMjc1MDc1LC0wLjU4MzMgLTEuNzYwMzM2LC0wLjY5NTYgbCAwLjAwNjQzLC0xLjQxIC0xLjI4NTcxNDQsLTAuMDExIHoiCiAgIC8+CiAgPC9nPgo8L3N2Zz4K",
+            "enabled": true,
+            "children": {
+                "deposit": {
+                    "name" : {
+                        "en": "Make a deposit",
+                        "ru": "Пополнить счет",
+                        "pl": "Doładuj konto",
+                        "de": "Machen Sie eine Einzahlung",
+                        "es": "Hacer un depósito",
+                        "pt": "Faça um depósito",
+                        "cs": "Vložit prostředky na účet"
+                    },
+                    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2IiBoZWlnaHQ9IjciIHZpZXdCb3g9IjAgMCA2IDciPgogIDxjaXJjbGUgY3g9IjMiIGN5PSIzLjUwMDk4IiByPSIzIi8+Cjwvc3ZnPg==",
+                    "url" : "/tradeAccountTopUp",
+                    "enabled": true
+                },
+                "transfer": {
+                    "name" : {
+                        "en": "Transfer between accounts",
+                        "ru": "Перевод между счетами",
+                        "pl": "Przelew między kontami",
+                        "de": "Übertragung zwischen Konten",
+                        "es": "Transferencia entre cuentas",
+                        "pt": "Transferência entre contas",
+                        "cs": "Převod mezi účty"
+                    },
+                    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2IiBoZWlnaHQ9IjciIHZpZXdCb3g9IjAgMCA2IDciPgogIDxjaXJjbGUgY3g9IjMiIGN5PSIzLjUwMDk4IiByPSIzIi8+Cjwvc3ZnPg==",
+                    "url" : "/fundsTransfer",
+                    "enabled": true
+                },
+                "withdraw": {
+                    "name" : {
+                        "en": "Withdraw",
+                        "ru": "Снять средства",
+                        "pl": "Wycofaj fundusze",
+                        "de": "Abheben",
+                        "es": "Retirar",
+                        "pt": "Retirar",
+                        "cs": "Vybrat"
+                    },
+                    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2IiBoZWlnaHQ9IjciIHZpZXdCb3g9IjAgMCA2IDciPgogIDxjaXJjbGUgY3g9IjMiIGN5PSIzLjUwMDk4IiByPSIzIi8+Cjwvc3ZnPg==",
+                    "url" : "/tradeAccountTakeout",
+                    "enabled": true
+                },
+                "payment_history": {
+                    "name" : {
+                        "en": "Payment history",
+                        "ru": "История платежей",
+                        "pl": "Historia płatności",
+                        "de": "Zahlungshistorie",
+                        "es": "Historial de pagos",
+                        "pt": "Histórico de pagamento",
+                        "cs": "Historie plateb"
+                    },
+                    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2IiBoZWlnaHQ9IjciIHZpZXdCb3g9IjAgMCA2IDciPgogIDxjaXJjbGUgY3g9IjMiIGN5PSIzLjUwMDk4IiByPSIzIi8+Cjwvc3ZnPg==",
+                    "url" : "/payments",
+                    "enabled": true
+                }
+            }
+        },
+        "tickets": {
+            "name" : {
+                "en": "Tickets",
+                "ru": "Обращения",
+                "pl": "Tickets",
+                "de": "Tickets",
+                "es": "Tickets",
+                "pt": "Tickets",
+                "cs": "Tikety"
+            },
+            "icon": "data:image/svg+xml;base64,PHN2ZwogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIxNiIKICAgaGVpZ2h0PSIxNiIKICAgdmlld0JveD0iMCAwIDE2IDE2IgogICB2ZXJzaW9uPSIxLjEiCj4KICA8ZwogICAgIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwMzYuMzYyMikiPgogICAgPHBhdGgKICAgICAgIGQ9Im0gMi40NTI4NDkyLDEwMzcuMzA5MSBjIC0wLjYwODI1NzgsNmUtNCAtMS4xNzY4NzcyLDAuMjE1MyAtMS41Nzk0ODIyNiwwLjYxNTcgLTAuNDAzMjM4MTUsMC40MDA5IC0wLjYyMDgyODgsMC45NzE5IC0wLjYyMDgyODgsMS41Nzk1IGwgMCw3LjM2ODQgYyAwLDAuNjA3NSAwLjIxNzU5MDY1LDEuMTc3MyAwLjYyMDgyODgsMS41NzgyIDAuNDAzMTcyOTYsMC40MDA5IDAuOTcyODY5MjYsMC42MTU3IDEuNTgyMDM0MjYsMC42MTU3IGwgMC40MTE3NjI0LDAgLTAuMDA2NTMsMS45NDc5IGEgMC42NTI3NjU0MiwwLjY1Mjc2NTQyIDAgMCAwIDEuMTEyODk5NSwwLjQ2NCBsIDIuNDIwODU4MywtMi40MTE5IDcuMzE3MzgxNiwwIGMgMC42MDkxNjYsMCAxLjE3ODg1NSwtMC4yMTQ4IDEuNTgyMDI4LC0wLjYxNTcgMC40MDMyMzgsLTAuNDAwOSAwLjYyMDgzNSwtMC45NzA3IDAuNjIwODM1LC0xLjU3ODIgbCAwLC03LjM2ODQgYyAwLC0wLjYwNzYgLTAuMjE3NTk3LC0xLjE3ODYgLTAuNjIwODM1LC0xLjU3OTUgLTAuNDAzMTczLC0wLjQwMSAtMC45NzI3OTcsLTAuNjE1NyAtMS41ODIwMjgsLTAuNjE1NyBsIC0xMS4yNTY1MzE0LDAgLTAuMDAyNjEsMCB6IG0gMCwxLjMwNTQgMC4wMDI2MSwwIDExLjI1OTA3NjgsMCBjIDAuMzE3MjEzLDAgMC41MjEwMzEsMC4wOTYgMC42NjE2MjMsMC4yMzU4IDAuMTQwNTI2LDAuMTM5OCAwLjIzNTg0LDAuMzQxOCAwLjIzNTg0LDAuNjU0IGwgMCw3LjM2ODQgYyAwLDAuMzEyMSAtMC4wOTUzMSwwLjUxMjkgLTAuMjM1ODQsMC42NTI3IC0wLjE0MDU5MiwwLjEzOTcgLTAuMzQ0MzQ1LDAuMjM1OCAtMC42NjE2MjMsMC4yMzU4IGwgLTcuNTg3NjM4NSwwIGEgMC42NTI3NjU0MiwwLjY1Mjc2NTQyIDAgMCAwIC0wLjQ2MDIwNTgsMC4xOTEyIGwgLTEuNDk1MzQyNiwxLjQ5MDMgMCwtMS4wMjc1IGEgMC42NTI3NjU0MiwwLjY1Mjc2NTQyIDAgMCAwIC0wLjY1MjcwMDEsLTAuNjU0IGwgLTEuMDY1NzQxOSwwIGMgLTAuMzE3Mjc3NSwwIC0wLjUyMTAzMDksLTAuMDk2IC0wLjY2MTYyMjYsLTAuMjM1OCAtMC4xNDA1MjYzLC0wLjEzOTggLTAuMjM1ODQwMSwtMC4zNDA2IC0wLjIzNTg0MDEsLTAuNjUyNyBsIDAsLTcuMzY4NCBjIDAsLTAuMzEyMiAwLjA5NTMxNCwtMC41MTQyIDAuMjM1ODQwMSwtMC42NTQgMC4xNDA1OTE3LC0wLjEzOTggMC4zNDQ0MTAzLC0wLjIzNTggMC42NjE2MjI2LC0wLjIzNTggeiBtIDIuMzY4NTkwMSwzLjkxNjIgMCwxLjMwNTQgMS4zMDU0MDAzLDAgMCwtMS4zMDU0IC0xLjMwNTQwMDMsMCB6IG0gMi42MTA4MDA2LDAgMCwxLjMwNTQgMS4zMDU0MDAzLDAgMCwtMS4zMDU0IC0xLjMwNTQwMDMsMCB6IG0gMi42MTA4MDAxLDAgMCwxLjMwNTQgMS4zMDU0MDEsMCAwLC0xLjMwNTQgLTEuMzA1NDAxLDAgeiIvPgogIDwvZz4KPC9zdmc+",
+            "url" : "/tickets",
+            "enabled": true
+        },
+        "company_docs": {
+            "name" : {
+                "en": "Company documents",
+                "ru": "Документы компании",
+                "pl": "Przesłane dokumenty",
+                "de": "Firmenunterlagen",
+                "es": "Documentos de la empresa",
+                "pt": "Documentos da empresa",
+                "cs": "Firemní dokumenty"
+            },
+            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij4NCiAgPHBhdGggZD0iTTE2LjUgMS4wMDA5OEg0LjVDMy40IDEuMDAwOTggMi41IDEuOTAwOTggMi41IDMuMDAwOThWMTcuMDAxSDQuNVYzLjAwMDk4SDE2LjVWMS4wMDA5OFpNMTUuNSA1LjAwMDk4SDguNUM3LjQgNS4wMDA5OCA2LjUxIDUuOTAwOTggNi41MSA3LjAwMDk4TDYuNSAyMS4wMDFDNi41IDIyLjEwMSA3LjM5IDIzLjAwMSA4LjQ5IDIzLjAwMUgxOS41QzIwLjYgMjMuMDAxIDIxLjUgMjIuMTAxIDIxLjUgMjEuMDAxVjExLjAwMUwxNS41IDUuMDAwOThaTTguNSAyMS4wMDFWNy4wMDA5OEgxNC41VjEyLjAwMUgxOS41VjIxLjAwMUg4LjVaIiAvPg0KPC9zdmc+",
+            "url" : "/documents",
+            "enabled": true
+        },
+        "settings": {
+            "name" : {
+                "en": "Settings",
+                "ru": "Настройки",
+                "pl": "Ustawienia",
+                "de": "Die Einstellungen",
+                "es": "Ajustes",
+                "pt": "Configurações",
+                "cs": "Nastavení"
+            },
+            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij4KICA8cGF0aCBkPSJNMTUuOTU1NCAyLjAwMzM1QzEzLjkgMS45Nzk1NyAxMS45NTIxIDIuOTE5NTkgMTAuNjkxNyA0LjU0MzQ3QzkuMzgzMiA2LjI2NzM1IDkuMTIwNDQgOC41NjgyNyAxMC4wMDY2IDEwLjU0MjhMMi43MDQzNyAxNy43OTU1QzIuMDg2NDkgMTguNDI4NCAxLjg1MzE0IDE5LjM0MjggMi4wOTIyMiAyMC4xOTQ0QzIuMzMxMzEgMjEuMDQ2IDMuMDA2NTEgMjEuNzA1MyAzLjg2MzQ4IDIxLjkyNEM0LjcyMDQ1IDIyLjE0MjggNS42MjkgMjEuODg3NiA2LjI0Njg5IDIxLjI1NDhMMTMuNDgyMyAxNC4wMzU1QzE2LjA3ODUgMTUuMTg2NiAxOS4xMjYyIDE0LjM0NzcgMjAuNzY3OSAxMi4wMzAxQzIxLjY1NTUgMTAuNTE0MSAyMi4wNzk2IDguNzcxMTcgMjEuOTg3NyA3LjAxNjc0SDIwLjczNDRMMTYuMzM5NyAxMS4zOTUxTDEyLjU4IDcuNjM1MDZMMTYuOTc0NyAzLjE4OTg1VjIuMDM2NzhDMTYuNjM1OCAyLjAwNjc3IDE2LjI5NTUgMS45OTU2MiAxNS45NTU0IDIuMDAzMzVaIi8+Cjwvc3ZnPgo=",
+            "url" : "/setting",
+            "enabled": true
+        },
+        "logout": {
+            "name" : {
+                "en": "Log Out",
+                "ru": "Выход",
+                "pl": "Wyloguj",
+                "de": "Abmelden",
+                "es": "Cerrar sesión",
+                "pt": "Sair",
+                "cs": "Odhlásit se"
+            },
+            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij4KICA8cGF0aCBkPSJNMiAyMi4wMDFWMi4wMDA5OEgxNC4yMjIyVjQuNTAwOThINC40NDQ0NFYxOS41MDFIMTQuMjIyMlYyMi4wMDFIMlpNMTQuNDQxMyA3LjE0MzYzTDE2LjE3NTggNS4zMzM5OEwyMS42NDExIDExLjEwNDRDMjIuMTE5NyAxMS42MDQzIDIyLjExOTcgMTIuNDE0MSAyMS42NDExIDEyLjkxNEwxNi4xNzU4IDE4LjY2NzNMMTQuNDQxMyAxNi44NTc3TDE3Ljg2MTIgMTMuMjg5Nkg5Ljc3NzgzVjEwLjcxMTdIMTcuODYxMkwxNC40NDEzIDcuMTQzNjNaIi8+Cjwvc3ZnPg==",
+            "url" : "/logout",
+            "enabled": true
+        }
+    }
+}
+

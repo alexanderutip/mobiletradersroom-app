@@ -1,0 +1,14 @@
+export const MIN_EMAIL_LENGTH = 3;
+export const MIN_EMAIL_LENGTH_FOR_VALIDATION = 2;
+export const MAX_EMAIL_LENGTH = 255;
+
+export const MIN_PASSWORD_LENGTH = 5;
+export const MAX_PASSWORD_LENGTH = 15;
+
+export const MIN_REGISTRATION_PASSWORD_LENGTH = 8;
+export const MAX_REGISTRATION_PASSWORD_LENGTH = 15;
+
+export const MIN_SEARCH_QUERY_LENGTH = 1;
+
+export const MAX_COUNTRY_SUGGESTIONS = 5;
+export const MAX_DROPDOWN_HEIGHT = 60;

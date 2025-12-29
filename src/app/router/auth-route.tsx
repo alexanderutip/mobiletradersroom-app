@@ -8,7 +8,6 @@ interface AuthRouteProps {
 export const AuthRoute = ({ children }: AuthRouteProps) => {
     const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-    // Если уже авторизован, редирект на главную
     if (isAuthenticated) {
         return (
             <Navigate

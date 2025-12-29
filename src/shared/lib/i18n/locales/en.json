@@ -1,0 +1,41 @@
+{
+    "auth": {
+        "login": "Login",
+        "email": "Email",
+        "password": "Password",
+        "emailPlaceholder": "Enter email",
+        "passwordPlaceholder": "Enter password",
+        "invalidEmail": "Invalid email format",
+        "emailMustContainAt": "Email must contain @ symbol",
+        "passwordMinLength": "Password must contain at least 5 characters",
+        "passwordMaxLength": "Password must not exceed 15 characters",
+        "invalidCredentials": "Invalid email or password",
+        "serviceUnavailable": "Service unavailable",
+        "register": "Register",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "country": "Country",
+        "phone": "Phone",
+        "emailTaken": "Email is already taken",
+        "passwordRequirements": "Password must be at least 8 characters long and contain uppercase and lowercase Latin letters, as well as at least one digit. Symbols & ? ' \" > < are not allowed.",
+        "activateAccount": "Activate your account",
+        "authorizationError": "Authorization error",
+        "validationError": "Validation error",
+        "back": "Back",
+        "verificationCode": "Verification Code",
+        "enterCode": "Enter verification code"
+    },
+    "language": {
+        "english": "English",
+        "russian": "Русский",
+        "portuguese": "Português"
+    },
+    "nav": {
+        "home": "Home",
+        "payments": "Payments",
+        "support": "Support",
+        "profile": "Profile",
+        "trading": "Trading"
+    }
+}
+

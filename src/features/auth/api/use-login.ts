@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { apiClient } from 'shared/api/client';
+import { localStorage } from 'shared/lib/storage';
 import type { LoginFormData, AuthResponse } from '../types';
 
 const login = async (data: LoginFormData): Promise<AuthResponse> => {
@@ -11,8 +12,11 @@ const login = async (data: LoginFormData): Promise<AuthResponse> => {
 export const useLogin = () => useMutation({
     mutationFn: login,
     onSuccess: (data) => {
-        // Сохранение токена и данных пользователя
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
+        if (data.acsToken) {
+            localStorage.set('acsToken', data.acsToken);
+        }
+        if (data.user) {
+            localStorage.set('user', data.user);
+        }
     }
 });
