@@ -1,9 +1,11 @@
-import type { ThemeColors, MenuConfig, MenuTranslation } from './types';
+import type { ThemeColors, MenuConfig, MenuTranslation, WidgetConfig, WidgetTranslation } from './types';
 
 class ThemeService {
     private colors: ThemeColors | null = null;
     private menuConfig: MenuConfig | null = null;
     private menuTranslations: Record<string, MenuTranslation> = {};
+    private widgetConfig: WidgetConfig | null = null;
+    private widgetTranslations: Record<string, WidgetTranslation> = {};
     private logoUrl: string | null = null;
     private themeLoaded = false;
 
@@ -28,7 +30,9 @@ class ThemeService {
             this.loadCustomColors(),
             this.loadCustomMenu(),
             this.loadCustomLogo(),
-            this.loadCustomMenuTranslations()
+            this.loadCustomMenuTranslations(),
+            this.loadCustomWidgets(),
+            this.loadCustomWidgetTranslations()
         ]);
 
         // Применение цветов к CSS переменным
@@ -124,6 +128,8 @@ class ThemeService {
         await this.loadDefaultMenu();
         await this.loadDefaultLogo();
         await this.loadDefaultTranslations();
+        await this.loadDefaultWidgets();
+        await this.loadDefaultWidgetTranslations();
         this.applyColorsToCSS();
     }
 
@@ -239,6 +245,84 @@ class ThemeService {
 
     getLogoUrl(): string | null {
         return this.logoUrl;
+    }
+
+    private async loadCustomWidgets(): Promise<void> {
+        try {
+            const response = await fetch('/src/settings/theme/widgets.json');
+            if (response.ok) {
+                const widgetConfig = await response.json() as WidgetConfig;
+                this.widgetConfig = widgetConfig;
+            }
+        } catch (error) {
+            // Игнорируем ошибку, если файл не существует
+        }
+    }
+
+    private async loadDefaultWidgets(): Promise<void> {
+        try {
+            // Используем eager импорт для дефолтных файлов (они всегда существуют)
+            const defaultJsonFiles = import.meta.glob('../../settings/theme_example/widgets.json', {
+                eager: true,
+                import: 'default'
+            });
+
+            const widgetsPath = Object.keys(defaultJsonFiles)[0];
+            if (widgetsPath) {
+                this.widgetConfig = defaultJsonFiles[widgetsPath] as WidgetConfig;
+            }
+        } catch (error) {
+            console.error('Failed to load default widgets:', error);
+        }
+    }
+
+    private async loadCustomWidgetTranslations(): Promise<void> {
+        const languages = ['ru', 'en', 'pt'];
+        
+        for (const lang of languages) {
+            try {
+                const response = await fetch(`/src/settings/theme/i18n/${lang}/widgets.json`);
+                if (response.ok) {
+                    const translation = await response.json() as WidgetTranslation;
+                    this.widgetTranslations[lang] = translation;
+                }
+            } catch (error) {
+                // Игнорируем ошибку, если файл не существует
+            }
+        }
+    }
+
+    private async loadDefaultWidgetTranslations(): Promise<void> {
+        const languages = ['ru', 'en', 'pt'];
+
+        try {
+            // Используем eager импорт для дефолтных файлов (они всегда существуют)
+            const translationFiles = import.meta.glob('../../settings/theme_example/i18n/*/widgets.json', {
+                eager: true,
+                import: 'default'
+            });
+
+            for (const lang of languages) {
+                try {
+                    const foundPath = Object.keys(translationFiles).find((path) => path.includes(`/${lang}/widgets.json`));
+                    if (foundPath) {
+                        this.widgetTranslations[lang] = translationFiles[foundPath] as WidgetTranslation;
+                    }
+                } catch (error) {
+                    console.error(`Failed to load default widget translation for ${lang}:`, error);
+                }
+            }
+        } catch (error) {
+            console.error('Failed to load default widget translations:', error);
+        }
+    }
+
+    getWidgetConfig(): WidgetConfig | null {
+        return this.widgetConfig;
+    }
+
+    getWidgetTranslation(lang: string): WidgetTranslation | null {
+        return this.widgetTranslations[lang] || null;
     }
 }
 

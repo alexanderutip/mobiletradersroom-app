@@ -1,5 +1,6 @@
 import { BottomNavigation } from 'widgets/bottom-navigation';
 import { Logo } from 'shared/ui/logo';
+import { WidgetsList } from 'widgets/home-widgets';
 
 export const HomePage = () => (
     <div className="min-h-screen bg-gray-50 pb-16">
@@ -10,6 +11,7 @@ export const HomePage = () => (
                     Главная
                 </h1>
             </div>
+            <WidgetsList />
         </div>
         <BottomNavigation />
     </div>

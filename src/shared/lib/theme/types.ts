@@ -26,3 +26,16 @@ export interface MenuTranslation {
     [key: string]: string;
 }
 
+export interface WidgetItemConfig {
+    key: string;
+    order: number;
+    enable: boolean;
+    version: 'default' | 'list' | 'grid' | 'accordion';
+}
+
+export type WidgetConfig = Array<WidgetItemConfig>;
+
+export interface WidgetTranslation {
+    [key: string]: string;
+}
+
