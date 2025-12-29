@@ -23,7 +23,19 @@
         "validationError": "Ошибка валидации",
         "back": "Назад",
         "verificationCode": "Код подтверждения",
-        "enterCode": "Введите код подтверждения"
+        "enterCode": "Введите код подтверждения",
+        "passwordRecovery": "Восстановить доступ",
+        "recoveryEmail": "Email",
+        "sendRecoveryCode": "Отправить код",
+        "emailNotFound": "Указанный email не найден",
+        "recoveryCode": "Код подтверждения",
+        "enterRecoveryCode": "Введите код из письма",
+        "newPassword": "Новый пароль",
+        "confirmPassword": "Подтвердите пароль",
+        "passwordsDoNotMatch": "Пароли не совпадают",
+        "passwordChanged": "Пароль успешно изменен",
+        "confirm": "Подтвердить",
+        "invalidCode": "Неверный код подтверждения"
     },
     "language": {
         "english": "English",

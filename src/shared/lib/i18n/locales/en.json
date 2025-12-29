@@ -23,7 +23,19 @@
         "validationError": "Validation error",
         "back": "Back",
         "verificationCode": "Verification Code",
-        "enterCode": "Enter verification code"
+        "enterCode": "Enter verification code",
+        "passwordRecovery": "Password Recovery",
+        "recoveryEmail": "Email",
+        "sendRecoveryCode": "Send Code",
+        "emailNotFound": "Email not found",
+        "recoveryCode": "Recovery Code",
+        "enterRecoveryCode": "Enter code from email",
+        "newPassword": "New Password",
+        "confirmPassword": "Confirm Password",
+        "passwordsDoNotMatch": "Passwords do not match",
+        "passwordChanged": "Password changed successfully",
+        "confirm": "Confirm",
+        "invalidCode": "Invalid verification code"
     },
     "language": {
         "english": "English",

@@ -175,3 +175,139 @@ export const verifyEmailCode = async (
 export const verifyEmail = (): Promise<VerifyEmailResponse> =>
     // TODO: Implement email verification API call
     Promise.resolve({ available: true });
+
+export interface PasswordRecoveryRequest {
+    email: string;
+}
+
+export interface PasswordRecoveryResponseRaw {
+    result: string;
+    error_number?: number;
+    description?: string;
+    errors?: Array<string>;
+}
+
+export interface PasswordRecoveryResponse {
+    result: string;
+    description?: string;
+}
+
+export interface ChangePasswordWithKeyRequest {
+    email: string;
+    activationKey: string;
+    newPassword: string;
+    passwordRepeat: string;
+}
+
+export interface ChangePasswordWithKeyResponseRaw {
+    result: string;
+    error_number?: number;
+    description?: string;
+    errors?: Array<string>;
+    values?: {
+        user_id?: number;
+        auth_token?: string;
+        user_email: string;
+    };
+}
+
+export interface ChangePasswordWithKeyResponse {
+    result: string;
+    description?: string;
+    userId?: number;
+    token?: string;
+    userEmail?: string;
+}
+
+export const generateRecoveryPasswordLetter = async (
+    data: PasswordRecoveryRequest
+): Promise<PasswordRecoveryResponse> => {
+    const authParams = getAuthParams();
+
+    const requestData = {
+        ...authParams,
+        user_email: data.email,
+        type_link_url: 2
+    };
+
+    const response = await webofficeClient.post<PasswordRecoveryResponseRaw>(
+        '/api/v_2/page/GenerateRecoveryPasswordLetter',
+        requestData
+    );
+
+    if (response.data.result === 'success') {
+        return {
+            result: 'success',
+            description: response.data.description
+        };
+    }
+
+    const error = new Error(response.data.description || 'Password recovery failed') as Error & {
+        response?: {
+            data?: {
+                result?: string;
+                error_number?: number;
+                description?: string;
+            };
+        };
+    };
+
+    error.response = {
+        data: {
+            result: response.data.result,
+            error_number: response.data.error_number,
+            description: response.data.description
+        }
+    };
+
+    throw error;
+};
+
+export const changePasswordWithActivationKey = async (
+    data: ChangePasswordWithKeyRequest
+): Promise<ChangePasswordWithKeyResponse> => {
+    const authParams = getAuthParams();
+
+    const requestData = {
+        ...authParams,
+        user_email: data.email,
+        activation_key: data.activationKey,
+        new_password: data.newPassword,
+        password_repeat: data.passwordRepeat
+    };
+
+    const response = await webofficeClient.post<ChangePasswordWithKeyResponseRaw>(
+        '/api/v_2/page/ChangePassword',
+        requestData
+    );
+
+    if (response.data.result === 'success') {
+        return {
+            result: 'success',
+            description: response.data.description,
+            userId: response.data.values?.user_id,
+            token: response.data.values?.auth_token,
+            userEmail: response.data.values?.user_email
+        };
+    }
+
+    const error = new Error(response.data.description || 'Password change failed') as Error & {
+        response?: {
+            data?: {
+                result?: string;
+                error_number?: number;
+                description?: string;
+            };
+        };
+    };
+
+    error.response = {
+        data: {
+            result: response.data.result,
+            error_number: response.data.error_number,
+            description: response.data.description
+        }
+    };
+
+    throw error;
+};
