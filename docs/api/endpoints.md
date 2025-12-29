@@ -2,17 +2,6 @@
 
 Полный список всех доступных API endpoints.
 
-## ACS (Account Control System)
-
-### Авторизация и регистрация
-
-| Method | Endpoint | Описание |
-|--------|----------|----------|
-| POST | `/api/acs/login` | Авторизация пользователя |
-| POST | `/api/acs/register` | Регистрация нового пользователя |
-| POST | `/api/acs/verify-email` | Проверка доступности email |
-| POST | `/api/acs/verify-email-code` | Подтверждение email по коду |
-
 ## Entities
 
 ### Страны

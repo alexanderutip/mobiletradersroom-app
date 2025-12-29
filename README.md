@@ -183,7 +183,7 @@ export type { User } from './types';
 
 ## Документация
 
-- [API документация](./docs/api/README.md) - Документация по API WebOffice и ACS
+- [API документация](./docs/api/README.md) - Документация по API WebOffice
 - [Общая документация](./docs/README.md) - Общая документация проекта
 
 ## Дополнительная документация

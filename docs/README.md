@@ -4,12 +4,11 @@
 
 ## Структура документации
 
-- [API документация](./api/README.md) - Документация по API WebOffice и ACS
+- [API документация](./api/README.md) - Документация по API WebOffice
 - [Архитектура проекта](../README.md#архитектура-проекта) - Описание архитектуры Feature-Sliced Design
 
 ## Разделы
 
 ### API
 - [WebOffice API](./api/README.md) - Документация по интеграции с WebOffice
-- [ACS API](./api/acs-api.md) - Документация по системе единой авторизации (ACS)
 
