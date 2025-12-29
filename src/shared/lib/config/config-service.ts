@@ -7,9 +7,6 @@ interface WebOfficeConfig {
         geoServices: Array<string>;
         blockReg: boolean;
     };
-    additionalLanguages?: {
-        enableCzech: boolean;
-    };
 }
 
 declare global {
@@ -65,20 +62,6 @@ class ConfigService {
                 countries: [],
                 geoServices: [],
                 blockReg: false
-            };
-        }
-    }
-
-    getAdditionalLanguages(): WebOfficeConfig['additionalLanguages'] {
-        try {
-            const config = this.getConfig();
-
-            return config.additionalLanguages || {
-                enableCzech: false
-            };
-        } catch {
-            return {
-                enableCzech: false
             };
         }
     }

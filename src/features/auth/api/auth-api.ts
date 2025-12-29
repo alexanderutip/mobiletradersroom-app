@@ -175,4 +175,3 @@ export const verifyEmailCode = async (
 export const verifyEmail = (): Promise<VerifyEmailResponse> =>
     // TODO: Implement email verification API call
     Promise.resolve({ available: true });
-
