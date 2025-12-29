@@ -40,9 +40,9 @@ export const EmailVerificationForm = () => {
             });
             setAuth(response.user, {
                 result: 'success',
-                acsToken: response.acsToken,
-                acsTokenExpire: response.acsTokenExpire,
-                acsUserId: response.acsUserId
+                token: response.token,
+                tokenExpire: response.tokenExpire,
+                userId: response.userId
             });
             navigate('/', { replace: true });
         } catch (err) {

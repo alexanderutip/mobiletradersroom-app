@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { localStorage } from 'shared/lib/storage';
-import type { ACSLoginResponse } from '../api/acs-api';
+import type { LoginResponse } from '../api/auth-api';
 
 interface User {
     id: string;
@@ -13,22 +13,22 @@ interface User {
 interface AuthState {
     user: User | null;
     isAuthenticated: boolean;
-    acsToken: string | null;
-    setAuth: (user: User, authResponse: ACSLoginResponse) => void;
+    token: string | null;
+    setAuth: (user: User, authResponse: LoginResponse) => void;
     logout: () => void;
     init: () => void;
 }
 
 const getInitialState = () => {
     try {
-        const savedToken = localStorage.get('acsToken');
+        const savedToken = localStorage.get('token');
         const savedUser = localStorage.get('user') as User | null;
 
         if (savedToken && savedUser) {
             return {
                 user: savedUser,
                 isAuthenticated: true,
-                acsToken: savedToken
+                token: savedToken
             };
         }
     } catch (error) {
@@ -38,41 +38,41 @@ const getInitialState = () => {
     return {
         user: null,
         isAuthenticated: false,
-        acsToken: null
+        token: null
     };
 };
 
 export const useAuthStore = create<AuthState>((set) => ({
     ...getInitialState(),
     setAuth: (user, authResponse) => {
-        set({ user, isAuthenticated: true, acsToken: authResponse.acsToken });
-        localStorage.set('acsToken', authResponse.acsToken);
+        set({ user, isAuthenticated: true, token: authResponse.token });
+        localStorage.set('token', authResponse.token);
         localStorage.set('user', user);
 
-        if (authResponse.acsUserId) {
-            localStorage.set('acsUserId', String(authResponse.acsUserId));
+        if (authResponse.userId) {
+            localStorage.set('userId', String(authResponse.userId));
         }
 
-        if (authResponse.acsTokenExpire) {
-            localStorage.set('acsTokenExpire', authResponse.acsTokenExpire);
+        if (authResponse.tokenExpire) {
+            localStorage.set('tokenExpire', authResponse.tokenExpire);
         }
     },
     logout: () => {
-        set({ user: null, isAuthenticated: false, acsToken: null });
-        localStorage.remove('acsToken');
+        set({ user: null, isAuthenticated: false, token: null });
+        localStorage.remove('token');
         localStorage.remove('user');
-        localStorage.remove('acsUserId');
-        localStorage.remove('acsTokenExpire');
+        localStorage.remove('userId');
+        localStorage.remove('tokenExpire');
     },
     init: () => {
-        const savedToken = localStorage.get('acsToken');
+        const savedToken = localStorage.get('token');
         const savedUser = localStorage.get('user') as User | null;
 
         if (savedToken && savedUser) {
             set({
                 user: savedUser,
                 isAuthenticated: true,
-                acsToken: savedToken
+                token: savedToken
             });
         }
     }

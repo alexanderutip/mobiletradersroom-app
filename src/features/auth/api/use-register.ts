@@ -1,12 +1,13 @@
 import { useMutation } from '@tanstack/react-query';
-import { acsRegister, type ACSRegisterRequest, type ACSRegisterResponse } from './acs-api';
+import { register, type RegisterRequest, type RegisterResponse } from './auth-api';
 import { sessionStorage } from 'shared/lib/storage';
 
-export const useACSRegister = () => useMutation<ACSRegisterResponse, Error, ACSRegisterRequest>({
+export const useRegister = () => useMutation<RegisterResponse, Error, RegisterRequest>({
     mutationFn: (data) => {
         sessionStorage.set('pendingActivationPassword', data.password);
         sessionStorage.set('pendingActivationEmail', data.email);
 
-        return acsRegister(data);
+        return register(data);
     }
 });
+

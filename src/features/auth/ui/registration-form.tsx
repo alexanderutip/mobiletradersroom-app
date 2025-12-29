@@ -7,7 +7,7 @@ import {
     MAX_EMAIL_LENGTH
 } from '../constants';
 import { Button, Input } from 'shared/ui';
-import { useACSRegister } from '../api/use-acs-register';
+import { useRegister } from '../api/use-register';
 import { useVerifyEmail } from '../api/use-verify-email';
 import { useTranslation } from 'shared/lib/i18n';
 import { useCountriesSearchQuery, Country } from 'entities/country';
@@ -44,7 +44,7 @@ export const RegistrationForm = () => {
     const [showCountrySuggestions, setShowCountrySuggestions] = useState(false);
     const [documentAgreements, setDocumentAgreements] = useState<Record<string, boolean>>({});
 
-    const registerMutation = useACSRegister();
+    const registerMutation = useRegister();
     const verifyEmailMutation = useVerifyEmail();
     const { data: countrySuggestions } = useCountriesSearchQuery(countrySearchQuery, countrySearchQuery.length > 0);
     const { data: documents } = useDocumentsQuery();

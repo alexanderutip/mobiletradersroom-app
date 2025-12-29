@@ -4,7 +4,7 @@ import type { ILocalStorage } from './types';
 class LocalStorageService {
     private service = createStorageService('local');
 
-    get(key: 'acsToken'): ILocalStorage['acsToken'];
+    get(key: 'token'): ILocalStorage['token'];
     get(key: 'lang'): ILocalStorage['lang'] | null;
     get(key: 'connectionInfo'): ILocalStorage['connectionInfo'];
     get(key: 'blockNotifications'): ILocalStorage['blockNotifications'] | null;
@@ -19,7 +19,7 @@ class LocalStorageService {
         return this.service.get(key);
     }
 
-    set(key: 'acsToken', value: ILocalStorage['acsToken']): void;
+    set(key: 'token', value: ILocalStorage['token']): void;
     set(key: 'lang', value: ILocalStorage['lang']): void;
     set(key: 'connectionInfo', value: ILocalStorage['connectionInfo']): void;
     set(key: 'blockNotifications', value: ILocalStorage['blockNotifications']): void;

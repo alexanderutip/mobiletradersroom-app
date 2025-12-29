@@ -6,18 +6,18 @@ import {
     HTTP_STATUS_CONFLICT,
     HTTP_STATUS_INTERNAL_SERVER_ERROR,
     HTTP_STATUS_NO_RESPONSE,
-    ACS_ERROR_NUMBER_INVALID_CREDENTIALS
+    ERROR_NUMBER_INVALID_CREDENTIALS
 } from 'shared/constants';
 import { i18n } from 'shared/lib/i18n';
 import type { ApiError } from 'shared/types/errors';
 
-export interface ACSApiError {
+export interface ApiErrorResponse {
     message: string;
     code?: string;
     status?: number;
 }
 
-export const handleApiError = (error: unknown): ACSApiError => {
+export const handleApiError = (error: unknown): ApiErrorResponse => {
     if (error instanceof Error && 'response' in error) {
         const errorWithResponse = error as Error & {
             response?: {
@@ -31,7 +31,7 @@ export const handleApiError = (error: unknown): ACSApiError => {
 
         const data = errorWithResponse.response?.data;
         if (data?.result === 'failed' && data.error_number !== undefined) {
-            if (data.error_number === ACS_ERROR_NUMBER_INVALID_CREDENTIALS || data.description?.toLowerCase().includes('password')) {
+            if (data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS || data.description?.toLowerCase().includes('password')) {
                 return {
                     message: i18n.t('auth.invalidCredentials'),
                     code: 'INVALID_CREDENTIALS',
@@ -53,7 +53,7 @@ export const handleApiError = (error: unknown): ACSApiError => {
 
         if (data && typeof data === 'object' && 'result' in data && data.result === 'failed') {
             const oldApiData = data as { result: string; error_number?: number; description?: string };
-            if (oldApiData.error_number === ACS_ERROR_NUMBER_INVALID_CREDENTIALS || oldApiData.description?.toLowerCase().includes('password')) {
+            if (oldApiData.error_number === ERROR_NUMBER_INVALID_CREDENTIALS || oldApiData.description?.toLowerCase().includes('password')) {
                 return {
                     message: i18n.t('auth.invalidCredentials'),
                     code: 'INVALID_CREDENTIALS',

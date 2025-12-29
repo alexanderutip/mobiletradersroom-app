@@ -1,5 +1,5 @@
 export interface ILocalStorage {
-    acsToken: string | null;
+    token: string | null;
     lang: 'ru' | 'en' | 'pt';
     connectionInfo: { host: string; port: number } | null;
     blockNotifications: boolean;

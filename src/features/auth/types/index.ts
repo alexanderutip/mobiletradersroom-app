@@ -4,7 +4,7 @@ export interface LoginFormData {
 }
 
 export interface AuthResponse {
-    acsToken: string;
+    token: string;
     user: {
         id: string;
         email: string;

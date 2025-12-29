@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { verifyEmailCode, type VerifyEmailCodeRequest, type VerifyEmailCodeResponse } from './acs-api';
+import { verifyEmailCode, type VerifyEmailCodeRequest, type VerifyEmailCodeResponse } from './auth-api';
 import { sessionStorage } from 'shared/lib/storage';
 
 export const useVerifyEmailCode = () => useMutation<VerifyEmailCodeResponse, Error, VerifyEmailCodeRequest>({

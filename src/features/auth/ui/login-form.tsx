@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MIN_PASSWORD_LENGTH, MIN_EMAIL_LENGTH, MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH } from '../constants';
 import { Button, Input } from 'shared/ui';
-import { useACSLogin } from '../api/use-acs-login';
+import { useLogin } from '../api/use-login';
 import { useAuthStore } from '../model/auth-store';
 import { useTranslation } from 'shared/lib/i18n';
 import { validateEmail, validatePassword, isEmailValid, isPasswordValid } from '../lib/validation';
@@ -20,7 +20,7 @@ export const LoginForm = () => {
     const [touched, setTouched] = useState<Partial<Record<keyof LoginFormData, boolean>>>({});
     const [apiError, setApiError] = useState<string | null>(null);
 
-    const loginMutation = useACSLogin();
+    const loginMutation = useLogin();
     const setAuth = useAuthStore((state) => state.setAuth);
 
     const validateField = (field: keyof LoginFormData, value: string): string | null => {
@@ -103,7 +103,7 @@ export const LoginForm = () => {
         try {
             const response = await loginMutation.mutateAsync(formData);
             setAuth({
-                id: String(response.acsUserId),
+                id: String(response.userId),
                 email: formData.email,
                 isEmailVerified: true
             }, response);

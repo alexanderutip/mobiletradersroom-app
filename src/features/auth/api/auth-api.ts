@@ -1,15 +1,15 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
 import { getAuthParams } from 'shared/lib/api-request-params';
 
-export interface ACSLoginRequest {
+export interface LoginRequest {
     email: string;
     password: string;
     wt?: boolean;
     terminalType?: string;
-    acsAccountId?: number;
+    accountId?: number;
 }
 
-export interface LoginResponse {
+export interface LoginResponseRaw {
     result: string;
     error_number?: number;
     description?: string;
@@ -20,13 +20,13 @@ export interface LoginResponse {
     };
 }
 
-export interface ACSLoginResponse {
+export interface LoginResponse {
     result: string;
-    acsToken: string;
-    acsTokenExpire: string;
-    acsUserId: number;
+    token: string;
+    tokenExpire: string;
+    userId: number;
     utipToken?: string;
-    acsAccountId?: number;
+    accountId?: number;
     utipAccountId?: number;
     isDemo?: boolean;
     utipServerHost?: string;
@@ -38,7 +38,7 @@ export interface ACSLoginResponse {
     m4Token?: string;
 }
 
-export interface ACSRegisterRequest {
+export interface RegisterRequest {
     email: string;
     password: string;
     name: string;
@@ -49,18 +49,18 @@ export interface ACSRegisterRequest {
     isPasswordHash?: boolean;
 }
 
-export interface ACSRegisterResponse {
+export interface RegisterResponse {
     result: string;
 }
 
-export interface ACSActivateRequest {
+export interface ActivateRequest {
     email: string;
     code: string;
     isNotCreateAccounts?: boolean;
     language?: number;
 }
 
-export interface ACSActivateResponse {
+export interface ActivateResponse {
     result: string;
 }
 
@@ -70,9 +70,9 @@ export interface VerifyEmailCodeRequest {
 }
 
 export interface VerifyEmailCodeResponse {
-    acsToken: string;
-    acsUserId: number;
-    acsTokenExpire: string;
+    token: string;
+    userId: number;
+    tokenExpire: string;
     user: {
         id: string;
         email: string;
@@ -90,7 +90,7 @@ export interface VerifyEmailResponse {
     available: boolean;
 }
 
-export const acsLogin = async (data: ACSLoginRequest): Promise<ACSLoginResponse> => {
+export const login = async (data: LoginRequest): Promise<LoginResponse> => {
     const authParams = getAuthParams();
 
     const requestData = {
@@ -99,15 +99,15 @@ export const acsLogin = async (data: ACSLoginRequest): Promise<ACSLoginResponse>
         password: data.password
     };
 
-    const response = await webofficeClient.post<LoginResponse>('/api/v_2/page/Login', requestData);
+    const response = await webofficeClient.post<LoginResponseRaw>('/api/v_2/page/Login', requestData);
 
     if (response.data.result === 'success' && response.data.values) {
         return {
             result: 'success',
-            acsToken: response.data.values.auth_token,
-            acsTokenExpire: '',
-            acsUserId: response.data.values.user_id
-        } as ACSLoginResponse;
+            token: response.data.values.auth_token,
+            tokenExpire: '',
+            userId: response.data.values.user_id
+        } as LoginResponse;
     }
 
     const error = new Error(response.data.description || 'Login failed') as Error & {
@@ -131,14 +131,14 @@ export const acsLogin = async (data: ACSLoginRequest): Promise<ACSLoginResponse>
     throw error;
 };
 
-export const acsRegister = async (data: ACSRegisterRequest): Promise<ACSRegisterResponse> => {
-    const response = await webofficeClient.post<ACSRegisterResponse>('/v3/register', data);
+export const register = async (data: RegisterRequest): Promise<RegisterResponse> => {
+    const response = await webofficeClient.post<RegisterResponse>('/v3/register', data);
 
     return response.data;
 };
 
-export const acsActivate = async (data: ACSActivateRequest): Promise<ACSActivateResponse> => {
-    const response = await webofficeClient.post<ACSActivateResponse>('/v3/activate', data);
+export const activate = async (data: ActivateRequest): Promise<ActivateResponse> => {
+    const response = await webofficeClient.post<ActivateResponse>('/v3/activate', data);
 
     return response.data;
 };
@@ -146,23 +146,23 @@ export const acsActivate = async (data: ACSActivateRequest): Promise<ACSActivate
 export const verifyEmailCode = async (
     data: VerifyEmailCodeRequest & { password?: string }
 ): Promise<VerifyEmailCodeResponse> => {
-    await acsActivate({
+    await activate({
         email: data.email,
         code: data.code
     });
 
     if (data.password) {
-        const loginResponse = await acsLogin({
+        const loginResponse = await login({
             email: data.email,
             password: data.password
         });
 
         return {
-            acsToken: loginResponse.acsToken,
-            acsUserId: loginResponse.acsUserId,
-            acsTokenExpire: loginResponse.acsTokenExpire,
+            token: loginResponse.token,
+            userId: loginResponse.userId,
+            tokenExpire: loginResponse.tokenExpire,
             user: {
-                id: String(loginResponse.acsUserId),
+                id: String(loginResponse.userId),
                 email: data.email,
                 isEmailVerified: true
             }
@@ -175,3 +175,4 @@ export const verifyEmailCode = async (
 export const verifyEmail = (): Promise<VerifyEmailResponse> =>
     // TODO: Implement email verification API call
     Promise.resolve({ available: true });
+

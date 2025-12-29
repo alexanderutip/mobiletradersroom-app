@@ -9,7 +9,7 @@ export const getRandParam = (): number =>
 export const getRequestKey = (randParam: number): string => {
     const apiKey = configService.getApiKey();
 
-    return new MD5(apiKey + randParam).toString();
+    return MD5(apiKey + randParam).toString();
 };
 
 export const getAuthParams = () => {
