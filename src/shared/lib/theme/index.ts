@@ -6,6 +6,7 @@ export type {
     MenuItemConfig,
     WidgetConfig,
     WidgetTranslation,
+    WidgetItemTranslation,
     WidgetItemConfig,
     ColorShades
 } from './types';

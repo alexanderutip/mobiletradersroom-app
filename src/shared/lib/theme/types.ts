@@ -35,7 +35,12 @@ export interface WidgetItemConfig {
 
 export type WidgetConfig = Array<WidgetItemConfig>;
 
+export interface WidgetItemTranslation {
+    name: string;
+    [key: string]: unknown;
+}
+
 export interface WidgetTranslation {
-    [key: string]: string;
+    [key: string]: WidgetItemTranslation;
 }
 

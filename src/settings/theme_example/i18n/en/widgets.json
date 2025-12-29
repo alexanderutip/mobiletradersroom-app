@@ -1,9 +1,21 @@
 {
-    "profile": "Profile",
-    "accounts": "Accounts",
-    "deposit": "Deposit",
-    "trade": "Trade",
-    "graph": "Graph",
-    "symbols": "Symbols"
+    "profile": {
+        "name": "Profile"
+    },
+    "accounts": {
+        "name": "Accounts"
+    },
+    "deposit": {
+        "name": "Deposit"
+    },
+    "trade": {
+        "name": "Trade"
+    },
+    "graph": {
+        "name": "Graph"
+    },
+    "symbols": {
+        "name": "Symbols"
+    }
 }
 

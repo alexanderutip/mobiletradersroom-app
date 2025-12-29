@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { themeService } from 'shared/lib/theme';
 import { useLanguageStore } from 'shared/lib/i18n';
-import type { WidgetConfig, WidgetItemConfig } from 'shared/lib/theme/types';
+import type { WidgetConfig, WidgetTranslation } from 'shared/lib/theme/types';
 import { WidgetRenderer } from './widget-renderer';
 
 const getVersionLabel = (version: string, lang: string): string => {
@@ -32,7 +32,7 @@ const getVersionLabel = (version: string, lang: string): string => {
 export const WidgetsList = () => {
     const { language } = useLanguageStore();
     const [widgetConfig, setWidgetConfig] = useState<WidgetConfig | null>(null);
-    const [widgetTranslation, setWidgetTranslation] = useState<Record<string, string> | null>(null);
+    const [widgetTranslation, setWidgetTranslation] = useState<WidgetTranslation | null>(null);
 
     useEffect(() => {
         const loadWidgets = async () => {
@@ -40,7 +40,7 @@ export const WidgetsList = () => {
             const config = themeService.getWidgetConfig();
             const translation = themeService.getWidgetTranslation(language);
             setWidgetConfig(config);
-            setWidgetTranslation(translation || {});
+            setWidgetTranslation(translation);
         };
 
         loadWidgets();
@@ -61,7 +61,8 @@ export const WidgetsList = () => {
     return (
         <div className="space-y-4">
             {enabledWidgets.map((widget) => {
-                const name = widgetTranslation[widget.key] || widget.key;
+                const widgetTranslationItem = widgetTranslation[widget.key];
+                const name = widgetTranslationItem?.name || widget.key;
                 const subtitle = getVersionLabel(widget.version, language);
 
                 return (
