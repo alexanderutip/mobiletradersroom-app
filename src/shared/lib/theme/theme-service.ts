@@ -14,18 +14,13 @@ class ThemeService {
             return;
         }
 
-        // Сначала загружаем дефолтную тему (она всегда существует)
         await this.loadDefaultTheme();
-
-        // Затем пытаемся перезаписать данными из кастомной темы, если она существует
         await this.tryLoadCustomTheme();
 
         this.themeLoaded = true;
     }
 
     private async tryLoadCustomTheme(): Promise<void> {
-        // Пробуем загрузить файлы кастомной темы через fetch (работает во время выполнения)
-        // Это обходит проблему с import.meta.glob, который не видит файлы из theme/ на этапе сборки
         await Promise.all([
             this.loadCustomColors(),
             this.loadCustomMenu(),
@@ -35,7 +30,6 @@ class ThemeService {
             this.loadCustomWidgetTranslations()
         ]);
 
-        // Применение цветов к CSS переменным
         this.applyColorsToCSS();
     }
 
@@ -47,7 +41,6 @@ class ThemeService {
                 this.colors = colors;
             }
         } catch (error) {
-            // Игнорируем ошибку, если файл не существует
         }
     }
 
@@ -59,13 +52,11 @@ class ThemeService {
                 this.menuConfig = menuConfig;
             }
         } catch (error) {
-            // Игнорируем ошибку, если файл не существует
         }
     }
 
     private async loadCustomLogo(): Promise<void> {
         try {
-            // Для SVG используем import.meta.glob, так как fetch не подходит для статических ресурсов
             const themeSvgFiles = import.meta.glob('../../settings/theme/images/logo.svg', { 
                 eager: false,
                 query: '?url',
@@ -77,7 +68,6 @@ class ThemeService {
                 this.logoUrl = logoUrl;
             }
         } catch (error) {
-            // Игнорируем ошибку, если файл не существует
         }
     }
 
@@ -92,7 +82,6 @@ class ThemeService {
                     this.menuTranslations[lang] = translation;
                 }
             } catch (error) {
-                // Игнорируем ошибку, если файл не существует
             }
         }
     }
@@ -100,7 +89,6 @@ class ThemeService {
     private async loadMenuTranslations(): Promise<void> {
         const languages = ['ru', 'en', 'pt'];
         
-        // Используем eager импорт для дефолтных файлов (они всегда существуют)
         const translationFiles = import.meta.glob('../../settings/theme_example/i18n/*/menu.json', {
             eager: true,
             import: 'default'
@@ -123,7 +111,6 @@ class ThemeService {
     }
 
     private async loadDefaultTheme(): Promise<void> {
-        // Загрузка дефолтной темы из theme_example
         await this.loadDefaultColors();
         await this.loadDefaultMenu();
         await this.loadDefaultLogo();
@@ -135,7 +122,6 @@ class ThemeService {
 
     private async loadDefaultColors(): Promise<void> {
         try {
-            // Используем eager импорт для дефолтных файлов (они всегда существуют)
             const defaultJsonFiles = import.meta.glob('../../settings/theme_example/colors.json', {
                 eager: true,
                 import: 'default'
@@ -152,7 +138,6 @@ class ThemeService {
 
     private async loadDefaultMenu(): Promise<void> {
         try {
-            // Используем eager импорт для дефолтных файлов (они всегда существуют)
             const defaultJsonFiles = import.meta.glob('../../settings/theme_example/menu.json', {
                 eager: true,
                 import: 'default'
@@ -170,7 +155,6 @@ class ThemeService {
 
     private async loadDefaultLogo(): Promise<void> {
         try {
-            // Используем eager импорт для дефолтных файлов (они всегда существуют)
             const defaultSvgFiles = import.meta.glob('../../settings/theme_example/images/logo.svg', {
                 eager: true,
                 query: '?url',
@@ -190,7 +174,6 @@ class ThemeService {
         const languages = ['ru', 'en', 'pt'];
 
         try {
-            // Используем eager импорт для дефолтных файлов (они всегда существуют)
             const translationFiles = import.meta.glob('../../settings/theme_example/i18n/*/menu.json', {
                 eager: true,
                 import: 'default'
@@ -219,7 +202,6 @@ class ThemeService {
 
         const root = document.documentElement;
 
-        // Применение цветов как CSS переменных
         Object.entries(this.colors).forEach(([key, value]) => {
             if (typeof value === 'string') {
                 root.style.setProperty(`--color-${key}`, value);
@@ -255,13 +237,11 @@ class ThemeService {
                 this.widgetConfig = widgetConfig;
             }
         } catch (error) {
-            // Игнорируем ошибку, если файл не существует
         }
     }
 
     private async loadDefaultWidgets(): Promise<void> {
         try {
-            // Используем eager импорт для дефолтных файлов (они всегда существуют)
             const defaultJsonFiles = import.meta.glob('../../settings/theme_example/widgets.json', {
                 eager: true,
                 import: 'default'
@@ -287,7 +267,6 @@ class ThemeService {
                     this.widgetTranslations[lang] = translation;
                 }
             } catch (error) {
-                // Игнорируем ошибку, если файл не существует
             }
         }
     }
@@ -296,7 +275,6 @@ class ThemeService {
         const languages = ['ru', 'en', 'pt'];
 
         try {
-            // Используем eager импорт для дефолтных файлов (они всегда существуют)
             const translationFiles = import.meta.glob('../../settings/theme_example/i18n/*/widgets.json', {
                 eager: true,
                 import: 'default'

@@ -36,16 +36,13 @@ export const BottomNavigation = () => {
     }, []);
 
     const navItems = useMemo(() => {
-        // Главная всегда первая
         const homeItem: NavItem = {
             ...ALL_MENU_ITEMS.home,
             key: 'home'
         };
 
-        // Получаем конфигурацию меню из темы
         const config = menuConfig || [];
 
-        // Если конфигурация пуста, используем дефолтный порядок всех пунктов
         if (config.length === 0) {
             const defaultItems: Array<NavItem> = [
                 { ...ALL_MENU_ITEMS.payments, key: 'payments' },
@@ -56,10 +53,8 @@ export const BottomNavigation = () => {
             return [homeItem, ...defaultItems];
         }
 
-        // Создаем копию конфигурации для сортировки (не мутируем оригинал)
         const configCopy = [...config];
         
-        // Фильтруем и сортируем пункты меню согласно конфигурации
         const otherItems: Array<NavItem> = configCopy
             .filter((item) => item.enable && item.key !== 'home')
             .sort((a, b) => a.order - b.order)
@@ -103,7 +98,6 @@ export const BottomNavigation = () => {
                             onClick={() => navigate(item.path)}
                             className="flex flex-col items-center justify-center flex-1 h-full min-w-0"
                         >
-                            {/* w-8 h-8 соответствует ICON_SIZE_MEDIUM (8) */}
                             <div
                                 className={`w-8 h-8 rounded flex items-center justify-center mb-1 ${
                                     active
