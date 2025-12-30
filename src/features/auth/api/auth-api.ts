@@ -41,16 +41,32 @@ export interface LoginResponse {
 export interface RegisterRequest {
     email: string;
     password: string;
+    passwordRepeat?: string;
     name: string;
     surname: string;
     country?: string;
     patronymic?: string;
     login?: string;
+    phone?: string;
     isPasswordHash?: boolean;
+}
+
+export interface RegisterResponseRaw {
+    result: string;
+    description?: string;
+    error_number?: number;
+    values?: {
+        activation_key: string;
+        activation_type: string;
+        user_email: string;
+    };
 }
 
 export interface RegisterResponse {
     result: string;
+    activationKey?: string;
+    activationType?: string;
+    userEmail?: string;
 }
 
 export interface ActivateRequest {
@@ -132,9 +148,52 @@ export const login = async (data: LoginRequest): Promise<LoginResponse> => {
 };
 
 export const register = async (data: RegisterRequest): Promise<RegisterResponse> => {
-    const response = await webofficeClient.post<RegisterResponse>('/v3/register', data);
+    const authParams = getAuthParams();
 
-    return response.data;
+    const requestData = {
+        ...authParams,
+        email: data.email,
+        first_name: data.name,
+        second_name: data.surname,
+        login: data.login || data.email,
+        password: data.password,
+        ...(data.passwordRepeat && { password_repeat: data.passwordRepeat }),
+        ...(data.country && { country: data.country }),
+        ...(data.patronymic && { patronymic: data.patronymic }),
+        ...(data.phone && { phone: data.phone }),
+        ...(data.isPasswordHash && { password_hash: data.isPasswordHash ? 1 : 0 })
+    };
+
+    const response = await webofficeClient.post<RegisterResponseRaw>('/api/v_2/page/RegisterUser', requestData);
+
+    if (response.data.result === 'success' && response.data.values) {
+        return {
+            result: 'success',
+            activationKey: response.data.values.activation_key,
+            activationType: response.data.values.activation_type,
+            userEmail: response.data.values.user_email
+        };
+    }
+
+    const error = new Error(response.data.description || 'Registration failed') as Error & {
+        response?: {
+            data?: {
+                result?: string;
+                error_number?: number;
+                description?: string;
+            };
+        };
+    };
+
+    error.response = {
+        data: {
+            result: response.data.result,
+            error_number: response.data.error_number,
+            description: response.data.description
+        }
+    };
+
+    throw error;
 };
 
 export const activate = async (data: ActivateRequest): Promise<ActivateResponse> => {

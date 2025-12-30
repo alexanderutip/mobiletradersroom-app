@@ -6,7 +6,8 @@ import {
     HTTP_STATUS_CONFLICT,
     HTTP_STATUS_INTERNAL_SERVER_ERROR,
     HTTP_STATUS_NO_RESPONSE,
-    ERROR_NUMBER_INVALID_CREDENTIALS
+    ERROR_NUMBER_INVALID_CREDENTIALS,
+    ERROR_NUMBER_USER_NOT_ACTIVE
 } from 'shared/constants';
 import { i18n } from 'shared/lib/i18n';
 import type { ApiError } from 'shared/types/errors';
@@ -31,6 +32,14 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
 
         const data = errorWithResponse.response?.data;
         if (data?.result === 'failed' && data.error_number !== undefined) {
+            if (data.error_number === ERROR_NUMBER_USER_NOT_ACTIVE || data.description?.toLowerCase().includes('not active')) {
+                return {
+                    message: data.description || i18n.t('auth.activateAccount'),
+                    code: 'USER_NOT_ACTIVE',
+                    status: HTTP_STATUS_BAD_REQUEST
+                };
+            }
+
             if (data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS || data.description?.toLowerCase().includes('password')) {
                 return {
                     message: i18n.t('auth.invalidCredentials'),
@@ -53,6 +62,14 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
 
         if (data && typeof data === 'object' && 'result' in data && data.result === 'failed') {
             const oldApiData = data as { result: string; error_number?: number; description?: string };
+            if (oldApiData.error_number === ERROR_NUMBER_USER_NOT_ACTIVE || oldApiData.description?.toLowerCase().includes('not active')) {
+                return {
+                    message: oldApiData.description || i18n.t('auth.activateAccount'),
+                    code: 'USER_NOT_ACTIVE',
+                    status: HTTP_STATUS_BAD_REQUEST
+                };
+            }
+
             if (oldApiData.error_number === ERROR_NUMBER_INVALID_CREDENTIALS || oldApiData.description?.toLowerCase().includes('password')) {
                 return {
                     message: i18n.t('auth.invalidCredentials'),

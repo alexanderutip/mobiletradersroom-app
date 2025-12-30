@@ -119,7 +119,7 @@ export const LoginForm = () => {
                 });
             }
 
-            if (apiError.code === 'EMAIL_NOT_VERIFIED') {
+            if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
                 navigate('/email-verification', { state: { email: formData.email } });
             }
         }

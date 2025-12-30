@@ -35,7 +35,11 @@
         "passwordsDoNotMatch": "Passwords do not match",
         "passwordChanged": "Password changed successfully",
         "confirm": "Confirm",
-        "invalidCode": "Invalid verification code"
+        "invalidCode": "Invalid verification code",
+        "firstNameRequired": "First name is required",
+        "lastNameRequired": "Last name is required",
+        "logout": "Logout",
+        "passwordRepeat": "Repeat password"
     },
     "language": {
         "english": "English",
