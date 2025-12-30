@@ -62,7 +62,6 @@ export const isPasswordValid = (password: string, minLength: number = MIN_PASSWO
     password.length >= minLength && password.length <= MAX_PASSWORD_LENGTH;
 
 export const isRecoveryEmailValid = (email: string): boolean => {
-    // Проверка: цифры и(или) латинские буквы, присутствует знак @, длина > 2
     const hasAtSymbol = email.includes('@');
     const hasValidChars = /^[a-zA-Z0-9@._-]+$/.test(email);
     const isLongEnough = email.length > 2;

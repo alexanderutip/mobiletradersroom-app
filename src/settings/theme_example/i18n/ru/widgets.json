@@ -1,0 +1,21 @@
+{
+    "profile": {
+        "name": "Профиль"
+    },
+    "accounts": {
+        "name": "Счета"
+    },
+    "deposit": {
+        "name": "Пополнение"
+    },
+    "trade": {
+        "name": "Торговля"
+    },
+    "graph": {
+        "name": "График"
+    },
+    "symbols": {
+        "name": "Символы"
+    }
+}
+

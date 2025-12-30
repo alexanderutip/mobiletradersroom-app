@@ -47,7 +47,6 @@ export default [
             ...reactPlugin.configs.recommended.rules,
             ...reactPlugin.configs['jsx-runtime'].rules,
             '@stylistic/quote-props': ['error', 'as-needed'],
-            // TODO: работает не корректно, пока отключено
             '@stylistic/indent-binary-ops': 'off',
             '@stylistic/indent': ['error', 4, {
                 SwitchCase: 1
