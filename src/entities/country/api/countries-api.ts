@@ -1,16 +1,48 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
+import { getAuthParams } from 'shared/lib/api-request-params';
 import type { Country } from '../types';
 
-export const fetchCountries = async (): Promise<Array<Country>> => {
-    const response = await webofficeClient.get<Array<Country>>('/api/countries');
+interface GetCountriesResponseRaw {
+    result: string;
+    description?: string;
+    error_number?: number;
+    values?: Array<{
+        id: number;
+        name: string;
+        code: number | string;
+        phone_code: string;
+        use_patronymic?: number;
+    }>;
+}
 
-    return response.data;
+export const fetchCountries = async (): Promise<Array<Country>> => {
+    const authParams = getAuthParams();
+    const response = await webofficeClient.get<GetCountriesResponseRaw>('/api/v_2/settings/GetCountries', {
+        params: authParams
+    });
+
+    if (response.data.result === 'success' && response.data.values) {
+        return response.data.values.map((country) => ({
+            id: String(country.id),
+            name: country.name,
+            code: String(country.code),
+            phoneCode: country.phone_code
+        }));
+    }
+
+    throw new Error(response.data.description || 'Failed to fetch countries');
 };
 
 export const searchCountries = async (query: string): Promise<Array<Country>> => {
-    const response = await webofficeClient.get<Array<Country>>('/api/countries/search', {
-        params: { q: query }
-    });
+    const allCountries = await fetchCountries();
+    const lowerQuery = query.toLowerCase().trim();
 
-    return response.data;
+    if (!lowerQuery) {
+        return [];
+    }
+
+    return allCountries.filter((country) =>
+        country.name.toLowerCase().includes(lowerQuery)
+        || country.code.toLowerCase().includes(lowerQuery)
+    );
 };
