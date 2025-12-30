@@ -4,6 +4,8 @@ import { AuthRoute } from './auth-route';
 import { LoginPage } from 'pages/login';
 import { RegistrationPage } from 'pages/registration';
 import { EmailVerificationPage } from 'pages/email-verification';
+import { PasswordRecoveryPage } from 'pages/password-recovery';
+import { RecoveryCodePage } from 'pages/recovery-code';
 import { HomePage } from 'pages/home';
 import { PaymentsPage } from 'pages/payments';
 import { SupportPage } from 'pages/support';
@@ -72,6 +74,22 @@ export const router = createBrowserRouter([
         element: (
             <AuthRoute>
                 <EmailVerificationPage />
+            </AuthRoute>
+        )
+    },
+    {
+        path: '/password-recovery',
+        element: (
+            <AuthRoute>
+                <PasswordRecoveryPage />
+            </AuthRoute>
+        )
+    },
+    {
+        path: '/recovery-code',
+        element: (
+            <AuthRoute>
+                <RecoveryCodePage />
             </AuthRoute>
         )
     },
