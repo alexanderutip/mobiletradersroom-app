@@ -23,7 +23,12 @@
         "validationError": "Erro de validação",
         "back": "Voltar",
         "verificationCode": "Código de verificação",
-        "enterCode": "Digite o código de verificação"
+        "enterCode": "Digite o código de verificação",
+        "firstNameRequired": "O campo \"Nome\" é obrigatório",
+        "lastNameRequired": "O campo \"Sobrenome\" é obrigatório",
+        "logout": "Sair",
+        "passwordRepeat": "Repita a senha",
+        "passwordsDoNotMatch": "As senhas não coincidem"
     },
     "language": {
         "english": "English",

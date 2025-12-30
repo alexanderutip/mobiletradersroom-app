@@ -19,6 +19,7 @@ import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 interface RegistrationFormData {
     email: string;
     password: string;
+    passwordRepeat: string;
     firstName: string;
     lastName: string;
     country: string;
@@ -31,6 +32,7 @@ export const RegistrationForm = () => {
     const [formData, setFormData] = useState<RegistrationFormData>({
         email: '',
         password: '',
+        passwordRepeat: '',
         firstName: '',
         lastName: '',
         country: '',
@@ -80,14 +82,13 @@ export const RegistrationForm = () => {
 
     useEffect(() => {
         if (selectedCountry) {
-            const phoneCode = `+${selectedCountry.phoneCode}`;
+            const phoneCode = selectedCountry.phoneCode.startsWith('+')
+                ? selectedCountry.phoneCode
+                : `+${selectedCountry.phoneCode}`;
             setFormData((prev) => {
-                const currentPhone = prev.phone.trim();
-                const newPhone = currentPhone.startsWith('+') ? phoneCode : phoneCode;
-
                 return {
                     ...prev,
-                    phone: newPhone,
+                    phone: phoneCode,
                     country: selectedCountry.name
                 };
             });
@@ -115,9 +116,28 @@ export const RegistrationForm = () => {
             return error ? t(error.key) : null;
         }
 
-        if (field === 'firstName' || field === 'lastName') {
-            if (!value.trim()) {
+        if (field === 'passwordRepeat') {
+            if (!value) {
                 return null;
+            }
+            if (value !== formData.password) {
+                return t('auth.passwordsDoNotMatch');
+            }
+
+            return null;
+        }
+
+        if (field === 'firstName') {
+            if (!value.trim()) {
+                return t('auth.firstNameRequired');
+            }
+
+            return null;
+        }
+
+        if (field === 'lastName') {
+            if (!value.trim()) {
+                return t('auth.lastNameRequired');
             }
 
             return null;
@@ -130,6 +150,7 @@ export const RegistrationForm = () => {
         const hasRequiredFields = Boolean(
             formData.email
             && formData.password
+            && formData.passwordRepeat
             && formData.firstName
             && formData.lastName
         );
@@ -137,6 +158,7 @@ export const RegistrationForm = () => {
         const fieldsValid
             = isRegistrationEmailValid(formData.email)
             && isRegistrationPasswordValid(formData.password)
+            && formData.password === formData.passwordRepeat
             && formData.firstName.trim().length > 0
             && formData.lastName.trim().length > 0;
 
@@ -165,6 +187,7 @@ export const RegistrationForm = () => {
         setApiError(null);
 
         if (field === 'country') {
+            const previousCountryCode = selectedCountry?.code;
             setSelectedCountry(null);
             if (value.length >= MIN_SEARCH_QUERY_LENGTH) {
                 setCountrySearchQuery(value);
@@ -173,11 +196,16 @@ export const RegistrationForm = () => {
                 setShowCountrySuggestions(false);
                 setCountrySearchQuery('');
             }
-        }
 
-        if (field === 'country' && selectedCountry && value !== selectedCountry.name) {
-            setFormData((prev) => ({ ...prev, phone: '' }));
-            setSelectedCountry(null);
+            if (previousCountryCode && value !== selectedCountry?.name) {
+                setFormData((prev) => {
+                    const phoneWasFilled = prev.phone.trim().length > 0;
+                    return {
+                        ...prev,
+                        phone: phoneWasFilled ? '' : prev.phone
+                    };
+                });
+            }
         }
 
         if (errors[field]) {
@@ -188,6 +216,15 @@ export const RegistrationForm = () => {
             const error = validateField(field, value);
             if (error) {
                 setErrors((prev) => ({ ...prev, [field]: error }));
+            }
+        }
+
+        if (field === 'password' && touched.passwordRepeat && formData.passwordRepeat) {
+            const passwordRepeatError = validateField('passwordRepeat', formData.passwordRepeat);
+            if (passwordRepeatError) {
+                setErrors((prev) => ({ ...prev, passwordRepeat: passwordRepeatError }));
+            } else {
+                setErrors((prev) => ({ ...prev, passwordRepeat: undefined }));
             }
         }
     };
@@ -229,6 +266,7 @@ export const RegistrationForm = () => {
         setTouched({
             email: true,
             password: true,
+            passwordRepeat: true,
             firstName: true,
             lastName: true,
             country: true
@@ -236,13 +274,15 @@ export const RegistrationForm = () => {
 
         const emailError = validateField('email', formData.email);
         const passwordError = validateField('password', formData.password);
+        const passwordRepeatError = validateField('passwordRepeat', formData.passwordRepeat);
         const firstNameError = validateField('firstName', formData.firstName);
         const lastNameError = validateField('lastName', formData.lastName);
 
-        if (emailError || passwordError || firstNameError || lastNameError) {
+        if (emailError || passwordError || passwordRepeatError || firstNameError || lastNameError) {
             setErrors({
                 email: emailError || undefined,
                 password: passwordError || undefined,
+                passwordRepeat: passwordRepeatError || undefined,
                 firstName: firstNameError || undefined,
                 lastName: lastNameError || undefined
             });
@@ -258,9 +298,11 @@ export const RegistrationForm = () => {
             await registerMutation.mutateAsync({
                 email: formData.email,
                 password: formData.password,
+                passwordRepeat: formData.passwordRepeat,
                 name: formData.firstName,
                 surname: formData.lastName,
-                country: formData.country === 'Default' ? undefined : formData.country
+                country: formData.country === 'Default' || !selectedCountry ? undefined : selectedCountry.code,
+                phone: formData.phone || undefined
             });
 
             navigate('/email-verification', { state: { email: formData.email } });
@@ -302,6 +344,19 @@ export const RegistrationForm = () => {
             />
 
             <Input
+                label={t('auth.passwordRepeat')}
+                type="password"
+                value={formData.passwordRepeat}
+                onChange={handleChange('passwordRepeat')}
+                onBlur={handleBlur('passwordRepeat')}
+                error={errors.passwordRepeat}
+                fullWidth
+                autoComplete="new-password"
+                showPasswordToggle
+                maxLength={MAX_REGISTRATION_PASSWORD_LENGTH}
+            />
+
+            <Input
                 label={t('auth.firstName')}
                 type="text"
                 value={formData.firstName}
@@ -330,7 +385,13 @@ export const RegistrationForm = () => {
                         type="text"
                         value={formData.country}
                         onChange={handleChange('country')}
-                        onBlur={() => setShowCountrySuggestions(false)}
+                        onBlur={() => {
+                            setTimeout(() => {
+                                if (!document.activeElement?.closest('.country-suggestions')) {
+                                    setShowCountrySuggestions(false);
+                                }
+                            }, 200);
+                        }}
                         onFocus={() => {
                             if (formData.country.length > 0) {
                                 setShowCountrySuggestions(true);
@@ -342,12 +403,15 @@ export const RegistrationForm = () => {
                         placeholder="Default"
                     />
                     {showCountrySuggestions && filteredSuggestions.length > 0 && (
-                        <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-auto">
+                        <div className="country-suggestions absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-auto">
                             {filteredSuggestions.map((country) => (
                                 <button
                                     key={country.id}
                                     type="button"
-                                    onClick={() => handleCountrySelect(country)}
+                                    onMouseDown={(e) => {
+                                        e.preventDefault();
+                                        handleCountrySelect(country);
+                                    }}
                                     className="w-full px-4 py-2 text-left hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
                                 >
                                     {country.name}
