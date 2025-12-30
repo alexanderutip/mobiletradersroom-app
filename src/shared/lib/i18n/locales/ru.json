@@ -23,7 +23,12 @@
         "validationError": "Ошибка валидации",
         "back": "Назад",
         "verificationCode": "Код подтверждения",
-        "enterCode": "Введите код подтверждения"
+        "enterCode": "Введите код подтверждения",
+        "firstNameRequired": "Поле \"Имя\" обязательно для заполнения",
+        "lastNameRequired": "Поле \"Фамилия\" обязательно для заполнения",
+        "logout": "Выйти",
+        "passwordRepeat": "Повторите пароль",
+        "passwordsDoNotMatch": "Пароли не совпадают"
     },
     "language": {
         "english": "English",

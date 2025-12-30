@@ -23,7 +23,12 @@
         "validationError": "Validation error",
         "back": "Back",
         "verificationCode": "Verification Code",
-        "enterCode": "Enter verification code"
+        "enterCode": "Enter verification code",
+        "firstNameRequired": "First name is required",
+        "lastNameRequired": "Last name is required",
+        "logout": "Logout",
+        "passwordRepeat": "Repeat password",
+        "passwordsDoNotMatch": "Passwords do not match"
     },
     "language": {
         "english": "English",
