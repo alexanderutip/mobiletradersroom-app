@@ -23,6 +23,15 @@ export const LoginPage = () => {
                 >
                     {t('auth.register')}
                 </Button>
+                <div className="text-center">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/password-recovery')}
+                        className="text-sm text-blue-600 hover:text-blue-700 underline"
+                    >
+                        {t('auth.passwordRecovery')}
+                    </button>
+                </div>
             </div>
         </div>
     );

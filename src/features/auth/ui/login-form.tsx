@@ -172,16 +172,6 @@ export const LoginForm = () => {
             >
                 {loginMutation.isPending ? t('auth.login') + '...' : t('auth.login')}
             </Button>
-
-            <div className="text-center mt-4">
-                <button
-                    type="button"
-                    onClick={() => navigate('/password-recovery')}
-                    className="text-sm text-blue-600 hover:text-blue-700 underline"
-                >
-                    {t('auth.passwordRecovery')}
-                </button>
-            </div>
         </form>
     );
 };
