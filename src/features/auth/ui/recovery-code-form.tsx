@@ -118,11 +118,11 @@ export const RecoveryCodeForm = () => {
             const errorDescription = (err as Error & { response?: { data?: { description?: string } } })?.response?.data?.description?.toLowerCase() || '';
 
             if (
-                errorMessage.includes('wrong_activation_key') ||
-                errorMessage.includes('неверный') ||
-                errorMessage.includes('incorrect') ||
-                errorDescription.includes('wrong_activation_key') ||
-                errorDescription.includes('incorrect')
+                errorMessage.includes('wrong_activation_key')
+                || errorMessage.includes('неверный')
+                || errorMessage.includes('incorrect')
+                || errorDescription.includes('wrong_activation_key')
+                || errorDescription.includes('incorrect')
             ) {
                 setErrors({
                     code: t('auth.invalidCode')
@@ -217,4 +217,3 @@ export const RecoveryCodeForm = () => {
         </div>
     );
 };
-

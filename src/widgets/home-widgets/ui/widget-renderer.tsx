@@ -13,14 +13,33 @@ interface WidgetRendererProps {
 export const WidgetRenderer = ({ widget, name, subtitle }: WidgetRendererProps) => {
     switch (widget.version) {
         case 'list':
-            return <WidgetCardList name={name} subtitle={subtitle} />;
+            return (
+                <WidgetCardList
+                    name={name}
+                    subtitle={subtitle}
+                />
+            );
         case 'grid':
-            return <WidgetCardGrid name={name} subtitle={subtitle} />;
+            return (
+                <WidgetCardGrid
+                    name={name}
+                    subtitle={subtitle}
+                />
+            );
         case 'accordion':
-            return <WidgetCardAccordion name={name} subtitle={subtitle} />;
+            return (
+                <WidgetCardAccordion
+                    name={name}
+                    subtitle={subtitle}
+                />
+            );
         case 'default':
         default:
-            return <WidgetCardDefault name={name} subtitle={subtitle} />;
+            return (
+                <WidgetCardDefault
+                    name={name}
+                    subtitle={subtitle}
+                />
+            );
     }
 };
-

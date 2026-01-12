@@ -50,11 +50,12 @@ export const BottomNavigation = () => {
                 { ...ALL_MENU_ITEMS.profile, key: 'profile' },
                 { ...ALL_MENU_ITEMS.trading, key: 'trading' }
             ];
+
             return [homeItem, ...defaultItems];
         }
 
         const configCopy = [...config];
-        
+
         const otherItems: Array<NavItem> = configCopy
             .filter((item) => item.enable && item.key !== 'home')
             .sort((a, b) => a.order - b.order)
@@ -62,8 +63,10 @@ export const BottomNavigation = () => {
                 const menuItem = ALL_MENU_ITEMS[item.key];
                 if (!menuItem) {
                     console.warn(`Menu item with key "${item.key}" not found in ALL_MENU_ITEMS`);
+
                     return null;
                 }
+
                 return {
                     ...menuItem,
                     key: item.key

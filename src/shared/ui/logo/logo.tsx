@@ -35,4 +35,3 @@ export const Logo = ({ className = '', width = 40, height = 40, alt = 'Logo' }: 
         />
     );
 };
-

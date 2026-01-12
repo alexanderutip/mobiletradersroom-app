@@ -1,9 +1,14 @@
 import {
     MIN_EMAIL_LENGTH_FOR_VALIDATION,
     MIN_REGISTRATION_PASSWORD_LENGTH,
-    MAX_REGISTRATION_PASSWORD_LENGTH
+    MAX_REGISTRATION_PASSWORD_LENGTH,
+    EMAIL_REGEX,
+    PASSWORD_UPPERCASE_REGEX,
+    PASSWORD_LOWERCASE_REGEX,
+    PASSWORD_DIGIT_REGEX,
+    PASSWORD_FORBIDDEN_CHARS_REGEX
 } from '../constants';
-import type { ValidationError } from './validation';
+import type { ValidationError } from './types';
 
 export const validateRegistrationEmail = (email: string): ValidationError | null => {
     if (!email.trim()) {
@@ -18,8 +23,7 @@ export const validateRegistrationEmail = (email: string): ValidationError | null
         return { key: 'auth.invalidEmail' };
     }
 
-    const emailRegex = /^[a-zA-Z0-9@._-]+$/;
-    if (!emailRegex.test(email)) {
+    if (!EMAIL_REGEX.test(email)) {
         return { key: 'auth.invalidEmail' };
     }
 
@@ -39,19 +43,19 @@ export const validateRegistrationPassword = (password: string): ValidationError 
         return { key: 'auth.passwordMaxLength' };
     }
 
-    if (!/[A-Z]/.test(password)) {
+    if (!PASSWORD_UPPERCASE_REGEX.test(password)) {
         return { key: 'auth.passwordRequirements' };
     }
 
-    if (!/[a-z]/.test(password)) {
+    if (!PASSWORD_LOWERCASE_REGEX.test(password)) {
         return { key: 'auth.passwordRequirements' };
     }
 
-    if (!/[0-9]/.test(password)) {
+    if (!PASSWORD_DIGIT_REGEX.test(password)) {
         return { key: 'auth.passwordRequirements' };
     }
 
-    if (/[&?'"<>]/.test(password)) {
+    if (PASSWORD_FORBIDDEN_CHARS_REGEX.test(password)) {
         return { key: 'auth.passwordRequirements' };
     }
 
@@ -66,7 +70,7 @@ export const validateName = (name: string): string | null => {
     return null;
 };
 
-export const isRegistrationEmailValid = (email: string): boolean => email.includes('@') && email.length > MIN_EMAIL_LENGTH_FOR_VALIDATION && /^[a-zA-Z0-9@._-]+$/.test(email);
+export const isRegistrationEmailValid = (email: string): boolean => email.includes('@') && email.length > MIN_EMAIL_LENGTH_FOR_VALIDATION && EMAIL_REGEX.test(email);
 
 export const isRegistrationPasswordValid = (password: string): boolean => {
     if (password.length < MIN_REGISTRATION_PASSWORD_LENGTH || password.length > MAX_REGISTRATION_PASSWORD_LENGTH) {

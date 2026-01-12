@@ -78,9 +78,9 @@ export const PasswordRecoveryForm = () => {
             const errorDescription = (err as Error & { response?: { data?: { description?: string } } })?.response?.data?.description?.toLowerCase() || '';
 
             if (
-                errorMessage.includes('user does not exist') ||
-                errorMessage.includes('не найден') ||
-                errorDescription.includes('user does not exist')
+                errorMessage.includes('user does not exist')
+                || errorMessage.includes('не найден')
+                || errorDescription.includes('user does not exist')
             ) {
                 setEmailNotFound(true);
                 setError(t('auth.emailNotFound'));
@@ -147,4 +147,3 @@ export const PasswordRecoveryForm = () => {
         </form>
     );
 };
-

@@ -1,23 +1,6 @@
 import { create } from 'zustand';
 import { localStorage } from 'shared/lib/storage';
-import type { LoginResponse } from '../api/auth-api';
-
-interface User {
-    id: string;
-    email: string;
-    firstName?: string;
-    lastName?: string;
-    isEmailVerified: boolean;
-}
-
-interface AuthState {
-    user: User | null;
-    isAuthenticated: boolean;
-    token: string | null;
-    setAuth: (user: User, authResponse: LoginResponse) => void;
-    logout: () => void;
-    init: () => void;
-}
+import type { AuthState, User } from './types';
 
 const getInitialState = () => {
     try {

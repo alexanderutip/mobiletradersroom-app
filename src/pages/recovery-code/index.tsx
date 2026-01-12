@@ -11,4 +11,3 @@ export const RecoveryCodePage = () => (
         </div>
     </div>
 );
-

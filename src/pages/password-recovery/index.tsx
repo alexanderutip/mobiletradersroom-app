@@ -11,4 +11,3 @@ export const PasswordRecoveryPage = () => (
         </div>
     </div>
 );
-

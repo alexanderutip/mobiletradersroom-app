@@ -4,7 +4,8 @@ import {
     MAX_COUNTRY_SUGGESTIONS,
     MIN_SEARCH_QUERY_LENGTH,
     MAX_REGISTRATION_PASSWORD_LENGTH,
-    MAX_EMAIL_LENGTH
+    MAX_EMAIL_LENGTH,
+    COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS
 } from '../constants';
 import { Button, Input } from 'shared/ui';
 import { useRegister } from '../api/use-register';
@@ -85,13 +86,11 @@ export const RegistrationForm = () => {
             const phoneCode = selectedCountry.phoneCode.startsWith('+')
                 ? selectedCountry.phoneCode
                 : `+${selectedCountry.phoneCode}`;
-            setFormData((prev) => {
-                return {
-                    ...prev,
-                    phone: phoneCode,
-                    country: selectedCountry.name
-                };
-            });
+            setFormData((prev) => ({
+                ...prev,
+                phone: phoneCode,
+                country: selectedCountry.name
+            }));
             setShowCountrySuggestions(false);
             setCountrySearchQuery('');
         }
@@ -200,6 +199,7 @@ export const RegistrationForm = () => {
             if (previousCountryCode && value !== selectedCountry?.name) {
                 setFormData((prev) => {
                     const phoneWasFilled = prev.phone.trim().length > 0;
+
                     return {
                         ...prev,
                         phone: phoneWasFilled ? '' : prev.phone
@@ -390,7 +390,7 @@ export const RegistrationForm = () => {
                                 if (!document.activeElement?.closest('.country-suggestions')) {
                                     setShowCountrySuggestions(false);
                                 }
-                            }, 200);
+                            }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
                         }}
                         onFocus={() => {
                             if (formData.country.length > 0) {

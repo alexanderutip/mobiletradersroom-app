@@ -5,12 +5,9 @@ interface WidgetCardDefaultProps {
     subtitle: string;
 }
 
-export const WidgetCardDefault = ({ name, subtitle }: WidgetCardDefaultProps) => {
-    return (
-        <WidgetCard
-            name={name}
-            subtitle={subtitle}
-        />
-    );
-};
-
+export const WidgetCardDefault = ({ name, subtitle }: WidgetCardDefaultProps) => (
+    <WidgetCard
+        name={name}
+        subtitle={subtitle}
+    />
+);

@@ -33,4 +33,3 @@ export const WidgetCardAccordion = ({ name, subtitle }: WidgetCardAccordionProps
         </WidgetCard>
     );
 };
-
