@@ -27,4 +27,3 @@ const response = await webofficeClient.get('/api/endpoint');
 ## Обработка ошибок
 
 Ошибки обрабатываются через `handleApiError` из `shared/lib/error-handler/api-error-handler.ts`.
-

@@ -1,4 +1,10 @@
+import { MenuItem, FormControl } from '@mui/material';
 import { useLanguageStore, useTranslation } from 'shared/lib/i18n';
+import {
+    StyledContainer,
+    StyledLabel,
+    StyledSelect
+} from './styled';
 
 const LANGUAGES = [
     { code: 'en' as const, label: 'English' },
@@ -11,28 +17,26 @@ export const LanguageSelector = () => {
     const { t } = useTranslation();
 
     return (
-        <div className="flex items-center gap-2">
-            <label
-                htmlFor="language-select"
-                className="text-sm text-gray-700"
-            >
+        <StyledContainer>
+            <StyledLabel htmlFor="language-select">
                 {t('language.english')} / {t('language.russian')} / {t('language.portuguese')}
-            </label>
-            <select
-                id="language-select"
-                value={language}
-                onChange={(e) => setLanguage(e.target.value as 'ru' | 'en' | 'pt')}
-                className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-                {LANGUAGES.map((lang) => (
-                    <option
-                        key={lang.code}
-                        value={lang.code}
-                    >
-                        {lang.label}
-                    </option>
-                ))}
-            </select>
-        </div>
+            </StyledLabel>
+            <FormControl size="small">
+                <StyledSelect
+                    id="language-select"
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value as 'ru' | 'en' | 'pt')}
+                >
+                    {LANGUAGES.map((lang) => (
+                        <MenuItem
+                            key={lang.code}
+                            value={lang.code}
+                        >
+                            {lang.label}
+                        </MenuItem>
+                    ))}
+                </StyledSelect>
+            </FormControl>
+        </StyledContainer>
     );
 };

@@ -47,9 +47,7 @@ export const createWebOfficeClient = (): AxiosInstance => {
         );
 
         return client;
-    } catch (error) {
-        console.error('Failed to create WebOffice client:', error);
-
+    } catch {
         return axios.create({
             baseURL: '',
             headers: {

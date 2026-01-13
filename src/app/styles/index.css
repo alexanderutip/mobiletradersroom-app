@@ -1,22 +1,8 @@
-@import "tailwindcss";
+* {
+    box-sizing: border-box;
+}
 
-@theme {
-    /* Цвета темы будут применяться через CSS переменные */
-    --color-primary-600: var(--color-primary-600, #2563eb);
-    --color-primary-700: var(--color-primary-700, #1d4ed8);
-    --color-primary-800: var(--color-primary-800, #1e40af);
-    --color-secondary-200: var(--color-secondary-200, #e5e7eb);
-    --color-secondary-300: var(--color-secondary-300, #d1d5db);
-    --color-secondary-400: var(--color-secondary-400, #9ca3af);
-    --color-accent-500: var(--color-accent-500, #f97316);
-    --color-background-50: var(--color-background-50, #f9fafb);
-    --color-text-400: var(--color-text-400, #9ca3af);
-    --color-text-500: var(--color-text-500, #6b7280);
-    --color-text-900: var(--color-text-900, #111827);
-    --color-border-200: var(--color-border-200, #e5e7eb);
-    --color-border-300: var(--color-border-300, #d1d5db);
-    --color-error-50: var(--color-error-50, #fef2f2);
-    --color-error-200: var(--color-error-200, #fecaca);
-    --color-error-600: var(--color-error-600, #dc2626);
-    --color-white: var(--color-white, #ffffff);
+body {
+    margin: 0;
+    padding: 0;
 }

@@ -1,13 +1,18 @@
-import { RegistrationForm } from 'features/auth/ui/registration-form';
+import { RegistrationForm } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
+import {
+    StyledPage,
+    StyledContainer,
+    StyledHeader
+} from './styled';
 
 export const RegistrationPage = () => (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-8">
-        <div className="w-full max-w-md space-y-6">
-            <div className="flex justify-end">
+    <StyledPage>
+        <StyledContainer>
+            <StyledHeader>
                 <LanguageSelector />
-            </div>
+            </StyledHeader>
             <RegistrationForm />
-        </div>
-    </div>
+        </StyledContainer>
+    </StyledPage>
 );

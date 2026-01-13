@@ -1,13 +1,18 @@
-import { PasswordRecoveryForm } from 'features/auth/ui/password-recovery-form';
+import { PasswordRecoveryForm } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
+import {
+    StyledPage,
+    StyledContainer,
+    StyledHeader
+} from './styled';
 
 export const PasswordRecoveryPage = () => (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-        <div className="w-full max-w-md space-y-6">
-            <div className="flex justify-end">
+    <StyledPage>
+        <StyledContainer>
+            <StyledHeader>
                 <LanguageSelector />
-            </div>
+            </StyledHeader>
             <PasswordRecoveryForm />
-        </div>
-    </div>
+        </StyledContainer>
+    </StyledPage>
 );

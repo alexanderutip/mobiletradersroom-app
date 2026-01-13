@@ -1,5 +1,15 @@
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { EyeIcon, EyeOffIcon } from '../icons';
+import {
+    StyledInputContainer,
+    StyledLabel,
+    StyledInputWrapper,
+    StyledInput,
+    StyledIconContainer,
+    StyledRightIconContainer,
+    StyledIconButton,
+    StyledErrorText
+} from './styled';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     label?: string;
@@ -21,7 +31,6 @@ export const Input = ({
     leftIcon,
     rightIcon,
     showPasswordToggle = false,
-    className = '',
     id,
     type,
     value,
@@ -32,11 +41,13 @@ export const Input = ({
     const [isFocused, setIsFocused] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const inputId = id || `input-${Math.random().toString(RADIX_BASE).substr(ID_START_INDEX, ID_LENGTH)}`;
-    const widthClass = fullWidth ? 'w-full' : '';
     const isPassword = type === 'password';
     const inputType = isPassword && showPassword ? 'text' : type;
     const hasValue = Boolean(value && String(value).length > 0);
     const shouldShowEyeIcon = showPasswordToggle && isPassword && (hasValue || isFocused);
+    const hasError = Boolean(error);
+    const hasLeftIcon = Boolean(leftIcon);
+    const hasRightIcon = Boolean(rightIcon && !shouldShowEyeIcon);
 
     const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
         setIsFocused(true);
@@ -53,63 +64,53 @@ export const Input = ({
     };
 
     return (
-        <div className={`${widthClass}`}>
+        <StyledInputContainer fullWidth={fullWidth}>
             {label !== undefined && label !== null && label !== '' && (
-                <label
-                    htmlFor={inputId}
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                >
+                <StyledLabel htmlFor={inputId}>
                     {label}
-                </label>
+                </StyledLabel>
             )}
-            <div className="relative">
-                {leftIcon !== undefined && leftIcon !== null && (
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+            <StyledInputWrapper>
+                {hasLeftIcon && (
+                    <StyledIconContainer>
                         {leftIcon}
-                    </div>
+                    </StyledIconContainer>
                 )}
-                <input
-                    id={inputId}
-                    type={inputType}
-                    value={value}
-                    onFocus={handleFocus}
-                    onBlur={handleBlur}
-                    className={`
-            ${widthClass}
-            px-4 py-3
-            ${leftIcon !== undefined && leftIcon !== null ? 'pl-10' : ''}
-            ${(rightIcon !== undefined && rightIcon !== null) || shouldShowEyeIcon ? 'pr-10' : ''}
-            border rounded-lg
-            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
-            ${error !== undefined && error !== null && error !== '' ? 'border-red-500' : 'border-gray-300'}
-            text-base
-            ${className}
-          `}
-                    {...props}
+                <StyledInput
+                    hasLeftIcon={hasLeftIcon}
+                    hasRightIcon={hasRightIcon || shouldShowEyeIcon}
+                    hasError={hasError}
+                    inputProps={{
+                        id: inputId,
+                        type: inputType,
+                        value: value,
+                        onFocus: handleFocus,
+                        onBlur: handleBlur,
+                        ...props
+                    }}
                 />
                 {shouldShowEyeIcon && (
-                    <button
+                    <StyledIconButton
                         type="button"
                         onClick={handleTogglePassword}
-                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
                         tabIndex={-1}
                     >
                         {showPassword ? (
-                            <EyeOffIcon className="w-5 h-5" />
+                            <EyeOffIcon />
                         ) : (
-                            <EyeIcon className="w-5 h-5" />
+                            <EyeIcon />
                         )}
-                    </button>
+                    </StyledIconButton>
                 )}
-                {rightIcon !== undefined && rightIcon !== null && !shouldShowEyeIcon && (
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                {hasRightIcon && (
+                    <StyledRightIconContainer>
                         {rightIcon}
-                    </div>
+                    </StyledRightIconContainer>
                 )}
-            </div>
-            {error !== undefined && error !== null && error !== '' && (
-                <p className="mt-1 text-sm text-red-600">{error}</p>
+            </StyledInputWrapper>
+            {hasError && (
+                <StyledErrorText>{error}</StyledErrorText>
             )}
-        </div>
+        </StyledInputContainer>
     );
 };

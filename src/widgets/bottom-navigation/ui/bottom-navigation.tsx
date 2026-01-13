@@ -1,9 +1,16 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Z_INDEX_BOTTOM_NAVIGATION } from '../constants';
 import { useTranslation } from 'shared/lib/i18n';
-import { themeService } from 'shared/lib/theme';
+import { useTheme } from 'shared/lib/theme/use-theme';
 import { HomeIcon, PaymentsIcon, SupportIcon, ProfileIcon, TradingIcon } from 'shared/ui/icons';
+import {
+    StyledNav,
+    StyledNavContainer,
+    StyledNavButton,
+    StyledIconContainer,
+    StyledLabel
+} from './styled';
+import 'shared/lib/theme/mui-theme.d';
 
 interface NavItem {
     path: string;
@@ -24,16 +31,8 @@ export const BottomNavigation = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const { t, language } = useTranslation();
-    const [menuConfig, setMenuConfig] = useState(themeService.getMenuConfig());
-
-    useEffect(() => {
-        const loadMenuConfig = async () => {
-            await themeService.loadTheme();
-            setMenuConfig(themeService.getMenuConfig());
-        };
-
-        loadMenuConfig();
-    }, []);
+    const theme = useTheme();
+    const menuConfig = theme.custom.menu;
 
     const navItems = useMemo(() => {
         const homeItem: NavItem = {
@@ -62,8 +61,6 @@ export const BottomNavigation = () => {
             .map((item) => {
                 const menuItem = ALL_MENU_ITEMS[item.key];
                 if (!menuItem) {
-                    console.warn(`Menu item with key "${item.key}" not found in ALL_MENU_ITEMS`);
-
                     return null;
                 }
 
@@ -86,47 +83,33 @@ export const BottomNavigation = () => {
     };
 
     return (
-        <nav
-            className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50"
-            style={{ zIndex: Z_INDEX_BOTTOM_NAVIGATION }}
-        >
-            <div className="flex justify-around items-center h-16 px-2">
+        <StyledNav>
+            <StyledNavContainer>
                 {navItems.map((item) => {
                     const active = isActive(item.path);
 
                     return (
-                        <button
+                        <StyledNavButton
                             key={item.path}
                             type="button"
                             onClick={() => navigate(item.path)}
-                            className="flex flex-col items-center justify-center flex-1 h-full min-w-0"
+                            active={active}
                         >
-                            <div
-                                className={`w-8 h-8 rounded flex items-center justify-center mb-1 ${
-                                    active
-                                        ? 'bg-orange-500'
-                                        : 'bg-white border border-gray-300'
-                                }`}
-                            >
-                                <div
-                                    className={`${active ? 'text-white' : 'text-gray-400'}`}
-                                >
-                                    {item.icon}
-                                </div>
-                            </div>
-                            <span
-                                className={`text-xs ${
-                                    active ? 'text-gray-900' : 'text-gray-500'
-                                }`}
+                            <StyledIconContainer active={active}>
+                                {item.icon}
+                            </StyledIconContainer>
+                            <StyledLabel
+                                active={active}
+                                variant="caption"
                             >
                                 {item.key === 'home'
                                     ? t(item.labelKey)
-                                    : themeService.getMenuTranslation(language)?.[item.key] || t(item.labelKey)}
-                            </span>
-                        </button>
+                                    : theme.custom.getMenuTranslation(language)?.[item.key] || t(item.labelKey)}
+                            </StyledLabel>
+                        </StyledNavButton>
                     );
                 })}
-            </div>
-        </nav>
+            </StyledNavContainer>
+        </StyledNav>
     );
 };

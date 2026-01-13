@@ -1,8 +1,10 @@
-export const PaymentsIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
+export const PaymentsIcon = ({ className }: { className?: string }) => (
     <svg
         className={className}
         fill="currentColor"
         viewBox="0 0 20 20"
+        width="20"
+        height="20"
     >
         <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z" />
         <path
@@ -12,4 +14,3 @@ export const PaymentsIcon = ({ className = 'w-5 h-5' }: { className?: string }) 
         />
     </svg>
 );
-

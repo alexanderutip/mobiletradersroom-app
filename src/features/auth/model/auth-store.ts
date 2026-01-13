@@ -14,9 +14,7 @@ const getInitialState = () => {
                 token: savedToken
             };
         }
-    } catch (error) {
-        console.error('Failed to initialize auth state:', error);
-    }
+    } catch {}
 
     return {
         user: null,
