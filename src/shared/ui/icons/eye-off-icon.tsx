@@ -1,10 +1,13 @@
 export const EyeOffIcon = ({ className = '' }: { className?: string }) => (
     <svg
         className={className}
+        width="24"
+        height="24"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
+        style={{ overflow: 'visible' }}
     >
         <path
             strokeLinecap="round"

@@ -1,6 +1,8 @@
 export const EyeIcon = ({ className = '' }: { className?: string }) => (
     <svg
         className={className}
+        width="24"
+        height="24"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
