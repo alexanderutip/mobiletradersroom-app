@@ -1,9 +1,13 @@
-import { EmailVerificationForm } from 'features/auth/ui/email-verification-form';
+import { EmailVerificationForm } from 'features/auth';
+import {
+    StyledPage,
+    StyledContainer
+} from './styled';
 
 export const EmailVerificationPage = () => (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-        <div className="w-full max-w-md">
+    <StyledPage>
+        <StyledContainer>
             <EmailVerificationForm />
-        </div>
-    </div>
+        </StyledContainer>
+    </StyledPage>
 );

@@ -1,4 +1,4 @@
-import MD5 from 'crypto-js/md5';
+import md5 from 'crypto-js/md5';
 import { RAND_PARAM_MIN, RAND_PARAM_MAX } from 'shared/constants';
 import { configService } from './config';
 import { i18n } from './i18n';
@@ -9,7 +9,7 @@ export const getRandParam = (): number =>
 export const getRequestKey = (randParam: number): string => {
     const apiKey = configService.getApiKey();
 
-    return MD5(apiKey + randParam).toString();
+    return md5(apiKey + randParam).toString();
 };
 
 export const getAuthParams = () => {

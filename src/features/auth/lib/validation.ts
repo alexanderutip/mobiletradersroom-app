@@ -1,20 +1,11 @@
 import {
     MIN_EMAIL_LENGTH_FOR_VALIDATION,
     MIN_PASSWORD_LENGTH,
-    MAX_PASSWORD_LENGTH
+    MAX_PASSWORD_LENGTH,
+    MIN_RECOVERY_EMAIL_LENGTH,
+    EMAIL_REGEX
 } from '../constants';
-
-export type ValidationErrorKey =
-    | 'auth.emailMustContainAt'
-    | 'auth.invalidEmail'
-    | 'auth.passwordMinLength'
-    | 'auth.passwordMaxLength'
-    | 'auth.passwordRequirements';
-
-export interface ValidationError {
-    key: ValidationErrorKey;
-    params?: Record<string, string | number>;
-}
+import type { ValidationError } from './types';
 
 export const validateEmail = (email: string): ValidationError | null => {
     if (!email.trim()) {
@@ -29,8 +20,7 @@ export const validateEmail = (email: string): ValidationError | null => {
         return { key: 'auth.invalidEmail' };
     }
 
-    const emailRegex = /^[a-zA-Z0-9@._-]+$/;
-    if (!emailRegex.test(email)) {
+    if (!EMAIL_REGEX.test(email)) {
         return { key: 'auth.invalidEmail' };
     }
 
@@ -56,15 +46,15 @@ export const validatePassword = (password: string, minLength: number = MIN_PASSW
 export const isEmailValid = (email: string): boolean =>
     email.includes('@')
     && email.length > MIN_EMAIL_LENGTH_FOR_VALIDATION
-    && /^[a-zA-Z0-9@._-]+$/.test(email);
+    && EMAIL_REGEX.test(email);
 
 export const isPasswordValid = (password: string, minLength: number = MIN_PASSWORD_LENGTH): boolean =>
     password.length >= minLength && password.length <= MAX_PASSWORD_LENGTH;
 
 export const isRecoveryEmailValid = (email: string): boolean => {
     const hasAtSymbol = email.includes('@');
-    const hasValidChars = /^[a-zA-Z0-9@._-]+$/.test(email);
-    const isLongEnough = email.length > 2;
+    const hasValidChars = EMAIL_REGEX.test(email);
+    const isLongEnough = email.length > MIN_RECOVERY_EMAIL_LENGTH;
 
     return hasAtSymbol && hasValidChars && isLongEnough;
 };

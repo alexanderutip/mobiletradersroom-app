@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { themeService } from 'shared/lib/theme';
+import { useTheme } from 'shared/lib/theme/use-theme';
 
 interface LogoProps {
     className?: string;
@@ -9,17 +8,8 @@ interface LogoProps {
 }
 
 export const Logo = ({ className = '', width = 40, height = 40, alt = 'Logo' }: LogoProps) => {
-    const [logoUrl, setLogoUrl] = useState<string | null>(null);
-
-    useEffect(() => {
-        const loadLogo = async () => {
-            await themeService.loadTheme();
-            const url = themeService.getLogoUrl();
-            setLogoUrl(url);
-        };
-
-        loadLogo();
-    }, []);
+    const theme = useTheme();
+    const { logoUrl } = theme.custom;
 
     if (!logoUrl) {
         return null;
@@ -35,4 +25,3 @@ export const Logo = ({ className = '', width = 40, height = 40, alt = 'Logo' }: 
         />
     );
 };
-

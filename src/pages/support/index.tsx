@@ -1,12 +1,17 @@
 import { BottomNavigation } from 'widgets/bottom-navigation';
+import {
+    StyledPage,
+    StyledContent,
+    StyledTitle
+} from './styled';
 
 export const SupportPage = () => (
-    <div className="min-h-screen bg-gray-50 pb-16">
-        <div className="p-4">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">
+    <StyledPage>
+        <StyledContent>
+            <StyledTitle variant="h4">
                 Поддержка
-            </h1>
-        </div>
+            </StyledTitle>
+        </StyledContent>
         <BottomNavigation />
-    </div>
+    </StyledPage>
 );

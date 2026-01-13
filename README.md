@@ -6,7 +6,7 @@
 
 - **React** + **TypeScript** - UI библиотека с типизацией
 - **Vite** - Сборщик и dev-сервер
-- **Tailwind CSS** - Utility-first CSS фреймворк
+- **Material-UI (MUI)** - UI библиотека с CSS-in-JS стилизацией
 - **Headless UI** - Нестилизованные компоненты UI
 - **React Query** (@tanstack/react-query) - Управление серверным состоянием
 - **Zustand** - Управление клиентским состоянием

@@ -16,8 +16,7 @@ class StorageServiceImpl implements StorageService {
             const item = this.storage.getItem(key);
 
             return item ? (JSON.parse(item) as T) : null;
-        } catch (error) {
-            console.error(`Failed to parse storage key "${key}":`, error);
+        } catch {
             this.remove(key);
 
             return null;
@@ -25,12 +24,7 @@ class StorageServiceImpl implements StorageService {
     }
 
     set(key: string, value: unknown): void {
-        try {
-            this.storage.setItem(key, JSON.stringify(value));
-        } catch (error) {
-            console.error(`Failed to set storage key "${key}":`, error);
-            throw error;
-        }
+        this.storage.setItem(key, JSON.stringify(value));
     }
 
     remove(key: string): void {

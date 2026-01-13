@@ -3,6 +3,11 @@ import { BottomNavigation } from 'widgets/bottom-navigation';
 import { Button } from 'shared/ui';
 import { useAuthStore } from 'features/auth';
 import { useTranslation } from 'shared/lib/i18n';
+import {
+    StyledPage,
+    StyledContent,
+    StyledTitle
+} from './styled';
 
 export const ProfilePage = () => {
     const navigate = useNavigate();
@@ -15,11 +20,11 @@ export const ProfilePage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-16">
-            <div className="p-4">
-                <h1 className="text-2xl font-bold text-gray-900 mb-4">
+        <StyledPage>
+            <StyledContent>
+                <StyledTitle variant="h4">
                     Профиль
-                </h1>
+                </StyledTitle>
                 <Button
                     type="button"
                     variant="outline"
@@ -28,8 +33,8 @@ export const ProfilePage = () => {
                 >
                     {t('auth.logout')}
                 </Button>
-            </div>
+            </StyledContent>
             <BottomNavigation />
-        </div>
+        </StyledPage>
     );
 };

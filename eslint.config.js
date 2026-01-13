@@ -171,7 +171,7 @@ export default [
             'unicode-bom': 'error',
             'no-unused-expressions': 'off',
             'no-prototype-builtins': 'off',
-            'no-undef': 'off', // TypeScript handles this
+            'no-undef': 'off',
             'curly': 'error',
             'default-param-last': 'off',
             '@typescript-eslint/default-param-last': 'error',

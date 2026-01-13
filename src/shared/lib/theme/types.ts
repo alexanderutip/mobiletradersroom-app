@@ -43,4 +43,3 @@ export interface WidgetItemTranslation {
 export interface WidgetTranslation {
     [key: string]: WidgetItemTranslation;
 }
-

@@ -1,0 +1,18 @@
+import { styled, Box, Typography } from '@mui/material';
+
+export const StyledPage = styled(Box)(({ theme }) => ({
+    minHeight: '100vh',
+    backgroundColor: theme.palette.background.default,
+    paddingBottom: '64px'
+}));
+
+export const StyledContent = styled(Box)(() => ({
+    padding: '8px'
+}));
+
+export const StyledTitle = styled(Typography)(({ theme }) => ({
+    fontSize: theme.typography.h4.fontSize,
+    fontWeight: 700,
+    color: theme.palette.text.primary,
+    marginBottom: '8px'
+}));
