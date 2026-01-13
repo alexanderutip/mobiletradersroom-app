@@ -65,15 +65,16 @@ export const EmailVerificationForm = () => {
             });
             navigate('/', { replace: true });
         } catch (err) {
-            const hasFieldErrors = setServerValidationErrors(err, setError);
+            const validationResult = setServerValidationErrors(err, setError);
 
-            if (hasFieldErrors) {
+            if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                const apiError = handleApiError(err);
+                // Если нет ошибок полей, показываем общую ошибку
+                const errorMessage = validationResult.description || handleApiError(err).message;
                 setError('root', {
                     type: 'manual',
-                    message: apiError.message
+                    message: errorMessage
                 });
             }
         }

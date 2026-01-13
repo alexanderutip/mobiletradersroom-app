@@ -49,32 +49,19 @@ export const LoginForm = () => {
             }, response);
             navigate('/', { replace: true });
         } catch (error) {
-            const hasFieldErrors = setServerValidationErrors(error, setError);
+            const validationResult = setServerValidationErrors(error, setError);
 
-            if (hasFieldErrors) {
+            if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
+                // Если нет ошибок полей, показываем только общую ошибку под формой
                 const apiError = handleApiError(error);
+                const errorMessage = validationResult.description || apiError.message;
 
-                if (apiError.code === 'INVALID_CREDENTIALS') {
-                    setError('root', {
-                        type: 'manual',
-                        message: t('auth.invalidCredentials')
-                    });
-                    setError('email', {
-                        type: 'manual',
-                        message: t('auth.invalidCredentials')
-                    });
-                    setError('password', {
-                        type: 'manual',
-                        message: t('auth.invalidCredentials')
-                    });
-                } else {
-                    setError('root', {
-                        type: 'manual',
-                        message: apiError.message
-                    });
-                }
+                setError('root', {
+                    type: 'manual',
+                    message: errorMessage
+                });
 
                 if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
                     navigate('/email-verification', { state: { email: data.email } });

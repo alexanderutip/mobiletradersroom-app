@@ -64,6 +64,7 @@ export const RegistrationForm = () => {
         control,
         handleSubmit,
         setError,
+        clearErrors,
         setValue,
         trigger,
         watch,
@@ -193,7 +194,10 @@ export const RegistrationForm = () => {
 
         const countryValid = formData.country === 'Default' || formData.country.trim().length > 0;
 
-        return hasRequiredFields && fieldsValid && documentsValid && countryValid && Object.keys(errors).length === 0;
+        // Исключаем ошибку root из проверки, так как она не должна блокировать отправку формы
+        const fieldErrors = Object.keys(errors).filter((key) => key !== 'root');
+
+        return hasRequiredFields && fieldsValid && documentsValid && countryValid && fieldErrors.length === 0;
     };
 
     const onSubmit = async (data: RegistrationFormData) => {
@@ -226,23 +230,17 @@ export const RegistrationForm = () => {
                 name: 'firstName',
                 surname: 'lastName'
             };
-            const hasFieldErrors = setServerValidationErrors(error, setError, fieldMapping);
+            const validationResult = setServerValidationErrors(error, setError, fieldMapping);
 
-            if (hasFieldErrors) {
-                // Принудительно триггерим валидацию всех полей для отображения ошибок
-                await trigger();
-                // Дополнительно триггерим конкретное поле email, если ошибка для него
-                if (error && typeof error === 'object' && 'response' in error) {
-                    const errorWithResponse = error as { response?: { data?: { errors?: Record<string, unknown> } } };
-                    if (errorWithResponse.response?.data?.errors?.email) {
-                        await trigger('email');
-                    }
-                }
+            if (validationResult.hasFieldErrors) {
+                // Ошибки уже установлены через setError, React Hook Form обновит состояние автоматически
+                // Не нужно вызывать trigger, так как это может перезаписать серверные ошибки клиентской валидацией
             } else {
-                const apiError = handleApiError(error);
+                // Если нет ошибок полей, показываем общую ошибку
+                const errorMessage = validationResult.description || handleApiError(error).message;
                 setError('root', {
                     type: 'manual',
-                    message: apiError.message
+                    message: errorMessage
                 });
             }
         }
@@ -263,6 +261,13 @@ export const RegistrationForm = () => {
                         autoCapitalize="none"
                         maxLength={MAX_EMAIL_LENGTH}
                         error={fieldState.error?.message}
+                        onChange={(e) => {
+                            field.onChange(e);
+                            // Очищаем ошибку при изменении поля
+                            if (fieldState.error) {
+                                clearErrors('email');
+                            }
+                        }}
                         onBlur={() => {
                             field.onBlur();
                             handleEmailBlur();

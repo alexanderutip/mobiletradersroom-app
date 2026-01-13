@@ -54,19 +54,18 @@ export const PasswordRecoveryForm = () => {
             await recoveryMutation.mutateAsync({ email: data.email });
             navigate('/recovery-code', { state: { email: data.email } });
         } catch (err) {
-            const hasFieldErrors = setServerValidationErrors(err, setError);
+            const validationResult = setServerValidationErrors(err, setError);
 
-            if (hasFieldErrors) {
+            if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
                 const apiError = handleApiError(err);
-                const errorMessage = apiError.message.toLowerCase();
-                const errorDescription = (err as Error & { response?: { data?: { description?: string } } })?.response?.data?.description?.toLowerCase() || '';
+                const errorMessage = validationResult.description || apiError.message;
+                const errorMessageLower = errorMessage.toLowerCase();
 
                 if (
-                    errorMessage.includes('user does not exist')
-                    || errorMessage.includes('не найден')
-                    || errorDescription.includes('user does not exist')
+                    errorMessageLower.includes('user does not exist')
+                    || errorMessageLower.includes('не найден')
                 ) {
                     setError('root', {
                         type: 'manual',
@@ -75,7 +74,7 @@ export const PasswordRecoveryForm = () => {
                 } else {
                     setError('root', {
                         type: 'manual',
-                        message: apiError.message
+                        message: errorMessage
                     });
                 }
             }

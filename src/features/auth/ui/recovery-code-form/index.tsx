@@ -83,36 +83,19 @@ export const RecoveryCodeForm = () => {
                 navigate('/login', { replace: true });
             }
         } catch (err) {
-            const hasFieldErrors = setServerValidationErrors(err, setError);
+            const validationResult = setServerValidationErrors(err, setError);
 
-            if (hasFieldErrors) {
+            if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
+                // Если нет ошибок полей, показываем только общую ошибку под формой
                 const apiError = handleApiError(err);
-                const errorMessage = apiError.message.toLowerCase();
-                const errorDescription = (err as Error & { response?: { data?: { description?: string } } })?.response?.data?.description?.toLowerCase() || '';
+                const errorMessage = validationResult.description || apiError.message;
 
-                if (
-                    errorMessage.includes('wrong_activation_key')
-                    || errorMessage.includes('неверный')
-                    || errorMessage.includes('incorrect')
-                    || errorDescription.includes('wrong_activation_key')
-                    || errorDescription.includes('incorrect')
-                ) {
-                    setError('code', {
-                        type: 'manual',
-                        message: t('auth.invalidCode')
-                    });
-                    setError('root', {
-                        type: 'manual',
-                        message: t('auth.invalidCode')
-                    });
-                } else {
-                    setError('root', {
-                        type: 'manual',
-                        message: apiError.message
-                    });
-                }
+                setError('root', {
+                    type: 'manual',
+                    message: errorMessage
+                });
             }
         }
     };

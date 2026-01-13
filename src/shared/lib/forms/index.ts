@@ -11,4 +11,4 @@ export {
     lengthRangeSchema
 } from './validation-helpers';
 export { setServerValidationErrors } from './server-validation';
-export type { ServerValidationErrors, FieldNameMapping } from './server-validation';
+export type { ServerValidationErrors, FieldNameMapping, ServerValidationResult } from './server-validation';
