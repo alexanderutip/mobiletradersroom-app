@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { Alert, FormControlLabel, Checkbox } from '@mui/material';
 import {
     MAX_COUNTRY_SUGGESTIONS,
-    MIN_SEARCH_QUERY_LENGTH,
     MAX_REGISTRATION_PASSWORD_LENGTH,
     MAX_EMAIL_LENGTH,
     COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS
@@ -12,7 +11,7 @@ import { Button, Input } from 'shared/ui';
 import { useRegister } from '../../api/use-register';
 import { useVerifyEmail } from '../../api/use-verify-email';
 import { useTranslation } from 'shared/lib/i18n';
-import { useCountriesSearchQuery, Country } from 'entities/country';
+import { useCountriesQuery, Country } from 'entities/country';
 import { useDocumentsQuery } from 'entities/document';
 import { configService } from 'shared/lib/config';
 import { validateRegistrationEmail, validateRegistrationPassword, isRegistrationEmailValid, isRegistrationPasswordValid } from '../../lib/registration-validation';
@@ -62,31 +61,39 @@ export const RegistrationForm = () => {
 
     const registerMutation = useRegister();
     const verifyEmailMutation = useVerifyEmail();
-    const { data: countrySuggestions } = useCountriesSearchQuery(countrySearchQuery, countrySearchQuery.length > 0);
+    const { data: allCountries } = useCountriesQuery();
     const { data: documents } = useDocumentsQuery();
 
     const blockAccessConfig = configService.getBlockAccessByCountries();
     const { blockReg } = blockAccessConfig;
-    const { blockAccess } = blockAccessConfig;
     const blockedCountries = blockAccessConfig.countries;
 
     const filteredSuggestions = useMemo(() => {
-        if (!countrySuggestions) {
+        if (!allCountries) {
             return [];
         }
 
-        let filtered = countrySuggestions;
+        let filtered = allCountries;
 
-        if (blockReg && blockAccess) {
+        // Локальный поиск по странам
+        if (countrySearchQuery.trim().length > 0) {
+            const lowerQuery = countrySearchQuery.toLowerCase().trim();
+            filtered = allCountries.filter(
+                (country) => country.name.toLowerCase().includes(lowerQuery)
+                    || country.code.toLowerCase().includes(lowerQuery)
+            );
+        }
+
+        // Фильтрация заблокированных стран
+        if (blockReg) {
             const blockedCountriesUpper = blockedCountries.map((code) => code.toUpperCase());
-
-            filtered = countrySuggestions.filter(
+            filtered = filtered.filter(
                 (country) => !blockedCountriesUpper.includes(country.code.toUpperCase())
             );
         }
 
         return filtered.slice(0, MAX_COUNTRY_SUGGESTIONS).sort((a, b) => a.name.localeCompare(b.name));
-    }, [countrySuggestions, blockReg, blockAccess, blockedCountries]);
+    }, [allCountries, countrySearchQuery, blockReg, blockedCountries]);
 
     useEffect(() => {
         if (documents) {
@@ -205,13 +212,8 @@ export const RegistrationForm = () => {
         if (field === 'country') {
             const previousCountryCode = selectedCountry?.code;
             setSelectedCountry(null);
-            if (value.length >= MIN_SEARCH_QUERY_LENGTH) {
-                setCountrySearchQuery(value);
-                setShowCountrySuggestions(true);
-            } else {
-                setShowCountrySuggestions(false);
-                setCountrySearchQuery('');
-            }
+            setCountrySearchQuery(value);
+            setShowCountrySuggestions(true);
 
             if (previousCountryCode && value !== selectedCountry?.name) {
                 setFormData((prev) => {
@@ -392,60 +394,54 @@ export const RegistrationForm = () => {
                 autoComplete="family-name"
             />
 
-            {!blockReg && (
-                <StyledCountryContainer>
-                    <Input
-                        label={t('auth.country')}
-                        type="text"
-                        value={formData.country}
-                        onChange={handleChange('country')}
-                        onBlur={() => {
-                            setTimeout(() => {
-                                if (!document.activeElement?.closest('.country-suggestions')) {
-                                    setShowCountrySuggestions(false);
-                                }
-                            }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
-                        }}
-                        onFocus={() => {
-                            if (formData.country.length > 0) {
-                                setShowCountrySuggestions(true);
-                            }
-                        }}
-                        error={errors.country}
-                        fullWidth
-                        autoComplete="country"
-                        placeholder="Default"
-                    />
-                    {showCountrySuggestions && filteredSuggestions.length > 0 && (
-                        <StyledSuggestions className="country-suggestions">
-                            {filteredSuggestions.map((country) => (
-                                <StyledSuggestionButton
-                                    key={country.id}
-                                    type="button"
-                                    onMouseDown={(e) => {
-                                        e.preventDefault();
-                                        handleCountrySelect(country);
-                                    }}
-                                >
-                                    {country.name}
-                                </StyledSuggestionButton>
-                            ))}
-                        </StyledSuggestions>
-                    )}
-                </StyledCountryContainer>
-            )}
-
-            {!blockReg && (
+            <StyledCountryContainer>
                 <Input
-                    label={t('auth.phone')}
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleChange('phone')}
-                    error={errors.phone}
+                    label={t('auth.country')}
+                    type="text"
+                    value={formData.country}
+                    onChange={handleChange('country')}
+                    onBlur={() => {
+                        setTimeout(() => {
+                            if (!document.activeElement?.closest('.country-suggestions')) {
+                                setShowCountrySuggestions(false);
+                            }
+                        }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
+                    }}
+                    onFocus={() => {
+                        setShowCountrySuggestions(true);
+                    }}
+                    error={errors.country}
                     fullWidth
-                    autoComplete="tel"
+                    autoComplete="country"
+                    placeholder="Default"
                 />
-            )}
+                {showCountrySuggestions && filteredSuggestions.length > 0 && (
+                    <StyledSuggestions className="country-suggestions">
+                        {filteredSuggestions.map((country) => (
+                            <StyledSuggestionButton
+                                key={country.id}
+                                type="button"
+                                onMouseDown={(e) => {
+                                    e.preventDefault();
+                                    handleCountrySelect(country);
+                                }}
+                            >
+                                {country.name}
+                            </StyledSuggestionButton>
+                        ))}
+                    </StyledSuggestions>
+                )}
+            </StyledCountryContainer>
+
+            <Input
+                label={t('auth.phone')}
+                type="tel"
+                value={formData.phone}
+                onChange={handleChange('phone')}
+                error={errors.phone}
+                fullWidth
+                autoComplete="tel"
+            />
 
             {!!(documents && documents.length > 0) && (
                 <StyledDocumentsContainer>
