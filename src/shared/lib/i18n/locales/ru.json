@@ -39,7 +39,8 @@
         "firstNameRequired": "Поле \"Имя\" обязательно для заполнения",
         "lastNameRequired": "Поле \"Фамилия\" обязательно для заполнения",
         "logout": "Выйти",
-        "passwordRepeat": "Повторите пароль"
+        "passwordRepeat": "Повторите пароль",
+        "agreeWithDocuments": "Я согласен(а) с:"
     },
     "language": {
         "english": "English",
