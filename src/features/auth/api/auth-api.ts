@@ -47,7 +47,8 @@ export const login = async (data: LoginRequest): Promise<LoginResponse> => {
         data: {
             result: response.data.result,
             error_number: response.data.error_number,
-            description: response.data.description
+            description: response.data.description,
+            errors: response.data.errors
         }
     };
 
@@ -88,7 +89,8 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
         data: {
             result: response.data.result,
             error_number: response.data.error_number,
-            description: response.data.description
+            description: response.data.description,
+            errors: response.data.errors
         }
     };
 
@@ -162,7 +164,8 @@ export const generateRecoveryPasswordLetter = async (
         data: {
             result: response.data.result,
             error_number: response.data.error_number,
-            description: response.data.description
+            description: response.data.description,
+            errors: response.data.errors
         }
     };
 
@@ -203,7 +206,8 @@ export const changePasswordWithActivationKey = async (
         data: {
             result: response.data.result,
             error_number: response.data.error_number,
-            description: response.data.description
+            description: response.data.description,
+            errors: response.data.errors
         }
     };
 

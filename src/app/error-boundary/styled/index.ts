@@ -20,7 +20,7 @@ export const StyledTitle = styled(Typography)(({ theme }) => ({
     marginBottom: '8px'
 }));
 
-export const StyledMessage = styled(Typography)(({ theme }) => ({
-    color: theme.palette.text.secondary,
+export const StyledMessage = styled(Typography)({
+    color: '#666',
     marginBottom: '8px'
-}));
+});

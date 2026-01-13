@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
 import { MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH } from '../../constants';
 import { Button } from 'shared/ui';
-import { ControlledInput } from 'shared/lib/forms';
+import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
 import { useLogin } from '../../api/use-login';
 import { useAuthStore } from '../../model/auth-store';
 import { useTranslation } from 'shared/lib/i18n';
@@ -23,6 +23,7 @@ export const LoginForm = () => {
         control,
         handleSubmit,
         setError,
+        trigger,
         watch,
         formState: { isSubmitting, errors }
     } = useForm<LoginFormData>({
@@ -48,30 +49,36 @@ export const LoginForm = () => {
             }, response);
             navigate('/', { replace: true });
         } catch (error) {
-            const apiError = handleApiError(error);
+            const hasFieldErrors = setServerValidationErrors(error, setError);
 
-            if (apiError.code === 'INVALID_CREDENTIALS') {
-                setError('root', {
-                    type: 'manual',
-                    message: t('auth.invalidCredentials')
-                });
-                setError('email', {
-                    type: 'manual',
-                    message: t('auth.invalidCredentials')
-                });
-                setError('password', {
-                    type: 'manual',
-                    message: t('auth.invalidCredentials')
-                });
+            if (hasFieldErrors) {
+                await trigger();
             } else {
-                setError('root', {
-                    type: 'manual',
-                    message: apiError.message
-                });
-            }
+                const apiError = handleApiError(error);
 
-            if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
-                navigate('/email-verification', { state: { email: data.email } });
+                if (apiError.code === 'INVALID_CREDENTIALS') {
+                    setError('root', {
+                        type: 'manual',
+                        message: t('auth.invalidCredentials')
+                    });
+                    setError('email', {
+                        type: 'manual',
+                        message: t('auth.invalidCredentials')
+                    });
+                    setError('password', {
+                        type: 'manual',
+                        message: t('auth.invalidCredentials')
+                    });
+                } else {
+                    setError('root', {
+                        type: 'manual',
+                        message: apiError.message
+                    });
+                }
+
+                if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
+                    navigate('/email-verification', { state: { email: data.email } });
+                }
             }
         }
     };

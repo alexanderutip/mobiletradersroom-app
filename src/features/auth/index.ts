@@ -1,4 +1,4 @@
-export { LoginForm } from './ui/login-form';
+export { LoginForm } from './ui/login-form/index';
 export { RegistrationForm } from './ui/registration-form';
 export { EmailVerificationForm } from './ui/email-verification-form';
 export { PasswordRecoveryForm } from './ui/password-recovery-form';
