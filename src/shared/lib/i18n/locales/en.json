@@ -52,6 +52,9 @@
         "support": "Support",
         "profile": "Profile",
         "trading": "Trading"
+    },
+    "countryBlock": {
+        "serviceUnavailable": "Service is not available in your country"
     }
 }
 

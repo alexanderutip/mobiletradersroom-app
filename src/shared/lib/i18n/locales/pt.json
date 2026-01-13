@@ -41,6 +41,9 @@
         "support": "Suporte",
         "profile": "Perfil",
         "trading": "Negociação"
+    },
+    "countryBlock": {
+        "serviceUnavailable": "Serviço não disponível no seu país"
     }
 }
 
