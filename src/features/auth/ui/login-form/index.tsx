@@ -1,163 +1,108 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
-import { MIN_PASSWORD_LENGTH, MIN_EMAIL_LENGTH, MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH } from '../../constants';
-import { Button, Input } from 'shared/ui';
+import { MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH } from '../../constants';
+import { Button } from 'shared/ui';
+import { ControlledInput } from 'shared/lib/forms';
 import { useLogin } from '../../api/use-login';
 import { useAuthStore } from '../../model/auth-store';
 import { useTranslation } from 'shared/lib/i18n';
-import { validateEmail, validatePassword, isEmailValid, isPasswordValid } from '../../lib/validation';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { createLoginSchema } from '../../lib/login-schema';
 import type { LoginFormData } from '../../types';
 import { StyledForm } from './styled';
 
 export const LoginForm = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
-    const [formData, setFormData] = useState<LoginFormData>({
-        email: '',
-        password: ''
-    });
-    const [errors, setErrors] = useState<Partial<Record<keyof LoginFormData, string>>>({});
-    const [touched, setTouched] = useState<Partial<Record<keyof LoginFormData, boolean>>>({});
-    const [apiError, setApiError] = useState<string | null>(null);
-
     const loginMutation = useLogin();
     const setAuth = useAuthStore((state) => state.setAuth);
 
-    const validateField = (field: keyof LoginFormData, value: string): string | null => {
-        if (field === 'email') {
-            if (!value.trim()) {
-                return t('auth.emailPlaceholder');
-            }
-            const error = validateEmail(value);
+    const {
+        control,
+        handleSubmit,
+        setError,
+        watch,
+        formState: { isSubmitting, errors }
+    } = useForm<LoginFormData>({
+        resolver: zodResolver(createLoginSchema(t)),
+        defaultValues: {
+            email: '',
+            password: ''
+        },
+        mode: 'onBlur'
+    });
 
-            return error ? t(error.key) : null;
-        }
+    const email = watch('email');
+    const password = watch('password');
+    const isFormValid = Boolean(email && password && !errors.email && !errors.password);
 
-        if (field === 'password') {
-            if (!value) {
-                return t('auth.passwordPlaceholder');
-            }
-            const error = validatePassword(value, MIN_PASSWORD_LENGTH);
-
-            return error ? t(error.key) : null;
-        }
-
-        return null;
-    };
-
-    const isFormValid = (): boolean => (
-        isEmailValid(formData.email)
-            && formData.email.length >= MIN_EMAIL_LENGTH
-            && isPasswordValid(formData.password, MIN_PASSWORD_LENGTH)
-    );
-
-    const handleBlur = (field: keyof LoginFormData) => () => {
-        setTouched((prev) => ({ ...prev, [field]: true }));
-        const error = validateField(field, formData[field]);
-        if (error) {
-            setErrors((prev) => ({ ...prev, [field]: error }));
-        }
-    };
-
-    const handleChange = (field: keyof LoginFormData) => (
-        e: React.ChangeEvent<HTMLInputElement>
-    ) => {
-        const { value } = e.target;
-        setFormData((prev) => ({ ...prev, [field]: value }));
-        setApiError(null);
-
-        if (errors[field]) {
-            setErrors((prev) => ({ ...prev, [field]: undefined }));
-        }
-
-        if (touched[field]) {
-            const error = validateField(field, value);
-            if (error) {
-                setErrors((prev) => ({ ...prev, [field]: error }));
-            }
-        }
-    };
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setApiError(null);
-
-        setTouched({ email: true, password: true });
-
-        const emailError = validateField('email', formData.email);
-        const passwordError = validateField('password', formData.password);
-
-        if (emailError || passwordError) {
-            setErrors({
-                email: emailError || undefined,
-                password: passwordError || undefined
-            });
-
-            return;
-        }
-
-        if (!isFormValid()) {
-            return;
-        }
-
+    const onSubmit = async (data: LoginFormData) => {
         try {
-            const response = await loginMutation.mutateAsync(formData);
+            const response = await loginMutation.mutateAsync(data);
             setAuth({
                 id: String(response.userId),
-                email: formData.email,
+                email: data.email,
                 isEmailVerified: true
             }, response);
             navigate('/', { replace: true });
         } catch (error) {
             const apiError = handleApiError(error);
-            setApiError(apiError.message);
 
             if (apiError.code === 'INVALID_CREDENTIALS') {
-                setErrors({
-                    email: t('auth.invalidCredentials'),
-                    password: t('auth.invalidCredentials')
+                setError('root', {
+                    type: 'manual',
+                    message: t('auth.invalidCredentials')
+                });
+                setError('email', {
+                    type: 'manual',
+                    message: t('auth.invalidCredentials')
+                });
+                setError('password', {
+                    type: 'manual',
+                    message: t('auth.invalidCredentials')
+                });
+            } else {
+                setError('root', {
+                    type: 'manual',
+                    message: apiError.message
                 });
             }
 
             if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
-                navigate('/email-verification', { state: { email: formData.email } });
+                navigate('/email-verification', { state: { email: data.email } });
             }
         }
     };
 
     return (
-        <StyledForm onSubmit={handleSubmit}>
-            <Input
+        <StyledForm onSubmit={handleSubmit(onSubmit)}>
+            <ControlledInput
+                name="email"
+                control={control}
                 label={t('auth.email')}
                 type="email"
-                value={formData.email}
-                onChange={handleChange('email')}
-                onBlur={handleBlur('email')}
-                error={errors.email}
                 fullWidth
                 autoComplete="email"
                 autoCapitalize="none"
                 maxLength={MAX_EMAIL_LENGTH}
             />
 
-            <Input
+            <ControlledInput
+                name="password"
+                control={control}
                 label={t('auth.password')}
                 type="password"
-                value={formData.password}
-                onChange={handleChange('password')}
-                onBlur={handleBlur('password')}
-                error={errors.password}
                 fullWidth
                 autoComplete="current-password"
                 showPasswordToggle
                 maxLength={MAX_PASSWORD_LENGTH}
             />
 
-            {apiError !== null && (
+            {errors.root !== undefined && (
                 <Alert severity="error">
-                    {apiError}
+                    {errors.root.message}
                 </Alert>
             )}
 
@@ -165,9 +110,9 @@ export const LoginForm = () => {
                 type="submit"
                 variant="primary"
                 fullWidth
-                disabled={loginMutation.isPending || !isFormValid()}
+                disabled={isSubmitting || !isFormValid}
             >
-                {loginMutation.isPending ? t('auth.login') + '...' : t('auth.login')}
+                {isSubmitting ? t('auth.login') + '...' : t('auth.login')}
             </Button>
         </StyledForm>
     );
