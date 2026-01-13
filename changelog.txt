@@ -8,7 +8,9 @@ mobiletradersroom-app
 vibecoding-team#1 Созданы в cursor/rules architecture.mdc и code-style.mdc.
 vibecoding-team#4 Реализован первый вариант страницы авторизации.
 vibecoding-team#5 Подключить необходимые библиотеки, инициализировать проект, добавить eslint.config.
+vibecoding-team#8 Добавлена проверка страны пользователя при регистрации.
 vibecoding-team#9 Реализован функционал чекбоксов согласия с документами при регистрации.
 vibecoding-team#14 Добавлена проверка страны пользователя по GeoIP.
 vibecoding-team#17 Внедрен в проект MUI и стилизация css in js.
 vibecoding-team#18 Добавлен hook для eslint на pre-commit.
+vibecoding-team#19 Внедрена библиотеку React Hook Form

@@ -66,9 +66,9 @@ export const RegistrationForm = () => {
     const { data: documents } = useDocumentsQuery();
 
     const blockAccessConfig = configService.getBlockAccessByCountries();
-    const blockReg = blockAccessConfig.blockReg || false;
-    const blockAccess = blockAccessConfig.blockAccess || false;
-    const blockedCountries = blockAccessConfig.countries || [];
+    const { blockReg } = blockAccessConfig;
+    const { blockAccess } = blockAccessConfig;
+    const blockedCountries = blockAccessConfig.countries;
 
     const filteredSuggestions = useMemo(() => {
         if (!countrySuggestions) {
@@ -78,7 +78,11 @@ export const RegistrationForm = () => {
         let filtered = countrySuggestions;
 
         if (blockReg && blockAccess) {
-            filtered = countrySuggestions.filter((country) => !blockedCountries.includes(country.code));
+            const blockedCountriesUpper = blockedCountries.map((code) => code.toUpperCase());
+
+            filtered = countrySuggestions.filter(
+                (country) => !blockedCountriesUpper.includes(country.code.toUpperCase())
+            );
         }
 
         return filtered.slice(0, MAX_COUNTRY_SUGGESTIONS).sort((a, b) => a.name.localeCompare(b.name));
