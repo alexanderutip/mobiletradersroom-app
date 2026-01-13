@@ -17,6 +17,7 @@ import { useDocumentsQuery } from 'entities/document';
 import { configService } from 'shared/lib/config';
 import { validateRegistrationEmail, validateRegistrationPassword, isRegistrationEmailValid, isRegistrationPasswordValid } from '../../lib/registration-validation';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { localStorage } from 'shared/lib/storage';
 import {
     StyledForm,
     StyledCountryContainer,
@@ -64,6 +65,13 @@ export const RegistrationForm = () => {
     const verifyEmailMutation = useVerifyEmail();
     const { data: countrySuggestions } = useCountriesSearchQuery(countrySearchQuery, countrySearchQuery.length > 0);
     const { data: documents } = useDocumentsQuery();
+
+    useEffect(() => {
+        const savedEmail = localStorage.get('lastEmail');
+        if (savedEmail) {
+            setFormData((prev) => ({ ...prev, email: savedEmail }));
+        }
+    }, []);
 
     const blockAccessConfig = configService.getBlockAccessByCountries();
     const blockReg = blockAccessConfig.blockReg || false;
@@ -197,6 +205,10 @@ export const RegistrationForm = () => {
         const { value } = e.target;
         setFormData((prev) => ({ ...prev, [field]: value }));
         setApiError(null);
+
+        if (field === 'email') {
+            localStorage.set('lastEmail', value);
+        }
 
         if (field === 'country') {
             const previousCountryCode = selectedCountry?.code;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Alert } from '@mui/material';
 import { MIN_PASSWORD_LENGTH, MIN_EMAIL_LENGTH, MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH } from '../../constants';
@@ -8,6 +8,7 @@ import { useAuthStore } from '../../model/auth-store';
 import { useTranslation } from 'shared/lib/i18n';
 import { validateEmail, validatePassword, isEmailValid, isPasswordValid } from '../../lib/validation';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { localStorage } from 'shared/lib/storage';
 import type { LoginFormData } from '../../types';
 import { StyledForm } from './styled';
 
@@ -24,6 +25,13 @@ export const LoginForm = () => {
 
     const loginMutation = useLogin();
     const setAuth = useAuthStore((state) => state.setAuth);
+
+    useEffect(() => {
+        const savedEmail = localStorage.get('lastEmail');
+        if (savedEmail) {
+            setFormData((prev) => ({ ...prev, email: savedEmail }));
+        }
+    }, []);
 
     const validateField = (field: keyof LoginFormData, value: string): string | null => {
         if (field === 'email') {
@@ -67,6 +75,10 @@ export const LoginForm = () => {
         const { value } = e.target;
         setFormData((prev) => ({ ...prev, [field]: value }));
         setApiError(null);
+
+        if (field === 'email') {
+            localStorage.set('lastEmail', value);
+        }
 
         if (errors[field]) {
             setErrors((prev) => ({ ...prev, [field]: undefined }));

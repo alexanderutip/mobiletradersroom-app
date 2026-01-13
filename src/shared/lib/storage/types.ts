@@ -7,6 +7,7 @@ export interface ILocalStorage {
     usersData: Array<{ id: number; [key: string]: unknown }>;
     lastActiveTabId: number | null;
     webSocketsPageId: number;
+    lastEmail: string | null;
 }
 
 export interface ISessionStorage {

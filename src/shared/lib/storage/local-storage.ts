@@ -12,6 +12,7 @@ class LocalStorageService {
     get(key: 'usersData'): ILocalStorage['usersData'] | null;
     get(key: 'lastActiveTabId'): ILocalStorage['lastActiveTabId'];
     get(key: 'webSocketsPageId'): ILocalStorage['webSocketsPageId'] | null;
+    get(key: 'lastEmail'): ILocalStorage['lastEmail'];
     get(key: 'user'): { id: string; email: string; firstName?: string; lastName?: string; isEmailVerified: boolean } | null;
     get(key: string): unknown;
 
@@ -27,6 +28,7 @@ class LocalStorageService {
     set(key: 'usersData', value: ILocalStorage['usersData']): void;
     set(key: 'lastActiveTabId', value: ILocalStorage['lastActiveTabId']): void;
     set(key: 'webSocketsPageId', value: ILocalStorage['webSocketsPageId']): void;
+    set(key: 'lastEmail', value: ILocalStorage['lastEmail']): void;
     set(key: 'user', value: { id: string; email: string; firstName?: string; lastName?: string; isEmailVerified: boolean }): void;
     set(key: string, value: unknown): void;
 

@@ -9,5 +9,6 @@ vibecoding-team#1 Созданы в cursor/rules architecture.mdc и code-style.
 vibecoding-team#4 Реализован первый вариант страницы авторизации.
 vibecoding-team#5 Подключить необходимые библиотеки, инициализировать проект, добавить eslint.config.
 vibecoding-team#9 Реализован функционал чекбоксов согласия с документами при регистрации.
+vibecoding-team#12 Реализовано сохранение данных поля «Email» в форме на странице авторизации/регистрации.
 vibecoding-team#17 Внедрен в проект MUI и стилизация css in js.
 vibecoding-team#18 Добавлен hook для eslint на pre-commit.
