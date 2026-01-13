@@ -1,8 +1,48 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
+import { getAuthParams } from 'shared/lib/api-request-params';
 import type { Document } from '../types';
 
-export const fetchDocuments = async (): Promise<Array<Document>> => {
-    const response = await webofficeClient.get<Array<Document>>('/api/documents');
+interface GetSystemDocumentsResponseRaw {
+    result: string;
+    description?: string;
+    error_number?: number;
+    values?: Record<string, {
+        name: string;
+        link: string;
+        in_registration?: number;
+        in_trade_account?: number;
+        in_output?: number;
+        in_pay?: number;
+        in_footer?: number;
+        size?: number;
+    }>;
+}
 
-    return response.data;
+export const fetchDocuments = async (): Promise<Array<Document>> => {
+    const authParams = getAuthParams();
+    const response = await webofficeClient.get<GetSystemDocumentsResponseRaw>(
+        '/api/v_2/page/GetSystemDocuments',
+        {
+            params: {
+                ...authParams,
+                type: 'in_registration',
+                limit: -1,
+                offset: 0
+            }
+        }
+    );
+
+    if (response.data.result === 'success' && response.data.values) {
+        const documentsArray = Object.entries(response.data.values)
+            .map(([sort, doc]) => ({
+                id: sort,
+                title: doc.name,
+                url: doc.link
+            }))
+            .sort((a, b) => Number(a.id) - Number(b.id));
+
+        return documentsArray;
+    }
+
+    throw new Error(response.data.description || 'Failed to fetch documents');
 };

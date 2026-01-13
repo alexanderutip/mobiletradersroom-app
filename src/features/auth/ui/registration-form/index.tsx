@@ -23,6 +23,7 @@ import {
     StyledSuggestions,
     StyledSuggestionButton,
     StyledDocumentsContainer,
+    StyledDocumentsHeader,
     StyledDocumentItem,
     StyledDocumentLabel,
     StyledDocumentLink,
@@ -444,6 +445,9 @@ export const RegistrationForm = () => {
 
             {!!(documents && documents.length > 0) && (
                 <StyledDocumentsContainer>
+                    <StyledDocumentsHeader>
+                        {t('auth.agreeWithDocuments')}
+                    </StyledDocumentsHeader>
                     {documents.map((doc) => (
                         <StyledDocumentItem key={doc.id}>
                             <FormControlLabel

@@ -38,10 +38,19 @@ export const StyledSuggestionButton = styled(MuiButton)(({ theme }) => ({
     }
 }));
 
-export const StyledDocumentsContainer = styled(Box)(() => ({
+export const StyledDocumentsContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: '4px'
+    gap: '8px',
+    marginTop: '8px'
+}));
+
+export const StyledDocumentsHeader = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    marginBottom: '4px',
+    fontSize: theme.typography.body1.fontSize,
+    color: theme.palette.text.primary
 }));
 
 export const StyledDocumentItem = styled(Box)({
@@ -51,14 +60,20 @@ export const StyledDocumentItem = styled(Box)({
 
 export const StyledDocumentLabel = styled('label')(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
-    color: theme.palette.text.secondary
+    color: theme.palette.text.secondary,
+    marginLeft: '8px'
 }));
 
 export const StyledDocumentLink = styled(Link)(({ theme }) => ({
     color: theme.palette.primary.main,
     textDecoration: 'underline',
+    cursor: 'pointer',
     '&:hover': {
-        color: theme.palette.primary.dark
+        color: theme.palette.primary.dark,
+        textDecoration: 'underline'
+    },
+    '&:visited': {
+        color: theme.palette.primary.main
     }
 }));
 
