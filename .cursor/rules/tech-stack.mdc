@@ -9,7 +9,7 @@ alwaysApply: true
 - **React** - UI библиотека
 - **TypeScript** - Типизация
 - **Vite** - Сборщик и dev-сервер
-- **Tailwind CSS** - Utility-first CSS фреймворк
+- **Material-UI (MUI)** - UI библиотека с CSS-in-JS стилизацией
 - **Headless UI** - Нестилизованные компоненты UI
 
 ## Управление состоянием и данными
@@ -31,7 +31,71 @@ alwaysApply: true
    - Глобального клиентского состояния
    - Состояния форм (если не используется специализированная библиотека)
 
+3. **MUI** используется для:
+   - Стилизации компонентов через CSS-in-JS (styled API)
+   - Использования готовых компонентов MUI (Button, Input, Box, Typography и т.д.)
+   - Темной/светлой темы через ThemeProvider
+   - Адаптивного дизайна через систему breakpoints
+
 # Паттерны работы с технологиями
+
+## MUI (Material-UI)
+
+**Размещение:**
+- Каждый компонент имеет свою отдельную папку
+- MUI styled компоненты размещаются в папке `styled/` в файле `index.ts` внутри папки компонента
+- Основной компонент находится в `index.tsx` в корне папки компонента
+- Глобальная тема настраивается в `shared/lib/theme/mui-theme.ts`
+- ThemeProvider оборачивает приложение в `app/providers/mui-theme-provider.tsx`
+
+**Структура:**
+```
+component-name/
+├── index.tsx          # Основной компонент
+└── styled/
+    └── index.ts       # Styled компоненты
+```
+
+**Пример структуры:**
+```typescript
+// component-name/styled/index.ts
+import { styled, Box, Typography } from '@mui/material';
+
+export const StyledContainer = styled(Box)(({ theme }) => ({
+    padding: theme.spacing(2),
+    backgroundColor: theme.palette.background.paper,
+    borderRadius: theme.shape.borderRadius,
+}));
+
+export const StyledTitle = styled(Typography)(({ theme }) => ({
+    fontSize: theme.typography.h4.fontSize,
+    fontWeight: 700,
+    color: theme.palette.text.primary,
+    marginBottom: theme.spacing(2),
+}));
+```
+
+```typescript
+// component-name/index.tsx
+import { StyledContainer, StyledTitle } from './styled';
+
+export const MyComponent = () => (
+    <StyledContainer>
+        <StyledTitle variant="h4">Заголовок</StyledTitle>
+    </StyledContainer>
+);
+```
+
+**Правила:**
+- Каждый компонент должен иметь свою отдельную папку
+- Всегда выносите styled компоненты в папку `styled/index.ts` внутри папки компонента
+- Основной компонент должен быть в `index.tsx` в корне папки компонента
+- Всегда используйте `styled` API для создания стилизованных компонентов
+- Используйте цвета из `theme.palette` для консистентности
+- Используйте `theme.typography` для типографики
+- Для условных стилей используйте `shouldForwardProp` и параметры styled компонента
+- Используйте `Box`, `Typography`, `Container` и другие MUI компоненты вместо обычных HTML элементов
+- Импортируйте styled компоненты из `./styled` (относительный путь внутри папки компонента)
 
 ## React Query
 

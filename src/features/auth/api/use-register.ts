@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
-import { register, type RegisterRequest, type RegisterResponse } from './auth-api';
+import { register } from './auth-api';
+import type { RegisterRequest, RegisterResponse } from './types';
 import { sessionStorage } from 'shared/lib/storage';
 
 export const useRegister = () => useMutation<RegisterResponse, Error, RegisterRequest>({
@@ -10,4 +11,3 @@ export const useRegister = () => useMutation<RegisterResponse, Error, RegisterRe
         return register(data);
     }
 });
-

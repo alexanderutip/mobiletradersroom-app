@@ -1,4 +1,5 @@
-export { themeService } from './theme-service';
+export { default as theme } from './theme';
+export { useTheme } from './use-theme';
 export type {
     ThemeColors,
     MenuConfig,
@@ -10,4 +11,3 @@ export type {
     WidgetItemConfig,
     ColorShades
 } from './types';
-

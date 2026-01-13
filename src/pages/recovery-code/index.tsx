@@ -1,14 +1,18 @@
-import { RecoveryCodeForm } from 'features/auth/ui/recovery-code-form';
+import { RecoveryCodeForm } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
+import {
+    StyledPage,
+    StyledContainer,
+    StyledHeader
+} from './styled';
 
 export const RecoveryCodePage = () => (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-        <div className="w-full max-w-md space-y-6">
-            <div className="flex justify-end">
+    <StyledPage>
+        <StyledContainer>
+            <StyledHeader>
                 <LanguageSelector />
-            </div>
+            </StyledHeader>
             <RecoveryCodeForm />
-        </div>
-    </div>
+        </StyledContainer>
+    </StyledPage>
 );
-

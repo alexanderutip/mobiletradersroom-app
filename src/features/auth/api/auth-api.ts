@@ -1,110 +1,25 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
 import { getAuthParams } from 'shared/lib/api-request-params';
-
-export interface LoginRequest {
-    email: string;
-    password: string;
-    wt?: boolean;
-    terminalType?: string;
-    accountId?: number;
-}
-
-export interface LoginResponseRaw {
-    result: string;
-    error_number?: number;
-    description?: string;
-    values?: {
-        user_id: number;
-        auth_token: string;
-        [key: string]: unknown;
-    };
-}
-
-export interface LoginResponse {
-    result: string;
-    token: string;
-    tokenExpire: string;
-    userId: number;
-    utipToken?: string;
-    accountId?: number;
-    utipAccountId?: number;
-    isDemo?: boolean;
-    utipServerHost?: string;
-    utipServerPort?: string;
-    utipServerPCTerminalHost?: string;
-    utipServerPCTerminalPort?: string;
-    utipServerId?: number;
-    woToken?: string;
-    m4Token?: string;
-}
-
-export interface RegisterRequest {
-    email: string;
-    password: string;
-    passwordRepeat?: string;
-    name: string;
-    surname: string;
-    country?: string;
-    patronymic?: string;
-    login?: string;
-    phone?: string;
-    isPasswordHash?: boolean;
-}
-
-export interface RegisterResponseRaw {
-    result: string;
-    description?: string;
-    error_number?: number;
-    values?: {
-        activation_key: string;
-        activation_type: string;
-        user_email: string;
-    };
-}
-
-export interface RegisterResponse {
-    result: string;
-    activationKey?: string;
-    activationType?: string;
-    userEmail?: string;
-}
-
-export interface ActivateRequest {
-    email: string;
-    code: string;
-    isNotCreateAccounts?: boolean;
-    language?: number;
-}
-
-export interface ActivateResponse {
-    result: string;
-}
-
-export interface VerifyEmailCodeRequest {
-    email: string;
-    code: string;
-}
-
-export interface VerifyEmailCodeResponse {
-    token: string;
-    userId: number;
-    tokenExpire: string;
-    user: {
-        id: string;
-        email: string;
-        firstName?: string;
-        lastName?: string;
-        isEmailVerified: boolean;
-    };
-}
-
-export interface VerifyEmailRequest {
-    email: string;
-}
-
-export interface VerifyEmailResponse {
-    available: boolean;
-}
+import type { LoginResponse } from '../types';
+import type {
+    LoginRequest,
+    LoginResponseRaw,
+    RegisterRequest,
+    RegisterResponseRaw,
+    RegisterResponse,
+    ActivateRequest,
+    ActivateResponse,
+    VerifyEmailCodeRequest,
+    VerifyEmailCodeResponse,
+    VerifyEmailResponse,
+    PasswordRecoveryRequest,
+    PasswordRecoveryResponseRaw,
+    PasswordRecoveryResponse,
+    ChangePasswordWithKeyRequest,
+    ChangePasswordWithKeyResponseRaw,
+    ChangePasswordWithKeyResponse,
+    AuthErrorResponse
+} from './types';
 
 export const login = async (data: LoginRequest): Promise<LoginResponse> => {
     const authParams = getAuthParams();
@@ -126,15 +41,7 @@ export const login = async (data: LoginRequest): Promise<LoginResponse> => {
         } as LoginResponse;
     }
 
-    const error = new Error(response.data.description || 'Login failed') as Error & {
-        response?: {
-            data?: {
-                result?: string;
-                error_number?: number;
-                description?: string;
-            };
-        };
-    };
+    const error = new Error(response.data.description || 'Login failed') as Error & AuthErrorResponse;
 
     error.response = {
         data: {
@@ -175,15 +82,7 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
         };
     }
 
-    const error = new Error(response.data.description || 'Registration failed') as Error & {
-        response?: {
-            data?: {
-                result?: string;
-                error_number?: number;
-                description?: string;
-            };
-        };
-    };
+    const error = new Error(response.data.description || 'Registration failed') as Error & AuthErrorResponse;
 
     error.response = {
         data: {
@@ -234,49 +133,6 @@ export const verifyEmailCode = async (
 export const verifyEmail = (): Promise<VerifyEmailResponse> =>
     Promise.resolve({ available: true });
 
-export interface PasswordRecoveryRequest {
-    email: string;
-}
-
-export interface PasswordRecoveryResponseRaw {
-    result: string;
-    error_number?: number;
-    description?: string;
-    errors?: Array<string>;
-}
-
-export interface PasswordRecoveryResponse {
-    result: string;
-    description?: string;
-}
-
-export interface ChangePasswordWithKeyRequest {
-    email: string;
-    activationKey: string;
-    newPassword: string;
-    passwordRepeat: string;
-}
-
-export interface ChangePasswordWithKeyResponseRaw {
-    result: string;
-    error_number?: number;
-    description?: string;
-    errors?: Array<string>;
-    values?: {
-        user_id?: number;
-        auth_token?: string;
-        user_email: string;
-    };
-}
-
-export interface ChangePasswordWithKeyResponse {
-    result: string;
-    description?: string;
-    userId?: number;
-    token?: string;
-    userEmail?: string;
-}
-
 export const generateRecoveryPasswordLetter = async (
     data: PasswordRecoveryRequest
 ): Promise<PasswordRecoveryResponse> => {
@@ -300,15 +156,7 @@ export const generateRecoveryPasswordLetter = async (
         };
     }
 
-    const error = new Error(response.data.description || 'Password recovery failed') as Error & {
-        response?: {
-            data?: {
-                result?: string;
-                error_number?: number;
-                description?: string;
-            };
-        };
-    };
+    const error = new Error(response.data.description || 'Password recovery failed') as Error & AuthErrorResponse;
 
     error.response = {
         data: {
@@ -349,15 +197,7 @@ export const changePasswordWithActivationKey = async (
         };
     }
 
-    const error = new Error(response.data.description || 'Password change failed') as Error & {
-        response?: {
-            data?: {
-                result?: string;
-                error_number?: number;
-                description?: string;
-            };
-        };
-    };
+    const error = new Error(response.data.description || 'Password change failed') as Error & AuthErrorResponse;
 
     error.response = {
         data: {

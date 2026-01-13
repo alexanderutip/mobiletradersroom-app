@@ -1,4 +1,10 @@
 import { Component, type ReactNode } from 'react';
+import {
+    StyledContainer,
+    StyledContent,
+    StyledTitle,
+    StyledMessage
+} from './error-boundary/styled';
 
 interface Props {
     children: ReactNode;
@@ -20,7 +26,6 @@ export class ErrorBoundary extends Component<Props, State> {
     }
 
     componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-        console.error('Error caught by boundary:', error, errorInfo);
     }
 
     render() {
@@ -29,16 +34,16 @@ export class ErrorBoundary extends Component<Props, State> {
 
         if (hasError) {
             return (
-                <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-                    <div className="text-center">
-                        <h1 className="text-2xl font-bold text-gray-900 mb-4">
+                <StyledContainer>
+                    <StyledContent>
+                        <StyledTitle variant="h4">
                             Произошла ошибка
-                        </h1>
-                        <p className="text-gray-600 mb-4">
+                        </StyledTitle>
+                        <StyledMessage variant="body1">
                             {error?.message || 'Неизвестная ошибка'}
-                        </p>
-                    </div>
-                </div>
+                        </StyledMessage>
+                    </StyledContent>
+                </StyledContainer>
             );
         }
 

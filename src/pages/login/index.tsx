@@ -1,19 +1,26 @@
 import { useNavigate } from 'react-router-dom';
-import { LoginForm } from 'features/auth/ui/login-form';
+import { LoginForm } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
 import { Button } from 'shared/ui';
 import { useTranslation } from 'shared/lib/i18n';
+import {
+    StyledPage,
+    StyledContainer,
+    StyledHeader,
+    StyledLinkContainer,
+    StyledLink
+} from './styled';
 
 export const LoginPage = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-            <div className="w-full max-w-md space-y-6">
-                <div className="flex justify-end">
+        <StyledPage>
+            <StyledContainer>
+                <StyledHeader>
                     <LanguageSelector />
-                </div>
+                </StyledHeader>
                 <LoginForm />
                 <Button
                     type="button"
@@ -23,16 +30,15 @@ export const LoginPage = () => {
                 >
                     {t('auth.register')}
                 </Button>
-                <div className="text-center">
-                    <button
+                <StyledLinkContainer>
+                    <StyledLink
                         type="button"
                         onClick={() => navigate('/password-recovery')}
-                        className="text-sm text-blue-600 hover:text-blue-700 underline"
                     >
                         {t('auth.passwordRecovery')}
-                    </button>
-                </div>
-            </div>
-        </div>
+                    </StyledLink>
+                </StyledLinkContainer>
+            </StyledContainer>
+        </StyledPage>
     );
 };
