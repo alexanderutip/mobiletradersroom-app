@@ -20,6 +20,7 @@ import { configService } from 'shared/lib/config';
 import { isRegistrationEmailValid, isRegistrationPasswordValid } from '../../lib/registration-validation';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { createRegistrationSchema } from '../../lib/registration-schema';
+import { localStorage } from 'shared/lib/storage';
 import {
     StyledForm,
     StyledCountryContainer,
@@ -85,6 +86,20 @@ export const RegistrationForm = () => {
 
     const formData = watch();
     const phone = watch('phone');
+    const email = watch('email');
+
+    useEffect(() => {
+        const savedEmail = localStorage.get('lastEmail');
+        if (savedEmail) {
+            setValue('email', savedEmail);
+        }
+    }, [setValue]);
+
+    useEffect(() => {
+        if (email) {
+            localStorage.set('lastEmail', email);
+        }
+    }, [email]);
 
     const filteredSuggestions = useMemo(() => {
         if (!allCountries) {
@@ -223,7 +238,7 @@ export const RegistrationForm = () => {
                     response: errorWithResponse.response?.data || null
                 };
                 // Сохраняем в localStorage для последующего извлечения
-                localStorage.setItem('last_registration_error', JSON.stringify(requestResponseData));
+                localStorage.set('last_registration_error', requestResponseData);
             }
 
             const fieldMapping: FieldNameMapping = {

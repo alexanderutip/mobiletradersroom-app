@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -10,6 +11,7 @@ import { useAuthStore } from '../../model/auth-store';
 import { useTranslation } from 'shared/lib/i18n';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { createLoginSchema } from '../../lib/login-schema';
+import { localStorage } from 'shared/lib/storage';
 import type { LoginFormData } from '../../types';
 import { StyledForm } from './styled';
 
@@ -23,6 +25,7 @@ export const LoginForm = () => {
         control,
         handleSubmit,
         setError,
+        setValue,
         trigger,
         watch,
         formState: { isSubmitting, errors }
@@ -35,9 +38,22 @@ export const LoginForm = () => {
         mode: 'onBlur'
     });
 
+    useEffect(() => {
+        const savedEmail = localStorage.get('lastEmail');
+        if (savedEmail) {
+            setValue('email', savedEmail);
+        }
+    }, [setValue]);
+
     const email = watch('email');
     const password = watch('password');
     const isFormValid = Boolean(email && password && !errors.email && !errors.password);
+
+    useEffect(() => {
+        if (email) {
+            localStorage.set('lastEmail', email);
+        }
+    }, [email]);
 
     const onSubmit = async (data: LoginFormData) => {
         try {
