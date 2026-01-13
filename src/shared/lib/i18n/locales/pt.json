@@ -28,7 +28,8 @@
         "lastNameRequired": "O campo \"Sobrenome\" é obrigatório",
         "logout": "Sair",
         "passwordRepeat": "Repita a senha",
-        "passwordsDoNotMatch": "As senhas não coincidem"
+        "passwordsDoNotMatch": "As senhas não coincidem",
+        "agreeWithDocuments": "Eu concordo com:"
     },
     "language": {
         "english": "English",
