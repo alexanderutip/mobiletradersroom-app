@@ -1,6 +1,6 @@
 export { ControlledInput } from '../../ui/input/controlled-input';
 export type { ControlledInputProps } from '../../ui/input/controlled-input';
-export type { UseFormReturn, FieldValues, Control, FieldPath } from 'react-hook-form';
+export type { UseFormReturn, FieldValues, Control, FieldPath, RegisterOptions } from 'react-hook-form';
 export {
     emailSchema,
     passwordSchema,

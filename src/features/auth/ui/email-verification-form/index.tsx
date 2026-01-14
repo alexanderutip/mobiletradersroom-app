@@ -1,6 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
 import { Button } from 'shared/ui';
 import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
@@ -8,7 +7,6 @@ import { useVerifyEmailCode } from '../../api/use-verify-email-code';
 import { useAuthStore } from '../../model/auth-store';
 import { useTranslation } from 'shared/lib/i18n';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
-import { createEmailVerificationSchema } from '../../lib/email-verification-schema';
 import { StyledContainer, StyledForm, StyledButtonsContainer } from './styled';
 
 interface EmailVerificationFormData {
@@ -33,7 +31,6 @@ export const EmailVerificationForm = () => {
         watch,
         formState: { errors }
     } = useForm<EmailVerificationFormData>({
-        resolver: zodResolver(createEmailVerificationSchema(t)),
         defaultValues: {
             code: ''
         },
@@ -90,6 +87,9 @@ export const EmailVerificationForm = () => {
                 <ControlledInput
                     name="code"
                     control={control}
+                    rules={{
+                        required: t('auth.enterCode')
+                    }}
                     label={t('auth.verificationCode')}
                     type="text"
                     fullWidth

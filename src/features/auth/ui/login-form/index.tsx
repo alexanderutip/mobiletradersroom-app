@@ -1,15 +1,20 @@
 import { useNavigate } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
-import { MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH } from '../../constants';
+import {
+    MAX_EMAIL_LENGTH,
+    MAX_PASSWORD_LENGTH,
+    MIN_EMAIL_LENGTH,
+    MIN_EMAIL_LENGTH_FOR_VALIDATION,
+    MIN_PASSWORD_LENGTH,
+    EMAIL_REGEX
+} from '../../constants';
 import { Button, Input } from 'shared/ui';
 import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
 import { useLogin } from '../../api/use-login';
 import { useAuthStore } from '../../model/auth-store';
 import { useTranslation } from 'shared/lib/i18n';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
-import { createLoginSchema } from '../../lib/login-schema';
 import { localStorage } from 'shared/lib/storage';
 import type { LoginFormData } from '../../types';
 import { StyledForm } from './styled';
@@ -29,7 +34,6 @@ export const LoginForm = () => {
         watch,
         formState: { errors }
     } = useForm<LoginFormData>({
-        resolver: zodResolver(createLoginSchema(t)),
         defaultValues: {
             email: localStorage.get('lastEmail') || '',
             password: ''
@@ -76,6 +80,15 @@ export const LoginForm = () => {
             <Controller
                 name="email"
                 control={control}
+                rules={{
+                    required: t('auth.emailPlaceholder'),
+                    validate: {
+                        hasAt: (value) => value.includes('@') || t('auth.emailMustContainAt'),
+                        minLength: (value) => value.length > MIN_EMAIL_LENGTH_FOR_VALIDATION || t('auth.invalidEmail'),
+                        emailRegex: (value) => EMAIL_REGEX.test(value) || t('auth.invalidEmail'),
+                        lengthRange: (value) => (value.length >= MIN_EMAIL_LENGTH && value.length <= MAX_EMAIL_LENGTH) || t('auth.invalidEmail')
+                    }
+                }}
                 render={({ field, fieldState }) => (
                     <Input
                         {...field}
@@ -99,6 +112,17 @@ export const LoginForm = () => {
             <ControlledInput
                 name="password"
                 control={control}
+                rules={{
+                    required: t('auth.passwordPlaceholder'),
+                    minLength: {
+                        value: MIN_PASSWORD_LENGTH,
+                        message: t('auth.passwordMinLength')
+                    },
+                    maxLength: {
+                        value: MAX_PASSWORD_LENGTH,
+                        message: t('auth.passwordMaxLength')
+                    }
+                }}
                 label={t('auth.password')}
                 type="password"
                 fullWidth

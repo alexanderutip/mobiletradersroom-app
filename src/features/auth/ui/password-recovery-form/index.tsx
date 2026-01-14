@@ -1,15 +1,17 @@
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
-import { MAX_EMAIL_LENGTH } from '../../constants';
+import {
+    MAX_EMAIL_LENGTH,
+    MIN_RECOVERY_EMAIL_LENGTH,
+    EMAIL_REGEX
+} from '../../constants';
 import { Button } from 'shared/ui';
 import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
 import { usePasswordRecovery } from '../../api/use-password-recovery';
 import { useTranslation } from 'shared/lib/i18n';
 import { isRecoveryEmailValid } from '../../lib/validation';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
-import { createPasswordRecoverySchema } from '../../lib/password-recovery-schema';
 import { StyledForm, StyledButtonsContainer } from './styled';
 
 interface PasswordRecoveryFormData {
@@ -30,7 +32,6 @@ export const PasswordRecoveryForm = () => {
         watch,
         formState: { errors }
     } = useForm<PasswordRecoveryFormData>({
-        resolver: zodResolver(createPasswordRecoverySchema(t)),
         defaultValues: {
             email: ''
         },
@@ -87,6 +88,15 @@ export const PasswordRecoveryForm = () => {
             <ControlledInput
                 name="email"
                 control={control}
+                rules={{
+                    required: t('auth.emailPlaceholder'),
+                    validate: {
+                        hasAt: (value) => value.includes('@') || t('auth.emailMustContainAt'),
+                        minLength: (value) => value.length > MIN_RECOVERY_EMAIL_LENGTH || t('auth.invalidEmail'),
+                        emailRegex: (value) => EMAIL_REGEX.test(value) || t('auth.invalidEmail'),
+                        maxLength: (value) => value.length <= MAX_EMAIL_LENGTH || t('auth.invalidEmail')
+                    }
+                }}
                 label={t('auth.email')}
                 type="email"
                 fullWidth
