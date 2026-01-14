@@ -1,7 +1,4 @@
 export interface ApiError {
-    message?: string;
-    code?: string;
-    status?: number;
     errors?: Record<string, Array<string>>;
     result?: string;
     error_number?: number;

@@ -119,14 +119,6 @@ export const handleApiError = (error: Error | AxiosError): ApiErrorResponse => {
                 };
             }
 
-            if (data?.message) {
-                return {
-                    message: data.message,
-                    code: data.code,
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
             return {
                 message: result || i18n.t('auth.validationError'),
                 code: 'VALIDATION_ERROR',
@@ -142,7 +134,7 @@ export const handleApiError = (error: Error | AxiosError): ApiErrorResponse => {
             };
         }
 
-        if (status === HTTP_STATUS_FORBIDDEN && data?.code === 'EMAIL_NOT_VERIFIED') {
+        if (status === HTTP_STATUS_FORBIDDEN) {
             return {
                 message: i18n.t('auth.activateAccount'),
                 code: 'EMAIL_NOT_VERIFIED',
@@ -150,19 +142,11 @@ export const handleApiError = (error: Error | AxiosError): ApiErrorResponse => {
             };
         }
 
-        if (status === HTTP_STATUS_CONFLICT || (status === HTTP_STATUS_BAD_REQUEST && data?.code === 'EMAIL_TAKEN')) {
+        if (status === HTTP_STATUS_CONFLICT) {
             return {
                 message: 'Email уже занят',
                 code: 'EMAIL_TAKEN',
-                status: status || HTTP_STATUS_CONFLICT
-            };
-        }
-
-        if (data?.message) {
-            return {
-                message: data.message,
-                code: data.code,
-                status: status || HTTP_STATUS_BAD_REQUEST
+                status: HTTP_STATUS_CONFLICT
             };
         }
 
