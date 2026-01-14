@@ -70,7 +70,6 @@ export const EmailVerificationForm = () => {
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                // Если нет ошибок полей, показываем общую ошибку
                 const errorMessage = validationResult.description || handleApiError(err).message;
                 setError('root', {
                     type: 'manual',

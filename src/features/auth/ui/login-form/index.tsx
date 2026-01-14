@@ -70,7 +70,6 @@ export const LoginForm = () => {
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                // Если нет ошибок полей, показываем только общую ошибку под формой
                 const apiError = handleApiError(error);
                 const errorMessage = validationResult.description || apiError.message;
 

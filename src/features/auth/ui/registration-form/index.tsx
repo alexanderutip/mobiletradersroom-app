@@ -209,7 +209,6 @@ export const RegistrationForm = () => {
 
         const countryValid = formData.country === 'Default' || formData.country.trim().length > 0;
 
-        // Исключаем ошибку root из проверки, так как она не должна блокировать отправку формы
         const fieldErrors = Object.keys(errors).filter((key) => key !== 'root');
 
         return hasRequiredFields && fieldsValid && documentsValid && countryValid && fieldErrors.length === 0;
@@ -229,7 +228,6 @@ export const RegistrationForm = () => {
 
             navigate('/email-verification', { state: { email: data.email } });
         } catch (error) {
-            // Сохранение данных запроса и ответа для отладки
             if (error && typeof error === 'object' && 'response' in error) {
                 const errorWithResponse = error as { response?: { data?: unknown; config?: unknown } };
                 const requestResponseData = {
@@ -237,7 +235,6 @@ export const RegistrationForm = () => {
                     request: errorWithResponse.response?.config || null,
                     response: errorWithResponse.response?.data || null
                 };
-                // Сохраняем в localStorage для последующего извлечения
                 localStorage.set('last_registration_error', requestResponseData);
             }
 
@@ -247,11 +244,7 @@ export const RegistrationForm = () => {
             };
             const validationResult = setServerValidationErrors(error, setError, fieldMapping);
 
-            if (validationResult.hasFieldErrors) {
-                // Ошибки уже установлены через setError, React Hook Form обновит состояние автоматически
-                // Не нужно вызывать trigger, так как это может перезаписать серверные ошибки клиентской валидацией
-            } else {
-                // Если нет ошибок полей, показываем общую ошибку
+            if (!validationResult.hasFieldErrors) {
                 const errorMessage = validationResult.description || handleApiError(error).message;
                 setError('root', {
                     type: 'manual',
@@ -278,7 +271,6 @@ export const RegistrationForm = () => {
                         error={fieldState.error?.message}
                         onChange={(e) => {
                             field.onChange(e);
-                            // Очищаем ошибку при изменении поля
                             if (fieldState.error) {
                                 clearErrors('email');
                             }

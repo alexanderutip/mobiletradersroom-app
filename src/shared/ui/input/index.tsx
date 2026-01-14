@@ -44,7 +44,6 @@ export const Input = ({
     const isPassword = type === 'password';
     const inputType = isPassword && showPassword ? 'text' : type;
     const hasValue = Boolean(value && String(value).length > 0);
-    // Показываем иконку для полей пароля всегда, когда включен showPasswordToggle
     const shouldShowEyeIcon = showPasswordToggle && isPassword;
     const hasError = Boolean(error);
     const hasLeftIcon = Boolean(leftIcon);
@@ -98,10 +97,8 @@ export const Input = ({
                         aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
                     >
                         {showPassword ? (
-                            // Пароль виден - показываем иконку закрытого глаза (скрыть)
                             <EyeOffIcon />
                         ) : (
-                            // Пароль скрыт - показываем иконку открытого глаза (показать)
                             <EyeIcon />
                         )}
                     </StyledIconButton>

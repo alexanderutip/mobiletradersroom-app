@@ -88,7 +88,6 @@ export const RecoveryCodeForm = () => {
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                // Если нет ошибок полей, показываем только общую ошибку под формой
                 const apiError = handleApiError(err);
                 const errorMessage = validationResult.description || apiError.message;
 

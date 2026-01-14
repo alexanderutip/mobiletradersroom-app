@@ -43,11 +43,7 @@ class GeoIpService {
             });
 
             return adapter.parseResponse(response.data);
-        } catch (error) {
-            if (error instanceof AxiosError && error.message) {
-                // GeoIP service failed, will try next service
-            }
-
+        } catch {
             return null;
         }
     }
