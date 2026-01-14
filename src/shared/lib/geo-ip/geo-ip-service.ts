@@ -2,48 +2,38 @@ import axios from 'axios';
 
 import { sessionStorage } from '../storage';
 
+import type { GeoIpApiResponse } from './types';
+
 const CACHE_KEY = 'geoip_country_code';
 const REQUEST_TIMEOUT = 5000;
 
-interface GeoIpServiceAdapter {
-    parseResponse(data: unknown): string | null;
+function parseGeoIpResponse(data: GeoIpApiResponse): string | null {
+    if (typeof data.countryCode === 'string' && data.countryCode.length > 0) {
+        return data.countryCode.toUpperCase();
+    }
+
+    if (typeof data.country === 'string' && data.country.length > 0) {
+        return data.country;
+    }
+
+    if (typeof data.country_code === 'string' && data.country_code.length > 0) {
+        return data.country_code;
+    }
+
+    return null;
 }
 
-const defaultAdapter: GeoIpServiceAdapter = {
-    parseResponse: (data: unknown): string | null => {
-        if (typeof data !== 'object' || data === null) {
-            return null;
-        }
-
-        const obj = data as Record<string, unknown>;
-
-        if (typeof obj.countryCode === 'string') {
-            return obj.countryCode.toUpperCase();
-        }
-
-        if (typeof obj.country === 'string') {
-            return obj.country.toUpperCase();
-        }
-
-        if (typeof obj.country_code === 'string') {
-            return obj.country_code.toUpperCase();
-        }
-
-        return null;
-    }
-};
-
 class GeoIpService {
-    private async fetchFromService(url: string, adapter: GeoIpServiceAdapter = defaultAdapter): Promise<string | null> {
+    private async fetchFromService(url: string): Promise<string | null> {
         try {
-            const response = await axios.get<unknown>(url, {
+            const response = await axios.get<GeoIpApiResponse>(url, {
                 timeout: REQUEST_TIMEOUT,
                 headers: {
                     Accept: 'application/json'
                 }
             });
 
-            return adapter.parseResponse(response.data);
+            return parseGeoIpResponse(response.data);
         } catch {
             return null;
         }
@@ -56,7 +46,7 @@ class GeoIpService {
             return cached;
         }
 
-        if (!services || services.length === 0) {
+        if (!services?.length) {
             return null;
         }
 

@@ -34,15 +34,17 @@ export const login = async (data: LoginRequest): Promise<LoginResponse> => {
     const response = await webofficeClient.post<LoginResponseRaw>('/api/v_2/page/Login', requestData);
 
     if (response.data.result === 'success' && response.data.values) {
-        return {
+        const loginResponse: LoginResponse = {
             result: 'success',
             token: response.data.values.auth_token,
             tokenExpire: '',
             userId: response.data.values.user_id
-        } as LoginResponse;
+        };
+
+        return loginResponse;
     }
 
-    const error = new Error(response.data.description || 'Login failed') as Error & AuthErrorResponse;
+    const error: Error & AuthErrorResponse = new Error(response.data.description || 'Login failed');
 
     error.response = {
         data: {
@@ -84,7 +86,7 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
         };
     }
 
-    const error = new Error(response.data.description || 'Registration failed') as Error & AuthErrorResponse;
+    const error: Error & AuthErrorResponse = new Error(response.data.description || 'Registration failed');
 
     error.response = {
         data: {
@@ -159,7 +161,7 @@ export const generateRecoveryPasswordLetter = async (
         };
     }
 
-    const error = new Error(response.data.description || 'Password recovery failed') as Error & AuthErrorResponse;
+    const error: Error & AuthErrorResponse = new Error(response.data.description || 'Password recovery failed');
 
     error.response = {
         data: {
@@ -201,7 +203,7 @@ export const changePasswordWithActivationKey = async (
         };
     }
 
-    const error = new Error(response.data.description || 'Password change failed') as Error & AuthErrorResponse;
+    const error: Error & AuthErrorResponse = new Error(response.data.description || 'Password change failed');
 
     error.response = {
         data: {

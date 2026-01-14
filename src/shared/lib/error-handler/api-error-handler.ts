@@ -21,20 +21,20 @@ export interface ApiErrorResponse {
     status?: number;
 }
 
-export const handleApiError = (error: unknown): ApiErrorResponse => {
-    if (error instanceof Error && 'response' in error) {
-        const errorWithResponse = error as Error & {
-            response?: {
-                data?: {
-                    result?: string;
-                    error_number?: number;
-                    description?: string;
-                };
-            };
-        };
+function isApiErrorData(data: ApiError | string | null | undefined): data is ApiError {
+    return typeof data === 'object' && data !== null;
+}
 
-        const data = errorWithResponse.response?.data;
-        if (data?.result === 'failed') {
+function isOldApiErrorData(data: ApiError): data is ApiError & { result: string } {
+    return 'result' in data && typeof data.result === 'string';
+}
+
+export const handleApiError = (error: Error | AxiosError): ApiErrorResponse => {
+    if (error instanceof AxiosError) {
+        const status = error.response?.status;
+        const data = isApiErrorData(error.response?.data) ? error.response.data : undefined;
+
+        if (data && isOldApiErrorData(data) && data.result === 'failed') {
             if (data.error_number === ERROR_NUMBER_USER_NOT_ACTIVE) {
                 return {
                     message: data.description || i18n.t('auth.activateAccount'),
@@ -60,40 +60,6 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
                 status: HTTP_STATUS_BAD_REQUEST
             };
         }
-    }
-
-    if (error instanceof AxiosError) {
-        const status = error.response?.status;
-        const data = error.response?.data as ApiError | undefined;
-
-        if (data && typeof data === 'object' && 'result' in data && data.result === 'failed') {
-            const oldApiData = data as { result: string; error_number?: number; description?: string };
-
-            if (oldApiData.error_number === ERROR_NUMBER_USER_NOT_ACTIVE) {
-                return {
-                    message: oldApiData.description || i18n.t('auth.activateAccount'),
-                    code: 'USER_NOT_ACTIVE',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
-            if (
-                oldApiData.error_number === ERROR_NUMBER_INVALID_CREDENTIALS
-                || oldApiData.error_number === ERROR_NUMBER_USER_NOT_EXIST
-            ) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'INVALID_CREDENTIALS',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
-            return {
-                message: oldApiData.description || i18n.t('auth.authorizationError'),
-                code: 'UNKNOWN_ERROR',
-                status: HTTP_STATUS_BAD_REQUEST
-            };
-        }
 
         const isServerError = status !== undefined && status >= HTTP_STATUS_INTERNAL_SERVER_ERROR;
         if (!error.response || status === HTTP_STATUS_NO_RESPONSE || isServerError) {
@@ -112,8 +78,8 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
             };
         }
 
-        if (status === HTTP_STATUS_BAD_REQUEST && data?.result) {
-            const result = data.result as string;
+        if (status === HTTP_STATUS_BAD_REQUEST && data && isOldApiErrorData(data)) {
+            const { result } = data;
 
             if (result === 'User not activated') {
                 return {
@@ -207,15 +173,8 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
         };
     }
 
-    if (error instanceof Error) {
-        return {
-            message: error.message || i18n.t('auth.serviceUnavailable'),
-            code: 'UNKNOWN_ERROR'
-        };
-    }
-
     return {
-        message: i18n.t('auth.serviceUnavailable'),
+        message: error.message || i18n.t('auth.serviceUnavailable'),
         code: 'UNKNOWN_ERROR'
     };
 };

@@ -12,16 +12,21 @@ import logoUrl from '../../../settings/theme_example/images/logo.svg?url';
 import menuConfig from '../../../settings/theme_example/menu.json';
 import widgetsConfig from '../../../settings/theme_example/widgets.json';
 
-import type { ThemeColors, MenuConfig, WidgetConfig, MenuTranslation, WidgetTranslation } from './types';
+import type { ThemeColors, MenuConfig, WidgetConfig, MenuTranslation, WidgetTranslation, ColorShades } from './types';
 
 const getColor = (path: Array<string>, fallback: string): string => {
     if (!themeColors) {
         return fallback;
     }
 
-    let value: any = themeColors;
+    let value: ThemeColors | ColorShades | string | undefined = themeColors;
     for (const key of path) {
-        value = value?.[key];
+        if (typeof value === 'object' && value !== null && key in value) {
+            value = value[key];
+        } else {
+            return fallback;
+        }
+
         if (!value) {
             return fallback;
         }
@@ -68,7 +73,9 @@ const theme = createTheme({
     typography: {
         fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
     }
-}) as Theme & {
+});
+
+interface ExtendedTheme extends Theme {
     custom: {
         colors: ThemeColors;
         getColor: (path: Array<string>, fallback: string) => string;
@@ -80,42 +87,81 @@ const theme = createTheme({
         getMenuTranslation: (lang: string) => MenuTranslation | null;
         getWidgetTranslation: (lang: string) => WidgetTranslation | null;
     };
-};
+}
 
-theme.custom = {
-    colors: themeColors as ThemeColors,
-    getColor,
-    menu: menuConfig as MenuConfig,
-    widgets: widgetsConfig as WidgetConfig,
-    menuTranslations: {
-        ru: ruMenuTranslation as MenuTranslation,
-        en: enMenuTranslation as MenuTranslation,
-        pt: ptMenuTranslation as MenuTranslation
-    },
-    widgetTranslations: {
-        ru: ruWidgetTranslation as WidgetTranslation,
-        en: enWidgetTranslation as WidgetTranslation,
-        pt: ptWidgetTranslation as WidgetTranslation
-    },
-    logoUrl: logoUrl as string,
-    getMenuTranslation: (lang: string) => {
-        const translations = {
-            ru: ruMenuTranslation as MenuTranslation,
-            en: enMenuTranslation as MenuTranslation,
-            pt: ptMenuTranslation as MenuTranslation
-        };
+type ThemeValue = ThemeColors | MenuConfig | WidgetConfig | MenuTranslation | WidgetTranslation | string | null;
 
-        return translations[lang as keyof typeof translations] || null;
-    },
-    getWidgetTranslation: (lang: string) => {
-        const translations = {
-            ru: ruWidgetTranslation as WidgetTranslation,
-            en: enWidgetTranslation as WidgetTranslation,
-            pt: ptWidgetTranslation as WidgetTranslation
-        };
+function isThemeColors(value: ThemeValue): value is ThemeColors {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
 
-        return translations[lang as keyof typeof translations] || null;
-    }
-};
+function isMenuConfig(value: ThemeValue): value is MenuConfig {
+    return Array.isArray(value);
+}
 
-export default theme;
+function isWidgetConfig(value: ThemeValue): value is WidgetConfig {
+    return Array.isArray(value);
+}
+
+function isMenuTranslation(value: ThemeValue): value is MenuTranslation {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isWidgetTranslation(value: ThemeValue): value is WidgetTranslation {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+const extendedTheme: ExtendedTheme = theme;
+
+if (isThemeColors(themeColors)) {
+    extendedTheme.custom = {
+        colors: themeColors,
+        getColor,
+        menu: isMenuConfig(menuConfig) ? menuConfig : null,
+        widgets: isWidgetConfig(widgetsConfig) ? widgetsConfig : null,
+        menuTranslations: {
+            ru: isMenuTranslation(ruMenuTranslation) ? ruMenuTranslation : {},
+            en: isMenuTranslation(enMenuTranslation) ? enMenuTranslation : {},
+            pt: isMenuTranslation(ptMenuTranslation) ? ptMenuTranslation : {}
+        },
+        widgetTranslations: {
+            ru: isWidgetTranslation(ruWidgetTranslation) ? ruWidgetTranslation : {},
+            en: isWidgetTranslation(enWidgetTranslation) ? enWidgetTranslation : {},
+            pt: isWidgetTranslation(ptWidgetTranslation) ? ptWidgetTranslation : {}
+        },
+        logoUrl: typeof logoUrl === 'string' ? logoUrl : null,
+        getMenuTranslation: (lang: string) => {
+            const translations: Record<string, MenuTranslation> = {
+                ru: isMenuTranslation(ruMenuTranslation) ? ruMenuTranslation : {},
+                en: isMenuTranslation(enMenuTranslation) ? enMenuTranslation : {},
+                pt: isMenuTranslation(ptMenuTranslation) ? ptMenuTranslation : {}
+            };
+
+            return translations[lang] || null;
+        },
+        getWidgetTranslation: (lang: string) => {
+            const translations: Record<string, WidgetTranslation> = {
+                ru: isWidgetTranslation(ruWidgetTranslation) ? ruWidgetTranslation : {},
+                en: isWidgetTranslation(enWidgetTranslation) ? enWidgetTranslation : {},
+                pt: isWidgetTranslation(ptWidgetTranslation) ? ptWidgetTranslation : {}
+            };
+
+            return translations[lang] || null;
+        }
+    };
+} else {
+    const emptyColors: ThemeColors = {};
+    extendedTheme.custom = {
+        colors: emptyColors,
+        getColor,
+        menu: null,
+        widgets: null,
+        menuTranslations: {},
+        widgetTranslations: {},
+        logoUrl: null,
+        getMenuTranslation: () => null,
+        getWidgetTranslation: () => null
+    };
+}
+
+export default extendedTheme;

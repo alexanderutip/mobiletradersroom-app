@@ -2,12 +2,12 @@ import { create } from 'zustand';
 
 import { localStorage } from 'shared/lib/storage';
 
-import type { AuthState, User } from './types';
+import type { AuthState } from './types';
 
 const getInitialState = () => {
     try {
         const savedToken = localStorage.get('token');
-        const savedUser = localStorage.get('user') as User | null;
+        const savedUser = localStorage.get('user');
 
         if (savedToken && savedUser) {
             return {
@@ -41,7 +41,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         }
     },
     logout: () => {
-        const currentUser = localStorage.get('user') as User | null;
+        const currentUser = localStorage.get('user');
         if (currentUser?.email) {
             localStorage.set('lastEmail', currentUser.email);
         }
@@ -53,7 +53,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     },
     init: () => {
         const savedToken = localStorage.get('token');
-        const savedUser = localStorage.get('user') as User | null;
+        const savedUser = localStorage.get('user');
 
         if (savedToken && savedUser) {
             set({

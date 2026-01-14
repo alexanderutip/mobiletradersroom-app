@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
+import { AxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -13,19 +14,20 @@ import { MAX_REGISTRATION_PASSWORD_LENGTH } from '../../constants';
 import { createRecoveryCodeSchema } from '../../lib/recovery-code-schema';
 import { useAuthStore } from '../../model/auth-store';
 
-import { StyledContainer, StyledForm, StyledButtonsContainer } from './styled';
+import type { RecoveryCodeFormData, LocationState } from './types';
 
-interface RecoveryCodeFormData {
-    code: string;
-    newPassword: string;
-    passwordRepeat: string;
-}
+import { StyledContainer, StyledForm, StyledButtonsContainer } from './styled';
 
 export const RecoveryCodeForm = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
-    const email = (location.state as { email?: string })?.email || '';
+
+    const locationState: LocationState | null = location.state && typeof location.state === 'object' && location.state !== null
+        ? location.state
+        : null;
+
+    const email = locationState?.email || '';
 
     const verifyMutation = useVerifyRecoveryCode();
     const { isPending } = verifyMutation;
@@ -86,7 +88,9 @@ export const RecoveryCodeForm = () => {
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                const apiError = handleApiError(err);
+                const apiError = err instanceof Error || err instanceof AxiosError
+                    ? handleApiError(err)
+                    : handleApiError(new Error('Unknown error'));
                 const errorMessage = validationResult.description || apiError.message;
 
                 setError('root', {

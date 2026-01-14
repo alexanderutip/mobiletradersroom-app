@@ -1,4 +1,5 @@
 import { Alert } from '@mui/material';
+import { AxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -14,11 +15,9 @@ import {
     EMAIL_REGEX
 } from '../../constants';
 
-import { StyledForm, StyledButtonsContainer } from './styled';
+import type { PasswordRecoveryFormData } from './types';
 
-interface PasswordRecoveryFormData {
-    email: string;
-}
+import { StyledForm, StyledButtonsContainer } from './styled';
 
 export const PasswordRecoveryForm = () => {
     const navigate = useNavigate();
@@ -51,7 +50,9 @@ export const PasswordRecoveryForm = () => {
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                const apiError = handleApiError(err);
+                const apiError = err instanceof Error || err instanceof AxiosError
+                    ? handleApiError(err)
+                    : handleApiError(new Error('Unknown error'));
                 const errorMessage = validationResult.description || apiError.message;
                 const errorMessageLower = errorMessage.toLowerCase();
 

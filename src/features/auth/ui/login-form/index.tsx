@@ -1,3 +1,4 @@
+import { AxiosError } from 'axios';
 import { useForm, Controller } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -35,7 +36,7 @@ export const LoginForm = () => {
         setError,
         setValue,
         trigger,
-        formState: { errors, isValid }
+        formState: { isValid }
     } = useForm<LoginFormData>({
         defaultValues: {
             email: localStorage.get('lastEmail') || '',
@@ -59,7 +60,9 @@ export const LoginForm = () => {
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                const apiError = handleApiError(error);
+                const apiError = error instanceof Error || error instanceof AxiosError
+                    ? handleApiError(error)
+                    : handleApiError(new Error('Unknown error'));
 
                 if (apiError.code === 'INVALID_CREDENTIALS') {
                     const errorMessage = apiError.message || t('auth.invalidCredentials');

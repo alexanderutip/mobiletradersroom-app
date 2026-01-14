@@ -15,7 +15,13 @@ class StorageServiceImpl implements StorageService {
         try {
             const item = this.storage.getItem(key);
 
-            return item ? (JSON.parse(item) as T) : null;
+            if (!item) {
+                return null;
+            }
+
+            const parsed = JSON.parse(item);
+
+            return parsed;
         } catch {
             this.remove(key);
 

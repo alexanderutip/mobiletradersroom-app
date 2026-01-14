@@ -52,6 +52,6 @@ export const useCountryBlock = (): CountryBlockResult => {
     return {
         isBlocked,
         isLoading,
-        error: error as Error | null
+        error: error instanceof Error ? error : null
     };
 };

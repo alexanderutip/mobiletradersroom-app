@@ -8,7 +8,10 @@ import ruTranslations from './locales/ru.json';
 export type Language = 'ru' | 'en' | 'pt';
 
 type TranslationKey = string;
-type Translations = Record<string, unknown>;
+
+interface Translations {
+    [key: string]: string | Translations;
+}
 
 const translations: Record<Language, Translations> = {
     ru: ruTranslations,
@@ -52,11 +55,11 @@ class I18nService {
     t(key: TranslationKey, language?: Language): string {
         const lang = language || this.currentLanguage;
         const keys = key.split('.');
-        let value: unknown = translations[lang];
+        let value: string | Translations = translations[lang];
 
         for (const k of keys) {
-            if (value && typeof value === 'object' && k in value) {
-                value = (value as Record<string, unknown>)[k];
+            if (typeof value === 'object' && value !== null && k in value) {
+                value = value[k];
             } else {
                 return key;
             }

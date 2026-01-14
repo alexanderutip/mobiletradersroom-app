@@ -4,6 +4,8 @@ export interface ApiError {
     status?: number;
     errors?: Record<string, Array<string>>;
     result?: string;
+    error_number?: number;
+    description?: string;
 }
 
 export interface ValidationError extends ApiError {

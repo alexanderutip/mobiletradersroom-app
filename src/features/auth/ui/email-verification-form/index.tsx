@@ -1,4 +1,5 @@
 import { Alert } from '@mui/material';
+import { AxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -10,17 +11,20 @@ import { Button } from 'shared/ui';
 import { useVerifyEmailCode } from '../../api/use-verify-email-code';
 import { useAuthStore } from '../../model/auth-store';
 
-import { StyledContainer, StyledForm, StyledButtonsContainer } from './styled';
+import type { EmailVerificationFormData, LocationState } from './types';
 
-interface EmailVerificationFormData {
-    code: string;
-}
+import { StyledContainer, StyledForm, StyledButtonsContainer } from './styled';
 
 export const EmailVerificationForm = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
-    const email = (location.state as { email?: string })?.email || '';
+
+    const locationState: LocationState | null = location.state && typeof location.state === 'object' && location.state !== null
+        ? location.state
+        : null;
+
+    const email = locationState?.email || '';
 
     const verifyMutation = useVerifyEmailCode();
     const { isPending } = verifyMutation;
@@ -67,7 +71,10 @@ export const EmailVerificationForm = () => {
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                const errorMessage = validationResult.description || handleApiError(err).message;
+                const apiError = err instanceof Error || err instanceof AxiosError
+                    ? handleApiError(err)
+                    : handleApiError(new Error('Unknown error'));
+                const errorMessage = validationResult.description || apiError.message;
                 setError('root', {
                     type: 'manual',
                     message: errorMessage

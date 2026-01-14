@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, FormControlLabel, Checkbox } from '@mui/material';
+import { AxiosError } from 'axios';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -25,6 +26,8 @@ import {
 import { createRegistrationSchema } from '../../lib/registration-schema';
 import { isRegistrationEmailValid } from '../../lib/registration-validation';
 
+import type { RegistrationFormData } from './types';
+
 import {
     StyledForm,
     StyledCountryContainer,
@@ -37,16 +40,6 @@ import {
     StyledDocumentLink,
     StyledButtonsContainer
 } from './styled';
-
-interface RegistrationFormData {
-    email: string;
-    password: string;
-    passwordRepeat: string;
-    firstName: string;
-    lastName: string;
-    country: string;
-    phone: string;
-}
 
 export const RegistrationForm = () => {
     const navigate = useNavigate();
@@ -198,12 +191,11 @@ export const RegistrationForm = () => {
 
             navigate('/email-verification', { state: { email: data.email } });
         } catch (error) {
-            if (error && typeof error === 'object' && 'response' in error) {
-                const errorWithResponse = error as { response?: { data?: unknown; config?: unknown } };
+            if (error instanceof AxiosError) {
                 const requestResponseData = {
                     timestamp: new Date().toISOString(),
-                    request: errorWithResponse.response?.config || null,
-                    response: errorWithResponse.response?.data || null
+                    request: error.config || null,
+                    response: error.response?.data || null
                 };
                 localStorage.set('last_registration_error', requestResponseData);
             }
@@ -215,7 +207,10 @@ export const RegistrationForm = () => {
             const validationResult = setServerValidationErrors(error, setError, fieldMapping);
 
             if (!validationResult.hasFieldErrors) {
-                const errorMessage = validationResult.description || handleApiError(error).message;
+                const apiError = error instanceof Error || error instanceof AxiosError
+                    ? handleApiError(error)
+                    : handleApiError(new Error('Unknown error'));
+                const errorMessage = validationResult.description || apiError.message;
                 setError('root', {
                     type: 'manual',
                     message: errorMessage

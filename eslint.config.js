@@ -179,7 +179,15 @@ export default [
             '@typescript-eslint/default-param-last': 'error',
             'no-unused-vars': 'off',
             '@typescript-eslint/no-unused-vars': 'warn',
-            '@typescript-eslint/no-explicit-any': 'off',
+            '@typescript-eslint/no-explicit-any': 'error',
+            '@typescript-eslint/consistent-type-assertions': ['error', {
+                assertionStyle: 'never'
+            }],
+            '@typescript-eslint/no-unsafe-assignment': 'off',
+            '@typescript-eslint/no-unsafe-call': 'off',
+            '@typescript-eslint/no-unsafe-member-access': 'off',
+            '@typescript-eslint/no-unsafe-return': 'off',
+            '@typescript-eslint/no-unsafe-argument': 'off',
             '@typescript-eslint/array-type': ['error', { default: 'generic' }],
             '@stylistic/jsx-max-props-per-line': [2, {
                 maximum: 1,
