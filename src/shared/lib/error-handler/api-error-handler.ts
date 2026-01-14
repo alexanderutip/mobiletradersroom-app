@@ -8,6 +8,7 @@ import {
     HTTP_STATUS_INTERNAL_SERVER_ERROR,
     HTTP_STATUS_NO_RESPONSE,
     ERROR_NUMBER_INVALID_CREDENTIALS,
+    ERROR_NUMBER_USER_NOT_EXIST,
     ERROR_NUMBER_USER_NOT_ACTIVE
 } from 'shared/constants';
 import { i18n } from 'shared/lib/i18n';
@@ -33,8 +34,8 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
         };
 
         const data = errorWithResponse.response?.data;
-        if (data?.result === 'failed' && data.error_number !== undefined) {
-            if (data.error_number === ERROR_NUMBER_USER_NOT_ACTIVE || data.description?.toLowerCase().includes('not active')) {
+        if (data?.result === 'failed') {
+            if (data.error_number === ERROR_NUMBER_USER_NOT_ACTIVE) {
                 return {
                     message: data.description || i18n.t('auth.activateAccount'),
                     code: 'USER_NOT_ACTIVE',
@@ -42,7 +43,10 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
                 };
             }
 
-            if (data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS || data.description?.toLowerCase().includes('password')) {
+            if (
+                data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS
+                || data.error_number === ERROR_NUMBER_USER_NOT_EXIST
+            ) {
                 return {
                     message: i18n.t('auth.invalidCredentials'),
                     code: 'INVALID_CREDENTIALS',
@@ -64,7 +68,8 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
 
         if (data && typeof data === 'object' && 'result' in data && data.result === 'failed') {
             const oldApiData = data as { result: string; error_number?: number; description?: string };
-            if (oldApiData.error_number === ERROR_NUMBER_USER_NOT_ACTIVE || oldApiData.description?.toLowerCase().includes('not active')) {
+
+            if (oldApiData.error_number === ERROR_NUMBER_USER_NOT_ACTIVE) {
                 return {
                     message: oldApiData.description || i18n.t('auth.activateAccount'),
                     code: 'USER_NOT_ACTIVE',
@@ -72,7 +77,10 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
                 };
             }
 
-            if (oldApiData.error_number === ERROR_NUMBER_INVALID_CREDENTIALS || oldApiData.description?.toLowerCase().includes('password')) {
+            if (
+                oldApiData.error_number === ERROR_NUMBER_INVALID_CREDENTIALS
+                || oldApiData.error_number === ERROR_NUMBER_USER_NOT_EXIST
+            ) {
                 return {
                     message: i18n.t('auth.invalidCredentials'),
                     code: 'INVALID_CREDENTIALS',
@@ -107,24 +115,10 @@ export const handleApiError = (error: unknown): ApiErrorResponse => {
         if (status === HTTP_STATUS_BAD_REQUEST && data?.result) {
             const result = data.result as string;
 
-            if (result === 'Incorrect password' || result?.includes('password')) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'INVALID_CREDENTIALS',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
             if (result === 'User not activated') {
                 return {
                     message: i18n.t('auth.activateAccount'),
                     code: 'EMAIL_NOT_VERIFIED',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-            if (result === 'User does not exist') {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'INVALID_CREDENTIALS',
                     status: HTTP_STATUS_BAD_REQUEST
                 };
             }

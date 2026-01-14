@@ -18,12 +18,18 @@ export const ControlledInput = <TFieldValues extends FieldValues>({
         name={name}
         control={control}
         rules={rules}
-        render={({ field, fieldState }) => (
-            <Input
-                {...inputProps}
-                {...field}
-                error={fieldState.isTouched ? fieldState.error?.message : undefined}
-            />
-        )}
+        render={({ field, fieldState }) => {
+            const shouldShowError = fieldState.isTouched
+                || fieldState.error?.type === 'manual'
+                || fieldState.error?.type === 'server';
+
+            return (
+                <Input
+                    {...inputProps}
+                    {...field}
+                    error={shouldShowError ? fieldState.error?.message : undefined}
+                />
+            );
+        }}
     />
 );

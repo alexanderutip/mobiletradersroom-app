@@ -1,4 +1,3 @@
-import { Alert } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -34,6 +33,7 @@ export const LoginForm = () => {
         control,
         handleSubmit,
         setError,
+        setValue,
         trigger,
         formState: { errors, isValid }
     } = useForm<LoginFormData>({
@@ -60,15 +60,35 @@ export const LoginForm = () => {
                 await trigger();
             } else {
                 const apiError = handleApiError(error);
-                const errorMessage = validationResult.description || apiError.message;
 
-                setError('root', {
-                    type: 'manual',
-                    message: errorMessage
-                });
-
-                if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
-                    navigate('/email-verification', { state: { email: data.email } });
+                if (apiError.code === 'INVALID_CREDENTIALS') {
+                    const errorMessage = apiError.message || t('auth.invalidCredentials');
+                    setValue('email', data.email, { shouldTouch: true, shouldValidate: false });
+                    setValue('password', data.password, { shouldTouch: true, shouldValidate: false });
+                    setError('email', {
+                        type: 'manual',
+                        message: errorMessage
+                    }, { shouldFocus: false });
+                    setError('password', {
+                        type: 'manual',
+                        message: errorMessage
+                    }, { shouldFocus: false });
+                } else {
+                    if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
+                        navigate('/email-verification', { state: { email: data.email } });
+                    } else {
+                        const errorMessage = validationResult.description || apiError.message;
+                        setValue('email', data.email, { shouldTouch: true, shouldValidate: false });
+                        setValue('password', data.password, { shouldTouch: true, shouldValidate: false });
+                        setError('email', {
+                            type: 'manual',
+                            message: errorMessage
+                        }, { shouldFocus: false });
+                        setError('password', {
+                            type: 'manual',
+                            message: errorMessage
+                        }, { shouldFocus: false });
+                    }
                 }
             }
         }
@@ -88,24 +108,31 @@ export const LoginForm = () => {
                         lengthRange: (value) => (value.length >= MIN_EMAIL_LENGTH && value.length <= MAX_EMAIL_LENGTH) || t('auth.invalidEmail')
                     }
                 }}
-                render={({ field, fieldState }) => (
-                    <Input
-                        {...field}
-                        label={t('auth.email')}
-                        type="email"
-                        fullWidth
-                        autoComplete="email"
-                        autoCapitalize="none"
-                        maxLength={MAX_EMAIL_LENGTH}
-                        error={fieldState.isTouched ? fieldState.error?.message : undefined}
-                        onChange={(e) => {
-                            field.onChange(e);
-                            if (e.target.value) {
-                                localStorage.set('lastEmail', e.target.value);
-                            }
-                        }}
-                    />
-                )}
+                render={({ field, fieldState }) => {
+                    const shouldShowError = fieldState.isTouched
+                        || fieldState.error?.type === 'manual'
+                        || fieldState.error?.type === 'server';
+                    const errorMessage = shouldShowError ? fieldState.error?.message : undefined;
+
+                    return (
+                        <Input
+                            {...field}
+                            label={t('auth.email')}
+                            type="email"
+                            fullWidth
+                            autoComplete="email"
+                            autoCapitalize="none"
+                            maxLength={MAX_EMAIL_LENGTH}
+                            error={errorMessage}
+                            onChange={(e) => {
+                                field.onChange(e);
+                                if (e.target.value) {
+                                    localStorage.set('lastEmail', e.target.value);
+                                }
+                            }}
+                        />
+                    );
+                }}
             />
 
             <ControlledInput
@@ -129,12 +156,6 @@ export const LoginForm = () => {
                 showPasswordToggle
                 maxLength={MAX_PASSWORD_LENGTH}
             />
-
-            {errors.root !== undefined && (
-                <Alert severity="error">
-                    {errors.root.message}
-                </Alert>
-            )}
 
             <Button
                 type="submit"
