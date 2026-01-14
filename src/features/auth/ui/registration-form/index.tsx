@@ -74,7 +74,7 @@ export const RegistrationForm = () => {
     } = useForm<RegistrationFormData>({
         resolver: zodResolver(createRegistrationSchema(t)),
         defaultValues: {
-            email: '',
+            email: localStorage.get('lastEmail') || '',
             password: '',
             passwordRepeat: '',
             firstName: '',
@@ -87,20 +87,6 @@ export const RegistrationForm = () => {
 
     const formData = watch();
     const phone = watch('phone');
-    const email = watch('email');
-
-    useEffect(() => {
-        const savedEmail = localStorage.get('lastEmail');
-        if (savedEmail) {
-            setValue('email', savedEmail);
-        }
-    }, [setValue]);
-
-    useEffect(() => {
-        if (email) {
-            localStorage.set('lastEmail', email);
-        }
-    }, [email]);
 
     const filteredSuggestions = useMemo(() => {
         if (!allCountries) {
@@ -272,6 +258,9 @@ export const RegistrationForm = () => {
                         error={fieldState.error?.message}
                         onChange={(e) => {
                             field.onChange(e);
+                            if (e.target.value) {
+                                localStorage.set('lastEmail', e.target.value);
+                            }
                             if (fieldState.error) {
                                 clearErrors('email');
                             }

@@ -1,10 +1,9 @@
-import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
 import { MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH } from '../../constants';
-import { Button } from 'shared/ui';
+import { Button, Input } from 'shared/ui';
 import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
 import { useLogin } from '../../api/use-login';
 import { useAuthStore } from '../../model/auth-store';
@@ -26,35 +25,21 @@ export const LoginForm = () => {
         control,
         handleSubmit,
         setError,
-        setValue,
         trigger,
         watch,
         formState: { errors }
     } = useForm<LoginFormData>({
         resolver: zodResolver(createLoginSchema(t)),
         defaultValues: {
-            email: '',
+            email: localStorage.get('lastEmail') || '',
             password: ''
         },
         mode: 'onBlur'
     });
 
-    useEffect(() => {
-        const savedEmail = localStorage.get('lastEmail');
-        if (savedEmail) {
-            setValue('email', savedEmail);
-        }
-    }, [setValue]);
-
     const email = watch('email');
     const password = watch('password');
     const isFormValid = Boolean(email && password && !errors.email && !errors.password);
-
-    useEffect(() => {
-        if (email) {
-            localStorage.set('lastEmail', email);
-        }
-    }, [email]);
 
     const onSubmit = async (data: LoginFormData) => {
         try {
@@ -88,15 +73,27 @@ export const LoginForm = () => {
 
     return (
         <StyledForm onSubmit={handleSubmit(onSubmit)}>
-            <ControlledInput
+            <Controller
                 name="email"
                 control={control}
-                label={t('auth.email')}
-                type="email"
-                fullWidth
-                autoComplete="email"
-                autoCapitalize="none"
-                maxLength={MAX_EMAIL_LENGTH}
+                render={({ field, fieldState }) => (
+                    <Input
+                        {...field}
+                        label={t('auth.email')}
+                        type="email"
+                        fullWidth
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        maxLength={MAX_EMAIL_LENGTH}
+                        error={fieldState.error?.message}
+                        onChange={(e) => {
+                            field.onChange(e);
+                            if (e.target.value) {
+                                localStorage.set('lastEmail', e.target.value);
+                            }
+                        }}
+                    />
+                )}
             />
 
             <ControlledInput
