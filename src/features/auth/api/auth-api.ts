@@ -22,7 +22,7 @@ import type {
     AuthErrorResponse
 } from './types';
 
-export const login = async (data: LoginRequest): Promise<LoginResponse> => {
+export async function login(data: LoginRequest): Promise<LoginResponse> {
     const authParams = getAuthParams();
 
     const requestData = {
@@ -56,7 +56,7 @@ export const login = async (data: LoginRequest): Promise<LoginResponse> => {
     };
 
     throw error;
-};
+}
 
 export const register = async (data: RegisterRequest): Promise<RegisterResponse> => {
     const authParams = getAuthParams();
