@@ -57,7 +57,7 @@ export const RecoveryCodeForm = () => {
         try {
             const response = await verifyMutation.mutateAsync({
                 email,
-                activationKey: data.code.trim(),
+                activationKey: data.code,
                 newPassword: data.newPassword,
                 passwordRepeat: data.passwordRepeat
             });

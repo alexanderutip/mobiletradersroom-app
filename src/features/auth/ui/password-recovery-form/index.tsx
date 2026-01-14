@@ -10,7 +10,6 @@ import { Button } from 'shared/ui';
 import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
 import { usePasswordRecovery } from '../../api/use-password-recovery';
 import { useTranslation } from 'shared/lib/i18n';
-import { isRecoveryEmailValid } from '../../lib/validation';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { StyledForm, StyledButtonsContainer } from './styled';
 
@@ -40,15 +39,6 @@ export const PasswordRecoveryForm = () => {
     const emailNotFound = errors.root?.message === t('auth.emailNotFound');
 
     const onSubmit = async (data: PasswordRecoveryFormData) => {
-        if (!isRecoveryEmailValid(data.email)) {
-            setError('email', {
-                type: 'manual',
-                message: t('auth.invalidEmail')
-            });
-
-            return;
-        }
-
         try {
             await recoveryMutation.mutateAsync({ email: data.email });
             navigate('/recovery-code', { state: { email: data.email } });

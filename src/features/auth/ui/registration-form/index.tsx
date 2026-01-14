@@ -66,11 +66,10 @@ export const RegistrationForm = () => {
         control,
         handleSubmit,
         setError,
-        clearErrors,
         setValue,
         trigger,
         watch,
-        formState: { errors }
+        formState: { errors, isValid }
     } = useForm<RegistrationFormData>({
         resolver: zodResolver(createRegistrationSchema(t)),
         defaultValues: {
@@ -85,7 +84,7 @@ export const RegistrationForm = () => {
         mode: 'onBlur'
     });
 
-    const formData = watch();
+    const email = watch('email');
     const phone = watch('phone');
 
     const filteredSuggestions = useMemo(() => {
@@ -147,9 +146,9 @@ export const RegistrationForm = () => {
     };
 
     const handleEmailBlur = async () => {
-        if (isRegistrationEmailValid(formData.email)) {
+        if (isRegistrationEmailValid(email)) {
             try {
-                const response = await verifyEmailMutation.mutateAsync(formData.email);
+                const response = await verifyEmailMutation.mutateAsync(email);
                 if (!response.available) {
                     setError('email', {
                         type: 'manual',
@@ -175,30 +174,11 @@ export const RegistrationForm = () => {
     };
 
     const isFormValid = (): boolean => {
-        const hasRequiredFields = Boolean(
-            formData.email
-            && formData.password
-            && formData.passwordRepeat
-            && formData.firstName
-            && formData.lastName
-        );
-
-        const fieldsValid
-            = isRegistrationEmailValid(formData.email)
-            && isRegistrationPasswordValid(formData.password)
-            && formData.password === formData.passwordRepeat
-            && formData.firstName.trim().length > 0
-            && formData.lastName.trim().length > 0;
-
         const documentsValid = documents
             ? documents.every((doc) => documentAgreements[doc.id] === true)
             : true;
 
-        const countryValid = formData.country === 'Default' || formData.country.trim().length > 0;
-
-        const fieldErrors = Object.keys(errors).filter((key) => key !== 'root');
-
-        return hasRequiredFields && fieldsValid && documentsValid && countryValid && fieldErrors.length === 0;
+        return isValid && documentsValid;
     };
 
     const onSubmit = async (data: RegistrationFormData) => {
@@ -260,9 +240,6 @@ export const RegistrationForm = () => {
                             field.onChange(e);
                             if (e.target.value) {
                                 localStorage.set('lastEmail', e.target.value);
-                            }
-                            if (fieldState.error) {
-                                clearErrors('email');
                             }
                         }}
                         onBlur={() => {

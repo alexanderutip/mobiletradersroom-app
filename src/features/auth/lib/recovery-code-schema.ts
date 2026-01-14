@@ -8,7 +8,8 @@ export const createRecoveryCodeSchema = (t: (key: string) => string) =>
     z.object({
         code: z
             .string()
-            .min(1, t('auth.enterRecoveryCode')),
+            .transform((val) => val.trim())
+            .pipe(z.string().min(1, t('auth.enterRecoveryCode'))),
         newPassword: z
             .string()
             .min(1, t('auth.passwordPlaceholder'))

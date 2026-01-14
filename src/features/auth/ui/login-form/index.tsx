@@ -93,7 +93,7 @@ export const LoginForm = () => {
                         autoComplete="email"
                         autoCapitalize="none"
                         maxLength={MAX_EMAIL_LENGTH}
-                        error={fieldState.error?.message}
+                        error={fieldState.isTouched ? fieldState.error?.message : undefined}
                         onChange={(e) => {
                             field.onChange(e);
                             if (e.target.value) {

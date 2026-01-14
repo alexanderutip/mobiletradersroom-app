@@ -21,7 +21,7 @@ export const ControlledInput = <TFieldValues extends FieldValues>({
             <Input
                 {...inputProps}
                 {...field}
-                error={fieldState.error?.message}
+                error={fieldState.isTouched ? fieldState.error?.message : undefined}
             />
         )}
     />

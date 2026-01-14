@@ -49,7 +49,7 @@ export const EmailVerificationForm = () => {
         try {
             const response = await verifyMutation.mutateAsync({
                 email,
-                code: data.code.trim()
+                code: data.code
             });
             setAuth(response.user, {
                 result: 'success',
@@ -84,7 +84,8 @@ export const EmailVerificationForm = () => {
                     name="code"
                     control={control}
                     rules={{
-                        required: t('auth.enterCode')
+                        required: t('auth.enterCode'),
+                        setValueAs: (value: string) => value?.trim()
                     }}
                     label={t('auth.verificationCode')}
                     type="text"
