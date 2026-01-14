@@ -19,6 +19,7 @@ export const LoginForm = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const loginMutation = useLogin();
+    const { isPending } = loginMutation;
     const setAuth = useAuthStore((state) => state.setAuth);
 
     const {
@@ -28,7 +29,7 @@ export const LoginForm = () => {
         setValue,
         trigger,
         watch,
-        formState: { isSubmitting, errors }
+        formState: { errors }
     } = useForm<LoginFormData>({
         resolver: zodResolver(createLoginSchema(t)),
         defaultValues: {
@@ -119,9 +120,9 @@ export const LoginForm = () => {
                 type="submit"
                 variant="primary"
                 fullWidth
-                disabled={isSubmitting || !isFormValid}
+                disabled={isPending || !isFormValid}
             >
-                {isSubmitting ? t('auth.login') + '...' : t('auth.login')}
+                {isPending ? t('auth.login') + '...' : t('auth.login')}
             </Button>
         </StyledForm>
     );

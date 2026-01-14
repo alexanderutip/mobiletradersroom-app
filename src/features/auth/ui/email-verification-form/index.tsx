@@ -22,6 +22,7 @@ export const EmailVerificationForm = () => {
     const email = (location.state as { email?: string })?.email || '';
 
     const verifyMutation = useVerifyEmailCode();
+    const { isPending } = verifyMutation;
     const setAuth = useAuthStore((state) => state.setAuth);
 
     const {
@@ -30,7 +31,7 @@ export const EmailVerificationForm = () => {
         setError,
         trigger,
         watch,
-        formState: { isSubmitting, errors }
+        formState: { errors }
     } = useForm<EmailVerificationFormData>({
         resolver: zodResolver(createEmailVerificationSchema(t)),
         defaultValues: {
@@ -115,9 +116,9 @@ export const EmailVerificationForm = () => {
                         type="submit"
                         variant="primary"
                         fullWidth
-                        disabled={isSubmitting || !isFormValid}
+                        disabled={isPending || !isFormValid}
                     >
-                        {isSubmitting ? 'Подтверждение...' : 'Подтвердить'}
+                        {isPending ? 'Подтверждение...' : 'Подтвердить'}
                     </Button>
                 </StyledButtonsContainer>
             </StyledForm>

@@ -53,6 +53,7 @@ export const RegistrationForm = () => {
     const [documentAgreements, setDocumentAgreements] = useState<Record<string, boolean>>({});
 
     const registerMutation = useRegister();
+    const { isPending } = registerMutation;
     const verifyEmailMutation = useVerifyEmail();
     const { data: allCountries } = useCountriesQuery();
     const { data: documents } = useDocumentsQuery();
@@ -69,7 +70,7 @@ export const RegistrationForm = () => {
         setValue,
         trigger,
         watch,
-        formState: { isSubmitting, errors }
+        formState: { errors }
     } = useForm<RegistrationFormData>({
         resolver: zodResolver(createRegistrationSchema(t)),
         defaultValues: {
@@ -432,9 +433,9 @@ export const RegistrationForm = () => {
                     type="submit"
                     variant="primary"
                     fullWidth
-                    disabled={isSubmitting || !isFormValid()}
+                    disabled={isPending || !isFormValid()}
                 >
-                    {isSubmitting ? t('auth.register') + '...' : t('auth.register')}
+                    {isPending ? t('auth.register') + '...' : t('auth.register')}
                 </Button>
             </StyledButtonsContainer>
         </StyledForm>

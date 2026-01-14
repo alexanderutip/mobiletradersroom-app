@@ -20,6 +20,7 @@ export const PasswordRecoveryForm = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const recoveryMutation = usePasswordRecovery();
+    const { isPending } = recoveryMutation;
 
     const {
         control,
@@ -27,7 +28,7 @@ export const PasswordRecoveryForm = () => {
         setError,
         trigger,
         watch,
-        formState: { isSubmitting, errors }
+        formState: { errors }
     } = useForm<PasswordRecoveryFormData>({
         resolver: zodResolver(createPasswordRecoverySchema(t)),
         defaultValues: {
@@ -118,9 +119,9 @@ export const PasswordRecoveryForm = () => {
                     type="submit"
                     variant="primary"
                     fullWidth
-                    disabled={isSubmitting || !isFormValid || emailNotFound}
+                    disabled={isPending || !isFormValid || emailNotFound}
                 >
-                    {isSubmitting ? t('auth.sendRecoveryCode') + '...' : t('auth.sendRecoveryCode')}
+                    {isPending ? t('auth.sendRecoveryCode') + '...' : t('auth.sendRecoveryCode')}
                 </Button>
             </StyledButtonsContainer>
         </StyledForm>

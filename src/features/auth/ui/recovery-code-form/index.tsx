@@ -25,6 +25,7 @@ export const RecoveryCodeForm = () => {
     const email = (location.state as { email?: string })?.email || '';
 
     const verifyMutation = useVerifyRecoveryCode();
+    const { isPending } = verifyMutation;
     const setAuth = useAuthStore((state) => state.setAuth);
 
     const {
@@ -33,7 +34,7 @@ export const RecoveryCodeForm = () => {
         setError,
         trigger,
         watch,
-        formState: { isSubmitting, errors }
+        formState: { errors }
     } = useForm<RecoveryCodeFormData>({
         resolver: zodResolver(createRecoveryCodeSchema(t)),
         defaultValues: {
@@ -153,9 +154,9 @@ export const RecoveryCodeForm = () => {
                         type="submit"
                         variant="primary"
                         fullWidth
-                        disabled={isSubmitting || !isFormValid}
+                        disabled={isPending || !isFormValid}
                     >
-                        {isSubmitting ? t('auth.confirm') + '...' : t('auth.confirm')}
+                        {isPending ? t('auth.confirm') + '...' : t('auth.confirm')}
                     </Button>
                 </StyledButtonsContainer>
             </StyledForm>
