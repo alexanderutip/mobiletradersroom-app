@@ -28,17 +28,13 @@ export const EmailVerificationForm = () => {
         handleSubmit,
         setError,
         trigger,
-        watch,
-        formState: { errors }
+        formState: { errors, isValid }
     } = useForm<EmailVerificationFormData>({
         defaultValues: {
             code: ''
         },
         mode: 'onBlur'
     });
-
-    const code = watch('code');
-    const isFormValid = Boolean(code?.trim());
 
     const onSubmit = async (data: EmailVerificationFormData) => {
         if (!email) {
@@ -116,7 +112,7 @@ export const EmailVerificationForm = () => {
                         type="submit"
                         variant="primary"
                         fullWidth
-                        disabled={isPending || !isFormValid}
+                        disabled={isPending || !isValid}
                     >
                         {isPending ? 'Подтверждение...' : 'Подтвердить'}
                     </Button>

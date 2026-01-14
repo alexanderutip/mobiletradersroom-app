@@ -29,8 +29,7 @@ export const PasswordRecoveryForm = () => {
         handleSubmit,
         setError,
         trigger,
-        watch,
-        formState: { errors }
+        formState: { errors, isValid }
     } = useForm<PasswordRecoveryFormData>({
         defaultValues: {
             email: ''
@@ -38,8 +37,6 @@ export const PasswordRecoveryForm = () => {
         mode: 'onBlur'
     });
 
-    const email = watch('email');
-    const isFormValid = isRecoveryEmailValid(email);
     const emailNotFound = errors.root?.message === t('auth.emailNotFound');
 
     const onSubmit = async (data: PasswordRecoveryFormData) => {
@@ -129,7 +126,7 @@ export const PasswordRecoveryForm = () => {
                     type="submit"
                     variant="primary"
                     fullWidth
-                    disabled={isPending || !isFormValid || emailNotFound}
+                    disabled={isPending || !isValid || emailNotFound}
                 >
                     {isPending ? t('auth.sendRecoveryCode') + '...' : t('auth.sendRecoveryCode')}
                 </Button>

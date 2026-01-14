@@ -33,8 +33,7 @@ export const RecoveryCodeForm = () => {
         handleSubmit,
         setError,
         trigger,
-        watch,
-        formState: { errors }
+        formState: { errors, isValid }
     } = useForm<RecoveryCodeFormData>({
         resolver: zodResolver(createRecoveryCodeSchema(t)),
         defaultValues: {
@@ -44,11 +43,6 @@ export const RecoveryCodeForm = () => {
         },
         mode: 'onBlur'
     });
-
-    const code = watch('code');
-    const newPassword = watch('newPassword');
-    const passwordRepeat = watch('passwordRepeat');
-    const isFormValid = Boolean(code?.trim() && newPassword && passwordRepeat);
 
     const onSubmit = async (data: RecoveryCodeFormData) => {
         if (!email) {
@@ -154,7 +148,7 @@ export const RecoveryCodeForm = () => {
                         type="submit"
                         variant="primary"
                         fullWidth
-                        disabled={isPending || !isFormValid}
+                        disabled={isPending || !isValid}
                     >
                         {isPending ? t('auth.confirm') + '...' : t('auth.confirm')}
                     </Button>

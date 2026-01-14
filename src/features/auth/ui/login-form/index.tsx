@@ -31,8 +31,7 @@ export const LoginForm = () => {
         handleSubmit,
         setError,
         trigger,
-        watch,
-        formState: { errors }
+        formState: { errors, isValid }
     } = useForm<LoginFormData>({
         defaultValues: {
             email: localStorage.get('lastEmail') || '',
@@ -40,10 +39,6 @@ export const LoginForm = () => {
         },
         mode: 'onBlur'
     });
-
-    const email = watch('email');
-    const password = watch('password');
-    const isFormValid = Boolean(email && password && !errors.email && !errors.password);
 
     const onSubmit = async (data: LoginFormData) => {
         try {
@@ -141,7 +136,7 @@ export const LoginForm = () => {
                 type="submit"
                 variant="primary"
                 fullWidth
-                disabled={isPending || !isFormValid}
+                disabled={isPending || !isValid}
             >
                 {isPending ? t('auth.login') + '...' : t('auth.login')}
             </Button>
