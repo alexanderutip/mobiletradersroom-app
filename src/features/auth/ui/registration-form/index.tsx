@@ -191,6 +191,10 @@ export const RegistrationForm = () => {
 
             navigate('/email-verification', { state: { email: data.email } });
         } catch (error) {
+            if (!(error instanceof Error) && !(error instanceof AxiosError)) {
+                return;
+            }
+
             if (error instanceof AxiosError) {
                 const requestResponseData = {
                     timestamp: new Date().toISOString(),
@@ -204,12 +208,14 @@ export const RegistrationForm = () => {
                 name: 'firstName',
                 surname: 'lastName'
             };
-            const validationResult = setServerValidationErrors(error, setError, fieldMapping);
+            const validationResult = setServerValidationErrors(
+                error,
+                setError,
+                fieldMapping
+            );
 
             if (!validationResult.hasFieldErrors) {
-                const apiError = error instanceof Error || error instanceof AxiosError
-                    ? handleApiError(error)
-                    : handleApiError(new Error('Unknown error'));
+                const apiError = handleApiError(error);
                 const errorMessage = validationResult.description || apiError.message;
                 setError('root', {
                     type: 'manual',

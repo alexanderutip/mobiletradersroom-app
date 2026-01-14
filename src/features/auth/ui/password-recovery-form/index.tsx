@@ -45,14 +45,16 @@ export const PasswordRecoveryForm = () => {
             await recoveryMutation.mutateAsync({ email: data.email });
             navigate('/recovery-code', { state: { email: data.email } });
         } catch (err) {
+            if (!(err instanceof Error) && !(err instanceof AxiosError)) {
+                return;
+            }
+
             const validationResult = setServerValidationErrors(err, setError);
 
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                const apiError = err instanceof Error || err instanceof AxiosError
-                    ? handleApiError(err)
-                    : handleApiError(new Error('Unknown error'));
+                const apiError = handleApiError(err);
                 const errorMessage = validationResult.description || apiError.message;
                 const errorMessageLower = errorMessage.toLowerCase();
 

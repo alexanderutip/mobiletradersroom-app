@@ -83,14 +83,16 @@ export const RecoveryCodeForm = () => {
                 navigate('/login', { replace: true });
             }
         } catch (err) {
+            if (!(err instanceof Error) && !(err instanceof AxiosError)) {
+                return;
+            }
+
             const validationResult = setServerValidationErrors(err, setError);
 
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                const apiError = err instanceof Error || err instanceof AxiosError
-                    ? handleApiError(err)
-                    : handleApiError(new Error('Unknown error'));
+                const apiError = handleApiError(err);
                 const errorMessage = validationResult.description || apiError.message;
 
                 setError('root', {

@@ -11,6 +11,7 @@ import {
     ERROR_NUMBER_USER_NOT_EXIST,
     ERROR_NUMBER_USER_NOT_ACTIVE
 } from 'shared/constants';
+import { isErrorResponse, type ErrorResponse } from 'shared/lib/forms/types';
 import { i18n } from 'shared/lib/i18n';
 
 import type { ApiError } from 'shared/types/errors';
@@ -25,40 +26,36 @@ function isApiErrorData(data: ApiError | string | null | undefined): data is Api
     return typeof data === 'object' && data !== null;
 }
 
-function isOldApiErrorData(data: ApiError): data is ApiError & { result: string } {
-    return 'result' in data && typeof data.result === 'string';
-}
-
-export const handleApiError = (error: Error | AxiosError): ApiErrorResponse => {
+export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiErrorResponse => {
     if (error instanceof AxiosError) {
         const status = error.response?.status;
-        const data = isApiErrorData(error.response?.data) ? error.response.data : undefined;
+        const responseData = error.response?.data;
+        const data = isApiErrorData(responseData) ? responseData : undefined;
 
-        if (data && isOldApiErrorData(data) && data.result === 'failed') {
-            if (data.error_number === ERROR_NUMBER_USER_NOT_ACTIVE) {
-                return {
-                    message: data.description || i18n.t('auth.activateAccount'),
-                    code: 'USER_NOT_ACTIVE',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
-            if (
-                data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS
-                || data.error_number === ERROR_NUMBER_USER_NOT_EXIST
-            ) {
+        if (data?.error_number !== undefined) {
+            if (data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS) {
                 return {
                     message: i18n.t('auth.invalidCredentials'),
                     code: 'INVALID_CREDENTIALS',
-                    status: HTTP_STATUS_BAD_REQUEST
+                    status: status || HTTP_STATUS_BAD_REQUEST
                 };
             }
 
-            return {
-                message: data.description || i18n.t('auth.authorizationError'),
-                code: 'UNKNOWN_ERROR',
-                status: HTTP_STATUS_BAD_REQUEST
-            };
+            if (data.error_number === ERROR_NUMBER_USER_NOT_EXIST) {
+                return {
+                    message: i18n.t('auth.invalidCredentials'),
+                    code: 'INVALID_CREDENTIALS',
+                    status: status || HTTP_STATUS_BAD_REQUEST
+                };
+            }
+
+            if (data.error_number === ERROR_NUMBER_USER_NOT_ACTIVE) {
+                return {
+                    message: i18n.t('auth.activateAccount'),
+                    code: 'USER_NOT_ACTIVE',
+                    status: status || HTTP_STATUS_FORBIDDEN
+                };
+            }
         }
 
         const isServerError = status !== undefined && status >= HTTP_STATUS_INTERNAL_SERVER_ERROR;
@@ -75,54 +72,6 @@ export const handleApiError = (error: Error | AxiosError): ApiErrorResponse => {
                 message: i18n.t('auth.serviceUnavailable'),
                 code: 'SERVICE_UNAVAILABLE',
                 status: status || HTTP_STATUS_NO_RESPONSE
-            };
-        }
-
-        if (status === HTTP_STATUS_BAD_REQUEST && data && isOldApiErrorData(data)) {
-            const { result } = data;
-
-            if (result === 'User not activated') {
-                return {
-                    message: i18n.t('auth.activateAccount'),
-                    code: 'EMAIL_NOT_VERIFIED',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
-            if (result.includes('Invalid activation code')) {
-                return {
-                    message: 'Неверный код активации',
-                    code: 'INVALID_ACTIVATION_CODE',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-            if (result.includes('Activation code has expired')) {
-                return {
-                    message: 'Код активации истек',
-                    code: 'ACTIVATION_CODE_EXPIRED',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-            if (result.includes('User already activated')) {
-                return {
-                    message: 'Пользователь уже активирован',
-                    code: 'USER_ALREADY_ACTIVATED',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
-            if (result.includes('Field value validation Error')) {
-                return {
-                    message: result,
-                    code: 'VALIDATION_ERROR',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
-            return {
-                message: result || i18n.t('auth.validationError'),
-                code: 'VALIDATION_ERROR',
-                status: HTTP_STATUS_BAD_REQUEST
             };
         }
 
@@ -154,6 +103,43 @@ export const handleApiError = (error: Error | AxiosError): ApiErrorResponse => {
             message: i18n.t('auth.serviceUnavailable'),
             code: 'UNKNOWN_ERROR',
             status: status || HTTP_STATUS_NO_RESPONSE
+        };
+    }
+
+    if (isErrorResponse(error)) {
+        const responseData = error.response?.data;
+        const data = isApiErrorData(responseData) ? responseData : undefined;
+
+        if (data?.error_number !== undefined) {
+            if (data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS) {
+                return {
+                    message: i18n.t('auth.invalidCredentials'),
+                    code: 'INVALID_CREDENTIALS',
+                    status: HTTP_STATUS_BAD_REQUEST
+                };
+            }
+
+            if (data.error_number === ERROR_NUMBER_USER_NOT_EXIST) {
+                return {
+                    message: i18n.t('auth.invalidCredentials'),
+                    code: 'INVALID_CREDENTIALS',
+                    status: HTTP_STATUS_BAD_REQUEST
+                };
+            }
+
+            if (data.error_number === ERROR_NUMBER_USER_NOT_ACTIVE) {
+                return {
+                    message: i18n.t('auth.activateAccount'),
+                    code: 'USER_NOT_ACTIVE',
+                    status: HTTP_STATUS_FORBIDDEN
+                };
+            }
+        }
+
+        return {
+            message: i18n.t('auth.serviceUnavailable'),
+            code: 'UNKNOWN_ERROR',
+            status: HTTP_STATUS_NO_RESPONSE
         };
     }
 

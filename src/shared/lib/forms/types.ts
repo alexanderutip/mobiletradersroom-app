@@ -1,3 +1,5 @@
+import type { ApiError } from 'shared/types/errors';
+
 export interface ServerValidationErrors {
     [fieldName: string]: Array<string>;
 }
@@ -13,16 +15,11 @@ export interface ServerValidationResult {
 
 export interface ErrorResponse {
     response?: {
-        data?: ServerErrorResponse;
+        data?: ApiError;
     };
 }
 
-export interface ServerErrorResponse {
-    description?: string;
-    errors?: Record<string, string | Array<string>>;
-}
-
-export function isErrorResponse(error: Error | ErrorResponse | unknown): error is ErrorResponse {
+export function isErrorResponse(error: Error | ErrorResponse | null | undefined): error is ErrorResponse {
     return (
         typeof error === 'object'
         && error !== null
@@ -32,14 +29,19 @@ export function isErrorResponse(error: Error | ErrorResponse | unknown): error i
     );
 }
 
-export function isServerErrorResponse(data: unknown): data is ServerErrorResponse {
+export function isServerErrorResponse(
+    data: object | null | undefined
+): data is ApiError {
     if (typeof data !== 'object' || data === null || Array.isArray(data)) {
         return false;
     }
 
-    if ('errors' in data) {
-        const errorData: { errors?: unknown } = data;
-        const { errors } = errorData;
+    if (!('result' in data) || typeof data.result !== 'string') {
+        return false;
+    }
+
+    if ('errors' in data && data.errors !== undefined) {
+        const { errors } = data;
 
         return (
             typeof errors === 'object'

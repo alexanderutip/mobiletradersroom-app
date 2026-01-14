@@ -34,7 +34,6 @@ export const LoginForm = () => {
         control,
         handleSubmit,
         setError,
-        setValue,
         trigger,
         formState: { isValid }
     } = useForm<LoginFormData>({
@@ -55,19 +54,19 @@ export const LoginForm = () => {
             }, response);
             navigate('/', { replace: true });
         } catch (error) {
+            if (!(error instanceof Error) && !(error instanceof AxiosError)) {
+                return;
+            }
+
             const validationResult = setServerValidationErrors(error, setError);
 
             if (validationResult.hasFieldErrors) {
                 await trigger();
             } else {
-                const apiError = error instanceof Error || error instanceof AxiosError
-                    ? handleApiError(error)
-                    : handleApiError(new Error('Unknown error'));
+                const apiError = handleApiError(error);
 
                 if (apiError.code === 'INVALID_CREDENTIALS') {
-                    const errorMessage = apiError.message || t('auth.invalidCredentials');
-                    setValue('email', data.email, { shouldTouch: true, shouldValidate: false });
-                    setValue('password', data.password, { shouldTouch: true, shouldValidate: false });
+                    const errorMessage = t('auth.invalidCredentials');
                     setError('email', {
                         type: 'manual',
                         message: errorMessage
@@ -76,22 +75,18 @@ export const LoginForm = () => {
                         type: 'manual',
                         message: errorMessage
                     }, { shouldFocus: false });
+                } else if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
+                    navigate('/email-verification', { state: { email: data.email } });
                 } else {
-                    if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
-                        navigate('/email-verification', { state: { email: data.email } });
-                    } else {
-                        const errorMessage = validationResult.description || apiError.message;
-                        setValue('email', data.email, { shouldTouch: true, shouldValidate: false });
-                        setValue('password', data.password, { shouldTouch: true, shouldValidate: false });
-                        setError('email', {
-                            type: 'manual',
-                            message: errorMessage
-                        }, { shouldFocus: false });
-                        setError('password', {
-                            type: 'manual',
-                            message: errorMessage
-                        }, { shouldFocus: false });
-                    }
+                    const errorMessage = validationResult.description || apiError.message || t('auth.serviceUnavailable');
+                    setError('email', {
+                        type: 'manual',
+                        message: errorMessage
+                    }, { shouldFocus: false });
+                    setError('password', {
+                        type: 'manual',
+                        message: errorMessage
+                    }, { shouldFocus: false });
                 }
             }
         }
