@@ -1,6 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
+
 import { COUNTRIES_STALE_TIME_MS } from '../constants';
+
 import { fetchCountries, searchCountries } from './countries-api';
+
 import type { Country } from '../types';
 
 const COUNTRIES_QUERY_KEY = ['countries'];

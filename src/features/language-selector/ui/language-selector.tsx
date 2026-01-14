@@ -1,5 +1,7 @@
 import { MenuItem, FormControl } from '@mui/material';
+
 import { useLanguageStore, useTranslation } from 'shared/lib/i18n';
+
 import {
     StyledContainer,
     StyledLabel,

@@ -1,4 +1,5 @@
-import axios, { AxiosError } from 'axios';
+import axios from 'axios';
+
 import { sessionStorage } from '../storage';
 
 const CACHE_KEY = 'geoip_country_code';

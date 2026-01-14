@@ -1,12 +1,15 @@
-import { useNavigate, useLocation } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
 import { Alert } from '@mui/material';
-import { Button } from 'shared/ui';
+import { useForm } from 'react-hook-form';
+import { useNavigate, useLocation } from 'react-router-dom';
+
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { Button } from 'shared/ui';
+
 import { useVerifyEmailCode } from '../../api/use-verify-email-code';
 import { useAuthStore } from '../../model/auth-store';
-import { useTranslation } from 'shared/lib/i18n';
-import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+
 import { StyledContainer, StyledForm, StyledButtonsContainer } from './styled';
 
 interface EmailVerificationFormData {

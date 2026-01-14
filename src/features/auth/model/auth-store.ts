@@ -1,5 +1,7 @@
 import { create } from 'zustand';
+
 import { localStorage } from 'shared/lib/storage';
+
 import type { AuthState, User } from './types';
 
 const getInitialState = () => {

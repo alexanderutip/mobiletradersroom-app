@@ -1,4 +1,5 @@
 import { useTranslation } from 'shared/lib/i18n';
+
 import { StyledOverlay, StyledMessage } from './styled';
 
 export const CountryBlockOverlay = () => {

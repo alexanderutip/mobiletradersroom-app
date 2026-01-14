@@ -1,26 +1,30 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, FormControlLabel, Checkbox } from '@mui/material';
+import { useEffect, useMemo, useState } from 'react';
+import { useForm, Controller } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+import { useCountriesQuery, Country } from 'entities/country';
+import { useDocumentsQuery } from 'entities/document';
+
+import { configService } from 'shared/lib/config';
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { ControlledInput, setServerValidationErrors, type FieldNameMapping } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { localStorage } from 'shared/lib/storage';
+import { Button, Input } from 'shared/ui';
+
+import { useRegister } from '../../api/use-register';
+import { useVerifyEmail } from '../../api/use-verify-email';
 import {
     MAX_COUNTRY_SUGGESTIONS,
     MAX_REGISTRATION_PASSWORD_LENGTH,
     MAX_EMAIL_LENGTH,
     COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS
 } from '../../constants';
-import { Button, Input } from 'shared/ui';
-import { ControlledInput, setServerValidationErrors, type FieldNameMapping } from 'shared/lib/forms';
-import { useRegister } from '../../api/use-register';
-import { useVerifyEmail } from '../../api/use-verify-email';
-import { useTranslation } from 'shared/lib/i18n';
-import { useCountriesQuery, Country } from 'entities/country';
-import { useDocumentsQuery } from 'entities/document';
-import { configService } from 'shared/lib/config';
-import { isRegistrationEmailValid, isRegistrationPasswordValid } from '../../lib/registration-validation';
-import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { createRegistrationSchema } from '../../lib/registration-schema';
-import { localStorage } from 'shared/lib/storage';
+import { isRegistrationEmailValid } from '../../lib/registration-validation';
+
 import {
     StyledForm,
     StyledCountryContainer,
@@ -67,7 +71,6 @@ export const RegistrationForm = () => {
         handleSubmit,
         setError,
         setValue,
-        trigger,
         watch,
         formState: { errors, isValid }
     } = useForm<RegistrationFormData>({

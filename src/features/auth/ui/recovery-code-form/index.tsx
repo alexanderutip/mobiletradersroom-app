@@ -1,15 +1,18 @@
-import { useNavigate, useLocation } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
-import { MAX_REGISTRATION_PASSWORD_LENGTH } from '../../constants';
-import { Button } from 'shared/ui';
-import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
-import { useVerifyRecoveryCode } from '../../api/use-verify-recovery-code';
-import { useAuthStore } from '../../model/auth-store';
-import { useTranslation } from 'shared/lib/i18n';
+import { useForm } from 'react-hook-form';
+import { useNavigate, useLocation } from 'react-router-dom';
+
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { Button } from 'shared/ui';
+
+import { useVerifyRecoveryCode } from '../../api/use-verify-recovery-code';
+import { MAX_REGISTRATION_PASSWORD_LENGTH } from '../../constants';
 import { createRecoveryCodeSchema } from '../../lib/recovery-code-schema';
+import { useAuthStore } from '../../model/auth-store';
+
 import { StyledContainer, StyledForm, StyledButtonsContainer } from './styled';
 
 interface RecoveryCodeFormData {

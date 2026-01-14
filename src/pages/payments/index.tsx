@@ -1,4 +1,5 @@
 import { BottomNavigation } from 'widgets/bottom-navigation';
+
 import {
     StyledPage,
     StyledContent,

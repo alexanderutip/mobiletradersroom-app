@@ -1,5 +1,7 @@
 import md5 from 'crypto-js/md5';
+
 import { RAND_PARAM_MIN, RAND_PARAM_MAX } from 'shared/constants';
+
 import { configService } from './config';
 import { i18n } from './i18n';
 

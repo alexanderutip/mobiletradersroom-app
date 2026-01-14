@@ -1,4 +1,5 @@
 import { AxiosError } from 'axios';
+
 import {
     HTTP_STATUS_BAD_REQUEST,
     HTTP_STATUS_UNAUTHORIZED,
@@ -10,6 +11,7 @@ import {
     ERROR_NUMBER_USER_NOT_ACTIVE
 } from 'shared/constants';
 import { i18n } from 'shared/lib/i18n';
+
 import type { ApiError } from 'shared/types/errors';
 
 export interface ApiErrorResponse {

@@ -1,8 +1,9 @@
-import ruTranslations from './locales/ru.json';
+import { localStorage } from '../storage';
+
+import { useLanguageStore, setI18nSync } from './language-store';
 import enTranslations from './locales/en.json';
 import ptTranslations from './locales/pt.json';
-import { localStorage } from '../storage';
-import { useLanguageStore, setI18nSync } from './language-store';
+import ruTranslations from './locales/ru.json';
 
 export type Language = 'ru' | 'en' | 'pt';
 

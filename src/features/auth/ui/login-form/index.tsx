@@ -1,6 +1,14 @@
-import { useNavigate } from 'react-router-dom';
-import { useForm, Controller } from 'react-hook-form';
 import { Alert } from '@mui/material';
+import { useForm, Controller } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { localStorage } from 'shared/lib/storage';
+import { Button, Input } from 'shared/ui';
+
+import { useLogin } from '../../api/use-login';
 import {
     MAX_EMAIL_LENGTH,
     MAX_PASSWORD_LENGTH,
@@ -9,14 +17,10 @@ import {
     MIN_PASSWORD_LENGTH,
     EMAIL_REGEX
 } from '../../constants';
-import { Button, Input } from 'shared/ui';
-import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
-import { useLogin } from '../../api/use-login';
 import { useAuthStore } from '../../model/auth-store';
-import { useTranslation } from 'shared/lib/i18n';
-import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
-import { localStorage } from 'shared/lib/storage';
+
 import type { LoginFormData } from '../../types';
+
 import { StyledForm } from './styled';
 
 export const LoginForm = () => {

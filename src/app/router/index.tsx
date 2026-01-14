@@ -1,16 +1,18 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
-import { ProtectedRoute } from './protected-route';
-import { AuthRoute } from './auth-route';
-import { LoginPage } from 'pages/login';
-import { RegistrationPage } from 'pages/registration';
+
 import { EmailVerificationPage } from 'pages/email-verification';
-import { PasswordRecoveryPage } from 'pages/password-recovery';
-import { RecoveryCodePage } from 'pages/recovery-code';
 import { HomePage } from 'pages/home';
+import { LoginPage } from 'pages/login';
+import { PasswordRecoveryPage } from 'pages/password-recovery';
 import { PaymentsPage } from 'pages/payments';
-import { SupportPage } from 'pages/support';
 import { ProfilePage } from 'pages/profile';
+import { RecoveryCodePage } from 'pages/recovery-code';
+import { RegistrationPage } from 'pages/registration';
+import { SupportPage } from 'pages/support';
 import { TradingPage } from 'pages/trading';
+
+import { AuthRoute } from './auth-route';
+import { ProtectedRoute } from './protected-route';
 
 export const router = createBrowserRouter([
     {

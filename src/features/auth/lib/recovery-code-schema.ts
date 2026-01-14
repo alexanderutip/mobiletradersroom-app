@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 import {
     MIN_REGISTRATION_PASSWORD_LENGTH,
     MAX_REGISTRATION_PASSWORD_LENGTH

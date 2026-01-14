@@ -1,16 +1,19 @@
-import { useNavigate } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
 import { Alert } from '@mui/material';
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { Button } from 'shared/ui';
+
+import { usePasswordRecovery } from '../../api/use-password-recovery';
 import {
     MAX_EMAIL_LENGTH,
     MIN_RECOVERY_EMAIL_LENGTH,
     EMAIL_REGEX
 } from '../../constants';
-import { Button } from 'shared/ui';
-import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
-import { usePasswordRecovery } from '../../api/use-password-recovery';
-import { useTranslation } from 'shared/lib/i18n';
-import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+
 import { StyledForm, StyledButtonsContainer } from './styled';
 
 interface PasswordRecoveryFormData {

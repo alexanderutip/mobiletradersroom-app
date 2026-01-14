@@ -1,4 +1,5 @@
 import { EmailVerificationForm } from 'features/auth';
+
 import {
     StyledPage,
     StyledContainer

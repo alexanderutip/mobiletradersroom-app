@@ -1,5 +1,7 @@
 import { ButtonProps as MuiButtonProps } from '@mui/material';
+
 import type { ReactNode } from 'react';
+
 import { StyledButton } from './styled';
 
 interface ButtonProps extends Omit<MuiButtonProps, 'variant'> {

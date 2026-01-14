@@ -1,7 +1,8 @@
-import { WidgetCardDefault } from '../widget-card-default';
-import { WidgetCardList } from '../widget-card-list';
-import { WidgetCardGrid } from '../widget-card-grid';
 import { WidgetCardAccordion } from '../widget-card-accordion';
+import { WidgetCardDefault } from '../widget-card-default';
+import { WidgetCardGrid } from '../widget-card-grid';
+import { WidgetCardList } from '../widget-card-list';
+
 import type { WidgetItemConfig } from 'shared/lib/theme/types';
 
 interface WidgetRendererProps {

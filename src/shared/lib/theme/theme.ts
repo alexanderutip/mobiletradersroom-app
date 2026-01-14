@@ -1,19 +1,18 @@
 import { createTheme, Theme } from '@mui/material/styles';
-import type { ThemeColors, MenuConfig, WidgetConfig, MenuTranslation, WidgetTranslation } from './types';
 import './mui-theme.d';
 
 import themeColors from '../../../settings/theme_example/colors.json';
+import enMenuTranslation from '../../../settings/theme_example/i18n/en/menu.json';
+import enWidgetTranslation from '../../../settings/theme_example/i18n/en/widgets.json';
+import ptMenuTranslation from '../../../settings/theme_example/i18n/pt/menu.json';
+import ptWidgetTranslation from '../../../settings/theme_example/i18n/pt/widgets.json';
+import ruMenuTranslation from '../../../settings/theme_example/i18n/ru/menu.json';
+import ruWidgetTranslation from '../../../settings/theme_example/i18n/ru/widgets.json';
+import logoUrl from '../../../settings/theme_example/images/logo.svg?url';
 import menuConfig from '../../../settings/theme_example/menu.json';
 import widgetsConfig from '../../../settings/theme_example/widgets.json';
-import logoUrl from '../../../settings/theme_example/images/logo.svg?url';
 
-import ruMenuTranslation from '../../../settings/theme_example/i18n/ru/menu.json';
-import enMenuTranslation from '../../../settings/theme_example/i18n/en/menu.json';
-import ptMenuTranslation from '../../../settings/theme_example/i18n/pt/menu.json';
-
-import ruWidgetTranslation from '../../../settings/theme_example/i18n/ru/widgets.json';
-import enWidgetTranslation from '../../../settings/theme_example/i18n/en/widgets.json';
-import ptWidgetTranslation from '../../../settings/theme_example/i18n/pt/widgets.json';
+import type { ThemeColors, MenuConfig, WidgetConfig, MenuTranslation, WidgetTranslation } from './types';
 
 const getColor = (path: Array<string>, fallback: string): string => {
     if (!themeColors) {

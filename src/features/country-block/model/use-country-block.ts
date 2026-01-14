@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+
 import { configService } from 'shared/lib/config';
 import { geoIpService } from 'shared/lib/geo-ip';
 

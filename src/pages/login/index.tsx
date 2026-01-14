@@ -1,8 +1,11 @@
 import { useNavigate } from 'react-router-dom';
+
 import { LoginForm } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
-import { Button } from 'shared/ui';
+
 import { useTranslation } from 'shared/lib/i18n';
+import { Button } from 'shared/ui';
+
 import {
     StyledPage,
     StyledContainer,

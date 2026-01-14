@@ -1,5 +1,7 @@
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react';
+
 import { EyeIcon, EyeOffIcon } from 'shared/ui/icons';
+
 import {
     StyledInputContainer,
     StyledLabel,
@@ -38,24 +40,20 @@ export const Input = ({
     onBlur,
     ...props
 }: InputProps) => {
-    const [isFocused, setIsFocused] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const inputId = id || `input-${Math.random().toString(RADIX_BASE).substr(ID_START_INDEX, ID_LENGTH)}`;
     const isPassword = type === 'password';
     const inputType = isPassword && showPassword ? 'text' : type;
-    const hasValue = Boolean(value && String(value).length > 0);
     const shouldShowEyeIcon = showPasswordToggle && isPassword;
     const hasError = Boolean(error);
     const hasLeftIcon = Boolean(leftIcon);
     const hasRightIcon = Boolean(rightIcon && !shouldShowEyeIcon);
 
     const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
-        setIsFocused(true);
         onFocus?.(e);
     };
 
     const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-        setIsFocused(false);
         onBlur?.(e);
     };
 

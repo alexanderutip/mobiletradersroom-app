@@ -1,18 +1,7 @@
-import { UseFormSetError, FieldValues, FieldPath } from 'react-hook-form';
 import { AxiosError } from 'axios';
+import { UseFormSetError, FieldValues, FieldPath } from 'react-hook-form';
 
-export interface ServerValidationErrors {
-    [fieldName: string]: Array<string>;
-}
-
-export interface FieldNameMapping {
-    [serverFieldName: string]: string;
-}
-
-export interface ServerValidationResult {
-    hasFieldErrors: boolean;
-    description?: string;
-}
+import type { FieldNameMapping, ServerValidationResult } from './types';
 
 export const setServerValidationErrors = <TFieldValues extends FieldValues>(
     error: unknown,
@@ -68,7 +57,8 @@ export const setServerValidationErrors = <TFieldValues extends FieldValues>(
                             try {
                                 setError(fieldPath, {
                                     type: 'server',
-                                    message: errorMessage,
+                                    message: errorMessage
+                                }, {
                                     shouldFocus: false
                                 });
                                 hasErrors = true;
