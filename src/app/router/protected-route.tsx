@@ -1,4 +1,5 @@
 import { Navigate } from 'react-router-dom';
+
 import { useAuthStore } from 'features/auth';
 
 interface ProtectedRouteProps {
@@ -11,7 +12,7 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     if (!isAuthenticated) {
         return (
             <Navigate
-                to="/auth"
+                to="/login"
                 replace
             />
         );

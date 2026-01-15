@@ -1,18 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
-import { apiClient } from 'shared/api/client';
-import type { LoginFormData, AuthResponse } from '../types';
 
-const login = async (data: LoginFormData): Promise<AuthResponse> => {
-    const response = await apiClient.post<AuthResponse>('/auth/login', data);
+import { login } from './auth-api';
 
-    return response.data;
-};
+import type { LoginRequest } from './types';
+import type { LoginResponse } from '../types';
 
-export const useLogin = () => useMutation({
-    mutationFn: login,
-    onSuccess: (data) => {
-        // Сохранение токена и данных пользователя
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
-    }
+export const useLogin = () => useMutation<LoginResponse, Error, LoginRequest>({
+    mutationFn: login
 });

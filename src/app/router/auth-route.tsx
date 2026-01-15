@@ -1,4 +1,5 @@
 import { Navigate } from 'react-router-dom';
+
 import { useAuthStore } from 'features/auth';
 
 interface AuthRouteProps {
@@ -8,7 +9,6 @@ interface AuthRouteProps {
 export const AuthRoute = ({ children }: AuthRouteProps) => {
     const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-    // Если уже авторизован, редирект на главную
     if (isAuthenticated) {
         return (
             <Navigate

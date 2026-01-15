@@ -1,4 +1,17 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
+
+import { EmailVerificationPage } from 'pages/email-verification';
+import { HomePage } from 'pages/home';
+import { LoginPage } from 'pages/login';
+import { PasswordRecoveryPage } from 'pages/password-recovery';
+import { PaymentsPage } from 'pages/payments';
+import { ProfilePage } from 'pages/profile';
+import { RecoveryCodePage } from 'pages/recovery-code';
+import { RegistrationPage } from 'pages/registration';
+import { SupportPage } from 'pages/support';
+import { TradingPage } from 'pages/trading';
+
+import { AuthRoute } from './auth-route';
 import { ProtectedRoute } from './protected-route';
 
 export const router = createBrowserRouter([
@@ -6,8 +19,80 @@ export const router = createBrowserRouter([
         path: '/',
         element: (
             <ProtectedRoute>
-                <div className="p-4">Home Page</div>
+                <HomePage />
             </ProtectedRoute>
+        )
+    },
+    {
+        path: '/payments',
+        element: (
+            <ProtectedRoute>
+                <PaymentsPage />
+            </ProtectedRoute>
+        )
+    },
+    {
+        path: '/support',
+        element: (
+            <ProtectedRoute>
+                <SupportPage />
+            </ProtectedRoute>
+        )
+    },
+    {
+        path: '/profile',
+        element: (
+            <ProtectedRoute>
+                <ProfilePage />
+            </ProtectedRoute>
+        )
+    },
+    {
+        path: '/trading',
+        element: (
+            <ProtectedRoute>
+                <TradingPage />
+            </ProtectedRoute>
+        )
+    },
+    {
+        path: '/login',
+        element: (
+            <AuthRoute>
+                <LoginPage />
+            </AuthRoute>
+        )
+    },
+    {
+        path: '/registration',
+        element: (
+            <AuthRoute>
+                <RegistrationPage />
+            </AuthRoute>
+        )
+    },
+    {
+        path: '/email-verification',
+        element: (
+            <AuthRoute>
+                <EmailVerificationPage />
+            </AuthRoute>
+        )
+    },
+    {
+        path: '/password-recovery',
+        element: (
+            <AuthRoute>
+                <PasswordRecoveryPage />
+            </AuthRoute>
+        )
+    },
+    {
+        path: '/recovery-code',
+        element: (
+            <AuthRoute>
+                <RecoveryCodePage />
+            </AuthRoute>
         )
     },
     {

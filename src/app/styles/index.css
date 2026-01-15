@@ -1,6 +1,8 @@
-@import "tailwindcss";
+* {
+    box-sizing: border-box;
+}
 
-/* Дополнительные кастомные стили можно добавить здесь */
-
-
-
+body {
+    margin: 0;
+    padding: 0;
+}

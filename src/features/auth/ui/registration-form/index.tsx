@@ -1,0 +1,413 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Alert, FormControlLabel, Checkbox } from '@mui/material';
+import { AxiosError } from 'axios';
+import { useEffect, useMemo, useState } from 'react';
+import { useForm, Controller } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+import { useCountriesQuery, Country } from 'entities/country';
+import { useDocumentsQuery } from 'entities/document';
+
+import { configService } from 'shared/lib/config';
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { ControlledInput, setServerValidationErrors, type FieldNameMapping } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { localStorage } from 'shared/lib/storage';
+import { Button, Input } from 'shared/ui';
+
+import { useRegister } from '../../api/use-register';
+import { useVerifyEmail } from '../../api/use-verify-email';
+import {
+    MAX_COUNTRY_SUGGESTIONS,
+    MAX_REGISTRATION_PASSWORD_LENGTH,
+    MAX_EMAIL_LENGTH,
+    COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS
+} from '../../constants';
+import { createRegistrationSchema } from '../../lib/registration-schema';
+import { isRegistrationEmailValid } from '../../lib/registration-validation';
+
+import type { RegistrationFormData } from './types';
+
+import {
+    StyledForm,
+    StyledCountryContainer,
+    StyledSuggestions,
+    StyledSuggestionButton,
+    StyledDocumentsContainer,
+    StyledDocumentsHeader,
+    StyledDocumentItem,
+    StyledDocumentLabel,
+    StyledDocumentLink,
+    StyledButtonsContainer
+} from './styled';
+
+export const RegistrationForm = () => {
+    const navigate = useNavigate();
+    const { t } = useTranslation();
+    const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+    const [countrySearchQuery, setCountrySearchQuery] = useState('');
+    const [showCountrySuggestions, setShowCountrySuggestions] = useState(false);
+    const [documentAgreements, setDocumentAgreements] = useState<Record<string, boolean>>({});
+
+    const registerMutation = useRegister();
+    const { isPending } = registerMutation;
+    const verifyEmailMutation = useVerifyEmail();
+    const { data: allCountries } = useCountriesQuery();
+    const { data: documents } = useDocumentsQuery();
+
+    const blockAccessConfig = configService.getBlockAccessByCountries();
+    const { blockReg } = blockAccessConfig;
+    const blockedCountries = blockAccessConfig.countries;
+
+    const {
+        control,
+        handleSubmit,
+        setError,
+        setValue,
+        watch,
+        formState: { errors, isValid }
+    } = useForm<RegistrationFormData>({
+        resolver: zodResolver(createRegistrationSchema(t)),
+        defaultValues: {
+            email: localStorage.get('lastEmail') || '',
+            password: '',
+            passwordRepeat: '',
+            firstName: '',
+            lastName: '',
+            country: '',
+            phone: ''
+        },
+        mode: 'onBlur'
+    });
+
+    const email = watch('email');
+    const phone = watch('phone');
+
+    const filteredSuggestions = useMemo(() => {
+        if (!allCountries) {
+            return [];
+        }
+
+        let filtered = allCountries;
+
+        if (countrySearchQuery.trim().length > 0) {
+            const lowerQuery = countrySearchQuery.toLowerCase().trim();
+            filtered = allCountries.filter(
+                (countryItem) => countryItem.name.toLowerCase().includes(lowerQuery)
+                    || countryItem.code.toLowerCase().includes(lowerQuery)
+            );
+        }
+
+        if (blockReg) {
+            const blockedCountriesUpper = blockedCountries.map((code) => code.toUpperCase());
+            filtered = filtered.filter(
+                (countryItem) => !blockedCountriesUpper.includes(countryItem.code.toUpperCase())
+            );
+        }
+
+        return filtered.slice(0, MAX_COUNTRY_SUGGESTIONS).sort((a, b) => a.name.localeCompare(b.name));
+    }, [allCountries, countrySearchQuery, blockReg, blockedCountries]);
+
+    useEffect(() => {
+        if (documents) {
+            const initialAgreements: Record<string, boolean> = {};
+            documents.forEach((doc) => {
+                initialAgreements[doc.id] = false;
+            });
+            setDocumentAgreements(initialAgreements);
+        }
+    }, [documents]);
+
+    useEffect(() => {
+        if (selectedCountry) {
+            const phoneCode = selectedCountry.phoneCode.startsWith('+')
+                ? selectedCountry.phoneCode
+                : `+${selectedCountry.phoneCode}`;
+            setValue('phone', phoneCode);
+            setValue('country', selectedCountry.name);
+            setShowCountrySuggestions(false);
+            setCountrySearchQuery('');
+        }
+    }, [selectedCountry, setValue]);
+
+    const handleCountrySelect = (countryItem: Country) => {
+        setSelectedCountry(countryItem);
+    };
+
+    const handleDocumentToggle = (docId: string) => {
+        setDocumentAgreements((prev) => ({
+            ...prev,
+            [docId]: !prev[docId]
+        }));
+    };
+
+    const handleEmailBlur = async () => {
+        if (isRegistrationEmailValid(email)) {
+            try {
+                const response = await verifyEmailMutation.mutateAsync(email);
+                if (!response.available) {
+                    setError('email', {
+                        type: 'manual',
+                        message: t('auth.emailTaken')
+                    });
+                }
+            } catch {}
+        }
+    };
+
+    const handleCountryChange = (value: string) => {
+        const previousCountryCode = selectedCountry?.code;
+        setSelectedCountry(null);
+        setCountrySearchQuery(value);
+        setShowCountrySuggestions(true);
+
+        if (previousCountryCode && value !== selectedCountry?.name) {
+            const phoneWasFilled = phone.trim().length > 0;
+            if (!phoneWasFilled) {
+                setValue('phone', '');
+            }
+        }
+    };
+
+    const isFormValid = (): boolean => {
+        const documentsValid = documents
+            ? documents.every((doc) => documentAgreements[doc.id] === true)
+            : true;
+
+        return isValid && documentsValid;
+    };
+
+    const onSubmit = async (data: RegistrationFormData) => {
+        try {
+            await registerMutation.mutateAsync({
+                email: data.email,
+                password: data.password,
+                passwordRepeat: data.passwordRepeat,
+                name: data.firstName,
+                surname: data.lastName,
+                country: data.country === 'Default' || !selectedCountry ? undefined : selectedCountry.code,
+                phone: data.phone || undefined
+            });
+
+            navigate('/email-verification', { state: { email: data.email } });
+        } catch (error) {
+            if (!(error instanceof Error) && !(error instanceof AxiosError)) {
+                return;
+            }
+
+            if (error instanceof AxiosError) {
+                const requestResponseData = {
+                    timestamp: new Date().toISOString(),
+                    request: error.config || null,
+                    response: error.response?.data || null
+                };
+                localStorage.set('last_registration_error', requestResponseData);
+            }
+
+            const fieldMapping: FieldNameMapping = {
+                name: 'firstName',
+                surname: 'lastName'
+            };
+            const validationResult = setServerValidationErrors(
+                error,
+                setError,
+                fieldMapping
+            );
+
+            if (!validationResult.hasFieldErrors) {
+                const apiError = handleApiError(error);
+                const errorMessage = validationResult.description || apiError.message;
+                setError('root', {
+                    type: 'manual',
+                    message: errorMessage
+                });
+            }
+        }
+    };
+
+    return (
+        <StyledForm onSubmit={handleSubmit(onSubmit)}>
+            <Controller
+                name="email"
+                control={control}
+                render={({ field, fieldState }) => (
+                    <Input
+                        {...field}
+                        label={t('auth.email')}
+                        type="email"
+                        fullWidth
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        maxLength={MAX_EMAIL_LENGTH}
+                        error={fieldState.error?.message}
+                        onChange={(e) => {
+                            field.onChange(e);
+                            if (e.target.value) {
+                                localStorage.set('lastEmail', e.target.value);
+                            }
+                        }}
+                        onBlur={() => {
+                            field.onBlur();
+                            handleEmailBlur();
+                        }}
+                    />
+                )}
+            />
+
+            <ControlledInput
+                name="password"
+                control={control}
+                label={t('auth.password')}
+                type="password"
+                fullWidth
+                autoComplete="new-password"
+                showPasswordToggle
+                maxLength={MAX_REGISTRATION_PASSWORD_LENGTH}
+            />
+
+            <ControlledInput
+                name="passwordRepeat"
+                control={control}
+                label={t('auth.passwordRepeat')}
+                type="password"
+                fullWidth
+                autoComplete="new-password"
+                showPasswordToggle
+                maxLength={MAX_REGISTRATION_PASSWORD_LENGTH}
+            />
+
+            <ControlledInput
+                name="firstName"
+                control={control}
+                label={t('auth.firstName')}
+                type="text"
+                fullWidth
+                autoComplete="given-name"
+            />
+
+            <ControlledInput
+                name="lastName"
+                control={control}
+                label={t('auth.lastName')}
+                type="text"
+                fullWidth
+                autoComplete="family-name"
+            />
+
+            <StyledCountryContainer>
+                <Controller
+                    name="country"
+                    control={control}
+                    render={({ field, fieldState }) => (
+                        <>
+                            <Input
+                                {...field}
+                                label={t('auth.country')}
+                                type="text"
+                                onChange={(e) => {
+                                    field.onChange(e);
+                                    handleCountryChange(e.target.value);
+                                }}
+                                onBlur={() => {
+                                    field.onBlur();
+                                    setTimeout(() => {
+                                        if (!document.activeElement?.closest('.country-suggestions')) {
+                                            setShowCountrySuggestions(false);
+                                        }
+                                    }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
+                                }}
+                                onFocus={() => {
+                                    setShowCountrySuggestions(true);
+                                }}
+                                error={fieldState.error?.message}
+                                fullWidth
+                                autoComplete="country"
+                                placeholder="Default"
+                            />
+                            {showCountrySuggestions && filteredSuggestions.length > 0 && (
+                                <StyledSuggestions className="country-suggestions">
+                                    {filteredSuggestions.map((countryItem) => (
+                                        <StyledSuggestionButton
+                                            key={countryItem.id}
+                                            type="button"
+                                            onMouseDown={(e) => {
+                                                e.preventDefault();
+                                                handleCountrySelect(countryItem);
+                                            }}
+                                        >
+                                            {countryItem.name}
+                                        </StyledSuggestionButton>
+                                    ))}
+                                </StyledSuggestions>
+                            )}
+                        </>
+                    )}
+                />
+            </StyledCountryContainer>
+
+            <ControlledInput
+                name="phone"
+                control={control}
+                label={t('auth.phone')}
+                type="tel"
+                fullWidth
+                autoComplete="tel"
+            />
+
+            {!!(documents && documents.length > 0) && (
+                <StyledDocumentsContainer>
+                    <StyledDocumentsHeader>
+                        {t('auth.agreeWithDocuments')}
+                    </StyledDocumentsHeader>
+                    {documents.map((doc) => (
+                        <StyledDocumentItem key={doc.id}>
+                            <FormControlLabel
+                                control={(
+                                    <Checkbox
+                                        checked={documentAgreements[doc.id] || false}
+                                        onChange={() => handleDocumentToggle(doc.id)}
+                                    />
+                                )}
+                                label={(
+                                    <StyledDocumentLabel>
+                                        <StyledDocumentLink
+                                            href={doc.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            {doc.title}
+                                        </StyledDocumentLink>
+                                    </StyledDocumentLabel>
+                                )}
+                            />
+                        </StyledDocumentItem>
+                    ))}
+                </StyledDocumentsContainer>
+            )}
+
+            {errors.root !== undefined && (
+                <Alert severity="error">
+                    {errors.root.message}
+                </Alert>
+            )}
+
+            <StyledButtonsContainer>
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => navigate(-1)}
+                >
+                    {t('auth.back')}
+                </Button>
+                <Button
+                    type="submit"
+                    variant="primary"
+                    fullWidth
+                    disabled={isPending || !isFormValid()}
+                >
+                    {isPending ? t('auth.register') + '...' : t('auth.register')}
+                </Button>
+            </StyledButtonsContainer>
+        </StyledForm>
+    );
+};

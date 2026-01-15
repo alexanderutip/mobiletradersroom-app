@@ -1,11 +1,25 @@
-import type { InputHTMLAttributes, ReactNode } from 'react';
+import { useState, type InputHTMLAttributes, type ReactNode } from 'react';
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+import { EyeIcon, EyeOffIcon } from 'shared/ui/icons';
+
+import {
+    StyledInputContainer,
+    StyledLabel,
+    StyledInputWrapper,
+    StyledInput,
+    StyledIconContainer,
+    StyledRightIconContainer,
+    StyledIconButton,
+    StyledErrorText
+} from './styled';
+
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     label?: string;
     error?: string;
     fullWidth?: boolean;
     leftIcon?: ReactNode;
     rightIcon?: ReactNode;
+    showPasswordToggle?: boolean;
 }
 
 const RADIX_BASE = 36;
@@ -18,53 +32,84 @@ export const Input = ({
     fullWidth = false,
     leftIcon,
     rightIcon,
-    className = '',
+    showPasswordToggle = false,
     id,
+    type,
+    value,
+    onFocus,
+    onBlur,
     ...props
 }: InputProps) => {
+    const [showPassword, setShowPassword] = useState(false);
     const inputId = id || `input-${Math.random().toString(RADIX_BASE).substr(ID_START_INDEX, ID_LENGTH)}`;
-    const widthClass = fullWidth ? 'w-full' : '';
+    const isPassword = type === 'password';
+    const inputType = isPassword && showPassword ? 'text' : type;
+    const shouldShowEyeIcon = showPasswordToggle && isPassword;
+    const hasError = Boolean(error);
+    const hasLeftIcon = Boolean(leftIcon);
+    const hasRightIcon = Boolean(rightIcon && !shouldShowEyeIcon);
+
+    const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+        onFocus?.(e);
+    };
+
+    const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+        onBlur?.(e);
+    };
+
+    const handleTogglePassword = () => {
+        setShowPassword((prev) => !prev);
+    };
 
     return (
-        <div className={`${widthClass}`}>
+        <StyledInputContainer fullWidth={fullWidth}>
             {label !== undefined && label !== null && label !== '' && (
-                <label
-                    htmlFor={inputId}
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                >
+                <StyledLabel htmlFor={inputId}>
                     {label}
-                </label>
+                </StyledLabel>
             )}
-            <div className="relative">
-                {leftIcon !== undefined && leftIcon !== null && (
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+            <StyledInputWrapper>
+                {hasLeftIcon && (
+                    <StyledIconContainer>
                         {leftIcon}
-                    </div>
+                    </StyledIconContainer>
                 )}
-                <input
-                    id={inputId}
-                    className={`
-            ${widthClass}
-            px-4 py-3
-            ${leftIcon !== undefined && leftIcon !== null ? 'pl-10' : ''}
-            ${rightIcon !== undefined && rightIcon !== null ? 'pr-10' : ''}
-            border rounded-lg
-            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
-            ${error !== undefined && error !== null && error !== '' ? 'border-red-500' : 'border-gray-300'}
-            text-base
-            ${className}
-          `}
-                    {...props}
+                <StyledInput
+                    hasLeftIcon={hasLeftIcon}
+                    hasRightIcon={hasRightIcon || shouldShowEyeIcon}
+                    hasError={hasError}
+                    inputProps={{
+                        id: inputId,
+                        type: inputType,
+                        value: value,
+                        onFocus: handleFocus,
+                        onBlur: handleBlur,
+                        ...props
+                    }}
                 />
-                {rightIcon !== undefined && rightIcon !== null && (
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                        {rightIcon}
-                    </div>
+                {shouldShowEyeIcon && (
+                    <StyledIconButton
+                        type="button"
+                        onClick={handleTogglePassword}
+                        tabIndex={-1}
+                        aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+                    >
+                        {showPassword ? (
+                            <EyeOffIcon />
+                        ) : (
+                            <EyeIcon />
+                        )}
+                    </StyledIconButton>
                 )}
-            </div>
-            {error !== undefined && error !== null && error !== '' && (
-                <p className="mt-1 text-sm text-red-600">{error}</p>
+                {hasRightIcon && (
+                    <StyledRightIconContainer>
+                        {rightIcon}
+                    </StyledRightIconContainer>
+                )}
+            </StyledInputWrapper>
+            {hasError && (
+                <StyledErrorText>{error}</StyledErrorText>
             )}
-        </div>
+        </StyledInputContainer>
     );
 };

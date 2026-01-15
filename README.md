@@ -6,7 +6,7 @@
 
 - **React** + **TypeScript** - UI библиотека с типизацией
 - **Vite** - Сборщик и dev-сервер
-- **Tailwind CSS** - Utility-first CSS фреймворк
+- **Material-UI (MUI)** - UI библиотека с CSS-in-JS стилизацией
 - **Headless UI** - Нестилизованные компоненты UI
 - **React Query** (@tanstack/react-query) - Управление серверным состоянием
 - **Zustand** - Управление клиентским состоянием
@@ -180,6 +180,11 @@ export type { User } from './types';
 - Всегда используйте сервисы из `shared/lib/storage`
 - Не используйте `localStorage.getItem/setItem` напрямую
 - Все ключи и значения должны быть типизированы
+
+## Документация
+
+- [API документация](./docs/api/README.md) - Документация по API WebOffice
+- [Общая документация](./docs/README.md) - Общая документация проекта
 
 ## Дополнительная документация
 

@@ -1,0 +1,21 @@
+{
+    "profile": {
+        "name": "Perfil"
+    },
+    "accounts": {
+        "name": "Contas"
+    },
+    "deposit": {
+        "name": "Depósito"
+    },
+    "trade": {
+        "name": "Negociação"
+    },
+    "graph": {
+        "name": "Gráfico"
+    },
+    "symbols": {
+        "name": "Símbolos"
+    }
+}
+

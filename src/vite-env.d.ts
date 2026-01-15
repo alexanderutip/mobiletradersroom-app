@@ -8,3 +8,8 @@ interface ImportMetaEnv {
 interface ImportMeta {
     readonly env: ImportMetaEnv;
 }
+
+declare module '*.json' {
+    const value: Record<string, never> | Array<never> | string | number | boolean | null;
+    export default value;
+}
