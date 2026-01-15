@@ -17,3 +17,29 @@ export const HOURS_PER_DAY = 24;
 
 export const RAND_PARAM_MIN = 1000000;
 export const RAND_PARAM_MAX = 99999999;
+
+const API_V2_BASE = '/api/v_2/';
+
+export const API_CATEGORIES = {
+    trading: 'trading',
+    page: 'page',
+    settings: 'settings',
+    crm: 'crm',
+    admin: 'admin',
+    service: 'service',
+    plugin: 'plugin',
+    leadgen: 'leadgen',
+    postback: 'postback',
+    partner: 'partner'
+} as const;
+
+export const buildApiPath = (
+    category: keyof typeof API_CATEGORIES | 'v3',
+    endpoint: string
+): string => {
+    if (category === 'v3') {
+        return `/v3/${endpoint}`;
+    }
+
+    return `${API_V2_BASE}${API_CATEGORIES[category]}/${endpoint}`;
+};

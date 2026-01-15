@@ -1,4 +1,5 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
+import { buildApiPath } from 'shared/constants/api';
 import { getAuthParams } from 'shared/lib/api-request-params';
 
 import type { LoginResponse } from '../types';
@@ -31,7 +32,10 @@ export async function login(data: LoginRequest): Promise<LoginResponse> {
         password: data.password
     };
 
-    const response = await webofficeClient.post<LoginResponseRaw>('/api/v_2/page/Login', requestData);
+    const response = await webofficeClient.post<LoginResponseRaw>(
+        buildApiPath('page', 'Login'),
+        requestData
+    );
 
     if (response.data.result === 'success' && response.data.values) {
         const loginResponse: LoginResponse = {
@@ -75,7 +79,10 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
         ...(data.isPasswordHash && { password_hash: data.isPasswordHash ? 1 : 0 })
     };
 
-    const response = await webofficeClient.post<RegisterResponseRaw>('/api/v_2/page/RegisterUser', requestData);
+    const response = await webofficeClient.post<RegisterResponseRaw>(
+        buildApiPath('page', 'RegisterUser'),
+        requestData
+    );
 
     if (response.data.result === 'success' && response.data.values) {
         return {
@@ -101,7 +108,10 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
 };
 
 export const activate = async (data: ActivateRequest): Promise<ActivateResponse> => {
-    const response = await webofficeClient.post<ActivateResponse>('/v3/activate', data);
+    const response = await webofficeClient.post<ActivateResponse>(
+        buildApiPath('v3', 'activate'),
+        data
+    );
 
     return response.data;
 };
@@ -150,7 +160,7 @@ export const generateRecoveryPasswordLetter = async (
     };
 
     const response = await webofficeClient.post<PasswordRecoveryResponseRaw>(
-        '/api/v_2/page/GenerateRecoveryPasswordLetter',
+        buildApiPath('page', 'GenerateRecoveryPasswordLetter'),
         requestData
     );
 
@@ -189,7 +199,7 @@ export const changePasswordWithActivationKey = async (
     };
 
     const response = await webofficeClient.post<ChangePasswordWithKeyResponseRaw>(
-        '/api/v_2/page/ChangePassword',
+        buildApiPath('page', 'ChangePassword'),
         requestData
     );
 
