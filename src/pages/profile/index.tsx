@@ -1,8 +1,12 @@
 import { useNavigate } from 'react-router-dom';
+
 import { BottomNavigation } from 'widgets/bottom-navigation';
-import { Button } from 'shared/ui';
+
 import { useAuthStore } from 'features/auth';
+
 import { useTranslation } from 'shared/lib/i18n';
+import { Button } from 'shared/ui';
+
 import {
     StyledPage,
     StyledContent,

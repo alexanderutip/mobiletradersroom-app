@@ -1,5 +1,5 @@
-import { styled } from '@mui/material/styles';
 import { Button as MuiButton } from '@mui/material';
+import { styled } from '@mui/material/styles';
 
 export const StyledButton = styled(MuiButton, {
     shouldForwardProp: (prop) => prop !== 'customVariant'

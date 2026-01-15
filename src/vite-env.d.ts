@@ -10,6 +10,6 @@ interface ImportMeta {
 }
 
 declare module '*.json' {
-    const value: any;
+    const value: Record<string, never> | Array<never> | string | number | boolean | null;
     export default value;
 }

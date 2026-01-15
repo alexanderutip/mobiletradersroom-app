@@ -1,5 +1,6 @@
-import { ReactNode } from 'react';
 import { Box } from '@mui/material';
+import { ReactNode } from 'react';
+
 import { StyledCard, StyledTitle, StyledSubtitle } from './styled';
 
 interface WidgetCardProps {

@@ -1,5 +1,6 @@
 import { PasswordRecoveryForm } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
+
 import {
     StyledPage,
     StyledContainer,

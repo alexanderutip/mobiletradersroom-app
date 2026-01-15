@@ -1,23 +1,33 @@
-import { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, FormControlLabel, Checkbox } from '@mui/material';
+import { AxiosError } from 'axios';
+import { useEffect, useMemo, useState } from 'react';
+import { useForm, Controller } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+import { useCountriesQuery, Country } from 'entities/country';
+import { useDocumentsQuery } from 'entities/document';
+
+import { configService } from 'shared/lib/config';
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { ControlledInput, setServerValidationErrors, type FieldNameMapping } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { localStorage } from 'shared/lib/storage';
+import { Button, Input } from 'shared/ui';
+
+import { useRegister } from '../../api/use-register';
+import { useVerifyEmail } from '../../api/use-verify-email';
 import {
     MAX_COUNTRY_SUGGESTIONS,
-    MIN_SEARCH_QUERY_LENGTH,
     MAX_REGISTRATION_PASSWORD_LENGTH,
     MAX_EMAIL_LENGTH,
     COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS
 } from '../../constants';
-import { Button, Input } from 'shared/ui';
-import { useRegister } from '../../api/use-register';
-import { useVerifyEmail } from '../../api/use-verify-email';
-import { useTranslation } from 'shared/lib/i18n';
-import { useCountriesSearchQuery, Country } from 'entities/country';
-import { useDocumentsQuery } from 'entities/document';
-import { configService } from 'shared/lib/config';
-import { validateRegistrationEmail, validateRegistrationPassword, isRegistrationEmailValid, isRegistrationPasswordValid } from '../../lib/registration-validation';
-import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
-import { localStorage } from 'shared/lib/storage';
+import { createRegistrationSchema } from '../../lib/registration-schema';
+import { isRegistrationEmailValid } from '../../lib/registration-validation';
+
+import type { RegistrationFormData } from './types';
+
 import {
     StyledForm,
     StyledCountryContainer,
@@ -31,66 +41,72 @@ import {
     StyledButtonsContainer
 } from './styled';
 
-interface RegistrationFormData {
-    email: string;
-    password: string;
-    passwordRepeat: string;
-    firstName: string;
-    lastName: string;
-    country: string;
-    phone: string;
-}
-
 export const RegistrationForm = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
-    const [formData, setFormData] = useState<RegistrationFormData>({
-        email: '',
-        password: '',
-        passwordRepeat: '',
-        firstName: '',
-        lastName: '',
-        country: '',
-        phone: ''
-    });
-    const [errors, setErrors] = useState<Partial<Record<keyof RegistrationFormData, string>>>({});
-    const [touched, setTouched] = useState<Partial<Record<keyof RegistrationFormData, boolean>>>({});
-    const [apiError, setApiError] = useState<string | null>(null);
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
     const [countrySearchQuery, setCountrySearchQuery] = useState('');
     const [showCountrySuggestions, setShowCountrySuggestions] = useState(false);
     const [documentAgreements, setDocumentAgreements] = useState<Record<string, boolean>>({});
 
     const registerMutation = useRegister();
+    const { isPending } = registerMutation;
     const verifyEmailMutation = useVerifyEmail();
-    const { data: countrySuggestions } = useCountriesSearchQuery(countrySearchQuery, countrySearchQuery.length > 0);
+    const { data: allCountries } = useCountriesQuery();
     const { data: documents } = useDocumentsQuery();
 
-    useEffect(() => {
-        const savedEmail = localStorage.get('lastEmail');
-        if (savedEmail) {
-            setFormData((prev) => ({ ...prev, email: savedEmail }));
-        }
-    }, []);
-
     const blockAccessConfig = configService.getBlockAccessByCountries();
-    const blockReg = blockAccessConfig.blockReg || false;
-    const blockAccess = blockAccessConfig.blockAccess || false;
-    const blockedCountries = blockAccessConfig.countries || [];
+    const { blockReg } = blockAccessConfig;
+    const blockedCountries = blockAccessConfig.countries;
+
+    const {
+        control,
+        handleSubmit,
+        setError,
+        setValue,
+        watch,
+        formState: { errors, isValid }
+    } = useForm<RegistrationFormData>({
+        resolver: zodResolver(createRegistrationSchema(t)),
+        defaultValues: {
+            email: localStorage.get('lastEmail') || '',
+            password: '',
+            passwordRepeat: '',
+            firstName: '',
+            lastName: '',
+            country: '',
+            phone: ''
+        },
+        mode: 'onBlur'
+    });
+
+    const email = watch('email');
+    const phone = watch('phone');
 
     const filteredSuggestions = useMemo(() => {
-        if (!countrySuggestions) {
+        if (!allCountries) {
             return [];
         }
 
-        let filtered = countrySuggestions;
+        let filtered = allCountries;
 
-        if (blockReg && blockAccess) {
-            filtered = countrySuggestions.filter((country) => !blockedCountries.includes(country.code));
+        if (countrySearchQuery.trim().length > 0) {
+            const lowerQuery = countrySearchQuery.toLowerCase().trim();
+            filtered = allCountries.filter(
+                (countryItem) => countryItem.name.toLowerCase().includes(lowerQuery)
+                    || countryItem.code.toLowerCase().includes(lowerQuery)
+            );
+        }
+
+        if (blockReg) {
+            const blockedCountriesUpper = blockedCountries.map((code) => code.toUpperCase());
+            filtered = filtered.filter(
+                (countryItem) => !blockedCountriesUpper.includes(countryItem.code.toUpperCase())
+            );
         }
 
         return filtered.slice(0, MAX_COUNTRY_SUGGESTIONS).sort((a, b) => a.name.localeCompare(b.name));
-    }, [countrySuggestions, blockReg, blockAccess, blockedCountries]);
+    }, [allCountries, countrySearchQuery, blockReg, blockedCountries]);
 
     useEffect(() => {
         if (documents) {
@@ -107,155 +123,15 @@ export const RegistrationForm = () => {
             const phoneCode = selectedCountry.phoneCode.startsWith('+')
                 ? selectedCountry.phoneCode
                 : `+${selectedCountry.phoneCode}`;
-            setFormData((prev) => ({
-                ...prev,
-                phone: phoneCode,
-                country: selectedCountry.name
-            }));
+            setValue('phone', phoneCode);
+            setValue('country', selectedCountry.name);
             setShowCountrySuggestions(false);
             setCountrySearchQuery('');
         }
-    }, [selectedCountry]);
+    }, [selectedCountry, setValue]);
 
-    const validateField = (field: keyof RegistrationFormData, value: string): string | null => {
-        if (field === 'email') {
-            if (!value.trim()) {
-                return null;
-            }
-            const error = validateRegistrationEmail(value);
-
-            return error ? t(error.key) : null;
-        }
-
-        if (field === 'password') {
-            if (!value) {
-                return null;
-            }
-            const error = validateRegistrationPassword(value);
-
-            return error ? t(error.key) : null;
-        }
-
-        if (field === 'passwordRepeat') {
-            if (!value) {
-                return null;
-            }
-            if (value !== formData.password) {
-                return t('auth.passwordsDoNotMatch');
-            }
-
-            return null;
-        }
-
-        if (field === 'firstName') {
-            if (!value.trim()) {
-                return t('auth.firstNameRequired');
-            }
-
-            return null;
-        }
-
-        if (field === 'lastName') {
-            if (!value.trim()) {
-                return t('auth.lastNameRequired');
-            }
-
-            return null;
-        }
-
-        return null;
-    };
-
-    const isFormValid = (): boolean => {
-        const hasRequiredFields = Boolean(
-            formData.email
-            && formData.password
-            && formData.passwordRepeat
-            && formData.firstName
-            && formData.lastName
-        );
-
-        const fieldsValid
-            = isRegistrationEmailValid(formData.email)
-            && isRegistrationPasswordValid(formData.password)
-            && formData.password === formData.passwordRepeat
-            && formData.firstName.trim().length > 0
-            && formData.lastName.trim().length > 0;
-
-        const documentsValid = documents
-            ? documents.every((doc) => documentAgreements[doc.id] === true)
-            : true;
-
-        const countryValid = formData.country === 'Default' || formData.country.trim().length > 0;
-
-        return hasRequiredFields && fieldsValid && documentsValid && countryValid;
-    };
-
-    const handleBlur = (field: keyof RegistrationFormData) => () => {
-        setTouched((prev) => ({ ...prev, [field]: true }));
-        const error = validateField(field, formData[field]);
-        if (error) {
-            setErrors((prev) => ({ ...prev, [field]: error }));
-        }
-    };
-
-    const handleChange = (field: keyof RegistrationFormData) => (
-        e: React.ChangeEvent<HTMLInputElement>
-    ) => {
-        const { value } = e.target;
-        setFormData((prev) => ({ ...prev, [field]: value }));
-        setApiError(null);
-
-        if (field === 'email') {
-            localStorage.set('lastEmail', value);
-        }
-
-        if (field === 'country') {
-            const previousCountryCode = selectedCountry?.code;
-            setSelectedCountry(null);
-            if (value.length >= MIN_SEARCH_QUERY_LENGTH) {
-                setCountrySearchQuery(value);
-                setShowCountrySuggestions(true);
-            } else {
-                setShowCountrySuggestions(false);
-                setCountrySearchQuery('');
-            }
-
-            if (previousCountryCode && value !== selectedCountry?.name) {
-                setFormData((prev) => {
-                    const phoneWasFilled = prev.phone.trim().length > 0;
-
-                    return {
-                        ...prev,
-                        phone: phoneWasFilled ? '' : prev.phone
-                    };
-                });
-            }
-        }
-
-        if (errors[field]) {
-            setErrors((prev) => ({ ...prev, [field]: undefined }));
-        }
-
-        if (touched[field]) {
-            const error = validateField(field, value);
-            if (error) {
-                setErrors((prev) => ({ ...prev, [field]: error }));
-            }
-        }
-
-        if (field === 'password' && touched.passwordRepeat && formData.passwordRepeat) {
-            const passwordRepeatError = validateField('passwordRepeat', formData.passwordRepeat);
-            if (passwordRepeatError) {
-                setErrors((prev) => ({ ...prev, passwordRepeat: passwordRepeatError }));
-            } else {
-                setErrors((prev) => ({ ...prev, passwordRepeat: undefined }));
-            }
-        }
-    };
-
-    const handleCountrySelect = (country: Country) => {
-        setSelectedCountry(country);
+    const handleCountrySelect = (countryItem: Country) => {
+        setSelectedCountry(countryItem);
     };
 
     const handleDocumentToggle = (docId: string) => {
@@ -266,194 +142,217 @@ export const RegistrationForm = () => {
     };
 
     const handleEmailBlur = async () => {
-        setTouched((prev) => ({ ...prev, email: true }));
-        const error = validateField('email', formData.email);
-        if (error) {
-            setErrors((prev) => ({ ...prev, email: error }));
-
-            return;
-        }
-
-        if (isRegistrationEmailValid(formData.email)) {
+        if (isRegistrationEmailValid(email)) {
             try {
-                const response = await verifyEmailMutation.mutateAsync(formData.email);
+                const response = await verifyEmailMutation.mutateAsync(email);
                 if (!response.available) {
-                    setErrors((prev) => ({ ...prev, email: t('auth.emailTaken') }));
+                    setError('email', {
+                        type: 'manual',
+                        message: t('auth.emailTaken')
+                    });
                 }
             } catch {}
         }
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setApiError(null);
+    const handleCountryChange = (value: string) => {
+        const previousCountryCode = selectedCountry?.code;
+        setSelectedCountry(null);
+        setCountrySearchQuery(value);
+        setShowCountrySuggestions(true);
 
-        setTouched({
-            email: true,
-            password: true,
-            passwordRepeat: true,
-            firstName: true,
-            lastName: true,
-            country: true
-        });
-
-        const emailError = validateField('email', formData.email);
-        const passwordError = validateField('password', formData.password);
-        const passwordRepeatError = validateField('passwordRepeat', formData.passwordRepeat);
-        const firstNameError = validateField('firstName', formData.firstName);
-        const lastNameError = validateField('lastName', formData.lastName);
-
-        if (emailError || passwordError || passwordRepeatError || firstNameError || lastNameError) {
-            setErrors({
-                email: emailError || undefined,
-                password: passwordError || undefined,
-                passwordRepeat: passwordRepeatError || undefined,
-                firstName: firstNameError || undefined,
-                lastName: lastNameError || undefined
-            });
-
-            return;
+        if (previousCountryCode && value !== selectedCountry?.name) {
+            const phoneWasFilled = phone.trim().length > 0;
+            if (!phoneWasFilled) {
+                setValue('phone', '');
+            }
         }
+    };
 
-        if (!isFormValid()) {
-            return;
-        }
+    const isFormValid = (): boolean => {
+        const documentsValid = documents
+            ? documents.every((doc) => documentAgreements[doc.id] === true)
+            : true;
 
+        return isValid && documentsValid;
+    };
+
+    const onSubmit = async (data: RegistrationFormData) => {
         try {
             await registerMutation.mutateAsync({
-                email: formData.email,
-                password: formData.password,
-                passwordRepeat: formData.passwordRepeat,
-                name: formData.firstName,
-                surname: formData.lastName,
-                country: formData.country === 'Default' || !selectedCountry ? undefined : selectedCountry.code,
-                phone: formData.phone || undefined
+                email: data.email,
+                password: data.password,
+                passwordRepeat: data.passwordRepeat,
+                name: data.firstName,
+                surname: data.lastName,
+                country: data.country === 'Default' || !selectedCountry ? undefined : selectedCountry.code,
+                phone: data.phone || undefined
             });
 
-            navigate('/email-verification', { state: { email: formData.email } });
+            navigate('/email-verification', { state: { email: data.email } });
         } catch (error) {
-            const apiError = handleApiError(error);
-            setApiError(apiError.message);
+            if (!(error instanceof Error) && !(error instanceof AxiosError)) {
+                return;
+            }
+
+            if (error instanceof AxiosError) {
+                const requestResponseData = {
+                    timestamp: new Date().toISOString(),
+                    request: error.config || null,
+                    response: error.response?.data || null
+                };
+                localStorage.set('last_registration_error', requestResponseData);
+            }
+
+            const fieldMapping: FieldNameMapping = {
+                name: 'firstName',
+                surname: 'lastName'
+            };
+            const validationResult = setServerValidationErrors(
+                error,
+                setError,
+                fieldMapping
+            );
+
+            if (!validationResult.hasFieldErrors) {
+                const apiError = handleApiError(error);
+                const errorMessage = validationResult.description || apiError.message;
+                setError('root', {
+                    type: 'manual',
+                    message: errorMessage
+                });
+            }
         }
     };
 
     return (
-        <StyledForm onSubmit={handleSubmit}>
-            <Input
-                label={t('auth.email')}
-                type="email"
-                value={formData.email}
-                onChange={handleChange('email')}
-                onBlur={handleEmailBlur}
-                error={errors.email}
-                fullWidth
-                autoComplete="email"
-                autoCapitalize="none"
-                maxLength={MAX_EMAIL_LENGTH}
+        <StyledForm onSubmit={handleSubmit(onSubmit)}>
+            <Controller
+                name="email"
+                control={control}
+                render={({ field, fieldState }) => (
+                    <Input
+                        {...field}
+                        label={t('auth.email')}
+                        type="email"
+                        fullWidth
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        maxLength={MAX_EMAIL_LENGTH}
+                        error={fieldState.error?.message}
+                        onChange={(e) => {
+                            field.onChange(e);
+                            if (e.target.value) {
+                                localStorage.set('lastEmail', e.target.value);
+                            }
+                        }}
+                        onBlur={() => {
+                            field.onBlur();
+                            handleEmailBlur();
+                        }}
+                    />
+                )}
             />
 
-            <Input
+            <ControlledInput
+                name="password"
+                control={control}
                 label={t('auth.password')}
                 type="password"
-                value={formData.password}
-                onChange={handleChange('password')}
-                onBlur={handleBlur('password')}
-                error={errors.password}
                 fullWidth
                 autoComplete="new-password"
                 showPasswordToggle
                 maxLength={MAX_REGISTRATION_PASSWORD_LENGTH}
             />
 
-            <Input
+            <ControlledInput
+                name="passwordRepeat"
+                control={control}
                 label={t('auth.passwordRepeat')}
                 type="password"
-                value={formData.passwordRepeat}
-                onChange={handleChange('passwordRepeat')}
-                onBlur={handleBlur('passwordRepeat')}
-                error={errors.passwordRepeat}
                 fullWidth
                 autoComplete="new-password"
                 showPasswordToggle
                 maxLength={MAX_REGISTRATION_PASSWORD_LENGTH}
             />
 
-            <Input
+            <ControlledInput
+                name="firstName"
+                control={control}
                 label={t('auth.firstName')}
                 type="text"
-                value={formData.firstName}
-                onChange={handleChange('firstName')}
-                onBlur={handleBlur('firstName')}
-                error={errors.firstName}
                 fullWidth
                 autoComplete="given-name"
             />
 
-            <Input
+            <ControlledInput
+                name="lastName"
+                control={control}
                 label={t('auth.lastName')}
                 type="text"
-                value={formData.lastName}
-                onChange={handleChange('lastName')}
-                onBlur={handleBlur('lastName')}
-                error={errors.lastName}
                 fullWidth
                 autoComplete="family-name"
             />
 
-            {!blockReg && (
-                <StyledCountryContainer>
-                    <Input
-                        label={t('auth.country')}
-                        type="text"
-                        value={formData.country}
-                        onChange={handleChange('country')}
-                        onBlur={() => {
-                            setTimeout(() => {
-                                if (!document.activeElement?.closest('.country-suggestions')) {
-                                    setShowCountrySuggestions(false);
-                                }
-                            }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
-                        }}
-                        onFocus={() => {
-                            if (formData.country.length > 0) {
-                                setShowCountrySuggestions(true);
-                            }
-                        }}
-                        error={errors.country}
-                        fullWidth
-                        autoComplete="country"
-                        placeholder="Default"
-                    />
-                    {showCountrySuggestions && filteredSuggestions.length > 0 && (
-                        <StyledSuggestions className="country-suggestions">
-                            {filteredSuggestions.map((country) => (
-                                <StyledSuggestionButton
-                                    key={country.id}
-                                    type="button"
-                                    onMouseDown={(e) => {
-                                        e.preventDefault();
-                                        handleCountrySelect(country);
-                                    }}
-                                >
-                                    {country.name}
-                                </StyledSuggestionButton>
-                            ))}
-                        </StyledSuggestions>
+            <StyledCountryContainer>
+                <Controller
+                    name="country"
+                    control={control}
+                    render={({ field, fieldState }) => (
+                        <>
+                            <Input
+                                {...field}
+                                label={t('auth.country')}
+                                type="text"
+                                onChange={(e) => {
+                                    field.onChange(e);
+                                    handleCountryChange(e.target.value);
+                                }}
+                                onBlur={() => {
+                                    field.onBlur();
+                                    setTimeout(() => {
+                                        if (!document.activeElement?.closest('.country-suggestions')) {
+                                            setShowCountrySuggestions(false);
+                                        }
+                                    }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
+                                }}
+                                onFocus={() => {
+                                    setShowCountrySuggestions(true);
+                                }}
+                                error={fieldState.error?.message}
+                                fullWidth
+                                autoComplete="country"
+                                placeholder="Default"
+                            />
+                            {showCountrySuggestions && filteredSuggestions.length > 0 && (
+                                <StyledSuggestions className="country-suggestions">
+                                    {filteredSuggestions.map((countryItem) => (
+                                        <StyledSuggestionButton
+                                            key={countryItem.id}
+                                            type="button"
+                                            onMouseDown={(e) => {
+                                                e.preventDefault();
+                                                handleCountrySelect(countryItem);
+                                            }}
+                                        >
+                                            {countryItem.name}
+                                        </StyledSuggestionButton>
+                                    ))}
+                                </StyledSuggestions>
+                            )}
+                        </>
                     )}
-                </StyledCountryContainer>
-            )}
-
-            {!blockReg && (
-                <Input
-                    label={t('auth.phone')}
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleChange('phone')}
-                    error={errors.phone}
-                    fullWidth
-                    autoComplete="tel"
                 />
-            )}
+            </StyledCountryContainer>
+
+            <ControlledInput
+                name="phone"
+                control={control}
+                label={t('auth.phone')}
+                type="tel"
+                fullWidth
+                autoComplete="tel"
+            />
 
             {!!(documents && documents.length > 0) && (
                 <StyledDocumentsContainer>
@@ -486,9 +385,9 @@ export const RegistrationForm = () => {
                 </StyledDocumentsContainer>
             )}
 
-            {!!apiError && (
+            {errors.root !== undefined && (
                 <Alert severity="error">
-                    {apiError}
+                    {errors.root.message}
                 </Alert>
             )}
 
@@ -504,9 +403,9 @@ export const RegistrationForm = () => {
                     type="submit"
                     variant="primary"
                     fullWidth
-                    disabled={registerMutation.isPending || !isFormValid()}
+                    disabled={isPending || !isFormValid()}
                 >
-                    {registerMutation.isPending ? t('auth.register') + '...' : t('auth.register')}
+                    {isPending ? t('auth.register') + '...' : t('auth.register')}
                 </Button>
             </StyledButtonsContainer>
         </StyledForm>

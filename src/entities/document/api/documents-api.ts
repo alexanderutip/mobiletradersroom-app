@@ -1,5 +1,6 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
 import { getAuthParams } from 'shared/lib/api-request-params';
+
 import type { Document } from '../types';
 
 interface GetSystemDocumentsResponseRaw {

@@ -1,36 +1,54 @@
-import { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
 import { Alert } from '@mui/material';
-import { Button, Input } from 'shared/ui';
+import { AxiosError } from 'axios';
+import { useForm } from 'react-hook-form';
+import { useNavigate, useLocation } from 'react-router-dom';
+
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { Button } from 'shared/ui';
+
 import { useVerifyEmailCode } from '../../api/use-verify-email-code';
 import { useAuthStore } from '../../model/auth-store';
-import { useTranslation } from 'shared/lib/i18n';
-import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+
+import type { EmailVerificationFormData, LocationState } from './types';
+
 import { StyledContainer, StyledForm, StyledButtonsContainer } from './styled';
 
 export const EmailVerificationForm = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
-    const [code, setCode] = useState('');
-    const [error, setError] = useState<string | null>(null);
-    const email = (location.state as { email?: string })?.email || '';
+
+    const locationState: LocationState | null = location.state && typeof location.state === 'object' && location.state !== null
+        ? location.state
+        : null;
+
+    const email = locationState?.email || '';
 
     const verifyMutation = useVerifyEmailCode();
+    const { isPending } = verifyMutation;
     const setAuth = useAuthStore((state) => state.setAuth);
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setError(null);
+    const {
+        control,
+        handleSubmit,
+        setError,
+        trigger,
+        formState: { errors, isValid }
+    } = useForm<EmailVerificationFormData>({
+        defaultValues: {
+            code: ''
+        },
+        mode: 'onBlur'
+    });
 
-        if (!code.trim()) {
-            setError(t('auth.enterCode'));
-
-            return;
-        }
-
+    const onSubmit = async (data: EmailVerificationFormData) => {
         if (!email) {
-            setError('Email не найден');
+            setError('root', {
+                type: 'manual',
+                message: 'Email не найден'
+            });
 
             return;
         }
@@ -38,7 +56,7 @@ export const EmailVerificationForm = () => {
         try {
             const response = await verifyMutation.mutateAsync({
                 email,
-                code: code.trim()
+                code: data.code
             });
             setAuth(response.user, {
                 result: 'success',
@@ -48,8 +66,22 @@ export const EmailVerificationForm = () => {
             });
             navigate('/', { replace: true });
         } catch (err) {
-            const apiError = handleApiError(err);
-            setError(apiError.message);
+            if (!(err instanceof Error) && !(err instanceof AxiosError)) {
+                return;
+            }
+
+            const validationResult = setServerValidationErrors(err, setError);
+
+            if (validationResult.hasFieldErrors) {
+                await trigger();
+            } else {
+                const apiError = handleApiError(err);
+                const errorMessage = validationResult.description || apiError.message;
+                setError('root', {
+                    type: 'manual',
+                    message: errorMessage
+                });
+            }
         }
     };
 
@@ -59,25 +91,25 @@ export const EmailVerificationForm = () => {
                 {t('auth.activateAccount')}
             </Alert>
 
-            <StyledForm onSubmit={handleSubmit}>
-                <Input
+            <StyledForm onSubmit={handleSubmit(onSubmit)}>
+                <ControlledInput
+                    name="code"
+                    control={control}
+                    rules={{
+                        required: t('auth.enterCode'),
+                        setValueAs: (value: string) => value?.trim()
+                    }}
                     label={t('auth.verificationCode')}
                     type="text"
-                    value={code}
-                    onChange={(e) => {
-                        setCode(e.target.value);
-                        setError(null);
-                    }}
-                    error={error || undefined}
                     fullWidth
                     autoComplete="one-time-code"
                     autoFocus
                     placeholder="Введите код"
                 />
 
-                {verifyMutation.isError === true && error !== null && (
+                {errors.root !== undefined && (
                     <Alert severity="error">
-                        {error}
+                        {errors.root.message}
                     </Alert>
                 )}
 
@@ -93,9 +125,9 @@ export const EmailVerificationForm = () => {
                         type="submit"
                         variant="primary"
                         fullWidth
-                        disabled={verifyMutation.isPending || !code.trim()}
+                        disabled={isPending || !isValid}
                     >
-                        {verifyMutation.isPending ? 'Подтверждение...' : 'Подтвердить'}
+                        {isPending ? 'Подтверждение...' : 'Подтвердить'}
                     </Button>
                 </StyledButtonsContainer>
             </StyledForm>

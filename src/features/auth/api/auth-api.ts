@@ -1,5 +1,6 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
 import { getAuthParams } from 'shared/lib/api-request-params';
+
 import type { LoginResponse } from '../types';
 import type {
     LoginRequest,
@@ -21,7 +22,7 @@ import type {
     AuthErrorResponse
 } from './types';
 
-export const login = async (data: LoginRequest): Promise<LoginResponse> => {
+export async function login(data: LoginRequest): Promise<LoginResponse> {
     const authParams = getAuthParams();
 
     const requestData = {
@@ -33,26 +34,29 @@ export const login = async (data: LoginRequest): Promise<LoginResponse> => {
     const response = await webofficeClient.post<LoginResponseRaw>('/api/v_2/page/Login', requestData);
 
     if (response.data.result === 'success' && response.data.values) {
-        return {
+        const loginResponse: LoginResponse = {
             result: 'success',
             token: response.data.values.auth_token,
             tokenExpire: '',
             userId: response.data.values.user_id
-        } as LoginResponse;
+        };
+
+        return loginResponse;
     }
 
-    const error = new Error(response.data.description || 'Login failed') as Error & AuthErrorResponse;
+    const error: Error & AuthErrorResponse = new Error(response.data.description || 'Login failed');
 
     error.response = {
         data: {
             result: response.data.result,
             error_number: response.data.error_number,
-            description: response.data.description
+            description: response.data.description,
+            errors: response.data.errors
         }
     };
 
     throw error;
-};
+}
 
 export const register = async (data: RegisterRequest): Promise<RegisterResponse> => {
     const authParams = getAuthParams();
@@ -82,13 +86,14 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
         };
     }
 
-    const error = new Error(response.data.description || 'Registration failed') as Error & AuthErrorResponse;
+    const error: Error & AuthErrorResponse = new Error(response.data.description || 'Registration failed');
 
     error.response = {
         data: {
             result: response.data.result,
             error_number: response.data.error_number,
-            description: response.data.description
+            description: response.data.description,
+            errors: response.data.errors
         }
     };
 
@@ -156,13 +161,14 @@ export const generateRecoveryPasswordLetter = async (
         };
     }
 
-    const error = new Error(response.data.description || 'Password recovery failed') as Error & AuthErrorResponse;
+    const error: Error & AuthErrorResponse = new Error(response.data.description || 'Password recovery failed');
 
     error.response = {
         data: {
             result: response.data.result,
             error_number: response.data.error_number,
-            description: response.data.description
+            description: response.data.description,
+            errors: response.data.errors
         }
     };
 
@@ -197,13 +203,14 @@ export const changePasswordWithActivationKey = async (
         };
     }
 
-    const error = new Error(response.data.description || 'Password change failed') as Error & AuthErrorResponse;
+    const error: Error & AuthErrorResponse = new Error(response.data.description || 'Password change failed');
 
     error.response = {
         data: {
             result: response.data.result,
             error_number: response.data.error_number,
-            description: response.data.description
+            description: response.data.description,
+            errors: response.data.errors
         }
     };
 

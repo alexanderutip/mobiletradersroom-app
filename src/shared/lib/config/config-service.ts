@@ -50,16 +50,22 @@ class ConfigService {
         try {
             const config = this.getConfig();
 
-            return config.blockAccessByCountries || {
-                blockAccess: false,
-                countries: [],
-                geoServices: [],
-                blockReg: false
+            const blockConfig = config.blockAccessByCountries;
+
+            return {
+                blockAccess: blockConfig?.blockAccess ?? false,
+                countries: blockConfig?.countries && blockConfig.countries.length > 0
+                    ? blockConfig.countries
+                    : ['RU'],
+                geoServices: blockConfig?.geoServices && blockConfig.geoServices.length > 0
+                    ? blockConfig.geoServices
+                    : [],
+                blockReg: blockConfig?.blockReg ?? false
             };
         } catch {
             return {
                 blockAccess: false,
-                countries: [],
+                countries: ['RU'],
                 geoServices: [],
                 blockReg: false
             };

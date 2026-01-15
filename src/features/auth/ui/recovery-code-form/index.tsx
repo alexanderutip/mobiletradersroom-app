@@ -1,92 +1,60 @@
-import { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
-import { MIN_REGISTRATION_PASSWORD_LENGTH, MAX_REGISTRATION_PASSWORD_LENGTH } from '../../constants';
-import { Button, Input } from 'shared/ui';
-import { useVerifyRecoveryCode } from '../../api/use-verify-recovery-code';
-import { useAuthStore } from '../../model/auth-store';
-import { useTranslation } from 'shared/lib/i18n';
-import { validatePassword, isPasswordValid } from '../../lib/validation';
+import { AxiosError } from 'axios';
+import { useForm } from 'react-hook-form';
+import { useNavigate, useLocation } from 'react-router-dom';
+
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { Button } from 'shared/ui';
+
+import { useVerifyRecoveryCode } from '../../api/use-verify-recovery-code';
+import { MAX_REGISTRATION_PASSWORD_LENGTH } from '../../constants';
+import { createRecoveryCodeSchema } from '../../lib/recovery-code-schema';
+import { useAuthStore } from '../../model/auth-store';
+
+import type { RecoveryCodeFormData, LocationState } from './types';
+
 import { StyledContainer, StyledForm, StyledButtonsContainer } from './styled';
 
 export const RecoveryCodeForm = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
-    const [code, setCode] = useState('');
-    const [newPassword, setNewPassword] = useState('');
-    const [passwordRepeat, setPasswordRepeat] = useState('');
-    const [errors, setErrors] = useState<{
-        code?: string;
-        newPassword?: string;
-        passwordRepeat?: string;
-    }>({});
-    const [apiError, setApiError] = useState<string | null>(null);
 
-    const email = (location.state as { email?: string })?.email || '';
+    const locationState: LocationState | null = location.state && typeof location.state === 'object' && location.state !== null
+        ? location.state
+        : null;
+
+    const email = locationState?.email || '';
 
     const verifyMutation = useVerifyRecoveryCode();
+    const { isPending } = verifyMutation;
     const setAuth = useAuthStore((state) => state.setAuth);
 
-    const validateCode = (value: string): string | null => {
-        if (!value.trim()) {
-            return t('auth.enterRecoveryCode');
-        }
+    const {
+        control,
+        handleSubmit,
+        setError,
+        trigger,
+        formState: { errors, isValid }
+    } = useForm<RecoveryCodeFormData>({
+        resolver: zodResolver(createRecoveryCodeSchema(t)),
+        defaultValues: {
+            code: '',
+            newPassword: '',
+            passwordRepeat: ''
+        },
+        mode: 'onBlur'
+    });
 
-        return null;
-    };
-
-    const validateNewPassword = (value: string): string | null => {
-        if (!value) {
-            return t('auth.passwordPlaceholder');
-        }
-
-        const error = validatePassword(value, MIN_REGISTRATION_PASSWORD_LENGTH);
-
-        return error ? t(error.key) : null;
-    };
-
-    const validatePasswordRepeat = (value: string): string | null => {
-        if (!value) {
-            return t('auth.confirmPassword');
-        }
-
-        if (value !== newPassword) {
-            return t('auth.passwordsDoNotMatch');
-        }
-
-        return null;
-    };
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setApiError(null);
-
-        const codeError = validateCode(code);
-        const newPasswordError = validateNewPassword(newPassword);
-        const passwordRepeatError = validatePasswordRepeat(passwordRepeat);
-
-        if (codeError || newPasswordError || passwordRepeatError) {
-            setErrors({
-                code: codeError || undefined,
-                newPassword: newPasswordError || undefined,
-                passwordRepeat: passwordRepeatError || undefined
-            });
-
-            return;
-        }
-
-        if (!isPasswordValid(newPassword, MIN_REGISTRATION_PASSWORD_LENGTH)) {
-            setErrors({
-                newPassword: t('auth.passwordMinLength')
-            });
-
-            return;
-        }
-
+    const onSubmit = async (data: RecoveryCodeFormData) => {
         if (!email) {
-            setApiError('Email не найден');
+            setError('root', {
+                type: 'manual',
+                message: 'Email не найден'
+            });
 
             return;
         }
@@ -94,9 +62,9 @@ export const RecoveryCodeForm = () => {
         try {
             const response = await verifyMutation.mutateAsync({
                 email,
-                activationKey: code.trim(),
-                newPassword,
-                passwordRepeat
+                activationKey: data.code,
+                newPassword: data.newPassword,
+                passwordRepeat: data.passwordRepeat
             });
 
             if (response.token && response.userId) {
@@ -115,81 +83,65 @@ export const RecoveryCodeForm = () => {
                 navigate('/login', { replace: true });
             }
         } catch (err) {
-            const apiError = handleApiError(err);
-            const errorMessage = apiError.message.toLowerCase();
-            const errorDescription = (err as Error & { response?: { data?: { description?: string } } })?.response?.data?.description?.toLowerCase() || '';
+            if (!(err instanceof Error) && !(err instanceof AxiosError)) {
+                return;
+            }
 
-            if (
-                errorMessage.includes('wrong_activation_key')
-                || errorMessage.includes('неверный')
-                || errorMessage.includes('incorrect')
-                || errorDescription.includes('wrong_activation_key')
-                || errorDescription.includes('incorrect')
-            ) {
-                setErrors({
-                    code: t('auth.invalidCode')
-                });
-                setApiError(t('auth.invalidCode'));
+            const validationResult = setServerValidationErrors(err, setError);
+
+            if (validationResult.hasFieldErrors) {
+                await trigger();
             } else {
-                setApiError(apiError.message);
+                const apiError = handleApiError(err);
+                const errorMessage = validationResult.description || apiError.message;
+
+                setError('root', {
+                    type: 'manual',
+                    message: errorMessage
+                });
             }
         }
     };
 
     return (
         <StyledContainer>
-            <StyledForm onSubmit={handleSubmit}>
-                <Input
+            <StyledForm onSubmit={handleSubmit(onSubmit)}>
+                <ControlledInput
+                    name="code"
+                    control={control}
                     label={t('auth.recoveryCode')}
                     type="text"
-                    value={code}
-                    onChange={(e) => {
-                        setCode(e.target.value);
-                        setErrors((prev) => ({ ...prev, code: undefined }));
-                        setApiError(null);
-                    }}
-                    error={errors.code}
                     fullWidth
                     autoComplete="one-time-code"
                     autoFocus
                     placeholder={t('auth.enterRecoveryCode')}
                 />
 
-                <Input
+                <ControlledInput
+                    name="newPassword"
+                    control={control}
                     label={t('auth.newPassword')}
                     type="password"
-                    value={newPassword}
-                    onChange={(e) => {
-                        setNewPassword(e.target.value);
-                        setErrors((prev) => ({ ...prev, newPassword: undefined }));
-                        setApiError(null);
-                    }}
-                    error={errors.newPassword}
                     fullWidth
                     autoComplete="new-password"
                     showPasswordToggle
                     maxLength={MAX_REGISTRATION_PASSWORD_LENGTH}
                 />
 
-                <Input
+                <ControlledInput
+                    name="passwordRepeat"
+                    control={control}
                     label={t('auth.confirmPassword')}
                     type="password"
-                    value={passwordRepeat}
-                    onChange={(e) => {
-                        setPasswordRepeat(e.target.value);
-                        setErrors((prev) => ({ ...prev, passwordRepeat: undefined }));
-                        setApiError(null);
-                    }}
-                    error={errors.passwordRepeat}
                     fullWidth
                     autoComplete="new-password"
                     showPasswordToggle
                     maxLength={MAX_REGISTRATION_PASSWORD_LENGTH}
                 />
 
-                {apiError !== null && (
+                {errors.root !== undefined && (
                     <Alert severity="error">
-                        {apiError}
+                        {errors.root.message}
                     </Alert>
                 )}
 
@@ -205,9 +157,9 @@ export const RecoveryCodeForm = () => {
                         type="submit"
                         variant="primary"
                         fullWidth
-                        disabled={verifyMutation.isPending || !code.trim() || !newPassword || !passwordRepeat}
+                        disabled={isPending || !isValid}
                     >
-                        {verifyMutation.isPending ? t('auth.confirm') + '...' : t('auth.confirm')}
+                        {isPending ? t('auth.confirm') + '...' : t('auth.confirm')}
                     </Button>
                 </StyledButtonsContainer>
             </StyledForm>

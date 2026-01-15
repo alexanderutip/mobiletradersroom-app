@@ -1,5 +1,7 @@
 import { MenuItem, FormControl } from '@mui/material';
+
 import { useLanguageStore, useTranslation } from 'shared/lib/i18n';
+
 import {
     StyledContainer,
     StyledLabel,
@@ -25,7 +27,13 @@ export const LanguageSelector = () => {
                 <StyledSelect
                     id="language-select"
                     value={language}
-                    onChange={(e) => setLanguage(e.target.value as 'ru' | 'en' | 'pt')}
+                    onChange={(e) => {
+                        const { value } = e.target;
+                        const languageCode = LANGUAGES.find((lang) => lang.code === value)?.code;
+                        if (languageCode) {
+                            setLanguage(languageCode);
+                        }
+                    }}
                 >
                     {LANGUAGES.map((lang) => (
                         <MenuItem

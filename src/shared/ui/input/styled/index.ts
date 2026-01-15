@@ -70,7 +70,15 @@ export const StyledIconButton = styled(IconButton)(({ theme }) => ({
     top: '50%',
     transform: 'translateY(-50%)',
     color: theme.palette.text.disabled,
-    padding: '2px',
+    padding: '4px',
+    minWidth: '28px',
+    width: '28px',
+    height: '28px',
+    '& svg': {
+        width: '24px',
+        height: '24px',
+        overflow: 'visible'
+    },
     '&:hover': {
         color: theme.palette.text.secondary,
         backgroundColor: 'transparent'

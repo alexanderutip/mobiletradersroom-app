@@ -1,109 +1,97 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Alert } from '@mui/material';
-import { MAX_EMAIL_LENGTH } from '../../constants';
-import { Button, Input } from 'shared/ui';
-import { usePasswordRecovery } from '../../api/use-password-recovery';
-import { useTranslation } from 'shared/lib/i18n';
-import { validateEmail, isRecoveryEmailValid } from '../../lib/validation';
+import { AxiosError } from 'axios';
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
+import { useTranslation } from 'shared/lib/i18n';
+import { Button } from 'shared/ui';
+
+import { usePasswordRecovery } from '../../api/use-password-recovery';
+import {
+    MAX_EMAIL_LENGTH,
+    MIN_RECOVERY_EMAIL_LENGTH,
+    EMAIL_REGEX
+} from '../../constants';
+
+import type { PasswordRecoveryFormData } from './types';
+
 import { StyledForm, StyledButtonsContainer } from './styled';
 
 export const PasswordRecoveryForm = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
-    const [email, setEmail] = useState('');
-    const [error, setError] = useState<string | null>(null);
-    const [touched, setTouched] = useState(false);
-    const [emailNotFound, setEmailNotFound] = useState(false);
-
     const recoveryMutation = usePasswordRecovery();
+    const { isPending } = recoveryMutation;
 
-    const validateEmailField = (value: string): string | null => {
-        if (!value.trim()) {
-            return t('auth.emailPlaceholder');
-        }
+    const {
+        control,
+        handleSubmit,
+        setError,
+        trigger,
+        formState: { errors, isValid }
+    } = useForm<PasswordRecoveryFormData>({
+        defaultValues: {
+            email: ''
+        },
+        mode: 'onBlur'
+    });
 
-        const validationError = validateEmail(value);
+    const emailNotFound = errors.root?.message === t('auth.emailNotFound');
 
-        return validationError ? t(validationError.key) : null;
-    };
-
-    const handleBlur = () => {
-        setTouched(true);
-        const emailError = validateEmailField(email);
-        if (emailError) {
-            setError(emailError);
-        }
-    };
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { value } = e.target;
-        setEmail(value);
-        setError(null);
-        setEmailNotFound(false);
-
-        if (touched) {
-            const emailError = validateEmailField(value);
-            if (emailError) {
-                setError(emailError);
-            }
-        }
-    };
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setError(null);
-        setEmailNotFound(false);
-        setTouched(true);
-
-        const emailError = validateEmailField(email);
-
-        if (emailError) {
-            setError(emailError);
-
-            return;
-        }
-
-        if (!isRecoveryEmailValid(email)) {
-            setError(t('auth.invalidEmail'));
-
-            return;
-        }
-
+    const onSubmit = async (data: PasswordRecoveryFormData) => {
         try {
-            await recoveryMutation.mutateAsync({ email });
-            navigate('/recovery-code', { state: { email } });
+            await recoveryMutation.mutateAsync({ email: data.email });
+            navigate('/recovery-code', { state: { email: data.email } });
         } catch (err) {
-            const apiError = handleApiError(err);
-            const errorMessage = apiError.message.toLowerCase();
-            const errorDescription = (err as Error & { response?: { data?: { description?: string } } })?.response?.data?.description?.toLowerCase() || '';
+            if (!(err instanceof Error) && !(err instanceof AxiosError)) {
+                return;
+            }
 
-            if (
-                errorMessage.includes('user does not exist')
-                || errorMessage.includes('не найден')
-                || errorDescription.includes('user does not exist')
-            ) {
-                setEmailNotFound(true);
-                setError(t('auth.emailNotFound'));
+            const validationResult = setServerValidationErrors(err, setError);
+
+            if (validationResult.hasFieldErrors) {
+                await trigger();
             } else {
-                setError(apiError.message);
+                const apiError = handleApiError(err);
+                const errorMessage = validationResult.description || apiError.message;
+                const errorMessageLower = errorMessage.toLowerCase();
+
+                if (
+                    errorMessageLower.includes('user does not exist')
+                    || errorMessageLower.includes('не найден')
+                ) {
+                    setError('root', {
+                        type: 'manual',
+                        message: t('auth.emailNotFound')
+                    });
+                } else {
+                    setError('root', {
+                        type: 'manual',
+                        message: errorMessage
+                    });
+                }
             }
         }
     };
-
-    const isFormValid = isRecoveryEmailValid(email);
-    const isButtonDisabled = recoveryMutation.isPending || !isFormValid || emailNotFound;
 
     return (
-        <StyledForm onSubmit={handleSubmit}>
-            <Input
+        <StyledForm onSubmit={handleSubmit(onSubmit)}>
+            <ControlledInput
+                name="email"
+                control={control}
+                rules={{
+                    required: t('auth.emailPlaceholder'),
+                    validate: {
+                        hasAt: (value) => value.includes('@') || t('auth.emailMustContainAt'),
+                        minLength: (value) => value.length > MIN_RECOVERY_EMAIL_LENGTH || t('auth.invalidEmail'),
+                        emailRegex: (value) => EMAIL_REGEX.test(value) || t('auth.invalidEmail'),
+                        maxLength: (value) => value.length <= MAX_EMAIL_LENGTH || t('auth.invalidEmail')
+                    }
+                }}
                 label={t('auth.email')}
                 type="email"
-                value={email}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={error || undefined}
                 fullWidth
                 autoComplete="email"
                 autoCapitalize="none"
@@ -116,9 +104,9 @@ export const PasswordRecoveryForm = () => {
                 </Alert>
             )}
 
-            {error !== null && !emailNotFound && (
+            {errors.root !== undefined && !emailNotFound && (
                 <Alert severity="error">
-                    {error}
+                    {errors.root.message}
                 </Alert>
             )}
 
@@ -134,9 +122,9 @@ export const PasswordRecoveryForm = () => {
                     type="submit"
                     variant="primary"
                     fullWidth
-                    disabled={isButtonDisabled}
+                    disabled={isPending || !isValid || emailNotFound}
                 >
-                    {recoveryMutation.isPending ? t('auth.sendRecoveryCode') + '...' : t('auth.sendRecoveryCode')}
+                    {isPending ? t('auth.sendRecoveryCode') + '...' : t('auth.sendRecoveryCode')}
                 </Button>
             </StyledButtonsContainer>
         </StyledForm>

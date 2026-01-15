@@ -1,7 +1,10 @@
 import { useLanguageStore } from 'shared/lib/i18n';
-import type { WidgetItemConfig } from 'shared/lib/theme/types';
 import { useTheme } from 'shared/lib/theme/use-theme';
+
 import { WidgetRenderer } from '../widget-renderer';
+
+import type { WidgetItemConfig } from 'shared/lib/theme/types';
+
 import { StyledContainer } from './styled';
 
 const getVersionLabel = (version: string, lang: string): string => {

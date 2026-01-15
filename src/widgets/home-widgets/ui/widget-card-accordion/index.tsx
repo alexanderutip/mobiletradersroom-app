@@ -1,5 +1,7 @@
 import { useState } from 'react';
+
 import { WidgetCard } from '../widget-card';
+
 import { StyledButton, StyledIcon, StyledContent, StyledContentText } from './styled';
 
 interface WidgetCardAccordionProps {

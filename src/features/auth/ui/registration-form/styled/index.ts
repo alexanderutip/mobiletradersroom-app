@@ -38,12 +38,12 @@ export const StyledSuggestionButton = styled(MuiButton)(({ theme }) => ({
     }
 }));
 
-export const StyledDocumentsContainer = styled(Box)(({ theme }) => ({
+export const StyledDocumentsContainer = styled(Box)({
     display: 'flex',
     flexDirection: 'column',
     gap: '8px',
     marginTop: '8px'
-}));
+});
 
 export const StyledDocumentsHeader = styled(Box)(({ theme }) => ({
     display: 'flex',

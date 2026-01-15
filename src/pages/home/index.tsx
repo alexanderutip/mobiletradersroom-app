@@ -1,6 +1,8 @@
 import { BottomNavigation } from 'widgets/bottom-navigation';
-import { Logo } from 'shared/ui/logo';
 import { WidgetsList } from 'widgets/home-widgets';
+
+import { Logo } from 'shared/ui/logo';
+
 import {
     StyledPage,
     StyledContent,

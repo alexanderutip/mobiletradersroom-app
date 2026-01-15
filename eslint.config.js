@@ -4,6 +4,7 @@ import tsPlugin from '@typescript-eslint/eslint-plugin';
 import jsPlugin from '@eslint/js';
 import stylisticPlugin from '@stylistic/eslint-plugin';
 import reactPlugin from 'eslint-plugin-react';
+import importPlugin from 'eslint-plugin-import';
 import customRules from './eslint-rules/index.js';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
@@ -38,6 +39,7 @@ export default [
         plugins: {
             '@typescript-eslint': tsPlugin,
             'react': reactPlugin,
+            'import': importPlugin,
             'custom-rules': customRules
         },
         rules: {
@@ -177,7 +179,15 @@ export default [
             '@typescript-eslint/default-param-last': 'error',
             'no-unused-vars': 'off',
             '@typescript-eslint/no-unused-vars': 'warn',
-            '@typescript-eslint/no-explicit-any': 'off',
+            '@typescript-eslint/no-explicit-any': 'error',
+            '@typescript-eslint/consistent-type-assertions': ['error', {
+                assertionStyle: 'never'
+            }],
+            '@typescript-eslint/no-unsafe-assignment': 'off',
+            '@typescript-eslint/no-unsafe-call': 'off',
+            '@typescript-eslint/no-unsafe-member-access': 'off',
+            '@typescript-eslint/no-unsafe-return': 'off',
+            '@typescript-eslint/no-unsafe-argument': 'off',
             '@typescript-eslint/array-type': ['error', { default: 'generic' }],
             '@stylistic/jsx-max-props-per-line': [2, {
                 maximum: 1,
@@ -210,12 +220,187 @@ export default [
             '@typescript-eslint/prefer-for-of': 'off',
             '@typescript-eslint/ban-ts-comment': 'off',
             '@typescript-eslint/consistent-type-definitions': 'off',
-            '@typescript-eslint/no-empty-function': 'off'
+            '@typescript-eslint/no-empty-function': 'off',
+            'import/order': [
+                'error',
+                {
+                    groups: [
+                        'external',
+                        'internal',
+                        'parent',
+                        'sibling',
+                        'type',
+                        'index'
+                    ],
+                    pathGroups: [
+                        {
+                            pattern: 'app/**',
+                            group: 'internal',
+                            position: 'before'
+                        },
+                        {
+                            pattern: 'pages/**',
+                            group: 'internal',
+                            position: 'before'
+                        },
+                        {
+                            pattern: 'widgets/**',
+                            group: 'internal',
+                            position: 'before'
+                        },
+                        {
+                            pattern: 'features/**',
+                            group: 'internal',
+                            position: 'before'
+                        },
+                        {
+                            pattern: 'entities/**',
+                            group: 'internal',
+                            position: 'before'
+                        },
+                        {
+                            pattern: 'shared/**',
+                            group: 'internal',
+                            position: 'before'
+                        },
+                        {
+                            pattern: 'assets/**',
+                            group: 'internal',
+                            position: 'before'
+                        },
+                        {
+                            pattern: './styled',
+                            group: 'index',
+                            position: 'after',
+                            patternOptions: { nocomment: true }
+                        },
+                        {
+                            pattern: './styled/**',
+                            group: 'index',
+                            position: 'after',
+                            patternOptions: { nocomment: true }
+                        },
+                        {
+                            pattern: '../**/styled',
+                            group: 'index',
+                            position: 'after',
+                            patternOptions: { nocomment: true }
+                        },
+                        {
+                            pattern: '*.{css,scss,sass,less}',
+                            group: 'index',
+                            position: 'after'
+                        },
+                        {
+                            pattern: './*.{css,scss,sass,less}',
+                            group: 'index',
+                            position: 'after'
+                        },
+                        {
+                            pattern: '../*.{css,scss,sass,less}',
+                            group: 'index',
+                            position: 'after'
+                        }
+                    ],
+                    pathGroupsExcludedImportTypes: ['type'],
+                    'newlines-between': 'always',
+                    alphabetize: {
+                        order: 'asc',
+                        caseInsensitive: true
+                    }
+                }
+            ],
+            // Проверка циклических зависимостей
+            'import/no-cycle': ['error', { maxDepth: 10 }],
+            // Запрет относительных путей между слоями и проверка Public API
+            'import/no-restricted-paths': [
+                'error',
+                {
+                    zones: [
+                        // Запрет относительных путей между слоями (должны использоваться алиасы)
+                        {
+                            target: './src/app/**/*',
+                            from: '../pages/**/*',
+                            message: 'Используйте алиас pages/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/app/**/*',
+                            from: '../widgets/**/*',
+                            message: 'Используйте алиас widgets/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/app/**/*',
+                            from: '../features/**/*',
+                            message: 'Используйте алиас features/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/app/**/*',
+                            from: '../entities/**/*',
+                            message: 'Используйте алиас entities/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/pages/**/*',
+                            from: '../widgets/**/*',
+                            message: 'Используйте алиас widgets/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/pages/**/*',
+                            from: '../features/**/*',
+                            message: 'Используйте алиас features/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/pages/**/*',
+                            from: '../entities/**/*',
+                            message: 'Используйте алиас entities/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/widgets/**/*',
+                            from: '../features/**/*',
+                            message: 'Используйте алиас features/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/widgets/**/*',
+                            from: '../entities/**/*',
+                            message: 'Используйте алиас entities/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/entities/**/*',
+                            from: '../features/**/*',
+                            message: 'Используйте алиас features/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/entities/**/*',
+                            from: '../widgets/**/*',
+                            message: 'Используйте алиас widgets/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/entities/**/*',
+                            from: '../pages/**/*',
+                            message: 'Используйте алиас pages/* вместо относительного пути'
+                        },
+                        {
+                            target: './src/entities/**/*',
+                            from: '../app/**/*',
+                            message: 'Используйте алиас app/* вместо относительного пути'
+                        }
+                        // Примечание: Правило проверяет только относительные пути между слоями.
+                        // Импорты через алиасы (features/*, pages/* и т.д.) разрешены и не проверяются этим правилом.
+                        // Проверка Public API (запрет прямых импортов из внутренних файлов) отключена,
+                        // так как правило не может различить алиасы и относительные пути после резолвинга.
+                    ]
+                }
+            ]
         },
         settings: {
             react: {
                 version: 'detect',
             },
+            'import/resolver': {
+                typescript: {
+                    alwaysTryTypes: true,
+                    project: './tsconfig.json'
+                }
+            }
         },
     },
     {

@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+
 import { useTranslation } from 'shared/lib/i18n';
 import { useTheme } from 'shared/lib/theme/use-theme';
 import { HomeIcon, PaymentsIcon, SupportIcon, ProfileIcon, TradingIcon } from 'shared/ui/icons';
+
 import {
     StyledNav,
     StyledNavContainer,

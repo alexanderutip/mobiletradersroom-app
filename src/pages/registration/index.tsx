@@ -1,5 +1,6 @@
 import { RegistrationForm } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
+
 import {
     StyledPage,
     StyledContainer,

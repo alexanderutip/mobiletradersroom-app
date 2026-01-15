@@ -1,7 +1,6 @@
-export { EyeIcon } from './eye-icon';
-export { EyeOffIcon } from './eye-off-icon';
-export { HomeIcon } from './home-icon';
-export { PaymentsIcon } from './payments-icon';
-export { SupportIcon } from './support-icon';
-export { ProfileIcon } from './profile-icon';
-export { TradingIcon } from './trading-icon';
+export { Visibility as EyeIcon, VisibilityOff as EyeOffIcon } from '@mui/icons-material';
+export { Home as HomeIcon } from '@mui/icons-material';
+export { Payment as PaymentsIcon } from '@mui/icons-material';
+export { Help as SupportIcon } from '@mui/icons-material';
+export { Person as ProfileIcon } from '@mui/icons-material';
+export { TrendingUp as TradingIcon } from '@mui/icons-material';

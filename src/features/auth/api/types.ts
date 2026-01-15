@@ -10,6 +10,7 @@ export interface LoginResponseRaw {
     result: string;
     error_number?: number;
     description?: string;
+    errors?: Record<string, Array<string>>;
     values?: {
         user_id: number;
         auth_token: string;
@@ -34,6 +35,7 @@ export interface RegisterResponseRaw {
     result: string;
     description?: string;
     error_number?: number;
+    errors?: Record<string, Array<string>>;
     values?: {
         activation_key: string;
         activation_type: string;
@@ -89,7 +91,7 @@ export interface PasswordRecoveryResponseRaw {
     result: string;
     error_number?: number;
     description?: string;
-    errors?: Array<string>;
+    errors?: Record<string, Array<string>>;
 }
 
 export interface PasswordRecoveryResponse {
@@ -108,7 +110,7 @@ export interface ChangePasswordWithKeyResponseRaw {
     result: string;
     error_number?: number;
     description?: string;
-    errors?: Array<string>;
+    errors?: Record<string, Array<string>>;
     values?: {
         user_id?: number;
         auth_token?: string;
@@ -130,6 +132,7 @@ export interface AuthErrorResponse {
             result?: string;
             error_number?: number;
             description?: string;
+            errors?: Record<string, Array<string>>;
         };
     };
 }

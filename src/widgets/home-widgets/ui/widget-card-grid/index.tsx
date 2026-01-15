@@ -1,5 +1,7 @@
 import { Grid } from '@mui/material';
+
 import { WidgetCard } from '../widget-card';
+
 import { StyledGrid, StyledGridItem, StyledItemText } from './styled';
 
 interface WidgetCardGridProps {
