@@ -56,6 +56,29 @@
     },
     "countryBlock": {
         "serviceUnavailable": "Service is not available in your country"
+    },
+    "accounts": {
+        "widget": {
+            "title": {
+                "variant1": "Accounts",
+                "variant2": "My Accounts",
+                "variant3": "Trading Accounts"
+            },
+            "tradeButton": {
+                "variant1": "Trading",
+                "variant2": "Trade",
+                "variant3": "Go to Trading"
+            },
+            "addAccount": "Open Account"
+        },
+        "account": {
+            "live": "Live",
+            "demo": "Demo"
+        },
+        "list": {
+            "expand": "Show All",
+            "collapse": "Collapse"
+        }
     }
 }
 

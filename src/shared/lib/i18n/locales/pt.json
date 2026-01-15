@@ -45,6 +45,29 @@
     },
     "countryBlock": {
         "serviceUnavailable": "Serviço não disponível no seu país"
+    },
+    "accounts": {
+        "widget": {
+            "title": {
+                "variant1": "Contas",
+                "variant2": "Minhas Contas",
+                "variant3": "Contas de Negociação"
+            },
+            "tradeButton": {
+                "variant1": "Negociação",
+                "variant2": "Negociar",
+                "variant3": "Ir para Negociação"
+            },
+            "addAccount": "Abrir Conta"
+        },
+        "account": {
+            "live": "Live",
+            "demo": "Demo"
+        },
+        "list": {
+            "expand": "Mostrar Tudo",
+            "collapse": "Recolher"
+        }
     }
 }
 

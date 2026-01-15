@@ -6,6 +6,7 @@ class LocalStorageService {
     private service = createStorageService('local');
 
     get(key: 'token'): ILocalStorage['token'];
+    get(key: 'userId'): ILocalStorage['userId'];
     get(key: 'lang'): ILocalStorage['lang'] | null;
     get(key: 'connectionInfo'): ILocalStorage['connectionInfo'];
     get(key: 'blockNotifications'): ILocalStorage['blockNotifications'] | null;
@@ -22,6 +23,7 @@ class LocalStorageService {
     }
 
     set(key: 'token', value: ILocalStorage['token']): void;
+    set(key: 'userId', value: ILocalStorage['userId']): void;
     set(key: 'lang', value: ILocalStorage['lang']): void;
     set(key: 'connectionInfo', value: ILocalStorage['connectionInfo']): void;
     set(key: 'blockNotifications', value: ILocalStorage['blockNotifications']): void;

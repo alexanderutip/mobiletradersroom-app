@@ -56,6 +56,29 @@
     },
     "countryBlock": {
         "serviceUnavailable": "Сервис недоступен в вашей стране"
+    },
+    "accounts": {
+        "widget": {
+            "title": {
+                "variant1": "Счета",
+                "variant2": "Мои счета",
+                "variant3": "Торговые счета"
+            },
+            "tradeButton": {
+                "variant1": "Торговля",
+                "variant2": "Торговать",
+                "variant3": "Перейти к торговле"
+            },
+            "addAccount": "Открыть счет"
+        },
+        "account": {
+            "live": "Live",
+            "demo": "Demo"
+        },
+        "list": {
+            "expand": "Показать все",
+            "collapse": "Свернуть"
+        }
     }
 }
 

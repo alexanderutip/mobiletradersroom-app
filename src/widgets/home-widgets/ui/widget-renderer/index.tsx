@@ -1,3 +1,5 @@
+import { AccountsWidget } from 'widgets/accounts-widget';
+
 import { WidgetCardAccordion } from '../widget-card-accordion';
 import { WidgetCardDefault } from '../widget-card-default';
 import { WidgetCardGrid } from '../widget-card-grid';
@@ -12,6 +14,10 @@ interface WidgetRendererProps {
 }
 
 export const WidgetRenderer = ({ widget, name, subtitle }: WidgetRendererProps) => {
+    if (widget.key === 'accounts') {
+        return <AccountsWidget />;
+    }
+
     switch (widget.version) {
         case 'list':
             return (
