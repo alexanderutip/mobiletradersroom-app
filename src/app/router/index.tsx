@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 
+import { AccountsPage } from 'pages/accounts';
 import { EmailVerificationPage } from 'pages/email-verification';
 import { HomePage } from 'pages/home';
 import { LoginPage } from 'pages/login';
@@ -52,6 +53,22 @@ export const router = createBrowserRouter([
         element: (
             <ProtectedRoute>
                 <TradingPage />
+            </ProtectedRoute>
+        )
+    },
+    {
+        path: '/accounts',
+        element: (
+            <ProtectedRoute>
+                <AccountsPage />
+            </ProtectedRoute>
+        )
+    },
+    {
+        path: '/accounts/:accountId',
+        element: (
+            <ProtectedRoute>
+                <AccountsPage />
             </ProtectedRoute>
         )
     },
