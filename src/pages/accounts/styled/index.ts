@@ -23,15 +23,7 @@ export const StyledTitle = styled(Typography)(({ theme }) => ({
     color: theme.palette.text.primary
 }));
 
-const SPACING_ONE = 1;
 const SPACING_TWO = 2;
-
-export const StyledAccountsList = styled(Box)(({ theme }) => ({
-    display: 'flex',
-    flexDirection: 'column',
-    gap: theme.spacing(SPACING_ONE),
-    marginBottom: theme.spacing(SPACING_TWO)
-}));
 
 export const StyledCreateButton = styled(Box)(({ theme }) => ({
     marginTop: theme.spacing(SPACING_TWO)

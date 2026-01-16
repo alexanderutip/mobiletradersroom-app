@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 
-import { AccountItem } from 'widgets/accounts-widget';
+import { AccountsList } from 'widgets/accounts-widget';
 import { MAX_ACCOUNTS_COUNT } from 'widgets/accounts-widget/ui/accounts-widget/constants';
 import { WIDGET_TITLE_VARIANTS } from 'widgets/accounts-widget/ui/accounts-widget-header/constants';
 import { BottomNavigation } from 'widgets/bottom-navigation';
@@ -16,7 +16,6 @@ import {
     StyledContent,
     StyledHeader,
     StyledTitle,
-    StyledAccountsList,
     StyledCreateButton
 } from './styled';
 
@@ -52,16 +51,12 @@ export const AccountsPage = () => {
                         {title}
                     </StyledTitle>
                 </StyledHeader>
-                <StyledAccountsList>
-                    {sortedAccounts.map((account) => (
-                        <AccountItem
-                            key={account.account_id}
-                            account={account}
-                            showAccountType
-                            showChevron
-                        />
-                    ))}
-                </StyledAccountsList>
+                <AccountsList
+                    accounts={sortedAccounts}
+                    showAccountType
+                    showChevron
+                    showExpand={false}
+                />
                 {canAddAccount && (
                     <StyledCreateButton>
                         <Button
