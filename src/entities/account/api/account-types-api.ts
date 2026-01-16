@@ -1,25 +1,11 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
-import { getAuthParams } from 'shared/lib/api-request-params';
-import { localStorage } from 'shared/lib/storage';
+import { getAuthRequestParams } from 'shared/lib/api-request-params';
 
 import type { AccountType, GetGroupsResponse, RawAccountType } from '../types/account-types';
 
 export const fetchAccountTypes = async (): Promise<Array<AccountType>> => {
-    const authParams = getAuthParams();
-    const token = localStorage.get('token');
-    const userId = localStorage.get('userId');
-
-    const params: Record<string, string | number> = {
-        ...authParams
-    };
-
-    if (token) {
-        params.auth_token = token;
-    }
-    if (userId) {
-        params.user_id = userId;
-    }
+    const params = getAuthRequestParams();
 
     const response = await webofficeClient.get<GetGroupsResponse>(
         buildApiPath('trading', 'TradingTypesAccountsList'),

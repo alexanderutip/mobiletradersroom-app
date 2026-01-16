@@ -48,16 +48,3 @@ export interface CreateAccountResponse {
         user_email?: string;
     };
 }
-
-export interface Currency {
-    id: number;
-    code: string;
-    name?: string;
-}
-
-export interface GetCurrenciesResponse {
-    result: string;
-    description?: string;
-    error_number?: number;
-    values?: Record<string, Currency>;
-}

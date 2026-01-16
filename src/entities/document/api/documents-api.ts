@@ -1,6 +1,6 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
-import { getAuthParams } from 'shared/lib/api-request-params';
+import { getAuthRequestParams } from 'shared/lib/api-request-params';
 
 import type { Document } from '../types';
 
@@ -21,16 +21,19 @@ interface GetSystemDocumentsResponseRaw {
 }
 
 export const fetchDocuments = async (): Promise<Array<Document>> => {
-    const authParams = getAuthParams();
+    const params = getAuthRequestParams({
+        noAuth: true,
+        additionalParams: {
+            type: 'in_registration',
+            limit: -1,
+            offset: 0
+        }
+    });
+
     const response = await webofficeClient.get<GetSystemDocumentsResponseRaw>(
         buildApiPath('page', 'GetSystemDocuments'),
         {
-            params: {
-                ...authParams,
-                type: 'in_registration',
-                limit: -1,
-                offset: 0
-            }
+            params
         }
     );
 
