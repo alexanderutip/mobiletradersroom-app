@@ -3,23 +3,7 @@ import { getSuccessMessage, getCreateErrorMessage } from './get-messages';
 import { parseDepositValue } from './handle-deposit';
 import { validateDeposit } from './validate-deposit';
 
-import type { AccountTypeWithCurrency } from 'entities/account/lib/sort-account-types';
-import type { CreateAccountRequest, CreateAccountResponse } from 'entities/account/types/account-types';
-
-interface HandleSubmitParams {
-    selectedAccountTypeId: number | '';
-    isDemoAccount: boolean;
-    deposit: string;
-    selectedAccountType: AccountTypeWithCurrency | undefined;
-    selectedLeverage: number;
-    mutateAsync: (variables: CreateAccountRequest) => Promise<CreateAccountResponse['values'] | undefined>;
-    setDepositError: (error: string) => void;
-    setNotification: (notification: { message: string; severity: 'success' | 'error' }) => void;
-    navigate: (path: string) => void;
-    pageTitle: string;
-    t: (key: string) => string;
-    depositRequiredMessage: string;
-}
+import type { HandleSubmitParams } from '../types';
 
 export const handleSubmit = async ({
     selectedAccountTypeId,

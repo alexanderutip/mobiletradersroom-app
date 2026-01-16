@@ -1,7 +1,4 @@
-interface GetMessagesParams {
-    pageTitle: string;
-    t: (key: string) => string;
-}
+import type { GetMessagesParams } from '../types';
 
 export const getButtonText = ({ pageTitle, t }: GetMessagesParams): string => {
     if (pageTitle === t('accounts.widget.title.variant1')) {

@@ -6,38 +6,13 @@ import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
 import { Input } from 'shared/ui/input';
 
-import type { AccountTypeWithCurrency } from 'entities/account/lib/sort-account-types';
+import type { CreateAccountContentProps } from '../types';
 
 import {
     StyledForm,
     StyledFormControl,
     StyledDepositField
 } from '../styled';
-
-interface AccountTypeOption {
-    value: number;
-    label: string;
-}
-
-interface CreateAccountContentProps {
-    isLoading: boolean;
-    accountTypeOptions: Array<AccountTypeOption>;
-    accountTypesWithCurrency: Array<AccountTypeWithCurrency>;
-    selectedAccountTypeId: number | '';
-    selectedLeverage: number;
-    needsLeverageSelection: boolean;
-    isDemoAccount: boolean;
-    deposit: string;
-    depositError: string;
-    isSubmitting: boolean;
-    canSubmit: boolean;
-    onAccountTypeChange: (value: number | '') => void;
-    onLeverageChange: (value: number) => void;
-    onDepositChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-    onDepositBlur: () => void;
-    onSubmit: () => void;
-    getButtonText: () => string;
-}
 
 export const CreateAccountContent = ({
     isLoading,

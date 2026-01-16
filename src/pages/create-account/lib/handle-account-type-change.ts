@@ -1,14 +1,6 @@
 import { DEFAULT_DEPOSIT } from './constants';
 
-import type { AccountTypeWithCurrency } from 'entities/account/lib/sort-account-types';
-
-interface HandleAccountTypeChangeParams {
-    value: number | '';
-    accountTypes: Array<AccountTypeWithCurrency>;
-    setSelectedAccountTypeId: (value: number | '') => void;
-    setDeposit: (value: string) => void;
-    setDepositError: (value: string) => void;
-}
+import type { HandleAccountTypeChangeParams } from '../types';
 
 export const handleAccountTypeChange = ({
     value,

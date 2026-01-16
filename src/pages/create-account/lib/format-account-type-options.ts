@@ -1,9 +1,5 @@
+import type { AccountTypeOption } from '../types';
 import type { AccountTypeWithCurrency } from 'entities/account/lib/sort-account-types';
-
-interface AccountTypeOption {
-    value: number;
-    label: string;
-}
 
 export const formatAccountTypeOptions = (
     accountTypes: Array<AccountTypeWithCurrency>
