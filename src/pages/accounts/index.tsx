@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 
+import { AccountItem } from 'widgets/accounts-widget';
 import { MAX_ACCOUNTS_COUNT } from 'widgets/accounts-widget/ui/accounts-widget/constants';
 import { WIDGET_TITLE_VARIANTS } from 'widgets/accounts-widget/ui/accounts-widget-header/constants';
 import { BottomNavigation } from 'widgets/bottom-navigation';
@@ -9,8 +10,6 @@ import { useBalanceInfoQuery, sortAccounts } from 'entities/account';
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
 import { Logo } from 'shared/ui/logo';
-
-import { AccountCard } from './ui/account-card';
 
 import {
     StyledPage,
@@ -55,9 +54,11 @@ export const AccountsPage = () => {
                 </StyledHeader>
                 <StyledAccountsList>
                     {sortedAccounts.map((account) => (
-                        <AccountCard
+                        <AccountItem
                             key={account.account_id}
                             account={account}
+                            showAccountType
+                            showChevron
                         />
                     ))}
                 </StyledAccountsList>
