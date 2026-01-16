@@ -1,3 +1,4 @@
+import { ChevronRight as ChevronRightIcon } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 
 import { useTranslation } from 'shared/lib/i18n';
@@ -8,16 +9,24 @@ import {
     StyledAccountItem,
     StyledAccountInfo,
     StyledAccountType,
+    StyledAccountNumber,
     StyledAccountBalance,
     StyledBalanceAmount,
-    StyledBalanceCurrency
+    StyledBalanceCurrency,
+    StyledChevronIcon
 } from './styled';
 
 interface AccountItemProps {
     account: Account;
+    showAccountType?: boolean;
+    showChevron?: boolean;
 }
 
-export const AccountItem = ({ account }: AccountItemProps) => {
+export const AccountItem = ({
+    account,
+    showAccountType = false,
+    showChevron = false
+}: AccountItemProps) => {
     const navigate = useNavigate();
     const { t } = useTranslation();
 
@@ -39,6 +48,11 @@ export const AccountItem = ({ account }: AccountItemProps) => {
                 <StyledAccountType>
                     {accountType} {account.server_account}
                 </StyledAccountType>
+                {showAccountType && (
+                    <StyledAccountNumber>
+                        Тип: {accountType}
+                    </StyledAccountNumber>
+                )}
             </StyledAccountInfo>
             <StyledAccountBalance>
                 <StyledBalanceAmount>
@@ -48,6 +62,11 @@ export const AccountItem = ({ account }: AccountItemProps) => {
                     {currency}
                 </StyledBalanceCurrency>
             </StyledAccountBalance>
+            {showChevron && (
+                <StyledChevronIcon>
+                    <ChevronRightIcon />
+                </StyledChevronIcon>
+            )}
         </StyledAccountItem>
     );
 };

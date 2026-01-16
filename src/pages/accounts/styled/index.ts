@@ -22,3 +22,9 @@ export const StyledTitle = styled(Typography)(({ theme }) => ({
     fontWeight: 700,
     color: theme.palette.text.primary
 }));
+
+const SPACING_TWO = 2;
+
+export const StyledCreateButton = styled(Box)(({ theme }) => ({
+    marginTop: theme.spacing(SPACING_TWO)
+}));

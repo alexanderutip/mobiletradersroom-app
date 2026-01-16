@@ -11,12 +11,20 @@ import { StyledAccountsList, StyledExpandButton, StyledExpandIcon } from './styl
 
 interface AccountsListProps {
     accounts: Array<Account>;
+    showAccountType?: boolean;
+    showChevron?: boolean;
+    showExpand?: boolean;
 }
 
-export const AccountsList = ({ accounts }: AccountsListProps) => {
+export const AccountsList = ({
+    accounts,
+    showAccountType = false,
+    showChevron = false,
+    showExpand = true
+}: AccountsListProps) => {
     const [isExpanded, setIsExpanded] = useState(false);
 
-    const shouldShowExpand = accounts.length > ACCOUNTS_DISPLAY_LIMIT;
+    const shouldShowExpand = showExpand && accounts.length > ACCOUNTS_DISPLAY_LIMIT;
     const displayLimit = shouldShowExpand && !isExpanded
         ? ACCOUNTS_COLLAPSED_LIMIT
         : accounts.length;
@@ -37,6 +45,8 @@ export const AccountsList = ({ accounts }: AccountsListProps) => {
                 <AccountItem
                     key={account.account_id}
                     account={account}
+                    showAccountType={showAccountType}
+                    showChevron={showChevron}
                 />
             ))}
             {shouldShowExpand && (
