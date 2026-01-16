@@ -1,5 +1,7 @@
 import md5 from 'crypto-js/md5';
 
+import { authStore } from 'features/auth/model/auth-store';
+
 import { RAND_PARAM_MIN, RAND_PARAM_MAX } from 'shared/constants';
 
 import { configService } from './config';
@@ -28,7 +30,6 @@ export const getAuthParams = () => {
 };
 
 export interface AuthRequestParamsOptions {
-    requireAuth?: boolean;
     noAuth?: boolean;
     additionalParams?: Record<string, string | number>;
 }
@@ -43,18 +44,36 @@ export const getAuthRequestParams = (options: AuthRequestParamsOptions = {}) => 
     if (!options.noAuth) {
         const token = localStorage.get('token');
         const userId = localStorage.get('userId');
+        const tokenExpire = localStorage.get('tokenExpire');
 
-        if (options.requireAuth) {
-            if (!token || !userId) {
-                throw new Error('Authentication token or user ID is missing');
+        if (!token) {
+            authStore.getState().logout();
+
+            if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+                window.location.href = '/login';
             }
-            params.auth_token = token;
+
+            throw new Error('Authentication token is missing');
+        }
+
+        if (tokenExpire) {
+            const expireTime = new Date(String(tokenExpire)).getTime();
+            const currentTime = Date.now();
+
+            if (!isNaN(expireTime) && expireTime < currentTime) {
+                authStore.getState().logout();
+
+                if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+                    window.location.href = '/login';
+                }
+
+                throw new Error('Authentication token has expired');
+            }
+        }
+
+        params.auth_token = token;
+        if (userId) {
             params.user_id = userId;
-        } else if (token) {
-            params.auth_token = token;
-            if (userId) {
-                params.user_id = userId;
-            }
         }
     }
 

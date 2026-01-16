@@ -41,7 +41,7 @@ export async function login(data: LoginRequest): Promise<LoginResponse> {
         const loginResponse: LoginResponse = {
             result: 'success',
             token: response.data.values.auth_token,
-            tokenExpire: '',
+            tokenExpire: response.data.values.auth_token_expire ? String(response.data.values.auth_token_expire) : '',
             userId: response.data.values.user_id
         };
 
