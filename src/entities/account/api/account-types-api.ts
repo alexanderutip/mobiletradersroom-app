@@ -3,20 +3,7 @@ import { buildApiPath } from 'shared/constants/api';
 import { getAuthParams } from 'shared/lib/api-request-params';
 import { localStorage } from 'shared/lib/storage';
 
-import type { AccountType, GetGroupsResponse } from '../types/account-types';
-
-interface RawAccountType {
-    id: string;
-    group_name: string;
-    leverage: string;
-    demo_group: string;
-    currency_id: string;
-    currency?: string;
-    hidden: string;
-    server_id: string;
-    server_name?: string;
-    server_type?: string;
-}
+import type { AccountType, GetGroupsResponse, RawAccountType } from '../types/account-types';
 
 export const fetchAccountTypes = async (): Promise<Array<AccountType>> => {
     const authParams = getAuthParams();

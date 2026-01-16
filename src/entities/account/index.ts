@@ -4,6 +4,7 @@ export { useCurrenciesQuery } from './api/use-currencies-query';
 export { useCreateAccountMutation } from './api/use-create-account-mutation';
 export { sortAccounts } from './lib/sort-accounts';
 export { sortAccountTypes } from './lib/sort-account-types';
+export { LEVERAGES, DEFAULT_LEVERAGE } from './constants/leverages';
 export type { Account, GetBalanceInfoResponse } from './types';
-export type { AccountType, CreateAccountRequest } from './types/account-types';
+export type { AccountType, CreateAccountRequest, CreateAccountResponse, Currency, GetCurrenciesResponse } from './types/account-types';
 export type { AccountTypeWithCurrency } from './lib/sort-account-types';

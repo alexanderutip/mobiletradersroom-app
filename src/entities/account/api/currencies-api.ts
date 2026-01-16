@@ -3,18 +3,7 @@ import { buildApiPath } from 'shared/constants/api';
 import { getAuthParams } from 'shared/lib/api-request-params';
 import { localStorage } from 'shared/lib/storage';
 
-export interface Currency {
-    id: number;
-    code: string;
-    name?: string;
-}
-
-export interface GetCurrenciesResponse {
-    result: string;
-    description?: string;
-    error_number?: number;
-    values?: Record<string, Currency>;
-}
+import type { Currency, GetCurrenciesResponse } from '../types/account-types';
 
 export const fetchCurrencies = async (): Promise<Array<Currency>> => {
     const authParams = getAuthParams();

@@ -1,12 +1,15 @@
-import { Alert, Select, MenuItem, InputLabel, CircularProgress, SelectChangeEvent } from '@mui/material';
+import { Alert, Select, MenuItem, InputLabel, CircularProgress } from '@mui/material';
 
-import { LEVERAGES } from 'entities/account/constants/leverages';
+import { LEVERAGES } from 'entities/account';
 
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
 import { Input } from 'shared/ui/input';
 
-import type { AccountTypeOption, CreateAccountContentProps as CreateAccountFormProps } from '../types';
+import { createAccountTypeSelectHandler, createLeverageSelectHandler } from '../lib/handlers';
+import { useCreateAccountForm } from '../model/use-create-account-form';
+
+import type { CreateAccountContentProps } from '../types';
 
 import {
     StyledForm,
@@ -14,25 +17,25 @@ import {
     StyledDepositField
 } from '../styled';
 
-export const CreateAccountForm = ({
-    isLoading,
-    accountTypeOptions,
-    selectedAccountTypeId,
-    selectedLeverage,
-    needsLeverageSelection,
-    isDemoAccount,
-    deposit,
-    depositError,
-    isSubmitting,
-    canSubmit,
-    onAccountTypeChange,
-    onLeverageChange,
-    onDepositChange,
-    onDepositBlur,
-    onSubmit,
-    getButtonText
-}: CreateAccountFormProps) => {
+export const CreateAccountForm = (props: CreateAccountContentProps) => {
     const { t } = useTranslation();
+    const {
+        selectedAccountTypeId,
+        selectedLeverage,
+        deposit,
+        depositError,
+        isLoading,
+        isPending,
+        canSubmit,
+        accountTypeOptions,
+        needsLeverageSelection,
+        isDemoAccount,
+        handleAccountTypeChange,
+        handleLeverageChange,
+        handleDepositChange,
+        handleDepositBlur,
+        handleSubmit
+    } = useCreateAccountForm(props);
 
     if (isLoading) {
         return <CircularProgress />;
@@ -55,23 +58,7 @@ export const CreateAccountForm = ({
                 <Select<number | ''>
                     labelId="account-type-label"
                     value={selectedAccountTypeId === '' ? '' : selectedAccountTypeId}
-                    onChange={(e: SelectChangeEvent<number | ''>) => {
-                        const newValue = e.target.value;
-
-                        if (newValue === '') {
-                            onAccountTypeChange('');
-
-                            return;
-                        }
-
-                        const numericValue = typeof newValue === 'number'
-                            ? newValue
-                            : Number(newValue);
-
-                        if (!isNaN(numericValue)) {
-                            onAccountTypeChange(numericValue);
-                        }
-                    }}
+                    onChange={createAccountTypeSelectHandler(handleAccountTypeChange)}
                     label={t('accounts.create.accountType')}
                 >
                     {accountTypeOptions.map((option) => (
@@ -93,14 +80,7 @@ export const CreateAccountForm = ({
                     <Select<number>
                         labelId="leverage-label"
                         value={selectedLeverage}
-                        onChange={(e: SelectChangeEvent<number>) => {
-                            const newValue = typeof e.target.value === 'number'
-                                ? e.target.value
-                                : Number(e.target.value);
-                            if (!isNaN(newValue)) {
-                                onLeverageChange(newValue);
-                            }
-                        }}
+                        onChange={createLeverageSelectHandler(handleLeverageChange)}
                         label={t('accounts.create.leverage')}
                     >
                         {LEVERAGES.map((leverage) => (
@@ -121,8 +101,8 @@ export const CreateAccountForm = ({
                         label={t('accounts.create.depositLabel')}
                         type="text"
                         value={deposit}
-                        onChange={onDepositChange}
-                        onBlur={onDepositBlur}
+                        onChange={handleDepositChange}
+                        onBlur={handleDepositBlur}
                         error={depositError}
                         fullWidth
                     />
@@ -132,10 +112,10 @@ export const CreateAccountForm = ({
             <Button
                 variant="primary"
                 fullWidth
-                onClick={onSubmit}
-                disabled={!canSubmit || isSubmitting}
+                onClick={handleSubmit}
+                disabled={!canSubmit || isPending}
             >
-                {isSubmitting ? t('common.loading') : getButtonText()}
+                {isPending ? t('common.loading') : t('accounts.create.createButton')}
             </Button>
         </StyledForm>
     );
