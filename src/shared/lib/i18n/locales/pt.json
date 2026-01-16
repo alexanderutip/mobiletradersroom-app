@@ -67,7 +67,24 @@
         "list": {
             "expand": "Mostrar Tudo",
             "collapse": "Recolher"
+        },
+        "create": {
+            "accountType": "Tipo de Conta",
+            "leverage": "Alavancagem",
+            "depositLabel": "Depósito",
+            "depositRequired": "Especifique o valor do depósito",
+            "openButton": "Abrir",
+            "createButton": "Criar",
+            "accountOpenedSuccess": "Conta aberta com sucesso",
+            "accountCreatedSuccess": "Conta criada com sucesso",
+            "accountOpenFailed": "Falha ao abrir conta",
+            "accountCreateFailed": "Falha ao criar conta",
+            "loadError": "Erro ao carregar dados",
+            "noAccountTypes": "Nenhum tipo de conta disponível"
         }
+    },
+    "common": {
+        "loading": "Carregando..."
     }
 }
 

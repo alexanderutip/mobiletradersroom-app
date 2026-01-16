@@ -78,7 +78,24 @@
         "list": {
             "expand": "Show All",
             "collapse": "Collapse"
+        },
+        "create": {
+            "accountType": "Account Type",
+            "leverage": "Leverage",
+            "depositLabel": "Deposit",
+            "depositRequired": "Specify deposit amount",
+            "openButton": "Open",
+            "createButton": "Create",
+            "accountOpenedSuccess": "Account opened successfully",
+            "accountCreatedSuccess": "Account created successfully",
+            "accountOpenFailed": "Failed to open account",
+            "accountCreateFailed": "Failed to create account",
+            "loadError": "Error loading data",
+            "noAccountTypes": "No account types available"
         }
+    },
+    "common": {
+        "loading": "Loading..."
     }
 }
 

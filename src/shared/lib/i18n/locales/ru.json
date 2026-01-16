@@ -78,7 +78,24 @@
         "list": {
             "expand": "Показать все",
             "collapse": "Свернуть"
+        },
+        "create": {
+            "accountType": "Тип счета",
+            "leverage": "Плечо",
+            "depositLabel": "Депозит",
+            "depositRequired": "Укажите размер депозита",
+            "openButton": "Открыть",
+            "createButton": "Создать",
+            "accountOpenedSuccess": "Счет открыт успешно",
+            "accountCreatedSuccess": "Счет создан успешно",
+            "accountOpenFailed": "Не удалось открыть счет",
+            "accountCreateFailed": "Не удалось создать счет",
+            "loadError": "Ошибка загрузки данных",
+            "noAccountTypes": "Нет доступных типов счетов"
         }
+    },
+    "common": {
+        "loading": "Загрузка..."
     }
 }
 
