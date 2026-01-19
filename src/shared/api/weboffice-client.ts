@@ -1,8 +1,17 @@
 import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 
+import { authStore } from 'features/auth/model/auth-store';
+
+import {
+    HTTP_STATUS_UNAUTHORIZED,
+    HTTP_STATUS_FORBIDDEN,
+    ERROR_NUMBER_AUTHORIZATION_REQUIRED,
+    ERROR_NUMBER_WRONG_AUTHENTICATION_TOKEN
+} from '../constants/api';
 import { configService } from '../lib/config';
 
 let webofficeClientInstance: AxiosInstance | null = null;
+let isLoggingOut = false;
 
 const transformRequest = (data: unknown): string => {
     if (typeof data === 'string') {
@@ -44,7 +53,36 @@ export const createWebOfficeClient = (): AxiosInstance => {
 
         client.interceptors.response.use(
             (response) => response,
-            (error: AxiosError) => Promise.reject(error)
+            (error: AxiosError) => {
+                const status = error.response?.status;
+                const responseData = error.response?.data;
+
+                let errorNumber: number | undefined;
+                if (responseData && typeof responseData === 'object' && responseData !== null && 'error_number' in responseData) {
+                    const errorNumberValue = responseData.error_number;
+                    errorNumber = typeof errorNumberValue === 'number' ? errorNumberValue : undefined;
+                }
+
+                const isAuthError
+                    = status === HTTP_STATUS_UNAUTHORIZED
+                    || status === HTTP_STATUS_FORBIDDEN
+                    || errorNumber === ERROR_NUMBER_AUTHORIZATION_REQUIRED
+                    || errorNumber === ERROR_NUMBER_WRONG_AUTHENTICATION_TOKEN;
+
+                if (isAuthError && !isLoggingOut) {
+                    isLoggingOut = true;
+
+                    authStore.getState().logout();
+
+                    if (window.location.pathname !== '/login') {
+                        window.location.href = '/login';
+                    }
+
+                    isLoggingOut = false;
+                }
+
+                return Promise.reject(error);
+            }
         );
 
         return client;

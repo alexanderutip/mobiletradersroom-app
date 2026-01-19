@@ -1,24 +1,62 @@
-import { useNavigate } from 'react-router-dom';
+import { Snackbar, Alert } from '@mui/material';
+import { useState } from 'react';
 
+import { WIDGET_TITLE_VARIANTS } from 'widgets/accounts-widget';
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
-import { Button } from 'shared/ui/button';
+import { CreateAccountForm, getErrorMessage } from 'features/create-account';
+
+import { useAccountTypesQuery } from 'entities/account';
+
+import { useTranslation } from 'shared/lib/i18n';
 import { Logo } from 'shared/ui/logo';
 
 import {
     StyledPage,
     StyledContent,
     StyledHeader,
-    StyledTitle,
-    StyledInfo
+    StyledTitle
 } from './styled';
 
-export const CreateAccountPage = () => {
-    const navigate = useNavigate();
+const TITLE_VARIANT = 0;
 
-    const handleBack = () => {
-        navigate('/accounts');
-    };
+export const CreateAccountPage = () => {
+    const { t } = useTranslation();
+    const [notification, setNotification] = useState<{ message: string; severity: 'success' | 'error' } | null>(null);
+
+    const {
+        isLoading: isLoadingTypes,
+        isError: isErrorTypes,
+        error: errorTypes
+    } = useAccountTypesQuery();
+
+    const titleKey = WIDGET_TITLE_VARIANTS[TITLE_VARIANT] || WIDGET_TITLE_VARIANTS[0];
+
+    const hasError = isErrorTypes;
+    const errorMessage = getErrorMessage(isErrorTypes, errorTypes);
+
+    if (hasError && !isLoadingTypes) {
+        return (
+            <StyledPage>
+                <StyledContent>
+                    <StyledHeader>
+                        <Logo
+                            width={40}
+                            height={40}
+                            alt="Company Logo"
+                        />
+                        <StyledTitle variant="h4">
+                            {t(titleKey)}
+                        </StyledTitle>
+                    </StyledHeader>
+                    <Alert severity="error">
+                        {errorMessage || t('accounts.create.loadError')}
+                    </Alert>
+                </StyledContent>
+                <BottomNavigation />
+            </StyledPage>
+        );
+    }
 
     return (
         <StyledPage>
@@ -30,20 +68,31 @@ export const CreateAccountPage = () => {
                         alt="Company Logo"
                     />
                     <StyledTitle variant="h4">
-                        Открытие счета
+                        {t(titleKey)}
                     </StyledTitle>
                 </StyledHeader>
-                <StyledInfo>
-                    <p>Страница открытия счета находится в разработке</p>
-                </StyledInfo>
-                <Button
-                    onClick={handleBack}
-                    variant="outline"
-                    fullWidth
-                >
-                    Назад к списку счетов
-                </Button>
+
+                <CreateAccountForm
+                    onSuccess={setNotification}
+                />
             </StyledContent>
+
+            {!!notification && (
+                <Snackbar
+                    open
+                    autoHideDuration={3000}
+                    onClose={() => setNotification(null)}
+                    anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+                >
+                    <Alert
+                        onClose={() => setNotification(null)}
+                        severity={notification.severity}
+                        sx={{ width: '100%' }}
+                    >
+                        {notification.message}
+                    </Alert>
+                </Snackbar>
+            )}
             <BottomNavigation />
         </StyledPage>
     );

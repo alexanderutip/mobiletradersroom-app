@@ -45,6 +45,11 @@ export const useAuthStore = create<AuthState>((set) => ({
         if (currentUser?.email) {
             localStorage.set('lastEmail', currentUser.email);
         }
+
+        if (typeof window !== 'undefined' && window.location) {
+            localStorage.set('lastVisitedPage', window.location.pathname);
+        }
+
         set({ user: null, isAuthenticated: false, token: null });
         localStorage.remove('token');
         localStorage.remove('user');
@@ -64,3 +69,5 @@ export const useAuthStore = create<AuthState>((set) => ({
         }
     }
 }));
+
+export const authStore = useAuthStore;

@@ -49,7 +49,7 @@ export const RecoveryCodeForm = () => {
         mode: 'onBlur'
     });
 
-    const onSubmit = async (data: RecoveryCodeFormData) => {
+    const submitForm = async (data: RecoveryCodeFormData) => {
         if (!email) {
             setError('root', {
                 type: 'manual',
@@ -105,7 +105,7 @@ export const RecoveryCodeForm = () => {
 
     return (
         <StyledContainer>
-            <StyledForm onSubmit={handleSubmit(onSubmit)}>
+            <StyledForm onSubmit={handleSubmit(submitForm)}>
                 <ControlledInput
                     name="code"
                     control={control}

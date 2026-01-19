@@ -19,8 +19,6 @@
         "emailTaken": "Email já está em uso",
         "passwordRequirements": "A senha deve ter pelo menos 8 caracteres e conter letras latinas maiúsculas e minúsculas, bem como pelo menos um dígito. Os símbolos & ? ' \" > < não são permitidos.",
         "activateAccount": "Ative sua conta",
-        "authorizationError": "Erro de autorização",
-        "validationError": "Erro de validação",
         "back": "Voltar",
         "verificationCode": "Código de verificação",
         "enterCode": "Digite o código de verificação",
@@ -64,10 +62,20 @@
             "live": "Live",
             "demo": "Demo"
         },
-        "list": {
-            "expand": "Mostrar Tudo",
-            "collapse": "Recolher"
+        "create": {
+            "accountType": "Tipo de Conta",
+            "leverage": "Alavancagem",
+            "depositLabel": "Depósito",
+            "depositRequired": "Especifique o valor do depósito",
+            "createButton": "Criar",
+            "accountCreatedSuccess": "Conta criada com sucesso",
+            "accountCreateFailed": "Falha ao criar conta",
+            "loadError": "Erro ao carregar dados",
+            "noAccountTypes": "Nenhum tipo de conta disponível"
         }
+    },
+    "common": {
+        "loading": "Carregando..."
     }
 }
 

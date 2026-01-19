@@ -19,13 +19,10 @@
         "emailTaken": "Email is already taken",
         "passwordRequirements": "Password must be at least 8 characters long and contain uppercase and lowercase Latin letters, as well as at least one digit. Symbols & ? ' \" > < are not allowed.",
         "activateAccount": "Activate your account",
-        "authorizationError": "Authorization error",
-        "validationError": "Validation error",
         "back": "Back",
         "verificationCode": "Verification Code",
         "enterCode": "Enter verification code",
         "passwordRecovery": "Password Recovery",
-        "recoveryEmail": "Email",
         "sendRecoveryCode": "Send Code",
         "emailNotFound": "Email not found",
         "recoveryCode": "Recovery Code",
@@ -33,9 +30,7 @@
         "newPassword": "New Password",
         "confirmPassword": "Confirm Password",
         "passwordsDoNotMatch": "Passwords do not match",
-        "passwordChanged": "Password changed successfully",
         "confirm": "Confirm",
-        "invalidCode": "Invalid verification code",
         "firstNameRequired": "First name is required",
         "lastNameRequired": "Last name is required",
         "logout": "Logout",
@@ -75,10 +70,20 @@
             "live": "Live",
             "demo": "Demo"
         },
-        "list": {
-            "expand": "Show All",
-            "collapse": "Collapse"
+        "create": {
+            "accountType": "Account Type",
+            "leverage": "Leverage",
+            "depositLabel": "Deposit",
+            "depositRequired": "Specify deposit amount",
+            "createButton": "Create",
+            "accountCreatedSuccess": "Account created successfully",
+            "accountCreateFailed": "Failed to create account",
+            "loadError": "Error loading data",
+            "noAccountTypes": "No account types available"
         }
+    },
+    "common": {
+        "loading": "Loading..."
     }
 }
 

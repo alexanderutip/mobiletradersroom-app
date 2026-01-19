@@ -1,8 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 
-import { AccountsList } from 'widgets/accounts-widget';
-import { MAX_ACCOUNTS_COUNT } from 'widgets/accounts-widget/ui/accounts-widget/constants';
-import { WIDGET_TITLE_VARIANTS } from 'widgets/accounts-widget/ui/accounts-widget-header/constants';
+import { AccountsList, MAX_ACCOUNTS_COUNT, WIDGET_TITLE_VARIANTS } from 'widgets/accounts-widget';
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
 import { useBalanceInfoQuery, sortAccounts } from 'entities/account';

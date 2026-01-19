@@ -83,6 +83,14 @@ export const router = createBrowserRouter([
         )
     },
     {
+        path: '/accounts/create',
+        element: (
+            <ProtectedRoute>
+                <CreateAccountPage />
+            </ProtectedRoute>
+        )
+    },
+    {
         path: '/login',
         element: (
             <AuthRoute>
