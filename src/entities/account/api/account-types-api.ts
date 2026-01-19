@@ -1,8 +1,22 @@
 import { webofficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams } from 'shared/lib/api-request-params';
+import { applyInterfaceMask } from 'shared/lib/apply-interface-mask';
 
 import type { AccountType, GetGroupsResponse, RawAccountType } from '../types/account-types';
+
+const accountTypeMask = {
+    id: Number(),
+    group_name: String(),
+    leverage: Number(),
+    demo_group: Number(),
+    currency_id: Number(),
+    currency: String(),
+    hidden: Number(),
+    server_id: Number(),
+    server_name: String(),
+    server_type: String()
+};
 
 export const fetchAccountTypes = async (): Promise<Array<AccountType>> => {
     const params = getAuthRequestParams();
@@ -17,18 +31,15 @@ export const fetchAccountTypes = async (): Promise<Array<AccountType>> => {
     const isSuccess = response.data.error_number === 0 || response.data.result === 'success';
 
     if (isSuccess && response.data.values) {
-        const convertRawType = (type: RawAccountType, fallbackId?: string): AccountType => ({
-            id: Number(type.id) || (fallbackId ? Number(fallbackId) : 0),
-            group_name: String(type.group_name),
-            leverage: Number(type.leverage),
-            demo_group: Number(type.demo_group),
-            currency_id: Number(type.currency_id),
-            currency: type.currency ? String(type.currency) : undefined,
-            hidden: Number(type.hidden),
-            server_id: Number(type.server_id),
-            server_name: type.server_name ? String(type.server_name) : undefined,
-            server_type: type.server_type ? String(type.server_type) : undefined
-        });
+        const convertRawType = (type: RawAccountType, fallbackId?: string): AccountType => {
+            const converted = applyInterfaceMask<AccountType>({ ...type }, accountTypeMask);
+
+            if (!converted.id && fallbackId) {
+                converted.id = Number(fallbackId) || 0;
+            }
+
+            return converted;
+        };
 
         let accountTypesArray: Array<AccountType>;
 

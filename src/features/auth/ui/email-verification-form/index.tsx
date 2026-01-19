@@ -43,7 +43,7 @@ export const EmailVerificationForm = () => {
         mode: 'onBlur'
     });
 
-    const onSubmit = async (data: EmailVerificationFormData) => {
+    const submitForm = async (data: EmailVerificationFormData) => {
         if (!email) {
             setError('root', {
                 type: 'manual',
@@ -91,7 +91,7 @@ export const EmailVerificationForm = () => {
                 {t('auth.activateAccount')}
             </Alert>
 
-            <StyledForm onSubmit={handleSubmit(onSubmit)}>
+            <StyledForm onSubmit={handleSubmit(submitForm)}>
                 <ControlledInput
                     name="code"
                     control={control}

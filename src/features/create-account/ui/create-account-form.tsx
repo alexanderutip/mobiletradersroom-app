@@ -1,4 +1,5 @@
 import { Alert, Select, MenuItem, InputLabel, CircularProgress } from '@mui/material';
+import { Controller } from 'react-hook-form';
 
 import { LEVERAGES } from 'entities/account';
 
@@ -6,7 +7,7 @@ import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
 import { Input } from 'shared/ui/input';
 
-import { createAccountTypeSelectHandler, createLeverageSelectHandler } from '../lib/handlers';
+import { DEFAULT_ACCOUNT_TYPE_ID } from '../lib/constants';
 import { useCreateAccountForm } from '../model/use-create-account-form';
 
 import type { CreateAccountContentProps } from '../types';
@@ -20,21 +21,16 @@ import {
 export const CreateAccountForm = (props: CreateAccountContentProps) => {
     const { t } = useTranslation();
     const {
-        selectedAccountTypeId,
-        selectedLeverage,
-        deposit,
-        depositError,
+        control,
+        handleSubmit,
         isLoading,
         isPending,
         canSubmit,
         accountTypeOptions,
         needsLeverageSelection,
         isDemoAccount,
-        handleAccountTypeChange,
-        handleLeverageChange,
         handleDepositChange,
-        handleDepositBlur,
-        handleSubmit
+        handleDepositBlur
     } = useCreateAccountForm(props);
 
     if (isLoading) {
@@ -50,26 +46,38 @@ export const CreateAccountForm = (props: CreateAccountContentProps) => {
     }
 
     return (
-        <StyledForm>
+        <StyledForm onSubmit={handleSubmit}>
             <StyledFormControl fullWidth>
                 <InputLabel id="account-type-label">
                     {t('accounts.create.accountType')}
                 </InputLabel>
-                <Select<number | ''>
-                    labelId="account-type-label"
-                    value={selectedAccountTypeId === '' ? '' : selectedAccountTypeId}
-                    onChange={createAccountTypeSelectHandler(handleAccountTypeChange)}
-                    label={t('accounts.create.accountType')}
-                >
-                    {accountTypeOptions.map((option) => (
-                        <MenuItem
-                            key={option.value}
-                            value={option.value}
+                <Controller
+                    name="accountTypeId"
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field }) => (
+                        <Select<number>
+                            labelId="account-type-label"
+                            value={field.value || DEFAULT_ACCOUNT_TYPE_ID}
+                            onChange={(e) => {
+                                const value = typeof e.target.value === 'number'
+                                    ? e.target.value
+                                    : Number(e.target.value);
+                                field.onChange(value);
+                            }}
+                            label={t('accounts.create.accountType')}
                         >
-                            {option.label}
-                        </MenuItem>
-                    ))}
-                </Select>
+                            {accountTypeOptions.map((option) => (
+                                <MenuItem
+                                    key={option.value}
+                                    value={option.value}
+                                >
+                                    {option.label}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                    )}
+                />
             </StyledFormControl>
 
             {needsLeverageSelection && (
@@ -77,42 +85,74 @@ export const CreateAccountForm = (props: CreateAccountContentProps) => {
                     <InputLabel id="leverage-label">
                         {t('accounts.create.leverage')}
                     </InputLabel>
-                    <Select<number>
-                        labelId="leverage-label"
-                        value={selectedLeverage}
-                        onChange={createLeverageSelectHandler(handleLeverageChange)}
-                        label={t('accounts.create.leverage')}
-                    >
-                        {LEVERAGES.map((leverage) => (
-                            <MenuItem
-                                key={leverage.id}
-                                value={leverage.id}
+                    <Controller
+                        name="leverage"
+                        control={control}
+                        rules={{ required: true }}
+                        render={({ field }) => (
+                            <Select<number>
+                                labelId="leverage-label"
+                                value={field.value}
+                                onChange={(e) => {
+                                    const value = typeof e.target.value === 'number'
+                                        ? e.target.value
+                                        : Number(e.target.value);
+                                    field.onChange(value);
+                                }}
+                                label={t('accounts.create.leverage')}
                             >
-                                {leverage.value}
-                            </MenuItem>
-                        ))}
-                    </Select>
+                                {LEVERAGES.map((leverage) => (
+                                    <MenuItem
+                                        key={leverage.id}
+                                        value={leverage.id}
+                                    >
+                                        {leverage.value}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        )}
+                    />
                 </StyledFormControl>
             )}
 
             {isDemoAccount && (
                 <StyledDepositField>
-                    <Input
-                        label={t('accounts.create.depositLabel')}
-                        type="text"
-                        value={deposit}
-                        onChange={handleDepositChange}
-                        onBlur={handleDepositBlur}
-                        error={depositError}
-                        fullWidth
+                    <Controller
+                        name="deposit"
+                        control={control}
+                        render={({ field, fieldState }) => {
+                            const shouldShowError = fieldState.isTouched
+                                || fieldState.error?.type === 'manual'
+                                || fieldState.error?.type === 'server';
+
+                            return (
+                                <>
+                                    <Input
+                                        label={t('accounts.create.depositLabel')}
+                                        type="text"
+                                        value={field.value || ''}
+                                        onChange={(e) => {
+                                            const cleaned = handleDepositChange(e.target.value);
+                                            field.onChange(cleaned);
+                                        }}
+                                        onBlur={() => {
+                                            field.onBlur();
+                                            handleDepositBlur();
+                                        }}
+                                        error={shouldShowError ? fieldState.error?.message : undefined}
+                                        fullWidth
+                                    />
+                                </>
+                            );
+                        }}
                     />
                 </StyledDepositField>
             )}
 
             <Button
+                type="submit"
                 variant="primary"
                 fullWidth
-                onClick={handleSubmit}
                 disabled={!canSubmit || isPending}
             >
                 {isPending ? t('common.loading') : t('accounts.create.createButton')}

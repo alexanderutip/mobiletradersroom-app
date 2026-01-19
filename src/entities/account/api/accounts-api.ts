@@ -6,7 +6,7 @@ import type { Account, GetBalanceInfoResponse } from '../types';
 
 export const fetchBalanceInfo = async (userId: string): Promise<Array<Account>> => {
     const params = getAuthRequestParams({
-        isAuthRequired: false,
+        isAuthRequired: true,
         additionalParams: {
             user_id: userId,
             view_demo: 1,

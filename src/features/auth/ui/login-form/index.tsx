@@ -44,7 +44,7 @@ export const LoginForm = () => {
         mode: 'onBlur'
     });
 
-    const onSubmit = async (data: LoginFormData) => {
+    const submitForm = async (data: LoginFormData) => {
         try {
             const response = await loginMutation.mutateAsync(data);
             setAuth({
@@ -93,7 +93,7 @@ export const LoginForm = () => {
     };
 
     return (
-        <StyledForm onSubmit={handleSubmit(onSubmit)}>
+        <StyledForm onSubmit={handleSubmit(submitForm)}>
             <Controller
                 name="email"
                 control={control}

@@ -177,7 +177,7 @@ export const RegistrationForm = () => {
         return isValid && documentsValid;
     };
 
-    const onSubmit = async (data: RegistrationFormData) => {
+    const submitForm = async (data: RegistrationFormData) => {
         try {
             await registerMutation.mutateAsync({
                 email: data.email,
@@ -226,7 +226,7 @@ export const RegistrationForm = () => {
     };
 
     return (
-        <StyledForm onSubmit={handleSubmit(onSubmit)}>
+        <StyledForm onSubmit={handleSubmit(submitForm)}>
             <Controller
                 name="email"
                 control={control}

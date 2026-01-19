@@ -40,7 +40,7 @@ export const PasswordRecoveryForm = () => {
 
     const emailNotFound = errors.root?.message === t('auth.emailNotFound');
 
-    const onSubmit = async (data: PasswordRecoveryFormData) => {
+    const submitForm = async (data: PasswordRecoveryFormData) => {
         try {
             await recoveryMutation.mutateAsync({ email: data.email });
             navigate('/recovery-code', { state: { email: data.email } });
@@ -77,7 +77,7 @@ export const PasswordRecoveryForm = () => {
     };
 
     return (
-        <StyledForm onSubmit={handleSubmit(onSubmit)}>
+        <StyledForm onSubmit={handleSubmit(submitForm)}>
             <ControlledInput
                 name="email"
                 control={control}

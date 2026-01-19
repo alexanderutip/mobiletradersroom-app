@@ -1,4 +1,6 @@
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useMemo } from 'react';
+import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 import {
@@ -10,10 +12,16 @@ import {
 
 import { useTranslation } from 'shared/lib/i18n';
 
-import { LEVERAGE_NOT_SET } from '../lib/constants';
+import {
+    LEVERAGE_NOT_SET,
+    DEFAULT_ACCOUNT_TYPE_ID,
+    DEMO_ACCOUNT_GROUP,
+    MIN_DEPOSIT,
+    MAX_DEPOSIT
+} from '../lib/constants';
+import { createAccountSchema, type CreateAccountFormData } from '../lib/create-account-schema';
 import { formatAccountTypeOptions } from '../lib/format-account-type-options';
-import { handleAccountTypeChange as handleAccountTypeChangeUtil } from '../lib/handle-account-type-change';
-import { handleDepositChange as handleDepositChangeUtil, handleDepositBlur as handleDepositBlurUtil, getDefaultDeposit } from '../lib/handle-deposit';
+import { cleanDepositInput, getDefaultDeposit } from '../lib/handle-deposit';
 import { handleSubmit as handleSubmitUtil } from '../lib/handle-submit';
 
 import type { CreateAccountContentProps } from '../types';
@@ -21,10 +29,6 @@ import type { CreateAccountContentProps } from '../types';
 export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
-    const [selectedAccountTypeId, setSelectedAccountTypeId] = useState<number | ''>('');
-    const [selectedLeverage, setSelectedLeverage] = useState<number>(DEFAULT_LEVERAGE);
-    const [deposit, setDeposit] = useState<string>(getDefaultDeposit());
-    const [depositError, setDepositError] = useState<string>('');
 
     const {
         data: accountTypes = [],
@@ -37,52 +41,65 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
     const accountTypeOptions = useMemo(() => formatAccountTypeOptions(accountTypesWithCurrency),
         [accountTypesWithCurrency]);
 
+    const form = useForm<CreateAccountFormData>({
+        resolver: zodResolver(createAccountSchema(t)),
+        defaultValues: {
+            accountTypeId: DEFAULT_ACCOUNT_TYPE_ID,
+            leverage: DEFAULT_LEVERAGE,
+            deposit: getDefaultDeposit()
+        },
+        mode: 'onBlur'
+    });
+
+    const {
+        control,
+        handleSubmit: handleFormSubmit,
+        watch,
+        setValue,
+        formState: { errors, isValid },
+        setError,
+        clearErrors
+    } = form;
+
+    const watchedAccountTypeId = watch('accountTypeId');
+    const watchedDeposit = watch('deposit');
+    const watchedLeverage = watch('leverage');
+
     const selectedAccountType = accountTypesWithCurrency.find(
-        (type) => type.id === selectedAccountTypeId
+        (type) => type.id === watchedAccountTypeId
     );
 
-    const isDemoAccount = selectedAccountType?.demo_group === 1;
+    const isDemoAccount = selectedAccountType?.demo_group === DEMO_ACCOUNT_GROUP;
     const needsLeverageSelection = selectedAccountType?.leverage === LEVERAGE_NOT_SET;
 
-    useEffect(() => {
-        if (selectedAccountType) {
-            if (selectedAccountType.leverage > LEVERAGE_NOT_SET) {
-                setSelectedLeverage(selectedAccountType.leverage);
-            } else {
-                setSelectedLeverage(DEFAULT_LEVERAGE);
+    const validateDeposit = () => {
+        if (isDemoAccount && watchedDeposit) {
+            const numValue = parseFloat(watchedDeposit.replace(/\s/g, '').replace(',', '.'));
+            if (isNaN(numValue) || numValue < MIN_DEPOSIT || numValue > MAX_DEPOSIT) {
+                setError('deposit', {
+                    type: 'manual',
+                    message: t('accounts.create.depositRequired')
+                });
+
+                return false;
             }
+            clearErrors('deposit');
         }
-    }, [selectedAccountType]);
 
-    const handleDepositChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-        handleDepositChangeUtil(e.target.value, setDeposit, setDepositError);
-    }, []);
+        return true;
+    };
 
-    const handleDepositBlur = useCallback(() => {
-        handleDepositBlurUtil(deposit, t('accounts.create.depositRequired'), setDepositError);
-    }, [deposit, t]);
+    const submitForm = async (data: CreateAccountFormData) => {
+        if (isDemoAccount && !validateDeposit()) {
+            return;
+        }
 
-    const handleAccountTypeChange = useCallback((value: number | '') => {
-        handleAccountTypeChangeUtil({
-            value,
-            accountTypes: accountTypesWithCurrency,
-            setSelectedAccountTypeId,
-            setDeposit,
-            setDepositError
-        });
-    }, [accountTypesWithCurrency]);
-
-    const handleLeverageChange = useCallback((value: number) => {
-        setSelectedLeverage(value);
-    }, []);
-
-    const handleSubmit = useCallback(async () => {
         await handleSubmitUtil({
-            selectedAccountTypeId,
+            selectedAccountTypeId: data.accountTypeId,
             isDemoAccount,
-            deposit,
+            deposit: data.deposit || '',
             selectedAccountType,
-            selectedLeverage,
+            selectedLeverage: data.leverage,
             mutateAsync: createAccountMutation.mutateAsync,
             setNotification: (notification) => {
                 if (onSuccess) {
@@ -92,36 +109,72 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
             navigate,
             t
         });
-    }, [
-        selectedAccountTypeId,
-        isDemoAccount,
-        deposit,
-        selectedAccountType,
-        selectedLeverage,
-        createAccountMutation.mutateAsync,
-        navigate,
-        t,
-        onSuccess
-    ]);
+    };
+
+    const handleDepositChange = (value: string): string => {
+        const cleaned = cleanDepositInput(value);
+        if (isDemoAccount) {
+            clearErrors('deposit');
+        }
+
+        return cleaned;
+    };
+
+    const handleDepositBlur = () => {
+        if (isDemoAccount) {
+            validateDeposit();
+        }
+    };
 
     const isLoading = isLoadingTypes;
-    const canSubmit = selectedAccountTypeId !== '' && (!isDemoAccount || !depositError);
+    const canSubmit = isValid && watchedAccountTypeId > DEFAULT_ACCOUNT_TYPE_ID
+        && (!isDemoAccount || (watchedDeposit && !errors.deposit));
+
+    useEffect(() => {
+        if (accountTypeOptions.length > 0 && watchedAccountTypeId === DEFAULT_ACCOUNT_TYPE_ID) {
+            const [firstOption] = accountTypeOptions;
+
+            if (firstOption) {
+                setValue('accountTypeId', firstOption.value);
+            }
+        }
+    }, [accountTypeOptions, watchedAccountTypeId, setValue]);
+
+    useEffect(() => {
+        if (selectedAccountType) {
+            if (selectedAccountType.leverage > LEVERAGE_NOT_SET) {
+                setValue('leverage', selectedAccountType.leverage);
+            } else {
+                setValue('leverage', DEFAULT_LEVERAGE);
+            }
+        }
+    }, [selectedAccountType, setValue]);
+
+    useEffect(() => {
+        if (selectedAccountType) {
+            if (isDemoAccount) {
+                setValue('deposit', getDefaultDeposit());
+            } else {
+                setValue('deposit', '');
+                clearErrors('deposit');
+            }
+        }
+    }, [selectedAccountType, isDemoAccount, setValue, clearErrors]);
 
     return {
-        selectedAccountTypeId,
-        selectedLeverage,
-        deposit,
-        depositError,
+        control,
+        handleSubmit: handleFormSubmit(submitForm),
         isLoading,
         isPending,
         canSubmit,
         accountTypeOptions,
         needsLeverageSelection,
         isDemoAccount,
-        handleAccountTypeChange,
-        handleLeverageChange,
+        errors,
+        watchedAccountTypeId,
+        watchedLeverage,
+        watchedDeposit,
         handleDepositChange,
-        handleDepositBlur,
-        handleSubmit
+        handleDepositBlur
     };
 };
