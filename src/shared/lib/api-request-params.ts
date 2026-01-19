@@ -30,7 +30,7 @@ export const getAuthParams = () => {
 };
 
 export interface AuthRequestParamsOptions {
-    noAuth?: boolean;
+    isAuthRequired?: boolean;
     additionalParams?: Record<string, string | number>;
 }
 
@@ -41,7 +41,7 @@ export const getAuthRequestParams = (options: AuthRequestParamsOptions = {}) => 
         ...options.additionalParams
     };
 
-    if (!options.noAuth) {
+    if (options.isAuthRequired !== false) {
         const token = localStorage.get('token');
         const userId = localStorage.get('userId');
         const tokenExpire = localStorage.get('tokenExpire');

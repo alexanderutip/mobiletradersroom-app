@@ -22,7 +22,7 @@ interface GetSystemDocumentsResponseRaw {
 
 export const fetchDocuments = async (): Promise<Array<Document>> => {
     const params = getAuthRequestParams({
-        noAuth: true,
+        isAuthRequired: false,
         additionalParams: {
             type: 'in_registration',
             limit: -1,

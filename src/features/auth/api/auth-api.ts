@@ -25,7 +25,7 @@ import type {
 
 export async function login(data: LoginRequest): Promise<LoginResponse> {
     const requestData = getAuthRequestParams({
-        noAuth: true,
+        isAuthRequired: false,
         additionalParams: {
             user_email: data.email,
             password: data.password
@@ -64,7 +64,7 @@ export async function login(data: LoginRequest): Promise<LoginResponse> {
 
 export const register = async (data: RegisterRequest): Promise<RegisterResponse> => {
     const requestData = getAuthRequestParams({
-        noAuth: true,
+        isAuthRequired: false,
         additionalParams: {
             email: data.email,
             first_name: data.name,
@@ -152,7 +152,7 @@ export const generateRecoveryPasswordLetter = async (
     data: PasswordRecoveryRequest
 ): Promise<PasswordRecoveryResponse> => {
     const requestData = getAuthRequestParams({
-        noAuth: true,
+        isAuthRequired: false,
         additionalParams: {
             user_email: data.email,
             type_link_url: 2
@@ -189,7 +189,7 @@ export const changePasswordWithActivationKey = async (
     data: ChangePasswordWithKeyRequest
 ): Promise<ChangePasswordWithKeyResponse> => {
     const requestData = getAuthRequestParams({
-        noAuth: true,
+        isAuthRequired: false,
         additionalParams: {
             user_email: data.email,
             activation_key: data.activationKey,

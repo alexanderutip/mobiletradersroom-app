@@ -19,7 +19,7 @@ interface GetCountriesResponseRaw {
 
 export const fetchCountries = async (): Promise<Array<Country>> => {
     const params = getAuthRequestParams({
-        noAuth: true
+        isAuthRequired: false
     });
 
     const response = await webofficeClient.get<GetCountriesResponseRaw>(
