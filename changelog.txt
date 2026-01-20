@@ -17,4 +17,5 @@ vibecoding-team#18 Добавлен hook для eslint на pre-commit.
 vibecoding-team#19 Внедрена библиотеку React Hook Form.
 vibecoding-team#21 Создан виджет "Счета" на главной странице.
 vibecoding-team#22 Добавлена страница Счета.
+vibecoding-team#23 Создана страница "Информация о счете".
 vibecoding-team#24 Создана страница "Открыть счет".

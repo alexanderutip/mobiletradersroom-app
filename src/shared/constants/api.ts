@@ -32,7 +32,8 @@ export const API_CATEGORIES = {
     plugin: 'plugin',
     leadgen: 'leadgen',
     postback: 'postback',
-    partner: 'partner'
+    partner: 'partner',
+    payments: 'payments'
 } as const;
 
 export const buildApiPath = (

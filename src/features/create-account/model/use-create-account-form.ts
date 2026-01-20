@@ -13,9 +13,6 @@ import {
 import { useTranslation } from 'shared/lib/i18n';
 
 import {
-    LEVERAGE_NOT_SET,
-    DEFAULT_ACCOUNT_TYPE_ID,
-    DEMO_ACCOUNT_GROUP,
     MIN_DEPOSIT,
     MAX_DEPOSIT
 } from '../lib/constants';
@@ -44,11 +41,11 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
     const form = useForm<CreateAccountFormData>({
         resolver: zodResolver(createAccountSchema(t)),
         defaultValues: {
-            accountTypeId: DEFAULT_ACCOUNT_TYPE_ID,
+            accountTypeId: 0,
             leverage: DEFAULT_LEVERAGE,
             deposit: getDefaultDeposit()
         },
-        mode: 'onBlur'
+        mode: 'onSubmit'
     });
 
     const {
@@ -56,7 +53,7 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
         handleSubmit: handleFormSubmit,
         watch,
         setValue,
-        formState: { errors, isValid },
+        formState: { errors },
         setError,
         clearErrors
     } = form;
@@ -69,8 +66,8 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
         (type) => type.id === watchedAccountTypeId
     );
 
-    const isDemoAccount = selectedAccountType?.demo_group === DEMO_ACCOUNT_GROUP;
-    const needsLeverageSelection = selectedAccountType?.leverage === LEVERAGE_NOT_SET;
+    const isDemoAccount = Number(selectedAccountType?.demo_group) === 1;
+    const needsLeverageSelection = selectedAccountType?.leverage === 0;
 
     const validateDeposit = () => {
         if (isDemoAccount && watchedDeposit) {
@@ -90,6 +87,10 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
     };
 
     const submitForm = async (data: CreateAccountFormData) => {
+        if (!selectedAccountType) {
+            return;
+        }
+
         if (isDemoAccount && !validateDeposit()) {
             return;
         }
@@ -127,11 +128,11 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
     };
 
     const isLoading = isLoadingTypes;
-    const canSubmit = isValid && watchedAccountTypeId > DEFAULT_ACCOUNT_TYPE_ID
-        && (!isDemoAccount || (watchedDeposit && !errors.deposit));
+    const canSubmit = watchedAccountTypeId > 0
+        && (!isDemoAccount || (watchedDeposit && watchedDeposit.trim() !== '' && !errors.deposit));
 
     useEffect(() => {
-        if (accountTypeOptions.length > 0 && watchedAccountTypeId === DEFAULT_ACCOUNT_TYPE_ID) {
+        if (accountTypeOptions.length > 0 && watchedAccountTypeId === 0) {
             const [firstOption] = accountTypeOptions;
 
             if (firstOption) {
@@ -142,7 +143,7 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
 
     useEffect(() => {
         if (selectedAccountType) {
-            if (selectedAccountType.leverage > LEVERAGE_NOT_SET) {
+            if (selectedAccountType.leverage > 0) {
                 setValue('leverage', selectedAccountType.leverage);
             } else {
                 setValue('leverage', DEFAULT_LEVERAGE);

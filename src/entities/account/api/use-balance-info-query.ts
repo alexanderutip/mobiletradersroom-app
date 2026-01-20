@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
+import { REFETCH_INTERVAL, STALE_TIME } from 'shared/constants';
 import { localStorage } from 'shared/lib/storage';
 
 import { fetchBalanceInfo } from './accounts-api';
@@ -22,7 +23,7 @@ export const useBalanceInfoQuery = () => {
             return fetchBalanceInfo(userId);
         },
         enabled: !!userId,
-        refetchInterval: 60000,
-        staleTime: 30000
+        refetchInterval: REFETCH_INTERVAL,
+        staleTime: STALE_TIME
     });
 };

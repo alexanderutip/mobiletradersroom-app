@@ -14,10 +14,12 @@ export const handleAccountTypeChange = ({
     const newType = accountTypes.find((type) => type.id === value);
 
     if (newType) {
-        if (newType.demo_group === 0) {
+        if (Number(newType.demo_group) === 0) {
             setDeposit('');
             setDepositError('');
-        } else if (newType.demo_group === 1) {
+        }
+
+        if (Number(newType.demo_group) === 1) {
             setDeposit(String(DEFAULT_DEPOSIT));
             setDepositError('');
         }

@@ -1,4 +1,4 @@
-import { NAVIGATION_DELAY, LEVERAGE_NOT_SET } from './constants';
+import { NAVIGATION_DELAY } from './constants';
 import { parseDepositValue } from './handle-deposit';
 
 import type { HandleSubmitParams } from '../types';
@@ -19,8 +19,12 @@ export const handleSubmit = async ({
             ? parseDepositValue(deposit)
             : undefined;
 
-        const leverage = selectedAccountType!.leverage > LEVERAGE_NOT_SET
-            ? selectedAccountType!.leverage
+        if (!selectedAccountType) {
+            throw new Error('Account type is not selected');
+        }
+
+        const leverage = selectedAccountType.leverage > 0
+            ? selectedAccountType.leverage
             : selectedLeverage;
 
         const result = await mutateAsync({

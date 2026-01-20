@@ -1,4 +1,4 @@
-import { Alert, Select, MenuItem, InputLabel, CircularProgress } from '@mui/material';
+import { Alert, Select, InputLabel, CircularProgress } from '@mui/material';
 import { Controller } from 'react-hook-form';
 
 import { LEVERAGES } from 'entities/account';
@@ -7,7 +7,6 @@ import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
 import { Input } from 'shared/ui/input';
 
-import { DEFAULT_ACCOUNT_TYPE_ID } from '../lib/constants';
 import { useCreateAccountForm } from '../model/use-create-account-form';
 
 import type { CreateAccountContentProps } from '../types';
@@ -15,7 +14,8 @@ import type { CreateAccountContentProps } from '../types';
 import {
     StyledForm,
     StyledFormControl,
-    StyledDepositField
+    StyledDepositField,
+    StyledMenuItem
 } from '../styled';
 
 export const CreateAccountForm = (props: CreateAccountContentProps) => {
@@ -58,7 +58,7 @@ export const CreateAccountForm = (props: CreateAccountContentProps) => {
                     render={({ field }) => (
                         <Select<number>
                             labelId="account-type-label"
-                            value={field.value || DEFAULT_ACCOUNT_TYPE_ID}
+                            value={field.value || 0}
                             onChange={(e) => {
                                 const value = typeof e.target.value === 'number'
                                     ? e.target.value
@@ -68,12 +68,13 @@ export const CreateAccountForm = (props: CreateAccountContentProps) => {
                             label={t('accounts.create.accountType')}
                         >
                             {accountTypeOptions.map((option) => (
-                                <MenuItem
+                                <StyledMenuItem
                                     key={option.value}
                                     value={option.value}
+                                    selected={field.value === option.value}
                                 >
                                     {option.label}
-                                </MenuItem>
+                                </StyledMenuItem>
                             ))}
                         </Select>
                     )}
@@ -102,12 +103,13 @@ export const CreateAccountForm = (props: CreateAccountContentProps) => {
                                 label={t('accounts.create.leverage')}
                             >
                                 {LEVERAGES.map((leverage) => (
-                                    <MenuItem
+                                    <StyledMenuItem
                                         key={leverage.id}
                                         value={leverage.id}
+                                        selected={field.value === leverage.id}
                                     >
                                         {leverage.value}
-                                    </MenuItem>
+                                    </StyledMenuItem>
                                 ))}
                             </Select>
                         )}
