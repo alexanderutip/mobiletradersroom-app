@@ -72,6 +72,31 @@
             "accountCreateFailed": "Falha ao criar conta",
             "loadError": "Erro ao carregar dados",
             "noAccountTypes": "Nenhum tipo de conta disponível"
+        },
+        "details": {
+            "title": {
+                "variant1": "Conta ",
+                "variant2": "Conta #",
+                "variant3": "Conta de Negociação "
+            },
+            "type": "Tipo de Conta",
+            "accountType": "Tipo de Conta",
+            "balance": "Saldo",
+            "bonus": "Bônus",
+            "withdrawable": "Disponível para Saque",
+            "deposit": "Depositar Fundos",
+            "withdraw": "Sacar Fundos",
+            "transfer": "Transferir Fundos",
+            "goToTrading": "Ir para Negociação",
+            "tradingHistory": {
+                "variant1": "Histórico de Negociação",
+                "variant2": "Histórico de Transações",
+                "variant3": "Operações de Negociação"
+            },
+            "recentPayments": "Pagamentos Recentes",
+            "noPayments": "Nenhum pagamento para esta conta",
+            "accountNotFound": "Conta não encontrada",
+            "backToAccounts": "Voltar para Contas"
         }
     },
     "common": {

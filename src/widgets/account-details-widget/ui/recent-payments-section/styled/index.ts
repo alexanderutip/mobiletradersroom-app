@@ -1,0 +1,57 @@
+import { styled, Box, Typography } from '@mui/material';
+
+const SPACING_ONE = 1;
+const SPACING_TWO = 2;
+const SPACING_HALF = 0.5;
+
+export const StyledPaymentsSection = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(SPACING_ONE),
+    padding: theme.spacing(SPACING_TWO),
+    backgroundColor: theme.palette.background.paper,
+    borderRadius: theme.shape.borderRadius,
+    border: `1px solid ${theme.palette.divider}`
+}));
+
+export const StyledPaymentsTitle = styled(Typography)(({ theme }) => ({
+    fontSize: theme.typography.h6.fontSize,
+    fontWeight: 600,
+    marginBottom: theme.spacing(SPACING_ONE),
+    color: theme.palette.text.primary
+}));
+
+export const StyledPaymentItem = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    gap: theme.spacing(SPACING_ONE),
+    padding: theme.spacing(SPACING_ONE),
+    borderRadius: theme.shape.borderRadius,
+    '&:hover': {
+        backgroundColor: theme.palette.action.hover
+    }
+}));
+
+export const StyledPaymentIcon = styled(Box)(() => ({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: '32px'
+}));
+
+export const StyledPaymentInfo = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    flex: 1,
+    gap: theme.spacing(SPACING_HALF)
+}));
+
+export const StyledPaymentSystem = styled(Typography)(() => ({
+    fontWeight: 500
+}));
+
+export const StyledPaymentDate = styled(Typography)(() => ({}));
+
+export const StyledPaymentAmount = styled(Typography)(() => ({
+    fontWeight: 600
+}));

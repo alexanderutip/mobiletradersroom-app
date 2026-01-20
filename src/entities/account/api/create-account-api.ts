@@ -9,7 +9,7 @@ export const createAccount = async (data: CreateAccountRequest): Promise<CreateA
     const depositValue = data.deposit || 0;
 
     const requestData = getAuthRequestParams({
-        isAuthRequired: false,
+        isAuthRequired: true,
         additionalParams: {
             group_id: data.group_id,
             leverage: leverage,

@@ -80,6 +80,31 @@
             "accountCreateFailed": "Не удалось создать счет",
             "loadError": "Ошибка загрузки данных",
             "noAccountTypes": "Нет доступных типов счетов"
+        },
+        "details": {
+            "title": {
+                "variant1": "Счет ",
+                "variant2": "Счет #",
+                "variant3": "Торговый счет "
+            },
+            "type": "Тип счета",
+            "accountType": "Тип счета",
+            "balance": "Баланс",
+            "bonus": "Бонус",
+            "withdrawable": "Доступно для вывода",
+            "deposit": "Пополнение средств",
+            "withdraw": "Вывод средств",
+            "transfer": "Перевод средств",
+            "goToTrading": "Перейти к торговле",
+            "tradingHistory": {
+                "variant1": "История торговли",
+                "variant2": "История сделок",
+                "variant3": "Торговые операции"
+            },
+            "recentPayments": "Последние платежи",
+            "noPayments": "Нет платежей по счету",
+            "accountNotFound": "Счет не найден",
+            "backToAccounts": "Назад к счетам"
         }
     },
     "common": {

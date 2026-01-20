@@ -1,0 +1,12 @@
+export const DECIMAL_PLACES = 2;
+export const NUMBER_RADIX = 10;
+
+export const CIRCULAR_PROGRESS_SIZE = 24;
+export const SNACKBAR_AUTO_HIDE_DURATION = 3000;
+
+export const REFETCH_INTERVAL = 60000;
+export const STALE_TIME = 30000;
+
+export const RECENT_PAYMENTS_COUNT = 5;
+export const PAYMENT_ARCHIVE_DEFAULT = 2;
+export const PAYMENT_LAST_PERIOD_DEFAULT = 0;

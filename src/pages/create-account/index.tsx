@@ -8,6 +8,7 @@ import { CreateAccountForm, getErrorMessage } from 'features/create-account';
 
 import { useAccountTypesQuery } from 'entities/account';
 
+import { SNACKBAR_AUTO_HIDE_DURATION } from 'shared/constants';
 import { useTranslation } from 'shared/lib/i18n';
 import { Logo } from 'shared/ui/logo';
 
@@ -17,8 +18,6 @@ import {
     StyledHeader,
     StyledTitle
 } from './styled';
-
-const TITLE_VARIANT = 0;
 
 export const CreateAccountPage = () => {
     const { t } = useTranslation();
@@ -30,7 +29,7 @@ export const CreateAccountPage = () => {
         error: errorTypes
     } = useAccountTypesQuery();
 
-    const titleKey = WIDGET_TITLE_VARIANTS[TITLE_VARIANT] || WIDGET_TITLE_VARIANTS[0];
+    const [titleKey] = WIDGET_TITLE_VARIANTS;
 
     const hasError = isErrorTypes;
     const errorMessage = getErrorMessage(isErrorTypes, errorTypes);
@@ -80,7 +79,7 @@ export const CreateAccountPage = () => {
             {!!notification && (
                 <Snackbar
                     open
-                    autoHideDuration={3000}
+                    autoHideDuration={SNACKBAR_AUTO_HIDE_DURATION}
                     onClose={() => setNotification(null)}
                     anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
                 >

@@ -80,6 +80,31 @@
             "accountCreateFailed": "Failed to create account",
             "loadError": "Error loading data",
             "noAccountTypes": "No account types available"
+        },
+        "details": {
+            "title": {
+                "variant1": "Account ",
+                "variant2": "Account #",
+                "variant3": "Trading Account "
+            },
+            "type": "Account Type",
+            "accountType": "Account Type",
+            "balance": "Balance",
+            "bonus": "Bonus",
+            "withdrawable": "Available for Withdrawal",
+            "deposit": "Deposit Funds",
+            "withdraw": "Withdraw Funds",
+            "transfer": "Transfer Funds",
+            "goToTrading": "Go to Trading",
+            "tradingHistory": {
+                "variant1": "Trading History",
+                "variant2": "Transaction History",
+                "variant3": "Trading Operations"
+            },
+            "recentPayments": "Recent Payments",
+            "noPayments": "No payments for this account",
+            "accountNotFound": "Account not found",
+            "backToAccounts": "Back to Accounts"
         }
     },
     "common": {
