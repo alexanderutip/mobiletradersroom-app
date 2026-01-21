@@ -9,7 +9,7 @@ const accountTypeMask = {
     id: Number(),
     group_name: String(),
     leverage: Number(),
-    demo_group: Number(),
+    demo_group: Boolean(),
     currency_id: Number(),
     currency: String(),
     hidden: Number(),

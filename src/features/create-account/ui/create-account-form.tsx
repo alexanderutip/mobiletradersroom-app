@@ -7,6 +7,7 @@ import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
 import { Input } from 'shared/ui/input';
 
+import { DEFAULT_ACCOUNT_TYPE_ID } from '../lib/constants';
 import { useCreateAccountForm } from '../model/use-create-account-form';
 
 import type { CreateAccountContentProps } from '../types';
@@ -58,7 +59,7 @@ export const CreateAccountForm = (props: CreateAccountContentProps) => {
                     render={({ field }) => (
                         <Select<number>
                             labelId="account-type-label"
-                            value={field.value || 0}
+                            value={field.value || DEFAULT_ACCOUNT_TYPE_ID}
                             onChange={(e) => {
                                 const value = typeof e.target.value === 'number'
                                     ? e.target.value

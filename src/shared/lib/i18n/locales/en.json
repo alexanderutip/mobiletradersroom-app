@@ -54,16 +54,8 @@
     },
     "accounts": {
         "widget": {
-            "title": {
-                "variant1": "Accounts",
-                "variant2": "My Accounts",
-                "variant3": "Trading Accounts"
-            },
-            "tradeButton": {
-                "variant1": "Trading",
-                "variant2": "Trade",
-                "variant3": "Go to Trading"
-            },
+            "title": "Accounts",
+            "tradeButton": "Trading",
             "addAccount": "Open Account"
         },
         "account": {
@@ -82,11 +74,7 @@
             "noAccountTypes": "No account types available"
         },
         "details": {
-            "title": {
-                "variant1": "Account ",
-                "variant2": "Account #",
-                "variant3": "Trading Account "
-            },
+            "title": "Account ",
             "type": "Account Type",
             "accountType": "Account Type",
             "balance": "Balance",
@@ -96,11 +84,7 @@
             "withdraw": "Withdraw Funds",
             "transfer": "Transfer Funds",
             "goToTrading": "Go to Trading",
-            "tradingHistory": {
-                "variant1": "Trading History",
-                "variant2": "Transaction History",
-                "variant3": "Trading Operations"
-            },
+            "tradingHistory": "Trading History",
             "recentPayments": "Recent Payments",
             "noPayments": "No payments for this account",
             "accountNotFound": "Account not found",

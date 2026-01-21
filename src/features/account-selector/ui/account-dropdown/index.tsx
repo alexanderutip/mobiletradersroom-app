@@ -53,7 +53,7 @@ export const AccountDropdown = ({
             }}
         >
             {accounts.map((account) => {
-                const accountType = Number(account.demo_group) === 1
+                const accountType = account.demo_group
                     ? t('accounts.account.demo')
                     : t('accounts.account.live');
 

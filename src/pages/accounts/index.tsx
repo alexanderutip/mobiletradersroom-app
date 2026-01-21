@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 
-import { AccountsList, MAX_ACCOUNTS_COUNT, WIDGET_TITLE_VARIANTS } from 'widgets/accounts-widget';
+import { AccountsList, MAX_ACCOUNTS_COUNT } from 'widgets/accounts-widget';
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
 import { useBalanceInfoQuery, sortAccounts } from 'entities/account';
@@ -22,8 +22,7 @@ export const AccountsPage = () => {
     const { t } = useTranslation();
     const { data: accounts = [], isLoading } = useBalanceInfoQuery();
 
-    const [titleKey] = WIDGET_TITLE_VARIANTS;
-    const title = t(titleKey);
+    const title = t('accounts.widget.title');
 
     const sortedAccounts = sortAccounts(accounts);
     const canAddAccount = accounts.length < MAX_ACCOUNTS_COUNT;

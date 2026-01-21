@@ -6,7 +6,6 @@ import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { AccountDetailsWidget } from 'widgets/account-details-widget';
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
-import { TRADING_HISTORY_VARIANTS } from 'features/account-actions';
 import { AccountSelectorHeader } from 'features/account-selector';
 
 import { useBalanceInfoQuery } from 'entities/account';
@@ -77,8 +76,7 @@ export const AccountDetailsPage = () => {
         }
     };
 
-    const [tradingHistoryKey] = TRADING_HISTORY_VARIANTS;
-    const tradingHistoryText = t(tradingHistoryKey);
+    const tradingHistoryText = t('accounts.details.tradingHistory');
 
     if (isLoading) {
         return (
@@ -195,12 +193,10 @@ export const AccountDetailsPage = () => {
                     />
                     <AccountSelectorHeader
                         accountId={accountIdNumber}
-                        titleVariant={0}
                     />
                 </StyledHeader>
                 <AccountDetailsWidget
                     accountId={accountIdNumber}
-                    tradeButtonVariant={0}
                 />
                 <StyledTradingHistoryButton>
                     <Button

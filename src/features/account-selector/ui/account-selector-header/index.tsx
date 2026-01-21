@@ -3,7 +3,6 @@ import { useState } from 'react';
 
 import { useTranslation } from 'shared/lib/i18n';
 
-import { ACCOUNT_DETAILS_TITLE_VARIANTS } from '../../lib/constants';
 import { useAccountSelector } from '../../model/use-account-selector';
 import { AccountDropdown } from '../account-dropdown';
 
@@ -15,20 +14,16 @@ import {
 
 interface AccountSelectorHeaderProps {
     accountId: number;
-    titleVariant?: number;
 }
 
 export const AccountSelectorHeader = ({
-    accountId,
-    titleVariant = 0
+    accountId
 }: AccountSelectorHeaderProps) => {
     const { t } = useTranslation();
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const { accounts, currentAccount, handleAccountSelect } = useAccountSelector(accountId);
 
-    const titleKey = ACCOUNT_DETAILS_TITLE_VARIANTS[titleVariant]
-        || ACCOUNT_DETAILS_TITLE_VARIANTS[0];
-    const title = t(titleKey);
+    const title = t('accounts.details.title');
 
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);

@@ -54,16 +54,8 @@
     },
     "accounts": {
         "widget": {
-            "title": {
-                "variant1": "Счета",
-                "variant2": "Мои счета",
-                "variant3": "Торговые счета"
-            },
-            "tradeButton": {
-                "variant1": "Торговля",
-                "variant2": "Торговать",
-                "variant3": "Перейти к торговле"
-            },
+            "title": "Счета",
+            "tradeButton": "Торговля",
             "addAccount": "Открыть счет"
         },
         "account": {
@@ -82,11 +74,7 @@
             "noAccountTypes": "Нет доступных типов счетов"
         },
         "details": {
-            "title": {
-                "variant1": "Счет ",
-                "variant2": "Счет #",
-                "variant3": "Торговый счет "
-            },
+            "title": "Счет ",
             "type": "Тип счета",
             "accountType": "Тип счета",
             "balance": "Баланс",
@@ -96,11 +84,7 @@
             "withdraw": "Вывод средств",
             "transfer": "Перевод средств",
             "goToTrading": "Перейти к торговле",
-            "tradingHistory": {
-                "variant1": "История торговли",
-                "variant2": "История сделок",
-                "variant3": "Торговые операции"
-            },
+            "tradingHistory": "История торговли",
             "recentPayments": "Последние платежи",
             "noPayments": "Нет платежей по счету",
             "accountNotFound": "Счет не найден",

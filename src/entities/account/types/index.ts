@@ -12,7 +12,7 @@ export interface Account {
     group: string;
     curr: string;
     hidden: number;
-    demo_group: number;
+    demo_group: boolean;
     leverage?: number;
     server_name: string;
     server_type: string;

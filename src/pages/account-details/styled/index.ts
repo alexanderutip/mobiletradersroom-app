@@ -1,5 +1,6 @@
 import { styled, Box, IconButton } from '@mui/material';
 
+const SPACING_ONE = 1;
 const SPACING_TWO = 2;
 
 export const StyledPage = styled(Box)(({ theme }) => ({
@@ -12,7 +13,7 @@ export const StyledContent = styled(Box)(({ theme }) => ({
     padding: theme.spacing(SPACING_ONE)
 }));
 
-export const StyledHeader = styled(Box)(({ theme }) => ({
+export const StyledHeader = styled(Box)(() => ({
     display: 'flex',
     alignItems: 'center',
     gap: '6px',

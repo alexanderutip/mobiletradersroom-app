@@ -17,7 +17,7 @@ interface AccountInfoSectionProps {
 export const AccountInfoSection = ({ account }: AccountInfoSectionProps) => {
     const { t } = useTranslation();
 
-    const accountType = Number(account.demo_group) === 1
+    const accountType = account.demo_group
         ? t('accounts.account.demo')
         : t('accounts.account.live');
 
@@ -64,7 +64,7 @@ export const AccountInfoSection = ({ account }: AccountInfoSectionProps) => {
                     </StyledInfoValue>
                 </StyledInfoRow>
             )}
-            {Number(account.demo_group) === 0 && withdrawable > 0 && (
+            {!account.demo_group && withdrawable > 0 && (
                 <StyledInfoRow>
                     <StyledInfoLabel>
                         {t('accounts.details.withdrawable')}

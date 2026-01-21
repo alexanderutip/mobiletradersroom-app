@@ -1,7 +1,6 @@
 import { Snackbar, Alert } from '@mui/material';
 import { useState } from 'react';
 
-import { WIDGET_TITLE_VARIANTS } from 'widgets/accounts-widget';
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
 import { CreateAccountForm, getErrorMessage } from 'features/create-account';
@@ -29,8 +28,6 @@ export const CreateAccountPage = () => {
         error: errorTypes
     } = useAccountTypesQuery();
 
-    const [titleKey] = WIDGET_TITLE_VARIANTS;
-
     const hasError = isErrorTypes;
     const errorMessage = getErrorMessage(isErrorTypes, errorTypes);
 
@@ -45,7 +42,7 @@ export const CreateAccountPage = () => {
                             alt="Company Logo"
                         />
                         <StyledTitle variant="h4">
-                            {t(titleKey)}
+                            {t('accounts.widget.title')}
                         </StyledTitle>
                     </StyledHeader>
                     <Alert severity="error">
@@ -67,7 +64,7 @@ export const CreateAccountPage = () => {
                         alt="Company Logo"
                     />
                     <StyledTitle variant="h4">
-                        {t(titleKey)}
+                        {t('accounts.widget.title')}
                     </StyledTitle>
                 </StyledHeader>
 
