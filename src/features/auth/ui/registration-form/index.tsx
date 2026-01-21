@@ -77,7 +77,7 @@ export const RegistrationForm = () => {
             country: '',
             phone: ''
         },
-        mode: 'onBlur'
+        mode: 'onChange'
     });
 
     const email = watch('email');

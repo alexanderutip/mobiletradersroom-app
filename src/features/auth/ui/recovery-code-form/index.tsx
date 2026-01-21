@@ -46,7 +46,7 @@ export const RecoveryCodeForm = () => {
             newPassword: '',
             passwordRepeat: ''
         },
-        mode: 'onBlur'
+        mode: 'onChange'
     });
 
     const submitForm = async (data: RecoveryCodeFormData) => {

@@ -35,7 +35,7 @@ export const PasswordRecoveryForm = () => {
         defaultValues: {
             email: ''
         },
-        mode: 'onBlur'
+        mode: 'onChange'
     });
 
     const emailNotFound = errors.root?.message === t('auth.emailNotFound');

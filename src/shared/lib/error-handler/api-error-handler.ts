@@ -9,12 +9,12 @@ import {
     HTTP_STATUS_NO_RESPONSE,
     ERROR_NUMBER_INVALID_CREDENTIALS,
     ERROR_NUMBER_USER_NOT_EXIST,
-    ERROR_NUMBER_USER_NOT_ACTIVE,
-    ERROR_NUMBER_AUTHORIZATION_REQUIRED,
-    ERROR_NUMBER_WRONG_AUTHENTICATION_TOKEN
+    ERROR_NUMBER_USER_NOT_ACTIVE
 } from 'shared/constants';
 import { isErrorResponse, type ErrorResponse } from 'shared/lib/forms/types';
 import { i18n } from 'shared/lib/i18n';
+
+import { isAuthorizationError, handleAuthorizationError } from '../auth-error-handler';
 
 import type { ApiError } from 'shared/types/errors';
 
@@ -33,6 +33,16 @@ export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiEr
         const status = error.response?.status;
         const responseData = error.response?.data;
         const data = isApiErrorData(responseData) ? responseData : undefined;
+
+        if (isAuthorizationError(responseData)) {
+            handleAuthorizationError();
+
+            return {
+                message: i18n.t('auth.invalidCredentials'),
+                code: 'AUTHORIZATION_REQUIRED',
+                status: status || HTTP_STATUS_UNAUTHORIZED
+            };
+        }
 
         if (data?.error_number !== undefined) {
             if (data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS) {
@@ -56,22 +66,6 @@ export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiEr
                     message: i18n.t('auth.activateAccount'),
                     code: 'USER_NOT_ACTIVE',
                     status: status || HTTP_STATUS_FORBIDDEN
-                };
-            }
-
-            if (data.error_number === ERROR_NUMBER_AUTHORIZATION_REQUIRED) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'AUTHORIZATION_REQUIRED',
-                    status: status || HTTP_STATUS_UNAUTHORIZED
-                };
-            }
-
-            if (data.error_number === ERROR_NUMBER_WRONG_AUTHENTICATION_TOKEN) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'WRONG_AUTHENTICATION_TOKEN',
-                    status: status || HTTP_STATUS_UNAUTHORIZED
                 };
             }
         }
@@ -128,6 +122,16 @@ export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiEr
         const responseData = error.response?.data;
         const data = isApiErrorData(responseData) ? responseData : undefined;
 
+        if (isAuthorizationError(responseData)) {
+            handleAuthorizationError();
+
+            return {
+                message: i18n.t('auth.invalidCredentials'),
+                code: 'AUTHORIZATION_REQUIRED',
+                status: HTTP_STATUS_UNAUTHORIZED
+            };
+        }
+
         if (data?.error_number !== undefined) {
             if (data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS) {
                 return {
@@ -150,22 +154,6 @@ export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiEr
                     message: i18n.t('auth.activateAccount'),
                     code: 'USER_NOT_ACTIVE',
                     status: HTTP_STATUS_FORBIDDEN
-                };
-            }
-
-            if (data.error_number === ERROR_NUMBER_AUTHORIZATION_REQUIRED) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'AUTHORIZATION_REQUIRED',
-                    status: HTTP_STATUS_UNAUTHORIZED
-                };
-            }
-
-            if (data.error_number === ERROR_NUMBER_WRONG_AUTHENTICATION_TOKEN) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'WRONG_AUTHENTICATION_TOKEN',
-                    status: HTTP_STATUS_UNAUTHORIZED
                 };
             }
         }

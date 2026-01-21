@@ -40,7 +40,7 @@ export const EmailVerificationForm = () => {
         defaultValues: {
             code: ''
         },
-        mode: 'onBlur'
+        mode: 'onChange'
     });
 
     const submitForm = async (data: EmailVerificationFormData) => {
