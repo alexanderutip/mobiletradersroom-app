@@ -46,16 +46,8 @@
     },
     "accounts": {
         "widget": {
-            "title": {
-                "variant1": "Contas",
-                "variant2": "Minhas Contas",
-                "variant3": "Contas de Negociação"
-            },
-            "tradeButton": {
-                "variant1": "Negociação",
-                "variant2": "Negociar",
-                "variant3": "Ir para Negociação"
-            },
+            "title": "Contas",
+            "tradeButton": "Negociação",
             "addAccount": "Abrir Conta"
         },
         "account": {
@@ -74,11 +66,7 @@
             "noAccountTypes": "Nenhum tipo de conta disponível"
         },
         "details": {
-            "title": {
-                "variant1": "Conta ",
-                "variant2": "Conta #",
-                "variant3": "Conta de Negociação "
-            },
+            "title": "Conta ",
             "type": "Tipo de Conta",
             "accountType": "Tipo de Conta",
             "balance": "Saldo",
@@ -88,11 +76,7 @@
             "withdraw": "Sacar Fundos",
             "transfer": "Transferir Fundos",
             "goToTrading": "Ir para Negociação",
-            "tradingHistory": {
-                "variant1": "Histórico de Negociação",
-                "variant2": "Histórico de Transações",
-                "variant3": "Operações de Negociação"
-            },
+            "tradingHistory": "Histórico de Negociação",
             "recentPayments": "Pagamentos Recentes",
             "noPayments": "Nenhum pagamento para esta conta",
             "accountNotFound": "Conta não encontrada",

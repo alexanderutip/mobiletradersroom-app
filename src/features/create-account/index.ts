@@ -4,7 +4,7 @@ export { getErrorMessage } from './lib/get-error-message';
 export { handleAccountTypeChange } from './lib/handle-account-type-change';
 export { handleDepositChange, handleDepositBlur, getDefaultDeposit } from './lib/handle-deposit';
 export { handleSubmit } from './lib/handle-submit';
-export { NAVIGATION_DELAY } from './lib/constants';
+export { LEVERAGE_NOT_SET, NAVIGATION_DELAY } from './lib/constants';
 export type {
     AccountTypeOption,
     HandleAccountTypeChangeParams,

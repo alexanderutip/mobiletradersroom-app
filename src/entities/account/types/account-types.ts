@@ -2,7 +2,7 @@ export interface AccountType {
     id: number;
     group_name: string;
     leverage: number;
-    demo_group: number;
+    demo_group: boolean;
     currency_id: number;
     currency?: string;
     hidden: number;

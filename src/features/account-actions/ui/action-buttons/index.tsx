@@ -1,8 +1,6 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { TRADE_BUTTON_VARIANTS } from 'widgets/accounts-widget';
-
 import { useBalanceInfoQuery, Account } from 'entities/account';
 import { useSettingsStore } from 'entities/settings';
 
@@ -16,20 +14,19 @@ import {
 
 interface ActionButtonsProps {
     account: Account;
-    tradeButtonVariant?: number;
 }
 
-export const ActionButtons = ({ account, tradeButtonVariant = 0 }: ActionButtonsProps) => {
+export const ActionButtons = ({ account }: ActionButtonsProps) => {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const { data: allAccounts = [] } = useBalanceInfoQuery();
     const getDemoAccountDeposits = useSettingsStore((state) => state.getDemoAccountDeposits);
 
-    const isLiveAccount = Number(account.demo_group) === 0;
+    const isLiveAccount = !account.demo_group;
     const hasFunds = account.balance > 0;
 
     const liveAccountsCount = useMemo(
-        () => allAccounts.filter((acc) => Number(acc.demo_group) === 0).length,
+        () => allAccounts.filter((acc) => !acc.demo_group).length,
         [allAccounts]
     );
 
@@ -55,8 +52,7 @@ export const ActionButtons = ({ account, tradeButtonVariant = 0 }: ActionButtons
         navigate('/trading');
     };
 
-    const tradeButtonKey = TRADE_BUTTON_VARIANTS[tradeButtonVariant] || TRADE_BUTTON_VARIANTS[0];
-    const tradeButtonText = t(tradeButtonKey);
+    const tradeButtonText = t('accounts.widget.tradeButton');
 
     return (
         <StyledActionsContainer>

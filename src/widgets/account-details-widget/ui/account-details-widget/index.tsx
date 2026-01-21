@@ -10,12 +10,10 @@ import { StyledWidget } from './styled';
 
 interface AccountDetailsWidgetProps {
     accountId: number;
-    tradeButtonVariant?: number;
 }
 
 export const AccountDetailsWidget = ({
-    accountId,
-    tradeButtonVariant = 0
+    accountId
 }: AccountDetailsWidgetProps) => {
     const { data: accounts = [], isLoading } = useBalanceInfoQuery();
 
@@ -48,7 +46,6 @@ export const AccountDetailsWidget = ({
             <AccountInfoSection account={account} />
             <AccountActionsSection
                 account={account}
-                tradeButtonVariant={tradeButtonVariant}
             />
             <RecentPaymentsSection accountId={accountId} />
         </StyledWidget>

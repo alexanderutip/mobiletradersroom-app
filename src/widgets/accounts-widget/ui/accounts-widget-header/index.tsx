@@ -3,26 +3,21 @@ import { useNavigate } from 'react-router-dom';
 
 import { useTranslation } from 'shared/lib/i18n';
 
-import { WIDGET_TITLE_VARIANTS } from './constants';
-
 import { StyledHeader, StyledTitle, StyledAddButton } from './styled';
 
 interface AccountsWidgetHeaderProps {
     onAddAccount?: () => void;
     canAddAccount?: boolean;
-    titleVariant?: number;
 }
 
 export const AccountsWidgetHeader = ({
     onAddAccount,
-    canAddAccount = true,
-    titleVariant = 0
+    canAddAccount = true
 }: AccountsWidgetHeaderProps) => {
     const navigate = useNavigate();
     const { t } = useTranslation();
 
-    const titleKey = WIDGET_TITLE_VARIANTS[titleVariant] || WIDGET_TITLE_VARIANTS[0];
-    const title = t(titleKey);
+    const title = t('accounts.widget.title');
 
     const handleTitleClick = () => {
         navigate('/accounts');

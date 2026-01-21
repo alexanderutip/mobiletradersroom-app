@@ -6,17 +6,14 @@ import { StyledActionsSection } from './styled';
 
 interface AccountActionsSectionProps {
     account: Account;
-    tradeButtonVariant?: number;
 }
 
 export const AccountActionsSection = ({
-    account,
-    tradeButtonVariant = 0
+    account
 }: AccountActionsSectionProps) => (
     <StyledActionsSection>
         <ActionButtons
             account={account}
-            tradeButtonVariant={tradeButtonVariant}
         />
     </StyledActionsSection>
 );

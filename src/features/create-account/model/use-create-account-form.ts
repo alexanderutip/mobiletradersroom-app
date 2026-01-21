@@ -13,12 +13,13 @@ import {
 import { useTranslation } from 'shared/lib/i18n';
 
 import {
-    MIN_DEPOSIT,
+    LEVERAGE_NOT_SET,
+    DEFAULT_ACCOUNT_TYPE_ID,
     MAX_DEPOSIT
 } from '../lib/constants';
 import { createAccountSchema, type CreateAccountFormData } from '../lib/create-account-schema';
 import { formatAccountTypeOptions } from '../lib/format-account-type-options';
-import { cleanDepositInput, getDefaultDeposit } from '../lib/handle-deposit';
+import { cleanDepositInput, getDefaultDeposit, parseDepositValue } from '../lib/handle-deposit';
 import { handleSubmit as handleSubmitUtil } from '../lib/handle-submit';
 
 import type { CreateAccountContentProps } from '../types';
@@ -38,10 +39,15 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
     const accountTypeOptions = useMemo(() => formatAccountTypeOptions(accountTypesWithCurrency),
         [accountTypesWithCurrency]);
 
+    const schema = useMemo(
+        () => createAccountSchema(t, accountTypesWithCurrency),
+        [t, accountTypesWithCurrency]
+    );
+
     const form = useForm<CreateAccountFormData>({
-        resolver: zodResolver(createAccountSchema(t)),
+        resolver: zodResolver(schema),
         defaultValues: {
-            accountTypeId: 0,
+            accountTypeId: DEFAULT_ACCOUNT_TYPE_ID,
             leverage: DEFAULT_LEVERAGE,
             deposit: getDefaultDeposit()
         },
@@ -54,8 +60,8 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
         watch,
         setValue,
         formState: { errors },
-        setError,
-        clearErrors
+        clearErrors,
+        trigger
     } = form;
 
     const watchedAccountTypeId = watch('accountTypeId');
@@ -66,35 +72,10 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
         (type) => type.id === watchedAccountTypeId
     );
 
-    const isDemoAccount = Number(selectedAccountType?.demo_group) === 1;
-    const needsLeverageSelection = selectedAccountType?.leverage === 0;
-
-    const validateDeposit = () => {
-        if (isDemoAccount && watchedDeposit) {
-            const numValue = parseFloat(watchedDeposit.replace(/\s/g, '').replace(',', '.'));
-            if (isNaN(numValue) || numValue < MIN_DEPOSIT || numValue > MAX_DEPOSIT) {
-                setError('deposit', {
-                    type: 'manual',
-                    message: t('accounts.create.depositRequired')
-                });
-
-                return false;
-            }
-            clearErrors('deposit');
-        }
-
-        return true;
-    };
+    const isDemoAccount = selectedAccountType?.demo_group ?? false;
+    const needsLeverageSelection = selectedAccountType?.leverage === LEVERAGE_NOT_SET;
 
     const submitForm = async (data: CreateAccountFormData) => {
-        if (!selectedAccountType) {
-            return;
-        }
-
-        if (isDemoAccount && !validateDeposit()) {
-            return;
-        }
-
         await handleSubmitUtil({
             selectedAccountTypeId: data.accountTypeId,
             isDemoAccount,
@@ -114,6 +95,26 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
 
     const handleDepositChange = (value: string): string => {
         const cleaned = cleanDepositInput(value);
+
+        if (!cleaned || cleaned.trim() === '') {
+            if (isDemoAccount) {
+                clearErrors('deposit');
+            }
+
+            return cleaned;
+        }
+
+        const numValue = parseDepositValue(cleaned);
+
+        if (!isNaN(numValue) && numValue > MAX_DEPOSIT) {
+            const maxValueStr = String(MAX_DEPOSIT);
+            if (isDemoAccount) {
+                clearErrors('deposit');
+            }
+
+            return maxValueStr;
+        }
+
         if (isDemoAccount) {
             clearErrors('deposit');
         }
@@ -123,16 +124,16 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
 
     const handleDepositBlur = () => {
         if (isDemoAccount) {
-            validateDeposit();
+            trigger('deposit');
         }
     };
 
     const isLoading = isLoadingTypes;
-    const canSubmit = watchedAccountTypeId > 0
+    const canSubmit = watchedAccountTypeId > DEFAULT_ACCOUNT_TYPE_ID
         && (!isDemoAccount || (watchedDeposit && watchedDeposit.trim() !== '' && !errors.deposit));
 
     useEffect(() => {
-        if (accountTypeOptions.length > 0 && watchedAccountTypeId === 0) {
+        if (accountTypeOptions.length > 0 && watchedAccountTypeId === DEFAULT_ACCOUNT_TYPE_ID) {
             const [firstOption] = accountTypeOptions;
 
             if (firstOption) {
@@ -143,7 +144,7 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
 
     useEffect(() => {
         if (selectedAccountType) {
-            if (selectedAccountType.leverage > 0) {
+            if (selectedAccountType.leverage > LEVERAGE_NOT_SET) {
                 setValue('leverage', selectedAccountType.leverage);
             } else {
                 setValue('leverage', DEFAULT_LEVERAGE);

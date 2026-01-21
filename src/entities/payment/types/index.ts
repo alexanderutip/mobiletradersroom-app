@@ -15,7 +15,7 @@ export interface Payment {
     account_currency: string;
     creation_date: number;
     success_date: number;
-    demo_group: number;
+    demo_group: boolean;
     server_account: number;
     group: string;
     account_type: string;
@@ -58,7 +58,7 @@ export interface GetAccountPaymentsResponse {
     result?: string;
     description?: string;
     error_number?: number;
-    values?: Array<RawPayment> | Record<string, RawPayment>;
+    values?: Array<RawPayment>;
 }
 
 export interface FetchAccountPaymentsParams {

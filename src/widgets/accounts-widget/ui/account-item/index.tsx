@@ -30,7 +30,7 @@ export const AccountItem = ({
     const navigate = useNavigate();
     const { t } = useTranslation();
 
-    const accountType = account.demo_group === 1
+    const accountType = account.demo_group
         ? t('accounts.account.demo')
         : t('accounts.account.live');
 
