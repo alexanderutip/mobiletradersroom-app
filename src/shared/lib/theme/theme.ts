@@ -1,18 +1,27 @@
-import { createTheme, Theme } from '@mui/material/styles';
+import { createTheme } from '@mui/material/styles';
+
 import './mui-theme.d';
+import themeColors from 'settings/theme_example/colors.json';
+import enMenuTranslation from 'settings/theme_example/i18n/en/menu.json';
+import enWidgetTranslation from 'settings/theme_example/i18n/en/widgets.json';
+import ptMenuTranslation from 'settings/theme_example/i18n/pt/menu.json';
+import ptWidgetTranslation from 'settings/theme_example/i18n/pt/widgets.json';
+import ruMenuTranslation from 'settings/theme_example/i18n/ru/menu.json';
+import ruWidgetTranslation from 'settings/theme_example/i18n/ru/widgets.json';
+import logoUrl from 'settings/theme_example/images/logo.svg?url';
+import menuConfig from 'settings/theme_example/menu.json';
+import widgetsConfig from 'settings/theme_example/widgets.json';
 
-import themeColors from '../../../settings/theme_example/colors.json';
-import enMenuTranslation from '../../../settings/theme_example/i18n/en/menu.json';
-import enWidgetTranslation from '../../../settings/theme_example/i18n/en/widgets.json';
-import ptMenuTranslation from '../../../settings/theme_example/i18n/pt/menu.json';
-import ptWidgetTranslation from '../../../settings/theme_example/i18n/pt/widgets.json';
-import ruMenuTranslation from '../../../settings/theme_example/i18n/ru/menu.json';
-import ruWidgetTranslation from '../../../settings/theme_example/i18n/ru/widgets.json';
-import logoUrl from '../../../settings/theme_example/images/logo.svg?url';
-import menuConfig from '../../../settings/theme_example/menu.json';
-import widgetsConfig from '../../../settings/theme_example/widgets.json';
-
-import type { ThemeColors, MenuConfig, WidgetConfig, MenuTranslation, WidgetTranslation, ColorShades } from './types';
+import type {
+    ThemeColors,
+    MenuConfig,
+    WidgetConfig,
+    MenuTranslation,
+    WidgetTranslation,
+    ColorShades,
+    ExtendedTheme,
+    ThemeValue
+} from './types';
 
 const getColor = (path: Array<string>, fallback: string): string => {
     if (!themeColors) {
@@ -74,22 +83,6 @@ const theme = createTheme({
         fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
     }
 });
-
-interface ExtendedTheme extends Theme {
-    custom: {
-        colors: ThemeColors;
-        getColor: (path: Array<string>, fallback: string) => string;
-        menu: MenuConfig | null;
-        widgets: WidgetConfig | null;
-        menuTranslations: Record<string, MenuTranslation>;
-        widgetTranslations: Record<string, WidgetTranslation>;
-        logoUrl: string | null;
-        getMenuTranslation: (lang: string) => MenuTranslation | null;
-        getWidgetTranslation: (lang: string) => WidgetTranslation | null;
-    };
-}
-
-type ThemeValue = ThemeColors | MenuConfig | WidgetConfig | MenuTranslation | WidgetTranslation | string | null;
 
 function isThemeColors(value: ThemeValue): value is ThemeColors {
     return typeof value === 'object' && value !== null && !Array.isArray(value);

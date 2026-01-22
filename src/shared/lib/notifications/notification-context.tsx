@@ -1,18 +1,9 @@
-import { Snackbar, Alert, AlertColor } from '@mui/material';
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { Snackbar, Alert } from '@mui/material';
+import { createContext, useContext, useState, useCallback } from 'react';
 
 import { SNACKBAR_AUTO_HIDE_DURATION } from 'shared/constants';
 
-export interface Notification {
-    message: string;
-    severity: AlertColor;
-}
-
-interface NotificationContextType {
-    showNotification: (notification: Notification) => void;
-    showError: (message: string) => void;
-    showSuccess: (message: string) => void;
-}
+import type { Notification, NotificationContextType, NotificationProviderProps } from './types';
 
 const NotificationContext = createContext<NotificationContextType | undefined>(undefined);
 
@@ -24,10 +15,6 @@ export const useNotification = () => {
 
     return context;
 };
-
-interface NotificationProviderProps {
-    children: ReactNode;
-}
 
 export const NotificationProvider = ({ children }: NotificationProviderProps) => {
     const [notification, setNotification] = useState<Notification | null>(null);

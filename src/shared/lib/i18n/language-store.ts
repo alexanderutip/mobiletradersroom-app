@@ -2,12 +2,7 @@ import { create } from 'zustand';
 
 import { localStorage } from '../storage';
 
-import type { Language } from './i18n';
-
-interface LanguageState {
-    language: Language;
-    setLanguage: (lang: Language) => void;
-}
+import type { Language, LanguageState, I18nInstance } from './types';
 
 const getInitialLanguage = (): Language => {
     const savedLang = localStorage.get('lang');
@@ -24,9 +19,7 @@ const getInitialLanguage = (): Language => {
     return 'ru';
 };
 
-let getI18nInstance: (() => { setLanguage: (lang: Language) => void; getLanguage: () => Language }) | null = null;
-
-type I18nInstance = () => { setLanguage: (lang: Language) => void; getLanguage: () => Language };
+let getI18nInstance: I18nInstance | null = null;
 
 export const setI18nSync = (getInstance: I18nInstance): void => {
     getI18nInstance = getInstance;

@@ -1,4 +1,4 @@
-import { authStore } from 'features/auth/model/auth-store';
+import { authStore } from 'features/auth';
 
 import {
     ERROR_NUMBER_AUTHORIZATION_REQUIRED,

@@ -1,6 +1,6 @@
 import md5 from 'crypto-js/md5';
 
-import { authStore } from 'features/auth/model/auth-store';
+import { authStore } from 'features/auth';
 
 import { RAND_PARAM_MIN, RAND_PARAM_MAX } from 'shared/constants';
 
