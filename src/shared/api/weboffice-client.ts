@@ -1,17 +1,9 @@
 import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 
-import { authStore } from 'features/auth/model/auth-store';
-
-import {
-    HTTP_STATUS_UNAUTHORIZED,
-    HTTP_STATUS_FORBIDDEN,
-    ERROR_NUMBER_AUTHORIZATION_REQUIRED,
-    ERROR_NUMBER_WRONG_AUTHENTICATION_TOKEN
-} from '../constants/api';
+import { isAuthorizationError, handleAuthorizationError, isApiResponse } from '../lib/auth-error-handler';
 import { configService } from '../lib/config';
 
 let webofficeClientInstance: AxiosInstance | null = null;
-let isLoggingOut = false;
 
 const transformRequest = (data: unknown): string => {
     if (typeof data === 'string') {
@@ -52,33 +44,40 @@ export const createWebOfficeClient = (): AxiosInstance => {
         });
 
         client.interceptors.response.use(
-            (response) => response,
-            (error: AxiosError) => {
-                const status = error.response?.status;
-                const responseData = error.response?.data;
+            (response) => {
+                const responseData = response.data;
 
-                let errorNumber: number | undefined;
-                if (responseData && typeof responseData === 'object' && responseData !== null && 'error_number' in responseData) {
-                    const errorNumberValue = responseData.error_number;
-                    errorNumber = typeof errorNumberValue === 'number' ? errorNumberValue : undefined;
+                if (isAuthorizationError(responseData)) {
+                    handleAuthorizationError();
+                    const description = isApiResponse(responseData) ? responseData.description : undefined;
+                    const error = new Error(description || 'Authorization is required');
+                    const axiosError: AxiosError = Object.assign(error, {
+                        response,
+                        isAxiosError: true,
+                        config: response.config,
+                        request: response.request,
+                        toJSON: () => ({
+                            message: error.message,
+                            name: error.name,
+                            stack: error.stack,
+                            config: response.config,
+                            code: undefined,
+                            status: response.status
+                        })
+                    });
+
+                    return Promise.reject(axiosError);
                 }
 
-                const isAuthError
-                    = status === HTTP_STATUS_UNAUTHORIZED
-                    || status === HTTP_STATUS_FORBIDDEN
-                    || errorNumber === ERROR_NUMBER_AUTHORIZATION_REQUIRED
-                    || errorNumber === ERROR_NUMBER_WRONG_AUTHENTICATION_TOKEN;
+                return response;
+            },
+            (error: AxiosError) => {
+                const responseData = error.response?.data;
 
-                if (isAuthError && !isLoggingOut) {
-                    isLoggingOut = true;
+                if (isAuthorizationError(responseData)) {
+                    handleAuthorizationError();
 
-                    authStore.getState().logout();
-
-                    if (window.location.pathname !== '/login') {
-                        window.location.href = '/login';
-                    }
-
-                    isLoggingOut = false;
+                    return Promise.reject(error);
                 }
 
                 return Promise.reject(error);

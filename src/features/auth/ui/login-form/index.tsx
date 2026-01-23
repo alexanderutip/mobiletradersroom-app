@@ -41,7 +41,7 @@ export const LoginForm = () => {
             email: localStorage.get('lastEmail') || '',
             password: ''
         },
-        mode: 'onBlur'
+        mode: 'onChange'
     });
 
     const submitForm = async (data: LoginFormData) => {

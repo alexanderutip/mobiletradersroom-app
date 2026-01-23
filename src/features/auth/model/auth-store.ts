@@ -25,7 +25,7 @@ const getInitialState = () => {
     };
 };
 
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
     ...getInitialState(),
     setAuth: (user, authResponse) => {
         set({ user, isAuthenticated: true, token: authResponse.token });
@@ -41,6 +41,12 @@ export const useAuthStore = create<AuthState>((set) => ({
         }
     },
     logout: () => {
+        const state = get();
+
+        if (!state.isAuthenticated) {
+            return;
+        }
+
         const currentUser = localStorage.get('user');
         if (currentUser?.email) {
             localStorage.set('lastEmail', currentUser.email);
@@ -55,6 +61,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         localStorage.remove('user');
         localStorage.remove('userId');
         localStorage.remove('tokenExpire');
+        localStorage.remove('connectionInfo');
     },
     init: () => {
         const savedToken = localStorage.get('token');

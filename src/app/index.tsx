@@ -2,6 +2,8 @@ import { RouterProvider } from 'react-router-dom';
 
 import { CountryBlockProvider } from 'features/country-block';
 
+import { NotificationProvider } from 'shared/lib/notifications';
+
 import { ErrorBoundary } from './error-boundary';
 import { AuthProvider } from './providers/auth-provider';
 import { MuiThemeProvider } from './providers/mui-theme-provider';
@@ -12,15 +14,17 @@ import { router } from './router';
 export const App = () => (
     <ErrorBoundary>
         <MuiThemeProvider>
-            <QueryProvider>
-                <SettingsProvider>
-                    <CountryBlockProvider>
-                        <AuthProvider>
-                            <RouterProvider router={router} />
-                        </AuthProvider>
-                    </CountryBlockProvider>
-                </SettingsProvider>
-            </QueryProvider>
+            <NotificationProvider>
+                <QueryProvider>
+                    <SettingsProvider>
+                        <CountryBlockProvider>
+                            <AuthProvider>
+                                <RouterProvider router={router} />
+                            </AuthProvider>
+                        </CountryBlockProvider>
+                    </SettingsProvider>
+                </QueryProvider>
+            </NotificationProvider>
         </MuiThemeProvider>
     </ErrorBoundary>
 );
