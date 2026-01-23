@@ -1,5 +1,6 @@
-import { Snackbar, Alert } from '@mui/material';
+import { Alert } from '@mui/material';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
@@ -7,19 +8,15 @@ import { CreateAccountForm, getErrorMessage } from 'features/create-account';
 
 import { useAccountTypesQuery } from 'entities/account';
 
-import { SNACKBAR_AUTO_HIDE_DURATION } from 'shared/constants';
 import { useTranslation } from 'shared/lib/i18n';
-import { Logo } from 'shared/ui/logo';
-
-import {
-    StyledPage,
-    StyledContent,
-    StyledHeader,
-    StyledTitle
-} from './styled';
+import { NotificationSnackbar } from 'shared/ui/notification-snackbar';
+import { PageHeader } from 'shared/ui/page-header';
+import { Page, Content } from 'shared/ui/page-layout';
+import { PageTitle } from 'shared/ui/page-title';
 
 export const CreateAccountPage = () => {
     const { t } = useTranslation();
+    const navigate = useNavigate();
     const [notification, setNotification] = useState<{ message: string; severity: 'success' | 'error' } | null>(null);
 
     const {
@@ -31,65 +28,48 @@ export const CreateAccountPage = () => {
     const hasError = isErrorTypes;
     const errorMessage = getErrorMessage(isErrorTypes, errorTypes);
 
+    const handleBack = () => {
+        navigate(-1);
+    };
+
     if (hasError && !isLoadingTypes) {
         return (
-            <StyledPage>
-                <StyledContent>
-                    <StyledHeader>
-                        <Logo
-                            width={40}
-                            height={40}
-                            alt="Company Logo"
-                        />
-                        <StyledTitle variant="h4">
+            <Page>
+                <Content>
+                    <PageHeader onBack={handleBack}>
+                        <PageTitle>
                             {t('accounts.widget.title')}
-                        </StyledTitle>
-                    </StyledHeader>
+                        </PageTitle>
+                    </PageHeader>
                     <Alert severity="error">
                         {errorMessage || t('accounts.create.loadError')}
                     </Alert>
-                </StyledContent>
+                </Content>
                 <BottomNavigation />
-            </StyledPage>
+            </Page>
         );
     }
 
     return (
-        <StyledPage>
-            <StyledContent>
-                <StyledHeader>
-                    <Logo
-                        width={40}
-                        height={40}
-                        alt="Company Logo"
-                    />
-                    <StyledTitle variant="h4">
+        <Page>
+            <Content>
+                <PageHeader onBack={handleBack}>
+                    <PageTitle>
                         {t('accounts.widget.title')}
-                    </StyledTitle>
-                </StyledHeader>
+                    </PageTitle>
+                </PageHeader>
 
                 <CreateAccountForm
                     onSuccess={setNotification}
                 />
-            </StyledContent>
+            </Content>
 
-            {!!notification && (
-                <Snackbar
-                    open
-                    autoHideDuration={SNACKBAR_AUTO_HIDE_DURATION}
-                    onClose={() => setNotification(null)}
-                    anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-                >
-                    <Alert
-                        onClose={() => setNotification(null)}
-                        severity={notification.severity}
-                        sx={{ width: '100%' }}
-                    >
-                        {notification.message}
-                    </Alert>
-                </Snackbar>
-            )}
+            <NotificationSnackbar
+                notification={notification}
+                onClose={() => setNotification(null)}
+            />
+
             <BottomNavigation />
-        </StyledPage>
+        </Page>
     );
 };

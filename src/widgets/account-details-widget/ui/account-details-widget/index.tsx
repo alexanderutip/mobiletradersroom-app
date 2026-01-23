@@ -1,6 +1,9 @@
 import { CircularProgress, Alert } from '@mui/material';
+import { useMemo } from 'react';
 
 import { useBalanceInfoQuery } from 'entities/account';
+
+import { useTranslation } from 'shared/lib/i18n';
 
 import { AccountActionsSection } from '../account-actions-section';
 import { AccountInfoSection } from '../account-info-section';
@@ -15,7 +18,20 @@ interface AccountDetailsWidgetProps {
 export const AccountDetailsWidget = ({
     accountId
 }: AccountDetailsWidgetProps) => {
+    const { t } = useTranslation();
     const { data: accounts = [], isLoading } = useBalanceInfoQuery();
+
+    const account = useMemo(() => {
+        if (isLoading || accounts.length === 0) {
+            return null;
+        }
+
+        return accounts.find((acc) => {
+            const accId = typeof acc.account_id === 'string' ? Number.parseInt(acc.account_id, 10) : acc.account_id;
+
+            return accId === accountId;
+        });
+    }, [accounts, accountId, isLoading]);
 
     if (isLoading) {
         return (
@@ -25,17 +41,11 @@ export const AccountDetailsWidget = ({
         );
     }
 
-    const account = accounts.find((acc) => {
-        const accId = typeof acc.account_id === 'string' ? Number.parseInt(acc.account_id, 10) : acc.account_id;
-
-        return accId === accountId;
-    });
-
     if (!account) {
         return (
             <StyledWidget>
                 <Alert severity="error">
-                    Account not found
+                    {t('accounts.details.accountNotFound')}
                 </Alert>
             </StyledWidget>
         );

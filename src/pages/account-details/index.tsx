@@ -1,27 +1,22 @@
-import { ArrowBack as ArrowBackIcon } from '@mui/icons-material';
-import { Snackbar, Alert, CircularProgress } from '@mui/material';
+import { CircularProgress } from '@mui/material';
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 
-import { AccountDetailsWidget } from 'widgets/account-details-widget';
+import { AccountDetailsWidget, ErrorState } from 'widgets/account-details-widget';
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
 import { AccountSelectorHeader } from 'features/account-selector';
 
 import { useBalanceInfoQuery } from 'entities/account';
 
-import { SNACKBAR_AUTO_HIDE_DURATION, NUMBER_RADIX } from 'shared/constants';
+import { NUMBER_RADIX } from 'shared/constants';
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
-import { Logo } from 'shared/ui/logo';
+import { NotificationSnackbar } from 'shared/ui/notification-snackbar';
+import { PageHeader } from 'shared/ui/page-header';
+import { Page, Content } from 'shared/ui/page-layout';
 
-import {
-    StyledPage,
-    StyledContent,
-    StyledHeader,
-    StyledBackButton,
-    StyledTradingHistoryButton
-} from './styled';
+import { StyledTradingHistoryButton } from './styled';
 
 export const AccountDetailsPage = () => {
     const { accountId } = useParams<{ accountId: string }>();
@@ -67,7 +62,7 @@ export const AccountDetailsPage = () => {
     }, [location.state]);
 
     const handleBack = () => {
-        navigate('/accounts');
+        navigate(-1);
     };
 
     const handleTradingHistory = () => {
@@ -80,121 +75,32 @@ export const AccountDetailsPage = () => {
 
     if (isLoading) {
         return (
-            <StyledPage>
-                <StyledContent>
+            <Page>
+                <Content>
                     <CircularProgress />
-                </StyledContent>
+                </Content>
                 <BottomNavigation />
-            </StyledPage>
+            </Page>
         );
     }
 
-    if (isError) {
+    if (isError || !accountIdNumber || !account) {
         return (
-            <StyledPage>
-                <StyledContent>
-                    <StyledHeader>
-                        <StyledBackButton onClick={handleBack}>
-                            <ArrowBackIcon />
-                        </StyledBackButton>
-                        <Logo
-                            width={40}
-                            height={40}
-                            alt="Company Logo"
-                        />
-                    </StyledHeader>
-                    <Alert severity="error">
-                        {t('accounts.details.accountNotFound')}
-                    </Alert>
-                    <Button
-                        onClick={handleBack}
-                        variant="outline"
-                        fullWidth
-                    >
-                        {t('accounts.details.backToAccounts')}
-                    </Button>
-                </StyledContent>
-                <BottomNavigation />
-            </StyledPage>
-        );
-    }
-
-    if (!accountIdNumber) {
-        return (
-            <StyledPage>
-                <StyledContent>
-                    <StyledHeader>
-                        <StyledBackButton onClick={handleBack}>
-                            <ArrowBackIcon />
-                        </StyledBackButton>
-                        <Logo
-                            width={40}
-                            height={40}
-                            alt="Company Logo"
-                        />
-                    </StyledHeader>
-                    <Alert severity="error">
-                        {t('accounts.details.accountNotFound')}
-                    </Alert>
-                    <Button
-                        onClick={handleBack}
-                        variant="outline"
-                        fullWidth
-                    >
-                        {t('accounts.details.backToAccounts')}
-                    </Button>
-                </StyledContent>
-                <BottomNavigation />
-            </StyledPage>
-        );
-    }
-
-    if (!account) {
-        return (
-            <StyledPage>
-                <StyledContent>
-                    <StyledHeader>
-                        <StyledBackButton onClick={handleBack}>
-                            <ArrowBackIcon />
-                        </StyledBackButton>
-                        <Logo
-                            width={40}
-                            height={40}
-                            alt="Company Logo"
-                        />
-                    </StyledHeader>
-                    <Alert severity="error">
-                        {t('accounts.details.accountNotFound')}
-                    </Alert>
-                    <Button
-                        onClick={handleBack}
-                        variant="outline"
-                        fullWidth
-                    >
-                        {t('accounts.details.backToAccounts')}
-                    </Button>
-                </StyledContent>
-                <BottomNavigation />
-            </StyledPage>
+            <ErrorState
+                onBack={handleBack}
+                t={t}
+            />
         );
     }
 
     return (
-        <StyledPage>
-            <StyledContent>
-                <StyledHeader>
-                    <StyledBackButton onClick={handleBack}>
-                        <ArrowBackIcon />
-                    </StyledBackButton>
-                    <Logo
-                        width={40}
-                        height={40}
-                        alt="Company Logo"
-                    />
+        <Page>
+            <Content>
+                <PageHeader onBack={handleBack}>
                     <AccountSelectorHeader
                         accountId={accountIdNumber}
                     />
-                </StyledHeader>
+                </PageHeader>
                 <AccountDetailsWidget
                     accountId={accountIdNumber}
                 />
@@ -207,30 +113,14 @@ export const AccountDetailsPage = () => {
                         {tradingHistoryText}
                     </Button>
                 </StyledTradingHistoryButton>
-            </StyledContent>
+            </Content>
 
-            {!!notification && (
-                <Snackbar
-                    open
-                    autoHideDuration={SNACKBAR_AUTO_HIDE_DURATION}
-                    onClose={() => {
-                        setNotification(null);
-                    }}
-                    anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-                >
-                    <Alert
-                        onClose={() => {
-                            setNotification(null);
-                        }}
-                        severity={notification.severity}
-                        sx={{ width: '100%' }}
-                    >
-                        {notification.message}
-                    </Alert>
-                </Snackbar>
-            )}
+            <NotificationSnackbar
+                notification={notification}
+                onClose={() => setNotification(null)}
+            />
 
             <BottomNavigation />
-        </StyledPage>
+        </Page>
     );
 };

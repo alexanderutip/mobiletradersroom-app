@@ -4,6 +4,7 @@ import {
     ERROR_NUMBER_AUTHORIZATION_REQUIRED,
     ERROR_NUMBER_WRONG_AUTHENTICATION_TOKEN
 } from 'shared/constants/api';
+import { navigationService } from 'shared/lib/navigation';
 
 export interface ApiResponse {
     result?: string;
@@ -42,7 +43,5 @@ export const handleAuthorizationError = (): void => {
 
     state.logout();
 
-    if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
-        window.location.href = '/login';
-    }
+    navigationService.navigateToLogin();
 };

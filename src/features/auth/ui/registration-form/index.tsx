@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, FormControlLabel, Checkbox } from '@mui/material';
 import { AxiosError } from 'axios';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -48,6 +48,7 @@ export const RegistrationForm = () => {
     const [countrySearchQuery, setCountrySearchQuery] = useState('');
     const [showCountrySuggestions, setShowCountrySuggestions] = useState(false);
     const [documentAgreements, setDocumentAgreements] = useState<Record<string, boolean>>({});
+    const countrySuggestionsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const registerMutation = useRegister();
     const { isPending } = registerMutation;
@@ -129,6 +130,13 @@ export const RegistrationForm = () => {
             setCountrySearchQuery('');
         }
     }, [selectedCountry, setValue]);
+
+    useEffect(() => () => {
+        if (countrySuggestionsTimeoutRef.current) {
+            clearTimeout(countrySuggestionsTimeoutRef.current);
+            countrySuggestionsTimeoutRef.current = null;
+        }
+    }, []);
 
     const handleCountrySelect = (countryItem: Country) => {
         setSelectedCountry(countryItem);
@@ -310,10 +318,14 @@ export const RegistrationForm = () => {
                                 }}
                                 onBlur={() => {
                                     field.onBlur();
-                                    setTimeout(() => {
+                                    if (countrySuggestionsTimeoutRef.current) {
+                                        clearTimeout(countrySuggestionsTimeoutRef.current);
+                                    }
+                                    countrySuggestionsTimeoutRef.current = setTimeout(() => {
                                         if (!document.activeElement?.closest('.country-suggestions')) {
                                             setShowCountrySuggestions(false);
                                         }
+                                        countrySuggestionsTimeoutRef.current = null;
                                     }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
                                 }}
                                 onFocus={() => {

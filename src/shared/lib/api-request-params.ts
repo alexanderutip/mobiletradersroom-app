@@ -3,6 +3,7 @@ import md5 from 'crypto-js/md5';
 import { authStore } from 'features/auth';
 
 import { RAND_PARAM_MIN, RAND_PARAM_MAX } from 'shared/constants';
+import { navigationService } from 'shared/lib/navigation';
 
 import { configService } from './config';
 import { i18n } from './i18n';
@@ -49,9 +50,7 @@ export const getAuthRequestParams = (options: AuthRequestParamsOptions = {}) => 
         if (!token) {
             authStore.getState().logout();
 
-            if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
-                window.location.href = '/login';
-            }
+            navigationService.navigateToLogin();
 
             throw new Error('Authentication token is missing');
         }
@@ -63,9 +62,7 @@ export const getAuthRequestParams = (options: AuthRequestParamsOptions = {}) => 
             if (!isNaN(expireTime) && expireTime < currentTime) {
                 authStore.getState().logout();
 
-                if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
-                    window.location.href = '/login';
-                }
+                navigationService.navigateToLogin();
 
                 throw new Error('Authentication token has expired');
             }
