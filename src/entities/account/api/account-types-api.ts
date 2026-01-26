@@ -1,4 +1,4 @@
-import { webofficeClient } from 'shared/api/weboffice-client';
+import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams } from 'shared/lib/api-request-params';
 import { applyInterfaceMask } from 'shared/lib/apply-interface-mask';
@@ -21,7 +21,7 @@ const accountTypeMask = {
 export const fetchAccountTypes = async (): Promise<Array<AccountType>> => {
     const params = getAuthRequestParams();
 
-    const response = await webofficeClient.get<GetGroupsResponse>(
+    const response = await getWebOfficeClient().get<GetGroupsResponse>(
         buildApiPath('trading', 'TradingTypesAccountsList'),
         {
             params

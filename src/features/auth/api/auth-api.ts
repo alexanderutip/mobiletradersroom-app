@@ -1,4 +1,4 @@
-import { webofficeClient } from 'shared/api/weboffice-client';
+import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams } from 'shared/lib/api-request-params';
 
@@ -32,7 +32,7 @@ export async function login(data: LoginRequest): Promise<LoginResponse> {
         }
     });
 
-    const response = await webofficeClient.post<LoginResponseRaw>(
+    const response = await getWebOfficeClient().post<LoginResponseRaw>(
         buildApiPath('page', 'Login'),
         requestData
     );
@@ -79,7 +79,7 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
         }
     });
 
-    const response = await webofficeClient.post<RegisterResponseRaw>(
+    const response = await getWebOfficeClient().post<RegisterResponseRaw>(
         buildApiPath('page', 'RegisterUser'),
         requestData
     );
@@ -108,7 +108,7 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
 };
 
 export const activate = async (data: ActivateRequest): Promise<ActivateResponse> => {
-    const response = await webofficeClient.post<ActivateResponse>(
+    const response = await getWebOfficeClient().post<ActivateResponse>(
         buildApiPath('v3', 'activate'),
         data
     );
@@ -159,7 +159,7 @@ export const generateRecoveryPasswordLetter = async (
         }
     });
 
-    const response = await webofficeClient.post<PasswordRecoveryResponseRaw>(
+    const response = await getWebOfficeClient().post<PasswordRecoveryResponseRaw>(
         buildApiPath('page', 'GenerateRecoveryPasswordLetter'),
         requestData
     );
@@ -198,7 +198,7 @@ export const changePasswordWithActivationKey = async (
         }
     });
 
-    const response = await webofficeClient.post<ChangePasswordWithKeyResponseRaw>(
+    const response = await getWebOfficeClient().post<ChangePasswordWithKeyResponseRaw>(
         buildApiPath('page', 'ChangePassword'),
         requestData
     );

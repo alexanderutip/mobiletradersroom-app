@@ -1,4 +1,4 @@
-import { webofficeClient } from 'shared/api/weboffice-client';
+import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams } from 'shared/lib/api-request-params';
 
@@ -19,7 +19,7 @@ export const createAccount = async (data: CreateAccountRequest): Promise<CreateA
         }
     });
 
-    const response = await webofficeClient.post<CreateAccountResponse>(
+    const response = await getWebOfficeClient().post<CreateAccountResponse>(
         buildApiPath('trading', 'RegisterTradeAccount'),
         requestData
     );
