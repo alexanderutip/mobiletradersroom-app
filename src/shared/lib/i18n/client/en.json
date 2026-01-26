@@ -1,0 +1,97 @@
+{
+    "auth": {
+        "login": "Login [Client 1]",
+        "email": "Email",
+        "password": "Password",
+        "emailPlaceholder": "Enter email",
+        "passwordPlaceholder": "Enter password",
+        "invalidEmail": "Invalid email format",
+        "emailMustContainAt": "Email must contain @ symbol",
+        "passwordMinLength": "Password must contain at least 5 characters",
+        "passwordMaxLength": "Password must not exceed 15 characters",
+        "invalidCredentials": "Invalid email or password",
+        "serviceUnavailable": "Service unavailable",
+        "register": "Register",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "country": "Country",
+        "phone": "Phone",
+        "emailTaken": "Email is already taken",
+        "passwordRequirements": "Password must be at least 8 characters long and contain uppercase and lowercase Latin letters, as well as at least one digit. Symbols & ? ' \" > < are not allowed.",
+        "activateAccount": "Activate your account",
+        "back": "Back",
+        "verificationCode": "Verification Code",
+        "enterCode": "Enter verification code",
+        "passwordRecovery": "Password Recovery",
+        "sendRecoveryCode": "Send Code",
+        "emailNotFound": "Email not found",
+        "recoveryCode": "Recovery Code",
+        "enterRecoveryCode": "Enter code from email",
+        "newPassword": "New Password",
+        "confirmPassword": "Confirm Password",
+        "passwordsDoNotMatch": "Passwords do not match",
+        "confirm": "Confirm",
+        "firstNameRequired": "First name is required",
+        "lastNameRequired": "Last name is required",
+        "logout": "Logout",
+        "passwordRepeat": "Repeat password",
+        "agreeWithDocuments": "I agree with:"
+    },
+    "language": {
+        "english": "English",
+        "russian": "Русский",
+        "portuguese": "Português"
+    },
+    "nav": {
+        "home": "Home [Client 1]",
+        "payments": "Payments [Client 1]",
+        "support": "Support [Client 1]",
+        "profile": "Profile [Client 1]",
+        "trading": "Trading [Client 1]"
+    },
+    "countryBlock": {
+        "serviceUnavailable": "Service is not available in your country"
+    },
+    "accounts": {
+        "widget": {
+            "title": "Accounts [Client 1]",
+            "tradeButton": "Trading",
+            "addAccount": "Open Account"
+        },
+        "account": {
+            "live": "Live",
+            "demo": "Demo"
+        },
+        "create": {
+            "accountType": "Account Type",
+            "leverage": "Leverage",
+            "depositLabel": "Deposit",
+            "depositRequired": "Specify deposit amount",
+            "createButton": "Create",
+            "accountCreatedSuccess": "Account created successfully",
+            "accountCreateFailed": "Failed to create account",
+            "loadError": "Error loading data",
+            "noAccountTypes": "No account types available"
+        },
+        "details": {
+            "title": "Account ",
+            "type": "Account Type",
+            "accountType": "Account Type",
+            "balance": "Balance",
+            "bonus": "Bonus",
+            "withdrawable": "Available for Withdrawal",
+            "deposit": "Deposit Funds",
+            "withdraw": "Withdraw Funds",
+            "transfer": "Transfer Funds",
+            "goToTrading": "Go to Trading",
+            "tradingHistory": "Trading History",
+            "recentPayments": "Recent Payments",
+            "noPayments": "No payments for this account",
+            "accountNotFound": "Account not found",
+            "backToAccounts": "Back to Accounts"
+        }
+    },
+    "common": {
+        "loading": "Loading... [Client 1]"
+    }
+}

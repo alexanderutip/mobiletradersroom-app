@@ -1,7 +1,7 @@
 [
     {
         "key": "payments",
-        "order": 1,
+        "order": 4,
         "enable": true
     },
     {
@@ -16,7 +16,7 @@
     },
     {
         "key": "trading",
-        "order": 4,
+        "order": 1,
         "enable": true
     }
 ]

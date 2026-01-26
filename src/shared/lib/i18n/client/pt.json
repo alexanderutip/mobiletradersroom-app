@@ -1,0 +1,97 @@
+{
+    "auth": {
+        "login": "Entrar [Cliente 1]",
+        "email": "Email",
+        "password": "Senha",
+        "emailPlaceholder": "Digite o email",
+        "passwordPlaceholder": "Digite a senha",
+        "invalidEmail": "Formato de email inválido",
+        "emailMustContainAt": "O email deve conter o símbolo @",
+        "passwordMinLength": "A senha deve conter pelo menos 5 caracteres",
+        "passwordMaxLength": "A senha não deve exceder 15 caracteres",
+        "invalidCredentials": "Email ou senha inválidos",
+        "serviceUnavailable": "Serviço indisponível",
+        "register": "Registrar",
+        "firstName": "Nome",
+        "lastName": "Sobrenome",
+        "country": "País",
+        "phone": "Telefone",
+        "emailTaken": "Email já está em uso",
+        "passwordRequirements": "A senha deve ter pelo menos 8 caracteres e conter letras latinas maiúsculas e minúsculas, bem como pelo menos um dígito. Os símbolos & ? ' \" > < não são permitidos.",
+        "activateAccount": "Ative sua conta",
+        "back": "Voltar",
+        "verificationCode": "Código de verificação",
+        "enterCode": "Digite o código de verificação",
+        "passwordRecovery": "Recuperação de Senha",
+        "sendRecoveryCode": "Enviar Código",
+        "recoveryCode": "Código de Recuperação",
+        "enterRecoveryCode": "Digite o código do email",
+        "newPassword": "Nova Senha",
+        "confirmPassword": "Confirmar Senha",
+        "confirm": "Confirmar",
+        "firstNameRequired": "O campo \"Nome\" é obrigatório",
+        "lastNameRequired": "O campo \"Sobrenome\" é obrigatório",
+        "logout": "Sair",
+        "passwordRepeat": "Repita a senha",
+        "passwordsDoNotMatch": "As senhas não coincidem",
+        "agreeWithDocuments": "Eu concordo com:",
+        "emailNotFound": "O email especificado não foi encontrado"
+    },
+    "language": {
+        "english": "English",
+        "russian": "Русский",
+        "portuguese": "Português"
+    },
+    "nav": {
+        "home": "Início [Cliente 1]",
+        "payments": "Pagamentos [Cliente 1]",
+        "support": "Suporte [Cliente 1]",
+        "profile": "Perfil [Cliente 1]",
+        "trading": "Negociação [Cliente 1]"
+    },
+    "countryBlock": {
+        "serviceUnavailable": "Serviço não disponível no seu país"
+    },
+    "accounts": {
+        "widget": {
+            "title": "Contas [Cliente 1]",
+            "tradeButton": "Negociação",
+            "addAccount": "Abrir Conta"
+        },
+        "account": {
+            "live": "Live",
+            "demo": "Demo"
+        },
+        "create": {
+            "accountType": "Tipo de Conta",
+            "leverage": "Alavancagem",
+            "depositLabel": "Depósito",
+            "depositRequired": "Especifique o valor do depósito",
+            "createButton": "Criar",
+            "accountCreatedSuccess": "Conta criada com sucesso",
+            "accountCreateFailed": "Falha ao criar conta",
+            "loadError": "Erro ao carregar dados",
+            "noAccountTypes": "Nenhum tipo de conta disponível"
+        },
+        "details": {
+            "title": "Conta ",
+            "type": "Tipo de Conta",
+            "accountType": "Tipo de Conta",
+            "balance": "Saldo",
+            "bonus": "Bônus",
+            "withdrawable": "Disponível para Saque",
+            "deposit": "Depositar Fundos",
+            "withdraw": "Sacar Fundos",
+            "transfer": "Transferir Fundos",
+            "goToTrading": "Ir para Negociação",
+            "tradingHistory": "Histórico de Negociação",
+            "recentPayments": "Pagamentos Recentes",
+            "noPayments": "Nenhum pagamento para esta conta",
+            "accountNotFound": "Conta não encontrada",
+            "backToAccounts": "Voltar para Contas"
+        }
+    },
+    "common": {
+        "loading": "Carregando... [Cliente 1]"
+    }
+}

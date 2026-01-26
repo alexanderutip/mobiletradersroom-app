@@ -1,4 +1,4 @@
-import { webofficeClient } from 'shared/api/weboffice-client';
+import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams } from 'shared/lib/api-request-params';
 
@@ -30,7 +30,7 @@ export const fetchDocuments = async (): Promise<Array<Document>> => {
         }
     });
 
-    const response = await webofficeClient.get<GetSystemDocumentsResponseRaw>(
+    const response = await getWebOfficeClient().get<GetSystemDocumentsResponseRaw>(
         buildApiPath('page', 'GetSystemDocuments'),
         {
             params

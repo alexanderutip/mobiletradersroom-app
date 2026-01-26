@@ -1,4 +1,4 @@
-import { webofficeClient } from 'shared/api/weboffice-client';
+import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { PAYMENT_ARCHIVE_DEFAULT } from 'shared/constants';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams } from 'shared/lib/api-request-params';
@@ -61,7 +61,7 @@ export const fetchAccountPayments = async (
         }
     });
 
-    const response = await webofficeClient.get<GetAccountPaymentsResponse>(
+    const response = await getWebOfficeClient().get<GetAccountPaymentsResponse>(
         buildApiPath('payments', 'GetAccountClaims'),
         {
             params: requestParams

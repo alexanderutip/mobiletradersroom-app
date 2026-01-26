@@ -1,4 +1,4 @@
-import { webofficeClient } from 'shared/api/weboffice-client';
+import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams } from 'shared/lib/api-request-params';
 
@@ -22,7 +22,7 @@ export const fetchCountries = async (): Promise<Array<Country>> => {
         isAuthRequired: false
     });
 
-    const response = await webofficeClient.get<GetCountriesResponseRaw>(
+    const response = await getWebOfficeClient().get<GetCountriesResponseRaw>(
         buildApiPath('settings', 'GetCountries'),
         {
             params

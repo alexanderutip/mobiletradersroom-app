@@ -1,4 +1,4 @@
-import { webofficeClient } from 'shared/api/weboffice-client';
+import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams } from 'shared/lib/api-request-params';
 
@@ -9,7 +9,7 @@ export const fetchSettings = async (): Promise<Settings> => {
         isAuthRequired: false
     });
 
-    const response = await webofficeClient.get<GetSettingsResponse>(
+    const response = await getWebOfficeClient().get<GetSettingsResponse>(
         buildApiPath('settings', 'GetSettings'),
         {
             params

@@ -102,5 +102,3 @@ export const getWebOfficeClient = (): AxiosInstance => {
 
     return webofficeClientInstance;
 };
-
-export const webofficeClient = getWebOfficeClient();
