@@ -17,16 +17,10 @@ export const useBalanceInfoQuery = () => {
     const [userId, setUserId] = useState<string | null>(() => localStorage.get('userId'));
 
     useEffect(() => {
-        const updateUserId = () => {
-            const currentUserId = localStorage.get('userId');
-            setUserId(currentUserId);
-        };
-
-        updateUserId();
-
         const handleStorageChange = (e: StorageEvent) => {
             if (e.key === 'userId') {
-                updateUserId();
+                const currentUserId = localStorage.get('userId');
+                setUserId(currentUserId);
             }
         };
 
