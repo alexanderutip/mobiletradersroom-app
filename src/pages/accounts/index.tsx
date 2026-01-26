@@ -7,15 +7,11 @@ import { useBalanceInfoQuery, sortAccounts } from 'entities/account';
 
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
-import { Logo } from 'shared/ui/logo';
+import { PageHeader } from 'shared/ui/page-header';
+import { Page, Content } from 'shared/ui/page-layout';
+import { PageTitle } from 'shared/ui/page-title';
 
-import {
-    StyledPage,
-    StyledContent,
-    StyledHeader,
-    StyledTitle,
-    StyledCreateButton
-} from './styled';
+import { StyledCreateButton } from './styled';
 
 export const AccountsPage = () => {
     const navigate = useNavigate();
@@ -36,18 +32,13 @@ export const AccountsPage = () => {
     }
 
     return (
-        <StyledPage>
-            <StyledContent>
-                <StyledHeader>
-                    <Logo
-                        width={40}
-                        height={40}
-                        alt="Company Logo"
-                    />
-                    <StyledTitle variant="h4">
+        <Page>
+            <Content>
+                <PageHeader>
+                    <PageTitle>
                         {title}
-                    </StyledTitle>
-                </StyledHeader>
+                    </PageTitle>
+                </PageHeader>
                 <AccountsList
                     accounts={sortedAccounts}
                     showAccountType
@@ -65,8 +56,8 @@ export const AccountsPage = () => {
                         </Button>
                     </StyledCreateButton>
                 )}
-            </StyledContent>
+            </Content>
             <BottomNavigation />
-        </StyledPage>
+        </Page>
     );
 };

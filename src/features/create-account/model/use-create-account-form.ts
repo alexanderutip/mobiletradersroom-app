@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -27,6 +27,7 @@ import type { CreateAccountContentProps } from '../types';
 export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
+    const navigationTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const {
         data: accountTypes = [],
@@ -76,7 +77,7 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
     const needsLeverageSelection = selectedAccountType?.leverage === LEVERAGE_NOT_SET;
 
     const submitForm = async (data: CreateAccountFormData) => {
-        await handleSubmitUtil({
+        const timeoutId = await handleSubmitUtil({
             selectedAccountTypeId: data.accountTypeId,
             isDemoAccount,
             deposit: data.deposit || '',
@@ -91,6 +92,10 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
             navigate,
             t
         });
+
+        if (timeoutId) {
+            navigationTimeoutRef.current = timeoutId;
+        }
     };
 
     const handleDepositChange = (value: string): string => {
@@ -162,6 +167,13 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
             }
         }
     }, [selectedAccountType, isDemoAccount, setValue, clearErrors]);
+
+    useEffect(() => () => {
+        if (navigationTimeoutRef.current) {
+            clearTimeout(navigationTimeoutRef.current);
+            navigationTimeoutRef.current = null;
+        }
+    }, []);
 
     return {
         control,

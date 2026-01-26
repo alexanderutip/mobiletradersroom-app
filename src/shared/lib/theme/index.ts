@@ -9,5 +9,7 @@ export type {
     WidgetTranslation,
     WidgetItemTranslation,
     WidgetItemConfig,
-    ColorShades
+    ColorShades,
+    ExtendedTheme,
+    ThemeValue
 } from './types';

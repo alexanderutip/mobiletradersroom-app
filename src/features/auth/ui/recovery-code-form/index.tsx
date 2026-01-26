@@ -53,7 +53,7 @@ export const RecoveryCodeForm = () => {
         if (!email) {
             setError('root', {
                 type: 'manual',
-                message: 'Email не найден'
+                message: t('auth.emailNotFound')
             });
 
             return;

@@ -43,3 +43,21 @@ export interface WidgetItemTranslation {
 export interface WidgetTranslation {
     [key: string]: WidgetItemTranslation;
 }
+
+import type { Theme } from '@mui/material/styles';
+
+export interface ExtendedTheme extends Theme {
+    custom: {
+        colors: ThemeColors;
+        getColor: (path: Array<string>, fallback: string) => string;
+        menu: MenuConfig | null;
+        widgets: WidgetConfig | null;
+        menuTranslations: Record<string, MenuTranslation>;
+        widgetTranslations: Record<string, WidgetTranslation>;
+        logoUrl: string | null;
+        getMenuTranslation: (lang: string) => MenuTranslation | null;
+        getWidgetTranslation: (lang: string) => WidgetTranslation | null;
+    };
+}
+
+export type ThemeValue = ThemeColors | MenuConfig | WidgetConfig | MenuTranslation | WidgetTranslation | string | null;

@@ -1,18 +1,20 @@
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
-import {
-    StyledPage,
-    StyledContent,
-    StyledTitle
-} from './styled';
+import { useTranslation } from 'shared/lib/i18n';
+import { Page, Content } from 'shared/ui/page-layout';
+import { PageTitle } from 'shared/ui/page-title';
 
-export const TradingPage = () => (
-    <StyledPage>
-        <StyledContent>
-            <StyledTitle variant="h4">
-                Торговля
-            </StyledTitle>
-        </StyledContent>
-        <BottomNavigation />
-    </StyledPage>
-);
+export const TradingPage = () => {
+    const { t } = useTranslation();
+
+    return (
+        <Page>
+            <Content>
+                <PageTitle withMargin>
+                    {t('nav.trading')}
+                </PageTitle>
+            </Content>
+            <BottomNavigation />
+        </Page>
+    );
+};

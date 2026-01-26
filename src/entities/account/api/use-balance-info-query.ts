@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useEffect, useState } from 'react';
+
+import { useAuthStore } from 'features/auth';
 
 import { REFETCH_INTERVAL, STALE_TIME } from 'shared/constants';
 import { localStorage } from 'shared/lib/storage';
@@ -11,7 +13,28 @@ import type { Account } from '../types';
 const BALANCE_INFO_QUERY_KEY = ['balanceInfo'];
 
 export const useBalanceInfoQuery = () => {
-    const userId = useMemo(() => localStorage.get('userId'), []);
+    const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+    const [userId, setUserId] = useState<string | null>(() => localStorage.get('userId'));
+
+    useEffect(() => {
+        const handleStorageChange = (e: StorageEvent) => {
+            if (e.key === 'userId') {
+                const currentUserId = localStorage.get('userId');
+                setUserId(currentUserId);
+            }
+        };
+
+        window.addEventListener('storage', handleStorageChange);
+
+        return () => {
+            window.removeEventListener('storage', handleStorageChange);
+        };
+    }, []);
+
+    useEffect(() => {
+        const currentUserId = localStorage.get('userId');
+        setUserId(currentUserId);
+    }, [isAuthenticated]);
 
     return useQuery<Array<Account>>({
         queryKey: [...BALANCE_INFO_QUERY_KEY, userId],

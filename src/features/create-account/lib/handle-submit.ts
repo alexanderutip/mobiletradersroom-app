@@ -1,3 +1,7 @@
+import { AxiosError } from 'axios';
+
+import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
+
 import { NAVIGATION_DELAY } from './constants';
 import { parseDepositValue } from './handle-deposit';
 
@@ -13,7 +17,7 @@ export const handleSubmit = async ({
     setNotification,
     navigate,
     t
-}: HandleSubmitParams): Promise<void> => {
+}: HandleSubmitParams): Promise<ReturnType<typeof setTimeout> | null> => {
     try {
         const depositValue = isDemoAccount
             ? parseDepositValue(deposit)
@@ -39,21 +43,30 @@ export const handleSubmit = async ({
                 severity: 'success'
             };
 
-            setTimeout(() => {
+            const timeoutId = setTimeout(() => {
                 navigate(`/accounts/${result.account_id}`, {
                     state: { notification }
                 });
             }, NAVIGATION_DELAY);
-        } else {
-            setNotification({
-                message: t('accounts.create.accountCreatedSuccess'),
-                severity: 'success'
-            });
+
+            return timeoutId;
         }
-    } catch {
         setNotification({
-            message: t('accounts.create.accountCreateFailed'),
+            message: t('accounts.create.accountCreatedSuccess'),
+            severity: 'success'
+        });
+
+        return null;
+    } catch (error) {
+        const normalizedError = error instanceof AxiosError || error instanceof Error
+            ? error
+            : new Error(String(error));
+        const apiError = handleApiError(normalizedError);
+        setNotification({
+            message: apiError.message || t('accounts.create.accountCreateFailed'),
             severity: 'error'
         });
+
+        return null;
     }
 };

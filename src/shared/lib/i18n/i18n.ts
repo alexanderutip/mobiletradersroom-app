@@ -5,13 +5,7 @@ import enTranslations from './locales/en.json';
 import ptTranslations from './locales/pt.json';
 import ruTranslations from './locales/ru.json';
 
-export type Language = 'ru' | 'en' | 'pt';
-
-type TranslationKey = string;
-
-interface Translations {
-    [key: string]: string | Translations;
-}
+import type { Language, TranslationKey, Translations } from './types';
 
 const translations: Record<Language, Translations> = {
     ru: ruTranslations,
