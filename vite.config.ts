@@ -1,15 +1,46 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 import path from 'path'
 import fs from 'fs'
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
+interface BuildConfig {
+    constants: {
+      [key: string]: number;
+    };
+}
 
-  const menuFolder = env.VITE_MENU_FOLDER || '1';
-  const authFolder = env.VITE_AUTH_FOLDER || '1';
-  const accountsFolder = env.VITE_ACCOUNTS_FOLDER || '1';
+const loadBuildConfig = (): BuildConfig => {
+    const configPath = path.resolve(__dirname, 'build.config.json');
+    const exampleConfigPath = path.resolve(__dirname, 'build_example.config.json');
+    
+    let configToLoad = configPath;
+    
+    if (!fs.existsSync(configPath)) {
+        configToLoad = exampleConfigPath;
+    }
+
+    try {
+        const configContent = fs.readFileSync(configToLoad, 'utf-8');
+        const config = JSON.parse(configContent) as BuildConfig;
+
+        return config;
+    } catch (error) {
+        throw new Error(`Build configuration is invalid. Please check ${configToLoad} file.`);
+    }
+};
+
+export default defineConfig(() => {
+    const buildConfig = loadBuildConfig();
+
+    const getVariantFolder = (key: string): string => {
+        const variantNumber = buildConfig.constants[key] || 1;
+        return `variant${variantNumber}`;
+    };
+
+    const menuFolder = getVariantFolder('menu');
+    const authFolder = getVariantFolder('auth');
+    const accountsFolder = getVariantFolder('accounts');
 
   return {
     plugins: [
