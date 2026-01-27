@@ -14,7 +14,7 @@ export const HomePage = () => {
             <Content>
                 <PageHeader>
                     <PageTitle>
-                        {t('nav.home')}
+                        {t('menu.home')}
                     </PageTitle>
                 </PageHeader>
                 <WidgetsList />

@@ -6,23 +6,10 @@ import fs from 'fs'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  
-  const requestedFolder = env.VITE_LOCALES_FOLDER || process.env.VITE_LOCALES_FOLDER || 'locales';
-  
-  const i18nPath = path.resolve(__dirname, './src/shared/lib/i18n');
-  const requestedPath = path.join(i18nPath, requestedFolder);
-  const defaultPath = path.join(i18nPath, 'locales');
-  
-  let LOCALES_FOLDER = requestedFolder;
-  
-  if (!fs.existsSync(requestedPath) || !fs.statSync(requestedPath).isDirectory()) {
-    if (fs.existsSync(defaultPath) && fs.statSync(defaultPath).isDirectory()) {
-      console.warn(`⚠️  Папка "${requestedFolder}" не найдена, используется дефолтная "locales"`);
-      LOCALES_FOLDER = 'locales';
-    } else {
-      console.error(`❌ Папка "${requestedFolder}" не найдена, и дефолтная "locales" тоже отсутствует!`);
-    }
-  }
+
+  const menuFolder = env.VITE_MENU_FOLDER || '1';
+  const authFolder = env.VITE_AUTH_FOLDER || '1';
+  const accountsFolder = env.VITE_ACCOUNTS_FOLDER || '1';
 
   return {
     plugins: [
@@ -54,7 +41,10 @@ export default defineConfig(({ mode }) => {
         'shared': path.resolve(__dirname, './src/shared'),
         'assets': path.resolve(__dirname, './src/assets'),
         'settings': path.resolve(__dirname, './src/settings'),
-        '@locales': path.resolve(__dirname, `./src/shared/lib/i18n/${LOCALES_FOLDER}`),
+        '@locales': path.resolve(__dirname, `./src/shared/lib/i18n/locales`),
+        '@constants/menu': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/menu/${menuFolder}`),
+        '@constants/auth': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/auth/${authFolder}`),
+        '@constants/accounts': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/accounts/${accountsFolder}`),
       },
     },
     server: {

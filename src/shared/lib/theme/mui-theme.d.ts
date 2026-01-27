@@ -1,5 +1,5 @@
 import '@mui/material/styles';
-import type { ThemeColors, MenuConfig, WidgetConfig, MenuTranslation, WidgetTranslation } from './types';
+import type { ThemeColors, MenuConfig, WidgetConfig } from './types';
 
 declare module '@mui/material/styles' {
 
@@ -9,11 +9,7 @@ declare module '@mui/material/styles' {
             getColor: (path: Array<string>, fallback: string) => string;
             menu: MenuConfig | null;
             widgets: WidgetConfig | null;
-            menuTranslations: Record<string, MenuTranslation>;
-            widgetTranslations: Record<string, WidgetTranslation>;
             logoUrl: string | null;
-            getMenuTranslation: (lang: string) => MenuTranslation | null;
-            getWidgetTranslation: (lang: string) => WidgetTranslation | null;
         };
     }
 }

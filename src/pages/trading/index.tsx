@@ -11,7 +11,7 @@ export const TradingPage = () => {
         <Page>
             <Content>
                 <PageTitle withMargin>
-                    {t('nav.trading')}
+                    {t('menu.trading')}
                 </PageTitle>
             </Content>
             <BottomNavigation />

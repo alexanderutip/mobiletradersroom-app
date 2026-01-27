@@ -1,0 +1,11 @@
+{
+    "widget": {
+        "title": "My Accounts",
+        "tradeButton": "Trade",
+        "addAccount": "Create Account"
+    },
+    "details": {
+        "title": "Account #",
+        "tradingHistory": "Deal History"
+    }
+}

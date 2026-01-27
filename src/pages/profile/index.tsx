@@ -23,7 +23,7 @@ export const ProfilePage = () => {
         <Page>
             <Content>
                 <PageTitle withMargin>
-                    {t('nav.profile')}
+                    {t('menu.profile')}
                 </PageTitle>
                 <Button
                     type="button"
