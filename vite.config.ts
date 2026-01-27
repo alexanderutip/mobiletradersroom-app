@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 import path from 'path'
 import fs from 'fs'
+import buildConfigJson from './build.config.json'
+import buildExampleConfigJson from './build_example.config.json'
 
 interface BuildConfig {
     constants: {
@@ -12,22 +14,12 @@ interface BuildConfig {
 
 const loadBuildConfig = (): BuildConfig => {
     const configPath = path.resolve(__dirname, 'build.config.json');
-    const exampleConfigPath = path.resolve(__dirname, 'build_example.config.json');
     
-    let configToLoad = configPath;
-    
-    if (!fs.existsSync(configPath)) {
-        configToLoad = exampleConfigPath;
+    if (fs.existsSync(configPath)) {
+        return buildConfigJson as BuildConfig;
     }
 
-    try {
-        const configContent = fs.readFileSync(configToLoad, 'utf-8');
-        const config = JSON.parse(configContent) as BuildConfig;
-
-        return config;
-    } catch (error) {
-        throw new Error(`Build configuration is invalid. Please check ${configToLoad} file.`);
-    }
+    return buildExampleConfigJson as BuildConfig;
 };
 
 export default defineConfig(() => {
