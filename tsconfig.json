@@ -27,10 +27,7 @@
             "@locales/*": ["./src/shared/lib/i18n/locales/*"],
             "@constants/menu/*": ["./src/shared/lib/i18n/locales/constants/menu/1/*"],
             "@constants/auth/*": ["./src/shared/lib/i18n/locales/constants/auth/1/*"],
-            "@constants/accounts/*": ["./src/shared/lib/i18n/locales/constants/accounts/1/*"],
-            "@constants/menu": ["./src/shared/lib/i18n/locales/constants/menu/1"],
-            "@constants/auth": ["./src/shared/lib/i18n/locales/constants/auth/1"],
-            "@constants/accounts": ["./src/shared/lib/i18n/locales/constants/accounts/1"]
+            "@constants/accounts/*": ["./src/shared/lib/i18n/locales/constants/accounts/1/*"]
         }
     },
     "include": ["**/*.ts", "**/*.tsx"],
