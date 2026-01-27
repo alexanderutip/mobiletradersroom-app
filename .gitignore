@@ -16,6 +16,8 @@ dist-ssr
 .env.local
 .env.*.local
 
+build.config.json
+
 src/settings/config.js
 src/settings/theme/
 

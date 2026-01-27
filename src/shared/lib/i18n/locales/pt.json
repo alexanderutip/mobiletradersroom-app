@@ -42,7 +42,7 @@
         "russian": "Русский",
         "portuguese": "Português"
     },
-    "nav": {
+    "menu": {
         "home": "Início",
         "payments": "Pagamentos",
         "support": "Suporte",
@@ -92,7 +92,8 @@
         }
     },
     "common": {
-        "loading": "Carregando..."
+        "loading": "Carregando...",
+        "back": "Voltar"
     }
 }
 

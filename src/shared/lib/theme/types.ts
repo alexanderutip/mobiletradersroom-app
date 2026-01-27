@@ -22,10 +22,6 @@ export interface MenuItemConfig {
 
 export type MenuConfig = Array<MenuItemConfig>;
 
-export interface MenuTranslation {
-    [key: string]: string;
-}
-
 export interface WidgetItemConfig {
     key: string;
     order: number;
@@ -35,15 +31,6 @@ export interface WidgetItemConfig {
 
 export type WidgetConfig = Array<WidgetItemConfig>;
 
-export interface WidgetItemTranslation {
-    name: string;
-    [key: string]: unknown;
-}
-
-export interface WidgetTranslation {
-    [key: string]: WidgetItemTranslation;
-}
-
 import type { Theme } from '@mui/material/styles';
 
 export interface ExtendedTheme extends Theme {
@@ -52,12 +39,8 @@ export interface ExtendedTheme extends Theme {
         getColor: (path: Array<string>, fallback: string) => string;
         menu: MenuConfig | null;
         widgets: WidgetConfig | null;
-        menuTranslations: Record<string, MenuTranslation>;
-        widgetTranslations: Record<string, WidgetTranslation>;
         logoUrl: string | null;
-        getMenuTranslation: (lang: string) => MenuTranslation | null;
-        getWidgetTranslation: (lang: string) => WidgetTranslation | null;
     };
 }
 
-export type ThemeValue = ThemeColors | MenuConfig | WidgetConfig | MenuTranslation | WidgetTranslation | string | null;
+export type ThemeValue = ThemeColors | MenuConfig | WidgetConfig | string | null;

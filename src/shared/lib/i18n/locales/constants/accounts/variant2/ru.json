@@ -1,0 +1,11 @@
+{
+    "widget": {
+        "title": "Мои счета",
+        "tradeButton": "Торговать",
+        "addAccount": "Создать счет"
+    },
+    "details": {
+        "title": "Счет #",
+        "tradingHistory": "История сделок"
+    }
+}

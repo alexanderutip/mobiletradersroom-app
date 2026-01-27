@@ -1,28 +1,38 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 import path from 'path'
 import fs from 'fs'
+import buildConfigJson from './build.config.json'
+import buildExampleConfigJson from './build_example.config.json'
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
-  
-  const requestedFolder = env.VITE_LOCALES_FOLDER || process.env.VITE_LOCALES_FOLDER || 'locales';
-  
-  const i18nPath = path.resolve(__dirname, './src/shared/lib/i18n');
-  const requestedPath = path.join(i18nPath, requestedFolder);
-  const defaultPath = path.join(i18nPath, 'locales');
-  
-  let LOCALES_FOLDER = requestedFolder;
-  
-  if (!fs.existsSync(requestedPath) || !fs.statSync(requestedPath).isDirectory()) {
-    if (fs.existsSync(defaultPath) && fs.statSync(defaultPath).isDirectory()) {
-      console.warn(`⚠️  Папка "${requestedFolder}" не найдена, используется дефолтная "locales"`);
-      LOCALES_FOLDER = 'locales';
-    } else {
-      console.error(`❌ Папка "${requestedFolder}" не найдена, и дефолтная "locales" тоже отсутствует!`);
+interface BuildConfig {
+    constants: {
+      [key: string]: number;
+    };
+}
+
+const loadBuildConfig = (): BuildConfig => {
+    const configPath = path.resolve(__dirname, 'build.config.json');
+    
+    if (fs.existsSync(configPath)) {
+        return buildConfigJson as BuildConfig;
     }
-  }
+
+    return buildExampleConfigJson as BuildConfig;
+};
+
+export default defineConfig(() => {
+    const buildConfig = loadBuildConfig();
+
+    const getVariantFolder = (key: string): string => {
+        const variantNumber = buildConfig.constants[key] || 1;
+        return `variant${variantNumber}`;
+    };
+
+    const menuFolder = getVariantFolder('menu');
+    const authFolder = getVariantFolder('auth');
+    const accountsFolder = getVariantFolder('accounts');
 
   return {
     plugins: [
@@ -54,7 +64,10 @@ export default defineConfig(({ mode }) => {
         'shared': path.resolve(__dirname, './src/shared'),
         'assets': path.resolve(__dirname, './src/assets'),
         'settings': path.resolve(__dirname, './src/settings'),
-        '@locales': path.resolve(__dirname, `./src/shared/lib/i18n/${LOCALES_FOLDER}`),
+        '@locales': path.resolve(__dirname, `./src/shared/lib/i18n/locales`),
+        '@constants/menu': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/menu/${menuFolder}`),
+        '@constants/auth': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/auth/${authFolder}`),
+        '@constants/accounts': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/accounts/${accountsFolder}`),
       },
     },
     server: {

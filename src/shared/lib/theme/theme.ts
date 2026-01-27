@@ -1,23 +1,15 @@
 import { createTheme } from '@mui/material/styles';
 
 import './mui-theme.d';
-import themeColors from 'settings/theme_example/colors.json';
-import enMenuTranslation from 'settings/theme_example/i18n/en/menu.json';
-import enWidgetTranslation from 'settings/theme_example/i18n/en/widgets.json';
-import ptMenuTranslation from 'settings/theme_example/i18n/pt/menu.json';
-import ptWidgetTranslation from 'settings/theme_example/i18n/pt/widgets.json';
-import ruMenuTranslation from 'settings/theme_example/i18n/ru/menu.json';
-import ruWidgetTranslation from 'settings/theme_example/i18n/ru/widgets.json';
-import logoUrl from 'settings/theme_example/images/logo.svg?url';
-import menuConfig from 'settings/theme_example/menu.json';
-import widgetsConfig from 'settings/theme_example/widgets.json';
+import themeColors from 'settings/theme/colors.json';
+import logoUrl from 'settings/theme/images/logo.svg?url';
+import menuConfig from 'settings/theme/menu.json';
+import widgetsConfig from 'settings/theme/widgets.json';
 
 import type {
     ThemeColors,
     MenuConfig,
     WidgetConfig,
-    MenuTranslation,
-    WidgetTranslation,
     ColorShades,
     ExtendedTheme,
     ThemeValue
@@ -96,14 +88,6 @@ function isWidgetConfig(value: ThemeValue): value is WidgetConfig {
     return Array.isArray(value);
 }
 
-function isMenuTranslation(value: ThemeValue): value is MenuTranslation {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isWidgetTranslation(value: ThemeValue): value is WidgetTranslation {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
 const extendedTheme: ExtendedTheme = theme;
 
 if (isThemeColors(themeColors)) {
@@ -112,35 +96,7 @@ if (isThemeColors(themeColors)) {
         getColor,
         menu: isMenuConfig(menuConfig) ? menuConfig : null,
         widgets: isWidgetConfig(widgetsConfig) ? widgetsConfig : null,
-        menuTranslations: {
-            ru: isMenuTranslation(ruMenuTranslation) ? ruMenuTranslation : {},
-            en: isMenuTranslation(enMenuTranslation) ? enMenuTranslation : {},
-            pt: isMenuTranslation(ptMenuTranslation) ? ptMenuTranslation : {}
-        },
-        widgetTranslations: {
-            ru: isWidgetTranslation(ruWidgetTranslation) ? ruWidgetTranslation : {},
-            en: isWidgetTranslation(enWidgetTranslation) ? enWidgetTranslation : {},
-            pt: isWidgetTranslation(ptWidgetTranslation) ? ptWidgetTranslation : {}
-        },
-        logoUrl: typeof logoUrl === 'string' ? logoUrl : null,
-        getMenuTranslation: (lang: string) => {
-            const translations: Record<string, MenuTranslation> = {
-                ru: isMenuTranslation(ruMenuTranslation) ? ruMenuTranslation : {},
-                en: isMenuTranslation(enMenuTranslation) ? enMenuTranslation : {},
-                pt: isMenuTranslation(ptMenuTranslation) ? ptMenuTranslation : {}
-            };
-
-            return translations[lang] || null;
-        },
-        getWidgetTranslation: (lang: string) => {
-            const translations: Record<string, WidgetTranslation> = {
-                ru: isWidgetTranslation(ruWidgetTranslation) ? ruWidgetTranslation : {},
-                en: isWidgetTranslation(enWidgetTranslation) ? enWidgetTranslation : {},
-                pt: isWidgetTranslation(ptWidgetTranslation) ? ptWidgetTranslation : {}
-            };
-
-            return translations[lang] || null;
-        }
+        logoUrl: typeof logoUrl === 'string' ? logoUrl : null
     };
 } else {
     const emptyColors: ThemeColors = {};
@@ -149,11 +105,7 @@ if (isThemeColors(themeColors)) {
         getColor,
         menu: null,
         widgets: null,
-        menuTranslations: {},
-        widgetTranslations: {},
-        logoUrl: null,
-        getMenuTranslation: () => null,
-        getWidgetTranslation: () => null
+        logoUrl: null
     };
 }
 

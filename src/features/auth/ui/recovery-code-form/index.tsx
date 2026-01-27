@@ -151,7 +151,7 @@ export const RecoveryCodeForm = () => {
                         variant="outline"
                         onClick={() => navigate(-1)}
                     >
-                        {t('auth.back')}
+                        {t('common.back')}
                     </Button>
                     <Button
                         type="submit"

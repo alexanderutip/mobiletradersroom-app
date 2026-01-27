@@ -1,4 +1,4 @@
-import { useLanguageStore } from 'shared/lib/i18n';
+import { useTranslation } from 'shared/lib/i18n';
 import { useTheme } from 'shared/lib/theme/use-theme';
 
 import { WidgetRenderer } from '../widget-renderer';
@@ -33,12 +33,11 @@ const getVersionLabel = (version: string, lang: string): string => {
 };
 
 export const WidgetsList = () => {
-    const { language } = useLanguageStore();
+    const { t, language } = useTranslation();
     const theme = useTheme();
     const widgetConfig = theme.custom.widgets;
-    const widgetTranslation = theme.custom.getWidgetTranslation(language);
 
-    if (!widgetConfig || !widgetTranslation) {
+    if (!widgetConfig) {
         return null;
     }
 
@@ -53,8 +52,7 @@ export const WidgetsList = () => {
     return (
         <StyledContainer>
             {enabledWidgets.map((widget: WidgetItemConfig) => {
-                const widgetTranslationItem = widgetTranslation[widget.key];
-                const name = widgetTranslationItem?.name || widget.key;
+                const name = t(`widgets.${widget.key}.name`) || widget.key;
                 const subtitle = getVersionLabel(widget.version, language);
 
                 return (

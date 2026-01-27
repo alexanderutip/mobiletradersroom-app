@@ -11,7 +11,7 @@ export const PaymentsPage = () => {
         <Page>
             <Content>
                 <PageTitle withMargin>
-                    {t('nav.payments')}
+                    {t('menu.payments')}
                 </PageTitle>
             </Content>
             <BottomNavigation />

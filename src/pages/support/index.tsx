@@ -11,7 +11,7 @@ export const SupportPage = () => {
         <Page>
             <Content>
                 <PageTitle withMargin>
-                    {t('nav.support')}
+                    {t('menu.support')}
                 </PageTitle>
             </Content>
             <BottomNavigation />

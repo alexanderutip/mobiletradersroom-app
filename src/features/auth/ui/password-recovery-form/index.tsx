@@ -116,7 +116,7 @@ export const PasswordRecoveryForm = () => {
                     variant="outline"
                     onClick={() => navigate('/login')}
                 >
-                    {t('auth.back')}
+                    {t('common.back')}
                 </Button>
                 <Button
                     type="submit"
