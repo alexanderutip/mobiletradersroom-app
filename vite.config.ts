@@ -7,10 +7,7 @@ import buildConfigJson from './build.config.json'
 import buildExampleConfigJson from './build_example.config.json'
 
 interface BuildConfig {
-    constants: {
-      [key: string]: number;
-    };
-    icons?: {
+    [key: string]: {
       [key: string]: number;
     };
 }
@@ -28,21 +25,36 @@ const loadBuildConfig = (): BuildConfig => {
 export default defineConfig(() => {
     const buildConfig = loadBuildConfig();
 
-    const getVariantFolder = (key: string): string => {
-        const variantNumber = buildConfig.constants[key] || 1;
-        return `variant${variantNumber}`;
+    const pathMapping: Record<string, string> = {
+        constants: './src/shared/lib/i18n/locales/constants',
+        icons: './src/shared/ui/icons',
     };
 
-    const menuFolder = getVariantFolder('menu');
-    const authFolder = getVariantFolder('auth');
-    const accountsFolder = getVariantFolder('accounts');
-    
-    const getIconsVariantFolder = (key: string): string => {
-        const variantNumber = buildConfig.icons?.[key] || 1;
-        return `variant${variantNumber}`;
+    const alias: Record<string, string> = {
+        'app': path.resolve(__dirname, './src/app'),
+        'pages': path.resolve(__dirname, './src/pages'),
+        'widgets': path.resolve(__dirname, './src/widgets'),
+        'features': path.resolve(__dirname, './src/features'),
+        'entities': path.resolve(__dirname, './src/entities'),
+        'shared': path.resolve(__dirname, './src/shared'),
+        'assets': path.resolve(__dirname, './src/assets'),
+        'settings': path.resolve(__dirname, './src/settings'),
+        '@locales': path.resolve(__dirname, `./src/shared/lib/i18n/locales`),
     };
-    
-    const menuIconsFolder = getIconsVariantFolder('menu');
+
+    Object.entries(buildConfig).forEach(([type, items]) => {
+        if (items && typeof items === 'object' && !Array.isArray(items)) {
+            const basePath = pathMapping[type];
+
+            if (basePath) {
+                Object.entries(items).forEach(([key, value]) => {
+                    if (typeof value === 'number') {
+                        alias[`@${type}/${key}`] = path.resolve(__dirname, `${basePath}/${key}/variant${value}`);
+                    }
+                });
+            }
+        }
+    });
 
   return {
     plugins: [
@@ -65,21 +77,7 @@ export default defineConfig(() => {
       })
     ],
     resolve: {
-      alias: {
-        'app': path.resolve(__dirname, './src/app'),
-        'pages': path.resolve(__dirname, './src/pages'),
-        'widgets': path.resolve(__dirname, './src/widgets'),
-        'features': path.resolve(__dirname, './src/features'),
-        'entities': path.resolve(__dirname, './src/entities'),
-        'shared': path.resolve(__dirname, './src/shared'),
-        'assets': path.resolve(__dirname, './src/assets'),
-        'settings': path.resolve(__dirname, './src/settings'),
-        '@locales': path.resolve(__dirname, `./src/shared/lib/i18n/locales`),
-        '@constants/menu': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/menu/${menuFolder}`),
-        '@constants/auth': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/auth/${authFolder}`),
-        '@constants/accounts': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/accounts/${accountsFolder}`),
-        '@icons/menu': path.resolve(__dirname, `./src/shared/ui/icons/menu/${menuIconsFolder}`),
-      },
+      alias,
     },
     server: {
       port: 3000
