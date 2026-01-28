@@ -11,7 +11,6 @@ import { PaymentsPage } from 'pages/payments';
 import { ProfilePage } from 'pages/profile';
 import { RecoveryCodePage } from 'pages/recovery-code';
 import { RegistrationPage } from 'pages/registration';
-import { SupportPage } from 'pages/support';
 import { TradingPage } from 'pages/trading';
 
 import { AuthRoute } from './auth-route';
@@ -31,14 +30,6 @@ export const router = createBrowserRouter([
         element: (
             <ProtectedRoute>
                 <PaymentsPage />
-            </ProtectedRoute>
-        )
-    },
-    {
-        path: '/support',
-        element: (
-            <ProtectedRoute>
-                <SupportPage />
             </ProtectedRoute>
         )
     },
