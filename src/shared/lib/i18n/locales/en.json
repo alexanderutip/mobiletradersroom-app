@@ -19,13 +19,10 @@
         "emailTaken": "Email is already taken",
         "passwordRequirements": "Password must be at least 8 characters long and contain uppercase and lowercase Latin letters, as well as at least one digit. Symbols & ? ' \" > < are not allowed.",
         "activateAccount": "Activate your account",
-        "authorizationError": "Authorization error",
-        "validationError": "Validation error",
         "back": "Back",
         "verificationCode": "Verification Code",
         "enterCode": "Enter verification code",
         "passwordRecovery": "Password Recovery",
-        "recoveryEmail": "Email",
         "sendRecoveryCode": "Send Code",
         "emailNotFound": "Email not found",
         "recoveryCode": "Recovery Code",
@@ -33,9 +30,7 @@
         "newPassword": "New Password",
         "confirmPassword": "Confirm Password",
         "passwordsDoNotMatch": "Passwords do not match",
-        "passwordChanged": "Password changed successfully",
         "confirm": "Confirm",
-        "invalidCode": "Invalid verification code",
         "firstNameRequired": "First name is required",
         "lastNameRequired": "Last name is required",
         "logout": "Logout",
@@ -47,7 +42,7 @@
         "russian": "Русский",
         "portuguese": "Português"
     },
-    "nav": {
+    "menu": {
         "home": "Home",
         "payments": "Payments",
         "support": "Support",
@@ -56,6 +51,49 @@
     },
     "countryBlock": {
         "serviceUnavailable": "Service is not available in your country"
+    },
+    "accounts": {
+        "widget": {
+            "title": "Accounts",
+            "tradeButton": "Trading",
+            "addAccount": "Open Account"
+        },
+        "account": {
+            "live": "Live",
+            "demo": "Demo"
+        },
+        "create": {
+            "accountType": "Account Type",
+            "leverage": "Leverage",
+            "depositLabel": "Deposit",
+            "depositRequired": "Specify deposit amount",
+            "createButton": "Create",
+            "accountCreatedSuccess": "Account created successfully",
+            "accountCreateFailed": "Failed to create account",
+            "loadError": "Error loading data",
+            "noAccountTypes": "No account types available"
+        },
+        "details": {
+            "title": "Account ",
+            "type": "Account Type",
+            "accountType": "Account Type",
+            "balance": "Balance",
+            "bonus": "Bonus",
+            "withdrawable": "Available for Withdrawal",
+            "deposit": "Deposit Funds",
+            "withdraw": "Withdraw Funds",
+            "transfer": "Transfer Funds",
+            "goToTrading": "Go to Trading",
+            "tradingHistory": "Trading History",
+            "recentPayments": "Recent Payments",
+            "noPayments": "No payments for this account",
+            "accountNotFound": "Account not found",
+            "backToAccounts": "Back to Accounts"
+        }
+    },
+    "common": {
+        "loading": "Loading...",
+        "back": "Back"
     }
 }
 

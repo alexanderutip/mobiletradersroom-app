@@ -1,0 +1,11 @@
+{
+    "widget": {
+        "title": "Contas",
+        "tradeButton": "Começar a Negociar",
+        "addAccount": "Abrir Conta"
+    },
+    "details": {
+        "title": "Conta ",
+        "tradingHistory": "Histórico de Negociação"
+    }
+}

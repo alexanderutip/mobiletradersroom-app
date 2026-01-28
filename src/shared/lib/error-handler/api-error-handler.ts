@@ -14,6 +14,8 @@ import {
 import { isErrorResponse, type ErrorResponse } from 'shared/lib/forms/types';
 import { i18n } from 'shared/lib/i18n';
 
+import { isAuthorizationError, handleAuthorizationError } from '../auth-error-handler';
+
 import type { ApiError } from 'shared/types/errors';
 
 export interface ApiErrorResponse {
@@ -22,8 +24,73 @@ export interface ApiErrorResponse {
     status?: number;
 }
 
-function isApiErrorData(data: ApiError | string | null | undefined): data is ApiError {
+function isApiErrorData(data: unknown): data is ApiError {
     return typeof data === 'object' && data !== null;
+}
+
+function handleErrorNumber(
+    errorNumber: number,
+    defaultStatus: number = HTTP_STATUS_BAD_REQUEST
+): ApiErrorResponse | null {
+    if (errorNumber === ERROR_NUMBER_INVALID_CREDENTIALS) {
+        return {
+            message: i18n.t('auth.invalidCredentials'),
+            code: 'INVALID_CREDENTIALS',
+            status: defaultStatus
+        };
+    }
+
+    if (errorNumber === ERROR_NUMBER_USER_NOT_EXIST) {
+        return {
+            message: i18n.t('auth.invalidCredentials'),
+            code: 'INVALID_CREDENTIALS',
+            status: defaultStatus
+        };
+    }
+
+    if (errorNumber === ERROR_NUMBER_USER_NOT_ACTIVE) {
+        return {
+            message: i18n.t('auth.activateAccount'),
+            code: 'USER_NOT_ACTIVE',
+            status: HTTP_STATUS_FORBIDDEN
+        };
+    }
+
+    return null;
+}
+
+function handleAuthError(status?: number): ApiErrorResponse {
+    handleAuthorizationError();
+
+    return {
+        message: i18n.t('auth.invalidCredentials'),
+        code: 'AUTHORIZATION_REQUIRED',
+        status: status || HTTP_STATUS_UNAUTHORIZED
+    };
+}
+
+function processResponseData(
+    responseData: unknown,
+    status?: number
+): ApiErrorResponse | null {
+    if (isAuthorizationError(responseData)) {
+        return handleAuthError(status);
+    }
+
+    const data = isApiErrorData(responseData) ? responseData : undefined;
+
+    if (data?.error_number !== undefined) {
+        const errorNumberResult = handleErrorNumber(
+            data.error_number,
+            status || HTTP_STATUS_BAD_REQUEST
+        );
+
+        if (errorNumberResult) {
+            return errorNumberResult;
+        }
+    }
+
+    return null;
 }
 
 export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiErrorResponse => {
@@ -32,37 +99,17 @@ export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiEr
         const responseData = error.response?.data;
         const data = isApiErrorData(responseData) ? responseData : undefined;
 
-        if (data?.error_number !== undefined) {
-            if (data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'INVALID_CREDENTIALS',
-                    status: status || HTTP_STATUS_BAD_REQUEST
-                };
-            }
+        const processedError = processResponseData(responseData, status);
 
-            if (data.error_number === ERROR_NUMBER_USER_NOT_EXIST) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'INVALID_CREDENTIALS',
-                    status: status || HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
-            if (data.error_number === ERROR_NUMBER_USER_NOT_ACTIVE) {
-                return {
-                    message: i18n.t('auth.activateAccount'),
-                    code: 'USER_NOT_ACTIVE',
-                    status: status || HTTP_STATUS_FORBIDDEN
-                };
-            }
+        if (processedError) {
+            return processedError;
         }
 
         const isServerError = status !== undefined && status >= HTTP_STATUS_INTERNAL_SERVER_ERROR;
         if (!error.response || status === HTTP_STATUS_NO_RESPONSE || isServerError) {
             if (status === HTTP_STATUS_INTERNAL_SERVER_ERROR && data?.result?.includes('User already exists')) {
                 return {
-                    message: 'Email уже занят',
+                    message: i18n.t('auth.emailTaken'),
                     code: 'EMAIL_TAKEN',
                     status: HTTP_STATUS_INTERNAL_SERVER_ERROR
                 };
@@ -93,7 +140,7 @@ export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiEr
 
         if (status === HTTP_STATUS_CONFLICT) {
             return {
-                message: 'Email уже занят',
+                message: i18n.t('auth.emailTaken'),
                 code: 'EMAIL_TAKEN',
                 status: HTTP_STATUS_CONFLICT
             };
@@ -108,32 +155,10 @@ export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiEr
 
     if (isErrorResponse(error)) {
         const responseData = error.response?.data;
-        const data = isApiErrorData(responseData) ? responseData : undefined;
+        const processedError = processResponseData(responseData);
 
-        if (data?.error_number !== undefined) {
-            if (data.error_number === ERROR_NUMBER_INVALID_CREDENTIALS) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'INVALID_CREDENTIALS',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
-            if (data.error_number === ERROR_NUMBER_USER_NOT_EXIST) {
-                return {
-                    message: i18n.t('auth.invalidCredentials'),
-                    code: 'INVALID_CREDENTIALS',
-                    status: HTTP_STATUS_BAD_REQUEST
-                };
-            }
-
-            if (data.error_number === ERROR_NUMBER_USER_NOT_ACTIVE) {
-                return {
-                    message: i18n.t('auth.activateAccount'),
-                    code: 'USER_NOT_ACTIVE',
-                    status: HTTP_STATUS_FORBIDDEN
-                };
-            }
+        if (processedError) {
+            return processedError;
         }
 
         return {

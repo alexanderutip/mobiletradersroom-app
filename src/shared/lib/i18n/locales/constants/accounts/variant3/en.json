@@ -1,0 +1,11 @@
+{
+    "widget": {
+        "title": "Trading Accounts",
+        "tradeButton": "Open Trading",
+        "addAccount": "New Account"
+    },
+    "details": {
+        "title": "Trading Account ",
+        "tradingHistory": "Trading Operations"
+    }
+}

@@ -19,13 +19,9 @@
         "emailTaken": "Email уже занят",
         "passwordRequirements": "Пароль должен состоять не менее чем из 8 символов и содержать латинские буквы в верхнем и нижнем регистре, а также хотя бы одну цифру. Символы & ? ' \" > < недопустимы.",
         "activateAccount": "Активируйте учетную запись",
-        "authorizationError": "Ошибка авторизации",
-        "validationError": "Ошибка валидации",
-        "back": "Назад",
         "verificationCode": "Код подтверждения",
         "enterCode": "Введите код подтверждения",
         "passwordRecovery": "Восстановить доступ",
-        "recoveryEmail": "Email",
         "sendRecoveryCode": "Отправить код",
         "emailNotFound": "Указанный email не найден",
         "recoveryCode": "Код подтверждения",
@@ -33,9 +29,7 @@
         "newPassword": "Новый пароль",
         "confirmPassword": "Подтвердите пароль",
         "passwordsDoNotMatch": "Пароли не совпадают",
-        "passwordChanged": "Пароль успешно изменен",
         "confirm": "Подтвердить",
-        "invalidCode": "Неверный код подтверждения",
         "firstNameRequired": "Поле \"Имя\" обязательно для заполнения",
         "lastNameRequired": "Поле \"Фамилия\" обязательно для заполнения",
         "logout": "Выйти",
@@ -47,7 +41,7 @@
         "russian": "Русский",
         "portuguese": "Português"
     },
-    "nav": {
+    "menu": {
         "home": "Главная",
         "payments": "Платежи",
         "support": "Поддержка",
@@ -56,6 +50,49 @@
     },
     "countryBlock": {
         "serviceUnavailable": "Сервис недоступен в вашей стране"
+    },
+    "accounts": {
+        "widget": {
+            "title": "Счета",
+            "tradeButton": "Торговля",
+            "addAccount": "Открыть счет"
+        },
+        "account": {
+            "live": "Live",
+            "demo": "Demo"
+        },
+        "create": {
+            "accountType": "Тип счета",
+            "leverage": "Плечо",
+            "depositLabel": "Депозит",
+            "depositRequired": "Укажите размер депозита",
+            "createButton": "Создать",
+            "accountCreatedSuccess": "Счет создан успешно",
+            "accountCreateFailed": "Не удалось создать счет",
+            "loadError": "Ошибка загрузки данных",
+            "noAccountTypes": "Нет доступных типов счетов"
+        },
+        "details": {
+            "title": "Счет ",
+            "type": "Тип счета",
+            "accountType": "Тип счета",
+            "balance": "Баланс",
+            "bonus": "Бонус",
+            "withdrawable": "Доступно для вывода",
+            "deposit": "Пополнение средств",
+            "withdraw": "Вывод средств",
+            "transfer": "Перевод средств",
+            "goToTrading": "Перейти к торговле",
+            "tradingHistory": "История торговли",
+            "recentPayments": "Последние платежи",
+            "noPayments": "Нет платежей по счету",
+            "accountNotFound": "Счет не найден",
+            "backToAccounts": "Назад к счетам"
+        }
+    },
+    "common": {
+        "loading": "Загрузка...",
+        "back": "Назад"
     }
 }
 

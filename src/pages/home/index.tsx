@@ -1,30 +1,25 @@
 import { BottomNavigation } from 'widgets/bottom-navigation';
 import { WidgetsList } from 'widgets/home-widgets';
 
-import { Logo } from 'shared/ui/logo';
+import { useTranslation } from 'shared/lib/i18n';
+import { PageHeader } from 'shared/ui/page-header';
+import { Page, Content } from 'shared/ui/page-layout';
+import { PageTitle } from 'shared/ui/page-title';
 
-import {
-    StyledPage,
-    StyledContent,
-    StyledHeader,
-    StyledTitle
-} from './styled';
+export const HomePage = () => {
+    const { t } = useTranslation();
 
-export const HomePage = () => (
-    <StyledPage>
-        <StyledContent>
-            <StyledHeader>
-                <Logo
-                    width={40}
-                    height={40}
-                    alt="Company Logo"
-                />
-                <StyledTitle variant="h4">
-                    Главная
-                </StyledTitle>
-            </StyledHeader>
-            <WidgetsList />
-        </StyledContent>
-        <BottomNavigation />
-    </StyledPage>
-);
+    return (
+        <Page>
+            <Content>
+                <PageHeader>
+                    <PageTitle>
+                        {t('menu.home')}
+                    </PageTitle>
+                </PageHeader>
+                <WidgetsList />
+            </Content>
+            <BottomNavigation />
+        </Page>
+    );
+};

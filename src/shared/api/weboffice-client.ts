@@ -1,5 +1,6 @@
 import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 
+import { isAuthorizationError, handleAuthorizationError, isApiResponse } from '../lib/auth-error-handler';
 import { configService } from '../lib/config';
 
 let webofficeClientInstance: AxiosInstance | null = null;
@@ -43,8 +44,44 @@ export const createWebOfficeClient = (): AxiosInstance => {
         });
 
         client.interceptors.response.use(
-            (response) => response,
-            (error: AxiosError) => Promise.reject(error)
+            (response) => {
+                const responseData = response.data;
+
+                if (isAuthorizationError(responseData)) {
+                    handleAuthorizationError();
+                    const description = isApiResponse(responseData) ? responseData.description : undefined;
+                    const error = new Error(description || 'Authorization is required');
+                    const axiosError: AxiosError = Object.assign(error, {
+                        response,
+                        isAxiosError: true,
+                        config: response.config,
+                        request: response.request,
+                        toJSON: () => ({
+                            message: error.message,
+                            name: error.name,
+                            stack: error.stack,
+                            config: response.config,
+                            code: undefined,
+                            status: response.status
+                        })
+                    });
+
+                    return Promise.reject(axiosError);
+                }
+
+                return response;
+            },
+            (error: AxiosError) => {
+                const responseData = error.response?.data;
+
+                if (isAuthorizationError(responseData)) {
+                    handleAuthorizationError();
+
+                    return Promise.reject(error);
+                }
+
+                return Promise.reject(error);
+            }
         );
 
         return client;
@@ -65,5 +102,3 @@ export const getWebOfficeClient = (): AxiosInstance => {
 
     return webofficeClientInstance;
 };
-
-export const webofficeClient = getWebOfficeClient();

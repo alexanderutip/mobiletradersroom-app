@@ -16,6 +16,8 @@ dist-ssr
 .env.local
 .env.*.local
 
+build.config.json
+
 src/settings/config.js
 src/settings/theme/
 
@@ -28,3 +30,10 @@ src/settings/theme/
 *.njsproj
 *.sln
 *.sw?
+
+# Public folder - ignore all except .gitignore and .gitkeep
+public/**
+!public/.gitignore
+!public/*/
+!public/**/
+!**/.gitkeep

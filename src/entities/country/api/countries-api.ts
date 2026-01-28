@@ -1,5 +1,6 @@
-import { webofficeClient } from 'shared/api/weboffice-client';
-import { getAuthParams } from 'shared/lib/api-request-params';
+import { getWebOfficeClient } from 'shared/api/weboffice-client';
+import { buildApiPath } from 'shared/constants/api';
+import { getAuthRequestParams } from 'shared/lib/api-request-params';
 
 import type { Country } from '../types';
 
@@ -17,10 +18,15 @@ interface GetCountriesResponseRaw {
 }
 
 export const fetchCountries = async (): Promise<Array<Country>> => {
-    const authParams = getAuthParams();
-    const response = await webofficeClient.get<GetCountriesResponseRaw>('/api/v_2/settings/GetCountries', {
-        params: authParams
+    const params = getAuthRequestParams({
+        isAuthRequired: false
     });
+
+    const response = await getWebOfficeClient().get<GetCountriesResponseRaw>(
+        buildApiPath('settings', 'GetCountries'),
+        {
+            params
+        });
 
     if (response.data.result === 'success' && response.data.values) {
         return response.data.values.map((country) => ({

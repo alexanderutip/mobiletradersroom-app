@@ -46,14 +46,14 @@ export const RecoveryCodeForm = () => {
             newPassword: '',
             passwordRepeat: ''
         },
-        mode: 'onBlur'
+        mode: 'onChange'
     });
 
-    const onSubmit = async (data: RecoveryCodeFormData) => {
+    const submitForm = async (data: RecoveryCodeFormData) => {
         if (!email) {
             setError('root', {
                 type: 'manual',
-                message: 'Email не найден'
+                message: t('auth.emailNotFound')
             });
 
             return;
@@ -105,7 +105,7 @@ export const RecoveryCodeForm = () => {
 
     return (
         <StyledContainer>
-            <StyledForm onSubmit={handleSubmit(onSubmit)}>
+            <StyledForm onSubmit={handleSubmit(submitForm)}>
                 <ControlledInput
                     name="code"
                     control={control}
@@ -151,7 +151,7 @@ export const RecoveryCodeForm = () => {
                         variant="outline"
                         onClick={() => navigate(-1)}
                     >
-                        {t('auth.back')}
+                        {t('common.back')}
                     </Button>
                     <Button
                         type="submit"

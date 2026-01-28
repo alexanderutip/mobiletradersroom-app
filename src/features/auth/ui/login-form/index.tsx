@@ -11,10 +11,8 @@ import { Button, Input } from 'shared/ui';
 import { useLogin } from '../../api/use-login';
 import {
     MAX_EMAIL_LENGTH,
-    MAX_PASSWORD_LENGTH,
     MIN_EMAIL_LENGTH,
     MIN_EMAIL_LENGTH_FOR_VALIDATION,
-    MIN_PASSWORD_LENGTH,
     EMAIL_REGEX
 } from '../../constants';
 import { useAuthStore } from '../../model/auth-store';
@@ -41,10 +39,10 @@ export const LoginForm = () => {
             email: localStorage.get('lastEmail') || '',
             password: ''
         },
-        mode: 'onBlur'
+        mode: 'onChange'
     });
 
-    const onSubmit = async (data: LoginFormData) => {
+    const submitForm = async (data: LoginFormData) => {
         try {
             const response = await loginMutation.mutateAsync(data);
             setAuth({
@@ -93,7 +91,7 @@ export const LoginForm = () => {
     };
 
     return (
-        <StyledForm onSubmit={handleSubmit(onSubmit)}>
+        <StyledForm onSubmit={handleSubmit(submitForm)}>
             <Controller
                 name="email"
                 control={control}
@@ -137,22 +135,13 @@ export const LoginForm = () => {
                 name="password"
                 control={control}
                 rules={{
-                    required: t('auth.passwordPlaceholder'),
-                    minLength: {
-                        value: MIN_PASSWORD_LENGTH,
-                        message: t('auth.passwordMinLength')
-                    },
-                    maxLength: {
-                        value: MAX_PASSWORD_LENGTH,
-                        message: t('auth.passwordMaxLength')
-                    }
+                    required: t('auth.passwordPlaceholder')
                 }}
                 label={t('auth.password')}
                 type="password"
                 fullWidth
                 autoComplete="current-password"
                 showPasswordToggle
-                maxLength={MAX_PASSWORD_LENGTH}
             />
 
             <Button

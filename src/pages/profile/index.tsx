@@ -6,12 +6,8 @@ import { useAuthStore } from 'features/auth';
 
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui';
-
-import {
-    StyledPage,
-    StyledContent,
-    StyledTitle
-} from './styled';
+import { Page, Content } from 'shared/ui/page-layout';
+import { PageTitle } from 'shared/ui/page-title';
 
 export const ProfilePage = () => {
     const navigate = useNavigate();
@@ -24,11 +20,11 @@ export const ProfilePage = () => {
     };
 
     return (
-        <StyledPage>
-            <StyledContent>
-                <StyledTitle variant="h4">
-                    Профиль
-                </StyledTitle>
+        <Page>
+            <Content>
+                <PageTitle withMargin>
+                    {t('menu.profile')}
+                </PageTitle>
                 <Button
                     type="button"
                     variant="outline"
@@ -37,8 +33,8 @@ export const ProfilePage = () => {
                 >
                     {t('auth.logout')}
                 </Button>
-            </StyledContent>
+            </Content>
             <BottomNavigation />
-        </StyledPage>
+        </Page>
     );
 };

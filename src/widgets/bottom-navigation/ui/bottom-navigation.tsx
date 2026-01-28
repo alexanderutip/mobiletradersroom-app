@@ -22,17 +22,17 @@ interface NavItem {
 }
 
 const ALL_MENU_ITEMS: Record<string, Omit<NavItem, 'key'>> = {
-    home: { path: '/', labelKey: 'nav.home', icon: <HomeIcon /> },
-    payments: { path: '/payments', labelKey: 'nav.payments', icon: <PaymentsIcon /> },
-    support: { path: '/support', labelKey: 'nav.support', icon: <SupportIcon /> },
-    profile: { path: '/profile', labelKey: 'nav.profile', icon: <ProfileIcon /> },
-    trading: { path: '/trading', labelKey: 'nav.trading', icon: <TradingIcon /> }
+    home: { path: '/', labelKey: 'menu.home', icon: <HomeIcon /> },
+    payments: { path: '/payments', labelKey: 'menu.payments', icon: <PaymentsIcon /> },
+    support: { path: '/support', labelKey: 'menu.support', icon: <SupportIcon /> },
+    profile: { path: '/profile', labelKey: 'menu.profile', icon: <ProfileIcon /> },
+    trading: { path: '/trading', labelKey: 'menu.trading', icon: <TradingIcon /> }
 };
 
 export const BottomNavigation = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    const { t, language } = useTranslation();
+    const { t } = useTranslation();
     const theme = useTheme();
     const menuConfig = theme.custom.menu;
 
@@ -104,9 +104,7 @@ export const BottomNavigation = () => {
                                 active={active}
                                 variant="caption"
                             >
-                                {item.key === 'home'
-                                    ? t(item.labelKey)
-                                    : theme.custom.getMenuTranslation(language)?.[item.key] || t(item.labelKey)}
+                                {t(item.labelKey)}
                             </StyledLabel>
                         </StyledNavButton>
                     );

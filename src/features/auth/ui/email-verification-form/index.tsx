@@ -40,14 +40,14 @@ export const EmailVerificationForm = () => {
         defaultValues: {
             code: ''
         },
-        mode: 'onBlur'
+        mode: 'onChange'
     });
 
-    const onSubmit = async (data: EmailVerificationFormData) => {
+    const submitForm = async (data: EmailVerificationFormData) => {
         if (!email) {
             setError('root', {
                 type: 'manual',
-                message: 'Email не найден'
+                message: t('auth.emailNotFound')
             });
 
             return;
@@ -91,7 +91,7 @@ export const EmailVerificationForm = () => {
                 {t('auth.activateAccount')}
             </Alert>
 
-            <StyledForm onSubmit={handleSubmit(onSubmit)}>
+            <StyledForm onSubmit={handleSubmit(submitForm)}>
                 <ControlledInput
                     name="code"
                     control={control}
@@ -119,7 +119,7 @@ export const EmailVerificationForm = () => {
                         variant="outline"
                         onClick={() => navigate(-1)}
                     >
-                        {t('auth.back')}
+                        {t('common.back')}
                     </Button>
                     <Button
                         type="submit"

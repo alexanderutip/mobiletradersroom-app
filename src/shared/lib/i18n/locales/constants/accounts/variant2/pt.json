@@ -1,0 +1,11 @@
+{
+    "widget": {
+        "title": "Minhas Contas",
+        "tradeButton": "Negociar",
+        "addAccount": "Criar Conta"
+    },
+    "details": {
+        "title": "Conta #",
+        "tradingHistory": "Histórico de Negócios"
+    }
+}

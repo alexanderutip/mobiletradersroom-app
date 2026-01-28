@@ -1,18 +1,20 @@
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
-import {
-    StyledPage,
-    StyledContent,
-    StyledTitle
-} from './styled';
+import { useTranslation } from 'shared/lib/i18n';
+import { Page, Content } from 'shared/ui/page-layout';
+import { PageTitle } from 'shared/ui/page-title';
 
-export const PaymentsPage = () => (
-    <StyledPage>
-        <StyledContent>
-            <StyledTitle variant="h4">
-                Платежи
-            </StyledTitle>
-        </StyledContent>
-        <BottomNavigation />
-    </StyledPage>
-);
+export const PaymentsPage = () => {
+    const { t } = useTranslation();
+
+    return (
+        <Page>
+            <Content>
+                <PageTitle withMargin>
+                    {t('menu.payments')}
+                </PageTitle>
+            </Content>
+            <BottomNavigation />
+        </Page>
+    );
+};

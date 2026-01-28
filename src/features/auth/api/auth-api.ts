@@ -1,5 +1,6 @@
-import { webofficeClient } from 'shared/api/weboffice-client';
-import { getAuthParams } from 'shared/lib/api-request-params';
+import { getWebOfficeClient } from 'shared/api/weboffice-client';
+import { buildApiPath } from 'shared/constants/api';
+import { getAuthRequestParams } from 'shared/lib/api-request-params';
 
 import type { LoginResponse } from '../types';
 import type {
@@ -23,21 +24,24 @@ import type {
 } from './types';
 
 export async function login(data: LoginRequest): Promise<LoginResponse> {
-    const authParams = getAuthParams();
+    const requestData = getAuthRequestParams({
+        isAuthRequired: false,
+        additionalParams: {
+            user_email: data.email,
+            password: data.password
+        }
+    });
 
-    const requestData = {
-        ...authParams,
-        user_email: data.email,
-        password: data.password
-    };
-
-    const response = await webofficeClient.post<LoginResponseRaw>('/api/v_2/page/Login', requestData);
+    const response = await getWebOfficeClient().post<LoginResponseRaw>(
+        buildApiPath('page', 'Login'),
+        requestData
+    );
 
     if (response.data.result === 'success' && response.data.values) {
         const loginResponse: LoginResponse = {
             result: 'success',
             token: response.data.values.auth_token,
-            tokenExpire: '',
+            tokenExpire: response.data.values.auth_token_expire ? String(response.data.values.auth_token_expire) : '',
             userId: response.data.values.user_id
         };
 
@@ -59,23 +63,26 @@ export async function login(data: LoginRequest): Promise<LoginResponse> {
 }
 
 export const register = async (data: RegisterRequest): Promise<RegisterResponse> => {
-    const authParams = getAuthParams();
+    const requestData = getAuthRequestParams({
+        isAuthRequired: false,
+        additionalParams: {
+            email: data.email,
+            first_name: data.name,
+            second_name: data.surname,
+            login: data.login || data.email,
+            password: data.password,
+            ...(data.passwordRepeat && { password_repeat: data.passwordRepeat }),
+            ...(data.country && { country: data.country }),
+            ...(data.patronymic && { patronymic: data.patronymic }),
+            ...(data.phone && { phone: data.phone }),
+            ...(data.isPasswordHash && { password_hash: data.isPasswordHash ? 1 : 0 })
+        }
+    });
 
-    const requestData = {
-        ...authParams,
-        email: data.email,
-        first_name: data.name,
-        second_name: data.surname,
-        login: data.login || data.email,
-        password: data.password,
-        ...(data.passwordRepeat && { password_repeat: data.passwordRepeat }),
-        ...(data.country && { country: data.country }),
-        ...(data.patronymic && { patronymic: data.patronymic }),
-        ...(data.phone && { phone: data.phone }),
-        ...(data.isPasswordHash && { password_hash: data.isPasswordHash ? 1 : 0 })
-    };
-
-    const response = await webofficeClient.post<RegisterResponseRaw>('/api/v_2/page/RegisterUser', requestData);
+    const response = await getWebOfficeClient().post<RegisterResponseRaw>(
+        buildApiPath('page', 'RegisterUser'),
+        requestData
+    );
 
     if (response.data.result === 'success' && response.data.values) {
         return {
@@ -101,7 +108,10 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
 };
 
 export const activate = async (data: ActivateRequest): Promise<ActivateResponse> => {
-    const response = await webofficeClient.post<ActivateResponse>('/v3/activate', data);
+    const response = await getWebOfficeClient().post<ActivateResponse>(
+        buildApiPath('v3', 'activate'),
+        data
+    );
 
     return response.data;
 };
@@ -141,16 +151,16 @@ export const verifyEmail = (): Promise<VerifyEmailResponse> =>
 export const generateRecoveryPasswordLetter = async (
     data: PasswordRecoveryRequest
 ): Promise<PasswordRecoveryResponse> => {
-    const authParams = getAuthParams();
+    const requestData = getAuthRequestParams({
+        isAuthRequired: false,
+        additionalParams: {
+            user_email: data.email,
+            type_link_url: 2
+        }
+    });
 
-    const requestData = {
-        ...authParams,
-        user_email: data.email,
-        type_link_url: 2
-    };
-
-    const response = await webofficeClient.post<PasswordRecoveryResponseRaw>(
-        '/api/v_2/page/GenerateRecoveryPasswordLetter',
+    const response = await getWebOfficeClient().post<PasswordRecoveryResponseRaw>(
+        buildApiPath('page', 'GenerateRecoveryPasswordLetter'),
         requestData
     );
 
@@ -178,18 +188,18 @@ export const generateRecoveryPasswordLetter = async (
 export const changePasswordWithActivationKey = async (
     data: ChangePasswordWithKeyRequest
 ): Promise<ChangePasswordWithKeyResponse> => {
-    const authParams = getAuthParams();
+    const requestData = getAuthRequestParams({
+        isAuthRequired: false,
+        additionalParams: {
+            user_email: data.email,
+            activation_key: data.activationKey,
+            new_password: data.newPassword,
+            password_repeat: data.passwordRepeat
+        }
+    });
 
-    const requestData = {
-        ...authParams,
-        user_email: data.email,
-        activation_key: data.activationKey,
-        new_password: data.newPassword,
-        password_repeat: data.passwordRepeat
-    };
-
-    const response = await webofficeClient.post<ChangePasswordWithKeyResponseRaw>(
-        '/api/v_2/page/ChangePassword',
+    const response = await getWebOfficeClient().post<ChangePasswordWithKeyResponseRaw>(
+        buildApiPath('page', 'ChangePassword'),
         requestData
     );
 

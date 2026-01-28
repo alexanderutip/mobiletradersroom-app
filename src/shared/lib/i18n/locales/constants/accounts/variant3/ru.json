@@ -1,0 +1,11 @@
+{
+    "widget": {
+        "title": "Торговые счета",
+        "tradeButton": "Перейти к торговле",
+        "addAccount": "Новый счет"
+    },
+    "details": {
+        "title": "Торговый счет ",
+        "tradingHistory": "Торговые операции"
+    }
+}
