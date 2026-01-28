@@ -31,5 +31,9 @@ src/settings/theme/
 *.sln
 *.sw?
 
+# Public folder - ignore all except .gitignore and .gitkeep
 public/**
+!public/.gitignore
+!public/*/
+!public/**/
 !**/.gitkeep
