@@ -1,4 +1,3 @@
-// Menu icons variant 2
 import MainIcon from './Main.svg?react';
 import PaymentsIconSvg from './Payments.svg?react';
 import ProfileIconSvg from './Profile.svg?react';
