@@ -5,18 +5,13 @@
         "enable": true
     },
     {
-        "key": "support",
+        "key": "profile",
         "order": 2,
         "enable": true
     },
     {
-        "key": "profile",
-        "order": 3,
-        "enable": true
-    },
-    {
         "key": "trading",
-        "order": 4,
+        "order": 3,
         "enable": true
     }
 ]

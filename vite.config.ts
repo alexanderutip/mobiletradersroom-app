@@ -10,6 +10,9 @@ interface BuildConfig {
     constants: {
       [key: string]: number;
     };
+    icons?: {
+      [key: string]: number;
+    };
 }
 
 const loadBuildConfig = (): BuildConfig => {
@@ -33,6 +36,13 @@ export default defineConfig(() => {
     const menuFolder = getVariantFolder('menu');
     const authFolder = getVariantFolder('auth');
     const accountsFolder = getVariantFolder('accounts');
+    
+    const getIconsVariantFolder = (key: string): string => {
+        const variantNumber = buildConfig.icons?.[key] || 1;
+        return `variant${variantNumber}`;
+    };
+    
+    const menuIconsFolder = getIconsVariantFolder('menu');
 
   return {
     plugins: [
@@ -68,6 +78,7 @@ export default defineConfig(() => {
         '@constants/menu': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/menu/${menuFolder}`),
         '@constants/auth': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/auth/${authFolder}`),
         '@constants/accounts': path.resolve(__dirname, `./src/shared/lib/i18n/locales/constants/accounts/${accountsFolder}`),
+        '@icons/menu': path.resolve(__dirname, `./src/shared/ui/icons/menu/${menuIconsFolder}`),
       },
     },
     server: {

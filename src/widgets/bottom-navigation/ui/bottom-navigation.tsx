@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 
 import { useTranslation } from 'shared/lib/i18n';
 import { useTheme } from 'shared/lib/theme/use-theme';
-import { HomeIcon, PaymentsIcon, SupportIcon, ProfileIcon, TradingIcon } from 'shared/ui/icons';
+import { HomeIcon, PaymentsIcon, ProfileIcon, TradingIcon } from 'shared/ui/icons';
 
 import {
     StyledNav,
@@ -24,7 +24,6 @@ interface NavItem {
 const ALL_MENU_ITEMS: Record<string, Omit<NavItem, 'key'>> = {
     home: { path: '/', labelKey: 'menu.home', icon: <HomeIcon /> },
     payments: { path: '/payments', labelKey: 'menu.payments', icon: <PaymentsIcon /> },
-    support: { path: '/support', labelKey: 'menu.support', icon: <SupportIcon /> },
     profile: { path: '/profile', labelKey: 'menu.profile', icon: <ProfileIcon /> },
     trading: { path: '/trading', labelKey: 'menu.trading', icon: <TradingIcon /> }
 };
@@ -47,7 +46,6 @@ export const BottomNavigation = () => {
         if (config.length === 0) {
             const defaultItems: Array<NavItem> = [
                 { ...ALL_MENU_ITEMS.payments, key: 'payments' },
-                { ...ALL_MENU_ITEMS.support, key: 'support' },
                 { ...ALL_MENU_ITEMS.profile, key: 'profile' },
                 { ...ALL_MENU_ITEMS.trading, key: 'trading' }
             ];
