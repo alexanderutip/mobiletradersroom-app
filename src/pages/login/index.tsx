@@ -9,9 +9,9 @@ import { Button } from 'shared/ui';
 import {
     StyledPage,
     StyledContainer,
-    StyledHeader,
     StyledLinkContainer,
-    StyledLink
+    StyledLink,
+    StyledFooter
 } from './styled';
 
 export const LoginPage = () => {
@@ -21,9 +21,6 @@ export const LoginPage = () => {
     return (
         <StyledPage>
             <StyledContainer>
-                <StyledHeader>
-                    <LanguageSelector />
-                </StyledHeader>
                 <LoginForm />
                 <Button
                     type="button"
@@ -42,6 +39,9 @@ export const LoginPage = () => {
                     </StyledLink>
                 </StyledLinkContainer>
             </StyledContainer>
+            <StyledFooter>
+                <LanguageSelector />
+            </StyledFooter>
         </StyledPage>
     );
 };

@@ -1,10 +1,9 @@
 import { MenuItem, FormControl } from '@mui/material';
 
-import { useLanguageStore, useTranslation } from 'shared/lib/i18n';
+import { useLanguageStore } from 'shared/lib/i18n';
 
 import {
     StyledContainer,
-    StyledLabel,
     StyledSelect
 } from './styled';
 
@@ -16,13 +15,9 @@ const LANGUAGES = [
 
 export const LanguageSelector = () => {
     const { language, setLanguage } = useLanguageStore();
-    const { t } = useTranslation();
 
     return (
         <StyledContainer>
-            <StyledLabel htmlFor="language-select">
-                {t('language.english')} / {t('language.russian')} / {t('language.portuguese')}
-            </StyledLabel>
             <FormControl size="small">
                 <StyledSelect
                     id="language-select"

@@ -6,7 +6,8 @@ export const StyledPage = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.palette.background.default,
-    padding: '0px 8px'
+    padding: '0px 8px',
+    paddingBottom: `56px`
 }));
 
 export const StyledContainer = styled(Container)(() => ({
@@ -17,9 +18,15 @@ export const StyledContainer = styled(Container)(() => ({
     gap: '12px'
 }));
 
-export const StyledHeader = styled(Box)({
+export const StyledFooter = styled(Box)({
+    position: 'fixed',
+    bottom: 0,
+    left: 0,
+    right: 0,
     display: 'flex',
-    justifyContent: 'flex-end'
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: '16px 0'
 });
 
 export const StyledLinkContainer = styled(Box)({
