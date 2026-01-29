@@ -74,9 +74,8 @@
         },
         "details": {
             "title": "Счет ",
-            "type": "Тип счета",
             "accountType": "Тип счета",
-            "balance": "Баланс",
+            "balance": "Средства",
             "bonus": "Бонус",
             "withdrawable": "Доступно для вывода",
             "deposit": "Пополнение средств",
