@@ -8,6 +8,7 @@ import type { Account } from 'entities/account';
 import {
     StyledMenuItem,
     StyledAccountInfo,
+    StyledAccountRow,
     StyledAccountType,
     StyledAccountBalance,
     StyledBalanceAmount,
@@ -51,6 +52,15 @@ export const AccountDropdown = ({
                 vertical: 'top',
                 horizontal: 'left'
             }}
+            PaperProps={{
+                sx: {
+                    '& .MuiList-root': {
+                        padding: 0
+                    },
+                    maxWidth: 'calc(100vw - 32px)',
+                    width: 'calc(100vw - 32px)'
+                }
+            }}
         >
             {accounts.map((account) => {
                 const accountType = account.demo_group
@@ -69,9 +79,19 @@ export const AccountDropdown = ({
                         }}
                     >
                         <StyledAccountInfo>
-                            <StyledAccountType>
-                                {accountType} {account.server_account}
-                            </StyledAccountType>
+                            <StyledAccountRow>
+                                <StyledAccountType>
+                                    {accountType} {account.server_account}
+                                </StyledAccountType>
+                                <StyledAccountBalance>
+                                    <StyledBalanceAmount>
+                                        {balance}
+                                    </StyledBalanceAmount>
+                                    <StyledBalanceCurrency>
+                                        {account.curr}
+                                    </StyledBalanceCurrency>
+                                </StyledAccountBalance>
+                            </StyledAccountRow>
                             <Typography
                                 variant="caption"
                                 color="text.secondary"
@@ -79,14 +99,6 @@ export const AccountDropdown = ({
                                 {account.group}
                             </Typography>
                         </StyledAccountInfo>
-                        <StyledAccountBalance>
-                            <StyledBalanceAmount>
-                                {balance}
-                            </StyledBalanceAmount>
-                            <StyledBalanceCurrency>
-                                {account.curr}
-                            </StyledBalanceCurrency>
-                        </StyledAccountBalance>
                     </StyledMenuItem>
                 );
             })}
