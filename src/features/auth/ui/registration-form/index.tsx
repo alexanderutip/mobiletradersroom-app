@@ -18,7 +18,6 @@ import { Button, Input } from 'shared/ui';
 import { useRegister } from '../../api/use-register';
 import { useVerifyEmail } from '../../api/use-verify-email';
 import {
-    MAX_COUNTRY_SUGGESTIONS,
     MAX_REGISTRATION_PASSWORD_LENGTH,
     MAX_EMAIL_LENGTH,
     COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS
@@ -49,6 +48,7 @@ export const RegistrationForm = () => {
     const [showCountrySuggestions, setShowCountrySuggestions] = useState(false);
     const [documentAgreements, setDocumentAgreements] = useState<Record<string, boolean>>({});
     const countrySuggestionsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const countryContainerRef = useRef<HTMLDivElement>(null);
 
     const registerMutation = useRegister();
     const { isPending } = registerMutation;
@@ -89,15 +89,17 @@ export const RegistrationForm = () => {
             return [];
         }
 
+        const query = countrySearchQuery.trim().toLowerCase();
         let filtered = allCountries;
 
-        if (countrySearchQuery.trim().length > 0) {
-            const lowerQuery = countrySearchQuery.toLowerCase().trim();
+        if (query.length > 0) {
             filtered = allCountries.filter(
-                (countryItem) => countryItem.name.toLowerCase().includes(lowerQuery)
-                    || countryItem.code.toLowerCase().includes(lowerQuery)
+                (countryItem) => countryItem.name.toLowerCase().includes(query)
+                    || countryItem.code.toLowerCase().includes(query)
             );
         }
+
+        filtered = filtered.filter((countryItem) => countryItem.name !== 'Default');
 
         if (blockReg) {
             const blockedCountriesUpper = blockedCountries.map((code) => code.toUpperCase());
@@ -106,7 +108,7 @@ export const RegistrationForm = () => {
             );
         }
 
-        return filtered.slice(0, MAX_COUNTRY_SUGGESTIONS).sort((a, b) => a.name.localeCompare(b.name));
+        return filtered.sort((a, b) => a.name.localeCompare(b.name));
     }, [allCountries, countrySearchQuery, blockReg, blockedCountries]);
 
     useEffect(() => {
@@ -303,7 +305,7 @@ export const RegistrationForm = () => {
                 autoComplete="family-name"
             />
 
-            <StyledCountryContainer>
+            <StyledCountryContainer ref={countryContainerRef}>
                 <Controller
                     name="country"
                     control={control}
@@ -317,15 +319,27 @@ export const RegistrationForm = () => {
                                     field.onChange(e);
                                     handleCountryChange(e.target.value);
                                 }}
-                                onBlur={() => {
+                                onBlur={(e) => {
                                     field.onBlur();
+
                                     if (countrySuggestionsTimeoutRef.current) {
                                         clearTimeout(countrySuggestionsTimeoutRef.current);
                                     }
+
+                                    const blurRelatedTarget = e.relatedTarget;
+
                                     countrySuggestionsTimeoutRef.current = setTimeout(() => {
-                                        if (!document.activeElement?.closest('.country-suggestions')) {
+                                        const focusInSuggestions = document.activeElement?.closest('.country-suggestions');
+                                        const focusInCountryField
+                                            = countryContainerRef.current?.contains(document.activeElement);
+
+                                        const focusMovedInsideContainer = blurRelatedTarget !== null
+                                            && countryContainerRef.current?.contains(blurRelatedTarget);
+
+                                        if (!focusInSuggestions && !focusInCountryField && !focusMovedInsideContainer) {
                                             setShowCountrySuggestions(false);
                                         }
+
                                         countrySuggestionsTimeoutRef.current = null;
                                     }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
                                 }}
