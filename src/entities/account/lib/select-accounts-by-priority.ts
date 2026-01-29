@@ -1,11 +1,11 @@
 import type { Account } from '../types';
 
 const ARRAY_START_INDEX = 0;
-const MIN_LIVE_FOR_MIXED = 2;
 
 export const selectAccountsByPriority = (
     sortedAccounts: Array<Account>,
-    limit = 3
+    limit = 3,
+    minLiveForMixed = 2
 ): Array<Account> => {
     if (sortedAccounts.length <= limit) {
         return sortedAccounts;
@@ -20,8 +20,8 @@ export const selectAccountsByPriority = (
     let selectedLiveCount: number;
 
     switch (true) {
-        case liveCount >= MIN_LIVE_FOR_MIXED && demoCount >= limit - MIN_LIVE_FOR_MIXED:
-            selectedLiveCount = MIN_LIVE_FOR_MIXED;
+        case liveCount >= minLiveForMixed && demoCount >= limit - minLiveForMixed:
+            selectedLiveCount = minLiveForMixed;
             break;
         default:
             selectedLiveCount = Math.min(limit, liveCount);
