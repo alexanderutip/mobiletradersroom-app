@@ -75,7 +75,6 @@
         },
         "details": {
             "title": "Account ",
-            "type": "Account Type",
             "accountType": "Account Type",
             "balance": "Equity",
             "bonus": "Bonus",
