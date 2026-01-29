@@ -1,2 +1,1 @@
-export const ACCOUNTS_DISPLAY_LIMIT = 4;
-export const ACCOUNTS_COLLAPSED_LIMIT = 3;
+export const ACCOUNTS_DISPLAY_LIMIT = 3;
