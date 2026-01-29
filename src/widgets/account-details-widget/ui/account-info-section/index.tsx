@@ -17,9 +17,11 @@ interface AccountInfoSectionProps {
 export const AccountInfoSection = ({ account }: AccountInfoSectionProps) => {
     const { t } = useTranslation();
 
-    const accountType = account.demo_group
+    const liveOrDemo = account.demo_group
         ? t('accounts.account.demo')
         : t('accounts.account.live');
+
+    const accountTypeValue = `${account.group} (${liveOrDemo})`;
 
     const balance = account.balance.toFixed(DECIMAL_PLACES);
 
@@ -32,18 +34,10 @@ export const AccountInfoSection = ({ account }: AccountInfoSectionProps) => {
         <StyledInfoSection>
             <StyledInfoRow>
                 <StyledInfoLabel>
-                    {t('accounts.details.type')}
-                </StyledInfoLabel>
-                <StyledInfoValue>
-                    {accountType}
-                </StyledInfoValue>
-            </StyledInfoRow>
-            <StyledInfoRow>
-                <StyledInfoLabel>
                     {t('accounts.details.accountType')}
                 </StyledInfoLabel>
                 <StyledInfoValue>
-                    {account.group}
+                    {accountTypeValue}
                 </StyledInfoValue>
             </StyledInfoRow>
             <StyledInfoRow>

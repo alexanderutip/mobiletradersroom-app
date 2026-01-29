@@ -75,7 +75,6 @@
         },
         "details": {
             "title": "Conta ",
-            "type": "Tipo de Conta",
             "accountType": "Tipo de Conta",
             "balance": "Equidade",
             "bonus": "Bônus",
