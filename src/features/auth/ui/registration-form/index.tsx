@@ -20,7 +20,6 @@ import { useVerifyEmail } from '../../api/use-verify-email';
 import {
     MAX_REGISTRATION_PASSWORD_LENGTH,
     MAX_EMAIL_LENGTH,
-    COUNTRY_PLACEHOLDER,
     COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS
 } from '../../constants';
 import { createRegistrationSchema } from '../../lib/registration-schema';
@@ -90,22 +89,17 @@ export const RegistrationForm = () => {
             return [];
         }
 
-        const normalizedQuery = countrySearchQuery.trim();
-        const effectiveQuery = (normalizedQuery === ''
-            || normalizedQuery.toLowerCase() === COUNTRY_PLACEHOLDER.toLowerCase())
-            ? ''
-            : normalizedQuery.toLowerCase();
-
+        const query = countrySearchQuery.trim().toLowerCase();
         let filtered = allCountries;
 
-        if (effectiveQuery.length > 0) {
+        if (query.length > 0) {
             filtered = allCountries.filter(
-                (countryItem) => countryItem.name.toLowerCase().includes(effectiveQuery)
-                    || countryItem.code.toLowerCase().includes(effectiveQuery)
+                (countryItem) => countryItem.name.toLowerCase().includes(query)
+                    || countryItem.code.toLowerCase().includes(query)
             );
         }
 
-        filtered = filtered.filter((countryItem) => countryItem.name !== COUNTRY_PLACEHOLDER);
+        filtered = filtered.filter((countryItem) => countryItem.name !== 'Default');
 
         if (blockReg) {
             const blockedCountriesUpper = blockedCountries.map((code) => code.toUpperCase());
@@ -174,10 +168,7 @@ export const RegistrationForm = () => {
     const handleCountryChange = (value: string) => {
         const previousCountryCode = selectedCountry?.code;
         setSelectedCountry(null);
-        const normalizedValue = value.trim() === '' || value.trim() === COUNTRY_PLACEHOLDER
-            ? ''
-            : value;
-        setCountrySearchQuery(normalizedValue);
+        setCountrySearchQuery(value);
         setShowCountrySuggestions(true);
 
         if (previousCountryCode && value !== selectedCountry?.name) {
@@ -321,28 +312,30 @@ export const RegistrationForm = () => {
                         <>
                             <Input
                                 {...field}
-                                value={field.value === '' || field.value === COUNTRY_PLACEHOLDER
-                                    ? ''
-                                    : (field.value ?? '')}
                                 label={t('auth.country')}
                                 type="text"
                                 onChange={(e) => {
                                     field.onChange(e);
                                     handleCountryChange(e.target.value);
                                 }}
-                                onBlur={() => {
+                                onBlur={(e) => {
                                     field.onBlur();
 
                                     if (countrySuggestionsTimeoutRef.current) {
                                         clearTimeout(countrySuggestionsTimeoutRef.current);
                                     }
 
+                                    const blurRelatedTarget = e.relatedTarget;
+
                                     countrySuggestionsTimeoutRef.current = setTimeout(() => {
                                         const focusInSuggestions = document.activeElement?.closest('.country-suggestions');
                                         const focusInCountryField
                                             = countryContainerRef.current?.contains(document.activeElement);
 
-                                        if (!focusInSuggestions && !focusInCountryField) {
+                                        const focusMovedInsideContainer = blurRelatedTarget !== null
+                                            && countryContainerRef.current?.contains(blurRelatedTarget);
+
+                                        if (!focusInSuggestions && !focusInCountryField && !focusMovedInsideContainer) {
                                             setShowCountrySuggestions(false);
                                         }
 
@@ -355,7 +348,7 @@ export const RegistrationForm = () => {
                                 error={fieldState.error?.message}
                                 fullWidth
                                 autoComplete="country"
-                                placeholder={COUNTRY_PLACEHOLDER}
+                                placeholder="Default"
                             />
                             {showCountrySuggestions && filteredSuggestions.length > 0 && (
                                 <StyledSuggestions className="country-suggestions">

@@ -14,7 +14,6 @@ export const MIN_SEARCH_QUERY_LENGTH = 1;
 export const MAX_COUNTRY_SUGGESTIONS = 5;
 export const MAX_DROPDOWN_HEIGHT = 60;
 
-export const COUNTRY_PLACEHOLDER = 'Default';
 export const COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS = 200;
 
 export const EMAIL_REGEX = /^[a-zA-Z0-9@._-]+$/;
