@@ -77,7 +77,7 @@
             "title": "Conta ",
             "type": "Tipo de Conta",
             "accountType": "Tipo de Conta",
-            "balance": "Saldo",
+            "balance": "Equidade",
             "bonus": "Bônus",
             "withdrawable": "Disponível para Saque",
             "deposit": "Depositar Fundos",

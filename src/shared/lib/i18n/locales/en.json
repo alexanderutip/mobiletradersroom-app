@@ -77,7 +77,7 @@
             "title": "Account ",
             "type": "Account Type",
             "accountType": "Account Type",
-            "balance": "Balance",
+            "balance": "Equity",
             "bonus": "Bonus",
             "withdrawable": "Available for Withdrawal",
             "deposit": "Deposit Funds",
