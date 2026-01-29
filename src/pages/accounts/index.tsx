@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 
 import { AccountsList, MAX_ACCOUNTS_COUNT } from 'widgets/accounts-widget';
-import { BottomNavigation } from 'widgets/bottom-navigation';
 
 import { useBalanceInfoQuery, sortAccounts } from 'entities/account';
 
@@ -34,7 +33,7 @@ export const AccountsPage = () => {
     return (
         <Page>
             <Content>
-                <PageHeader>
+                <PageHeader showBack>
                     <PageTitle>
                         {title}
                     </PageTitle>
@@ -57,7 +56,6 @@ export const AccountsPage = () => {
                     </StyledCreateButton>
                 )}
             </Content>
-            <BottomNavigation />
         </Page>
     );
 };

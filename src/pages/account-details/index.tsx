@@ -3,7 +3,6 @@ import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 
 import { AccountDetailsWidget, ErrorState } from 'widgets/account-details-widget';
-import { BottomNavigation } from 'widgets/bottom-navigation';
 
 import { AccountSelectorHeader } from 'features/account-selector';
 
@@ -61,10 +60,6 @@ export const AccountDetailsPage = () => {
         }
     }, [location.state]);
 
-    const handleBack = () => {
-        navigate(-1);
-    };
-
     const handleTradingHistory = () => {
         if (accountIdNumber) {
             navigate(`/trading/history/${accountIdNumber}`);
@@ -79,24 +74,20 @@ export const AccountDetailsPage = () => {
                 <Content>
                     <CircularProgress />
                 </Content>
-                <BottomNavigation />
             </Page>
         );
     }
 
     if (isError || !accountIdNumber || !account) {
         return (
-            <ErrorState
-                onBack={handleBack}
-                t={t}
-            />
+            <ErrorState t={t} />
         );
     }
 
     return (
         <Page>
             <Content>
-                <PageHeader onBack={handleBack}>
+                <PageHeader showBack>
                     <AccountSelectorHeader
                         accountId={accountIdNumber}
                     />
@@ -119,8 +110,6 @@ export const AccountDetailsPage = () => {
                 notification={notification}
                 onClose={() => setNotification(null)}
             />
-
-            <BottomNavigation />
         </Page>
     );
 };
