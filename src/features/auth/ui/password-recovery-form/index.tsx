@@ -96,6 +96,7 @@ export const PasswordRecoveryForm = () => {
                 autoComplete="email"
                 autoCapitalize="none"
                 maxLength={MAX_EMAIL_LENGTH}
+                showClearButton
             />
 
             {emailNotFound && (

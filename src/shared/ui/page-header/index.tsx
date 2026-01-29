@@ -1,26 +1,31 @@
 import { ArrowBack as ArrowBackIcon } from '@mui/icons-material';
+import { useNavigate } from 'react-router-dom';
 
 import { Logo } from '../logo';
 
 import { StyledHeader, StyledBackButton } from './styled';
 
 interface PageHeaderProps {
-    onBack?: () => void;
+    showBack?: boolean;
     children?: React.ReactNode;
 }
 
-export const PageHeader = ({ onBack, children }: PageHeaderProps) => (
-    <StyledHeader>
-        {!!onBack && (
-            <StyledBackButton onClick={onBack}>
-                <ArrowBackIcon />
-            </StyledBackButton>
-        )}
-        <Logo
-            width={40}
-            height={40}
-            alt="Company Logo"
-        />
-        {children}
-    </StyledHeader>
-);
+export const PageHeader = ({ showBack, children }: PageHeaderProps) => {
+    const navigate = useNavigate();
+
+    return (
+        <StyledHeader>
+            {showBack === true && (
+                <StyledBackButton onClick={() => navigate(-1)}>
+                    <ArrowBackIcon />
+                </StyledBackButton>
+            )}
+            <Logo
+                width={40}
+                height={40}
+                alt="Company Logo"
+            />
+            {children}
+        </StyledHeader>
+    );
+};
