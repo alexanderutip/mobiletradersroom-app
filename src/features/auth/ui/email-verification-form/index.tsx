@@ -127,7 +127,7 @@ export const EmailVerificationForm = () => {
                         fullWidth
                         disabled={isPending || !isValid}
                     >
-                        {isPending ? 'Подтверждение...' : 'Подтвердить'}
+                        {t('auth.continue')}
                     </Button>
                 </StyledButtonsContainer>
             </StyledForm>
