@@ -1,6 +1,6 @@
-import { useState, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useState, useRef, type InputHTMLAttributes, type ReactNode, ChangeEvent } from 'react';
 
-import { EyeIcon, EyeOffIcon } from 'shared/ui/icons';
+import { EyeIcon, EyeOffIcon, ClearIcon } from 'shared/ui/icons';
 
 import {
     StyledInputContainer,
@@ -20,6 +20,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     leftIcon?: ReactNode;
     rightIcon?: ReactNode;
     showPasswordToggle?: boolean;
+    showClearButton?: boolean;
 }
 
 const RADIX_BASE = 36;
@@ -33,27 +34,36 @@ export const Input = ({
     leftIcon,
     rightIcon,
     showPasswordToggle = false,
+    showClearButton = false,
     id,
     type,
     value,
     onFocus,
     onBlur,
+    onChange,
     ...props
 }: InputProps) => {
     const [showPassword, setShowPassword] = useState(false);
+    const [isFocused, setIsFocused] = useState(false);
+    const inputRef = useRef<HTMLInputElement>(null);
     const inputId = id || `input-${Math.random().toString(RADIX_BASE).substr(ID_START_INDEX, ID_LENGTH)}`;
     const isPassword = type === 'password';
     const inputType = isPassword && showPassword ? 'text' : type;
     const shouldShowEyeIcon = showPasswordToggle && isPassword;
+    const hasValue = value !== undefined && value !== null && String(value).length > 0;
+    const shouldShowClearButton = showClearButton && !shouldShowEyeIcon && isFocused && hasValue;
     const hasError = Boolean(error);
     const hasLeftIcon = Boolean(leftIcon);
-    const hasRightIcon = Boolean(rightIcon && !shouldShowEyeIcon);
+    const hasRightIcon = shouldShowEyeIcon || shouldShowClearButton || Boolean(rightIcon);
+    const showCustomRightIcon = hasRightIcon && !shouldShowEyeIcon && !shouldShowClearButton;
 
     const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+        setIsFocused(true);
         onFocus?.(e);
     };
 
     const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+        setIsFocused(false);
         onBlur?.(e);
     };
 
@@ -76,14 +86,16 @@ export const Input = ({
                 )}
                 <StyledInput
                     hasLeftIcon={hasLeftIcon}
-                    hasRightIcon={hasRightIcon || shouldShowEyeIcon}
+                    hasRightIcon={hasRightIcon}
                     hasError={hasError}
+                    inputRef={inputRef}
                     inputProps={{
                         id: inputId,
                         type: inputType,
                         value: value,
                         onFocus: handleFocus,
                         onBlur: handleBlur,
+                        onChange,
                         ...props
                     }}
                 />
@@ -101,7 +113,22 @@ export const Input = ({
                         )}
                     </StyledIconButton>
                 )}
-                {hasRightIcon && (
+                {shouldShowClearButton && (
+                    <StyledIconButton
+                        type="button"
+                        onMouseDown={(e) => {
+                            e.preventDefault();
+                            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+                            onChange?.({ target: { value: '' } } as ChangeEvent<HTMLInputElement>);
+                            inputRef.current?.focus();
+                        }}
+                        tabIndex={-1}
+                        aria-label="Очистить поле"
+                    >
+                        <ClearIcon />
+                    </StyledIconButton>
+                )}
+                {showCustomRightIcon && (
                     <StyledRightIconContainer>
                         {rightIcon}
                     </StyledRightIconContainer>

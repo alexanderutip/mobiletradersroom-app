@@ -248,6 +248,7 @@ export const RegistrationForm = () => {
                         autoCapitalize="none"
                         maxLength={MAX_EMAIL_LENGTH}
                         error={fieldState.error?.message}
+                        showClearButton
                         onChange={(e) => {
                             field.onChange(e);
                             if (e.target.value) {
