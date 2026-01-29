@@ -1,11 +1,11 @@
 import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+
+import { selectAccountsByPriority, type Account } from 'entities/account';
 
 import { AccountItem } from '../account-item';
 
-import { ACCOUNTS_DISPLAY_LIMIT, ACCOUNTS_COLLAPSED_LIMIT } from './constants';
-
-import type { Account } from 'entities/account';
+import { ACCOUNTS_DISPLAY_LIMIT } from './constants';
 
 import { StyledAccountsList, StyledExpandButton, StyledExpandIcon } from './styled';
 
@@ -25,11 +25,25 @@ export const AccountsList = ({
     const [isExpanded, setIsExpanded] = useState(false);
 
     const shouldShowExpand = showExpand && accounts.length > ACCOUNTS_DISPLAY_LIMIT;
-    const displayLimit = shouldShowExpand && !isExpanded
-        ? ACCOUNTS_COLLAPSED_LIMIT
-        : accounts.length;
 
-    const displayedAccounts = accounts.slice(0, displayLimit);
+    const displayedAccounts = useMemo(() => {
+        if (accounts.length <= ACCOUNTS_DISPLAY_LIMIT) {
+            return accounts;
+        }
+
+        const priorityAccounts = selectAccountsByPriority(accounts, ACCOUNTS_DISPLAY_LIMIT);
+
+        if (!isExpanded) {
+            return priorityAccounts;
+        }
+
+        const priorityAccountIds = new Set(priorityAccounts.map((account) => account.account_id));
+        const remainingAccounts = accounts.filter(
+            (account) => !priorityAccountIds.has(account.account_id)
+        );
+
+        return [...priorityAccounts, ...remainingAccounts];
+    }, [accounts, isExpanded]);
 
     const handleToggle = () => {
         setIsExpanded((prev) => !prev);
