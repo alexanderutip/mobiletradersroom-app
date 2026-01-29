@@ -3,8 +3,10 @@ import { styled, MenuItem, Box, Typography } from '@mui/material';
 const SPACING_ONE = 1;
 const SPACING_TWO = 2;
 const SPACING_HALF = 0.5;
-const MENU_ITEM_MIN_WIDTH = '250px';
+const MENU_ITEM_MIN_WIDTH = '350px';
 const BALANCE_GAP = '4px';
+const BALANCE_AMOUNT_WIDTH = '110px';
+const CURRENCY_WIDTH = '45px';
 
 export const StyledMenuItem = styled(MenuItem)(({ theme }) => ({
     display: 'flex',
@@ -27,30 +29,47 @@ export const StyledAccountInfo = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(SPACING_HALF),
-    flex: 1
+    flex: 1,
+    width: '100%'
+}));
+
+export const StyledAccountRow = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: theme.spacing(SPACING_ONE),
+    width: '100%'
 }));
 
 export const StyledAccountType = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
     fontWeight: 600,
-    color: theme.palette.text.primary
+    color: theme.palette.text.primary,
+    flexShrink: 0
 }));
 
 export const StyledAccountBalance = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'baseline',
     gap: BALANCE_GAP,
-    marginLeft: theme.spacing(SPACING_ONE)
+    flexShrink: 0,
+    width: `calc(${BALANCE_AMOUNT_WIDTH} + ${BALANCE_GAP} + ${CURRENCY_WIDTH})`
 }));
 
 export const StyledBalanceAmount = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
     fontWeight: 600,
-    color: theme.palette.text.primary
+    color: theme.palette.text.primary,
+    textAlign: 'right',
+    width: BALANCE_AMOUNT_WIDTH,
+    display: 'inline-block'
 }));
 
 export const StyledBalanceCurrency = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
-    color: theme.palette.text.secondary
+    color: theme.palette.text.secondary,
+    width: CURRENCY_WIDTH,
+    display: 'inline-block'
 }));
