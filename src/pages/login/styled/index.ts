@@ -1,7 +1,5 @@
 import { styled, Box, Container, Button as MuiButton } from '@mui/material';
 
-const FOOTER_HEIGHT = 56;
-
 export const StyledPage = styled(Box)(({ theme }) => ({
     minHeight: '100vh',
     display: 'flex',
@@ -9,7 +7,7 @@ export const StyledPage = styled(Box)(({ theme }) => ({
     justifyContent: 'center',
     backgroundColor: theme.palette.background.default,
     padding: '0px 8px',
-    paddingBottom: `${FOOTER_HEIGHT}px`
+    paddingBottom: `56px`
 }));
 
 export const StyledContainer = styled(Container)(() => ({
