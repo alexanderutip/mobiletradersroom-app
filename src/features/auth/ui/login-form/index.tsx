@@ -120,6 +120,7 @@ export const LoginForm = () => {
                             autoCapitalize="none"
                             maxLength={MAX_EMAIL_LENGTH}
                             error={errorMessage}
+                            showClearButton
                             onChange={(e) => {
                                 field.onChange(e);
                                 if (e.target.value) {
