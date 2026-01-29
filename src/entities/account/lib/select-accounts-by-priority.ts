@@ -11,21 +11,24 @@ export const selectAccountsByPriority = (
         return sortedAccounts;
     }
 
-    const liveAccounts = sortedAccounts.filter((account) => !account.demo_group);
-    const demoAccounts = sortedAccounts.filter((account) => account.demo_group);
+    const liveAccounts: Array<Account> = [];
+    const demoAccounts: Array<Account> = [];
+
+    for (const account of sortedAccounts) {
+        if (account.demo_group) {
+            demoAccounts.push(account);
+        } else {
+            liveAccounts.push(account);
+        }
+    }
 
     const liveCount = liveAccounts.length;
     const demoCount = demoAccounts.length;
 
-    let selectedLiveCount: number;
-
-    switch (true) {
-        case liveCount >= minLiveForMixed && demoCount >= limit - minLiveForMixed:
-            selectedLiveCount = minLiveForMixed;
-            break;
-        default:
-            selectedLiveCount = Math.min(limit, liveCount);
-    }
+    const selectedLiveCount
+        = liveCount >= minLiveForMixed && demoCount >= limit - minLiveForMixed
+            ? minLiveForMixed
+            : Math.min(limit, liveCount);
 
     const selectedDemoCount = Math.min(limit - selectedLiveCount, demoCount);
 
