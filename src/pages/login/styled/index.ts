@@ -20,7 +20,7 @@ export const StyledContainer = styled(Container)(() => ({
     gap: '12px'
 }));
 
-export const StyledFooter = styled(Box)(({ theme }) => ({
+export const StyledFooter = styled(Box)({
     position: 'fixed',
     bottom: 0,
     left: 0,
@@ -28,10 +28,8 @@ export const StyledFooter = styled(Box)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: '16px 0',
-    backgroundColor: theme.palette.background.paper,
-    borderTop: `1px solid ${theme.palette.divider}`
-}));
+    padding: '16px 0'
+});
 
 export const StyledLinkContainer = styled(Box)({
     textAlign: 'center'
