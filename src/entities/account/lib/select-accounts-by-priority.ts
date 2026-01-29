@@ -25,10 +25,12 @@ export const selectAccountsByPriority = (
     const liveCount = liveAccounts.length;
     const demoCount = demoAccounts.length;
 
-    const selectedLiveCount
-        = liveCount >= minLiveForMixed && demoCount >= limit - minLiveForMixed
-            ? minLiveForMixed
-            : Math.min(limit, liveCount);
+    const isEnoughForMixed
+        = liveCount >= minLiveForMixed && demoCount >= limit - minLiveForMixed;
+
+    const selectedLiveCount = isEnoughForMixed
+        ? minLiveForMixed
+        : Math.min(limit, liveCount);
 
     const selectedDemoCount = Math.min(limit - selectedLiveCount, demoCount);
 
