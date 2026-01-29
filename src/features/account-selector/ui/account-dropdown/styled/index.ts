@@ -49,7 +49,7 @@ export const StyledAccountType = styled(Typography)(({ theme }) => ({
     flexShrink: 0
 }));
 
-export const StyledAccountBalance = styled(Box)(({ theme }) => ({
+export const StyledAccountBalance = styled(Box)(() => ({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'baseline',
