@@ -22,14 +22,6 @@ export const LoginPage = () => {
         <StyledPage>
             <StyledContainer>
                 <LoginForm />
-                <Button
-                    type="button"
-                    variant="outline"
-                    fullWidth
-                    onClick={() => navigate('/registration')}
-                >
-                    {t('auth.register')}
-                </Button>
                 <StyledLinkContainer>
                     <StyledLink
                         type="button"
@@ -38,6 +30,14 @@ export const LoginPage = () => {
                         {t('auth.passwordRecovery')}
                     </StyledLink>
                 </StyledLinkContainer>
+                <Button
+                    type="button"
+                    variant="outline"
+                    fullWidth
+                    onClick={() => navigate('/registration')}
+                >
+                    {t('auth.register')}
+                </Button>
             </StyledContainer>
             <StyledFooter>
                 <LanguageSelector />

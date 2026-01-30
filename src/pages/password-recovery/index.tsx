@@ -1,14 +1,9 @@
 import { PasswordRecoveryForm } from 'features/auth';
 
-import {
-    StyledPage,
-    StyledContainer
-} from './styled';
+import { AuthLayout } from 'shared/ui';
 
 export const PasswordRecoveryPage = () => (
-    <StyledPage>
-        <StyledContainer>
-            <PasswordRecoveryForm />
-        </StyledContainer>
-    </StyledPage>
+    <AuthLayout>
+        <PasswordRecoveryForm />
+    </AuthLayout>
 );

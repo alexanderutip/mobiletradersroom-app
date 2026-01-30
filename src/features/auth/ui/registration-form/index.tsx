@@ -72,7 +72,6 @@ export const RegistrationForm = () => {
         defaultValues: {
             email: localStorage.get('lastEmail') || '',
             password: '',
-            passwordRepeat: '',
             firstName: '',
             lastName: '',
             country: '',
@@ -192,7 +191,7 @@ export const RegistrationForm = () => {
             await registerMutation.mutateAsync({
                 email: data.email,
                 password: data.password,
-                passwordRepeat: data.passwordRepeat,
+                passwordRepeat: data.password,
                 name: data.firstName,
                 surname: data.lastName,
                 country: data.country === 'Default' || !selectedCountry ? undefined : selectedCountry.code,
@@ -269,17 +268,6 @@ export const RegistrationForm = () => {
                 name="password"
                 control={control}
                 label={t('auth.password')}
-                type="password"
-                fullWidth
-                autoComplete="new-password"
-                showPasswordToggle
-                maxLength={MAX_REGISTRATION_PASSWORD_LENGTH}
-            />
-
-            <ControlledInput
-                name="passwordRepeat"
-                control={control}
-                label={t('auth.passwordRepeat')}
                 type="password"
                 fullWidth
                 autoComplete="new-password"
@@ -419,13 +407,6 @@ export const RegistrationForm = () => {
             )}
 
             <StyledButtonsContainer>
-                <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => navigate(-1)}
-                >
-                    {t('common.back')}
-                </Button>
                 <Button
                     type="submit"
                     variant="primary"

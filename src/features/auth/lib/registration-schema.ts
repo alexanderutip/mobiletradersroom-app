@@ -60,9 +60,6 @@ export const createRegistrationSchema = (t: (key: string) => string) =>
                 (value) => !PASSWORD_FORBIDDEN_CHARS_REGEX.test(value),
                 { message: t('auth.passwordRequirements') }
             ),
-        passwordRepeat: z
-            .string()
-            .min(1, t('auth.passwordPlaceholder')),
         firstName: z
             .string()
             .min(1, t('auth.firstNameRequired')),
@@ -73,10 +70,4 @@ export const createRegistrationSchema = (t: (key: string) => string) =>
             .string(),
         phone: z
             .string()
-    }).refine(
-        (data) => data.password === data.passwordRepeat,
-        {
-            message: t('auth.passwordsDoNotMatch'),
-            path: ['passwordRepeat']
-        }
-    );
+    });

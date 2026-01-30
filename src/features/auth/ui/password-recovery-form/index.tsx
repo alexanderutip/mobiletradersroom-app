@@ -94,13 +94,6 @@ export const PasswordRecoveryForm = () => {
 
             <StyledButtonsContainer>
                 <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => navigate('/login')}
-                >
-                    {t('common.back')}
-                </Button>
-                <Button
                     type="submit"
                     variant="primary"
                     fullWidth

@@ -1,14 +1,9 @@
 import { RegistrationForm } from 'features/auth';
 
-import {
-    StyledPage,
-    StyledContainer
-} from './styled';
+import { AuthLayout } from 'shared/ui';
 
 export const RegistrationPage = () => (
-    <StyledPage>
-        <StyledContainer>
-            <RegistrationForm />
-        </StyledContainer>
-    </StyledPage>
+    <AuthLayout>
+        <RegistrationForm />
+    </AuthLayout>
 );
