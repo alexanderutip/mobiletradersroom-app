@@ -1,4 +1,3 @@
-import { Alert } from '@mui/material';
 import { AxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -6,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { ControlledInput, setServerValidationErrors } from 'shared/lib/forms';
 import { useTranslation } from 'shared/lib/i18n';
+import { useNotification } from 'shared/lib/notifications';
 import { Button } from 'shared/ui';
 
 import { usePasswordRecovery } from '../../api/use-password-recovery';
@@ -22,6 +22,7 @@ import { StyledForm, StyledButtonsContainer } from './styled';
 export const PasswordRecoveryForm = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
+    const { showError } = useNotification();
     const recoveryMutation = usePasswordRecovery();
     const { isPending } = recoveryMutation;
 
@@ -30,15 +31,13 @@ export const PasswordRecoveryForm = () => {
         handleSubmit,
         setError,
         trigger,
-        formState: { errors, isValid }
+        formState: { isValid }
     } = useForm<PasswordRecoveryFormData>({
         defaultValues: {
             email: ''
         },
         mode: 'onChange'
     });
-
-    const emailNotFound = errors.root?.message === t('auth.emailNotFound');
 
     const submitForm = async (data: PasswordRecoveryFormData) => {
         try {
@@ -62,15 +61,9 @@ export const PasswordRecoveryForm = () => {
                     errorMessageLower.includes('user does not exist')
                     || errorMessageLower.includes('не найден')
                 ) {
-                    setError('root', {
-                        type: 'manual',
-                        message: t('auth.emailNotFound')
-                    });
+                    showError(t('auth.emailNotFound'));
                 } else {
-                    setError('root', {
-                        type: 'manual',
-                        message: errorMessage
-                    });
+                    showError(errorMessage);
                 }
             }
         }
@@ -99,18 +92,6 @@ export const PasswordRecoveryForm = () => {
                 showClearButton
             />
 
-            {emailNotFound && (
-                <Alert severity="error">
-                    {t('auth.emailNotFound')}
-                </Alert>
-            )}
-
-            {errors.root !== undefined && !emailNotFound && (
-                <Alert severity="error">
-                    {errors.root.message}
-                </Alert>
-            )}
-
             <StyledButtonsContainer>
                 <Button
                     type="button"
@@ -123,7 +104,7 @@ export const PasswordRecoveryForm = () => {
                     type="submit"
                     variant="primary"
                     fullWidth
-                    disabled={isPending || !isValid || emailNotFound}
+                    disabled={isPending || !isValid}
                 >
                     {isPending ? t('auth.sendRecoveryCode') + '...' : t('auth.sendRecoveryCode')}
                 </Button>
