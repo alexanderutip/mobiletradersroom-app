@@ -30,7 +30,8 @@ export const StyledFooter = styled(Box)({
 });
 
 export const StyledLinkContainer = styled(Box)({
-    textAlign: 'center'
+    textAlign: 'center',
+    marginBottom: '1em'
 });
 
 export const StyledLink = styled(MuiButton)(({ theme }) => ({
