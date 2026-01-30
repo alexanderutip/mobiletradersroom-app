@@ -38,7 +38,7 @@ export const AccountDetailsPage = () => {
         return parsed;
     }, [accountId]);
 
-    const { data: accounts = [], isLoading, isError } = useBalanceInfoQuery();
+    const { data: accounts = [], isLoading, isError, isFetching } = useBalanceInfoQuery();
 
     const account = useMemo(() => {
         if (!accountIdNumber || accounts.length === 0) {
@@ -78,7 +78,20 @@ export const AccountDetailsPage = () => {
         );
     }
 
-    if (isError || !accountIdNumber || !account) {
+    const accountNotFound = !accountIdNumber || !account;
+    const waitForRefetch = accountNotFound && accountIdNumber !== null && isFetching;
+
+    if (waitForRefetch) {
+        return (
+            <Page>
+                <Content>
+                    <CircularProgress />
+                </Content>
+            </Page>
+        );
+    }
+
+    if (isError || accountNotFound) {
         return (
             <ErrorState t={t} />
         );

@@ -19,7 +19,7 @@ export const AccountDetailsWidget = ({
     accountId
 }: AccountDetailsWidgetProps) => {
     const { t } = useTranslation();
-    const { data: accounts = [], isLoading } = useBalanceInfoQuery();
+    const { data: accounts = [], isLoading, isFetching } = useBalanceInfoQuery();
 
     const account = useMemo(() => {
         if (isLoading || accounts.length === 0) {
@@ -34,6 +34,14 @@ export const AccountDetailsWidget = ({
     }, [accounts, accountId, isLoading]);
 
     if (isLoading) {
+        return (
+            <StyledWidget>
+                <CircularProgress />
+            </StyledWidget>
+        );
+    }
+
+    if (!account && isFetching) {
         return (
             <StyledWidget>
                 <CircularProgress />

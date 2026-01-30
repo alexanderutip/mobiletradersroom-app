@@ -2,7 +2,6 @@ import { AxiosError } from 'axios';
 
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 
-import { NAVIGATION_DELAY } from './constants';
 import { parseDepositValue } from './handle-deposit';
 
 import type { HandleSubmitParams } from '../types';
@@ -43,13 +42,11 @@ export const handleSubmit = async ({
                 severity: 'success'
             };
 
-            const timeoutId = setTimeout(() => {
-                navigate(`/accounts/${result.account_id}`, {
-                    state: { notification }
-                });
-            }, NAVIGATION_DELAY);
+            navigate(`/accounts/${result.account_id}`, {
+                state: { notification }
+            });
 
-            return timeoutId;
+            return null;
         }
         setNotification({
             message: t('accounts.create.accountCreatedSuccess'),
