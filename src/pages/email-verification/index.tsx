@@ -1,14 +1,9 @@
 import { EmailVerificationForm } from 'features/auth';
 
-import {
-    StyledPage,
-    StyledContainer
-} from './styled';
+import { AuthLayout } from 'shared/ui';
 
 export const EmailVerificationPage = () => (
-    <StyledPage>
-        <StyledContainer>
-            <EmailVerificationForm />
-        </StyledContainer>
-    </StyledPage>
+    <AuthLayout>
+        <EmailVerificationForm />
+    </AuthLayout>
 );

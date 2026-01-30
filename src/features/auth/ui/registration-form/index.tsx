@@ -408,13 +408,6 @@ export const RegistrationForm = () => {
 
             <StyledButtonsContainer>
                 <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => navigate(-1)}
-                >
-                    {t('common.back')}
-                </Button>
-                <Button
                     type="submit"
                     variant="primary"
                     fullWidth
