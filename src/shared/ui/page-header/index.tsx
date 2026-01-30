@@ -20,11 +20,13 @@ export const PageHeader = ({ showBack, children }: PageHeaderProps) => {
                     <ArrowBackIcon />
                 </StyledBackButton>
             )}
-            <Logo
-                width={40}
-                height={40}
-                alt="Company Logo"
-            />
+            {showBack !== true && (
+                <Logo
+                    width={40}
+                    height={40}
+                    alt="Company Logo"
+                />
+            )}
             {children}
         </StyledHeader>
     );
