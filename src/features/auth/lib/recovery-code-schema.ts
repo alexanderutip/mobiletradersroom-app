@@ -2,8 +2,7 @@ import { z } from 'zod';
 
 import {
     MIN_REGISTRATION_PASSWORD_LENGTH,
-    MAX_REGISTRATION_PASSWORD_LENGTH,
-    AUTH_VALIDATION_KEYS
+    MAX_REGISTRATION_PASSWORD_LENGTH
 } from '../constants';
 
 export const createRecoveryCodeSchema = () =>
@@ -11,25 +10,25 @@ export const createRecoveryCodeSchema = () =>
         code: z
             .string()
             .transform((val) => val.trim())
-            .pipe(z.string().min(1, AUTH_VALIDATION_KEYS.enterRecoveryCode)),
+            .pipe(z.string().min(1, 'auth.enterRecoveryCode')),
         newPassword: z
             .string()
-            .min(1, AUTH_VALIDATION_KEYS.passwordPlaceholder)
+            .min(1, 'auth.passwordPlaceholder')
             .refine(
                 (value) => value.length >= MIN_REGISTRATION_PASSWORD_LENGTH,
-                { message: AUTH_VALIDATION_KEYS.passwordMinLength }
+                { message: 'auth.passwordMinLength' }
             )
             .refine(
                 (value) => value.length <= MAX_REGISTRATION_PASSWORD_LENGTH,
-                { message: AUTH_VALIDATION_KEYS.passwordMaxLength }
+                { message: 'auth.passwordMaxLength' }
             ),
         passwordRepeat: z
             .string()
-            .min(1, AUTH_VALIDATION_KEYS.passwordPlaceholder)
+            .min(1, 'auth.passwordPlaceholder')
     }).refine(
         (data) => data.newPassword === data.passwordRepeat,
         {
-            message: AUTH_VALIDATION_KEYS.passwordsDoNotMatch,
+            message: 'auth.passwordsDoNotMatch',
             path: ['passwordRepeat']
         }
     );
