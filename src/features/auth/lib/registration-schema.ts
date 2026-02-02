@@ -12,60 +12,60 @@ import {
     PASSWORD_FORBIDDEN_CHARS_REGEX
 } from '../constants';
 
-export const createRegistrationSchema = (t: (key: string) => string) =>
+export const createRegistrationSchema = () =>
     z.object({
         email: z
             .string()
-            .min(1, t('auth.emailPlaceholder'))
+            .min(1, 'auth.emailPlaceholder')
             .refine(
                 (value) => value.includes('@'),
-                { message: t('auth.emailMustContainAt') }
+                { message: 'auth.emailMustContainAt' }
             )
             .refine(
                 (value) => value.length > MIN_EMAIL_LENGTH_FOR_VALIDATION,
-                { message: t('auth.invalidEmail') }
+                { message: 'auth.invalidEmail' }
             )
             .refine(
                 (value) => EMAIL_REGEX.test(value),
-                { message: t('auth.invalidEmail') }
+                { message: 'auth.invalidEmail' }
             )
             .refine(
                 (value) => value.length <= MAX_EMAIL_LENGTH,
-                { message: t('auth.invalidEmail') }
+                { message: 'auth.invalidEmail' }
             ),
         password: z
             .string()
-            .min(1, t('auth.passwordPlaceholder'))
+            .min(1, 'auth.passwordPlaceholder')
             .refine(
                 (value) => value.length >= MIN_REGISTRATION_PASSWORD_LENGTH,
-                { message: t('auth.passwordRequirements') }
+                { message: 'auth.passwordRequirements' }
             )
             .refine(
                 (value) => value.length <= MAX_REGISTRATION_PASSWORD_LENGTH,
-                { message: t('auth.passwordMaxLength') }
+                { message: 'auth.passwordMaxLength' }
             )
             .refine(
                 (value) => PASSWORD_UPPERCASE_REGEX.test(value),
-                { message: t('auth.passwordRequirements') }
+                { message: 'auth.passwordRequirements' }
             )
             .refine(
                 (value) => PASSWORD_LOWERCASE_REGEX.test(value),
-                { message: t('auth.passwordRequirements') }
+                { message: 'auth.passwordRequirements' }
             )
             .refine(
                 (value) => PASSWORD_DIGIT_REGEX.test(value),
-                { message: t('auth.passwordRequirements') }
+                { message: 'auth.passwordRequirements' }
             )
             .refine(
                 (value) => !PASSWORD_FORBIDDEN_CHARS_REGEX.test(value),
-                { message: t('auth.passwordRequirements') }
+                { message: 'auth.passwordRequirements' }
             ),
         firstName: z
             .string()
-            .min(1, t('auth.firstNameRequired')),
+            .min(1, 'auth.firstNameRequired'),
         lastName: z
             .string()
-            .min(1, t('auth.lastNameRequired')),
+            .min(1, 'auth.lastNameRequired'),
         country: z
             .string(),
         phone: z

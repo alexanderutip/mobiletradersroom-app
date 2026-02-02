@@ -1,5 +1,6 @@
 import { Alert } from '@mui/material';
 import { AxiosError } from 'axios';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -43,11 +44,15 @@ export const EmailVerificationForm = () => {
         mode: 'onChange'
     });
 
+    useEffect(() => {
+        trigger();
+    }, [trigger]);
+
     const submitForm = async (data: EmailVerificationFormData) => {
         if (!email) {
             setError('root', {
                 type: 'manual',
-                message: t('auth.emailNotFound')
+                message: 'auth.emailNotFound'
             });
 
             return;
@@ -79,7 +84,7 @@ export const EmailVerificationForm = () => {
                 const errorMessage = validationResult.description || apiError.message;
                 setError('root', {
                     type: 'manual',
-                    message: errorMessage
+                    message: errorMessage || 'auth.serviceUnavailable'
                 });
             }
         }
@@ -96,7 +101,7 @@ export const EmailVerificationForm = () => {
                     name="code"
                     control={control}
                     rules={{
-                        required: t('auth.enterCode'),
+                        required: 'auth.enterCode',
                         setValueAs: (value: string) => value?.trim()
                     }}
                     label={t('auth.verificationCode')}
@@ -109,7 +114,7 @@ export const EmailVerificationForm = () => {
 
                 {errors.root !== undefined && (
                     <Alert severity="error">
-                        {errors.root.message}
+                        {errors.root.message ? t(errors.root.message) : ''}
                     </Alert>
                 )}
 

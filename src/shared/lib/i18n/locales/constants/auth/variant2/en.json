@@ -29,6 +29,7 @@
     "confirmPassword": "Confirm Password",
     "passwordsDoNotMatch": "Passwords do not match",
     "confirm": "Send",
+    "continue": "Continue",
     "firstNameRequired": "First name is required",
     "lastNameRequired": "Last name is required",
     "logout": "Logout",

@@ -66,9 +66,10 @@ export const RegistrationForm = () => {
         setError,
         setValue,
         watch,
+        trigger,
         formState: { errors, isValid }
     } = useForm<RegistrationFormData>({
-        resolver: zodResolver(createRegistrationSchema(t)),
+        resolver: zodResolver(createRegistrationSchema()),
         defaultValues: {
             email: localStorage.get('lastEmail') || '',
             password: '',
@@ -79,6 +80,10 @@ export const RegistrationForm = () => {
         },
         mode: 'onChange'
     });
+
+    useEffect(() => {
+        trigger();
+    }, [trigger]);
 
     const email = watch('email');
     const phone = watch('phone');
@@ -157,7 +162,7 @@ export const RegistrationForm = () => {
                 if (!response.available) {
                     setError('email', {
                         type: 'manual',
-                        message: t('auth.emailTaken')
+                        message: 'auth.emailTaken'
                     });
                 }
             } catch {}
@@ -225,7 +230,7 @@ export const RegistrationForm = () => {
 
             if (!validationResult.hasFieldErrors) {
                 const apiError = handleApiError(error);
-                const errorMessage = validationResult.description || apiError.message;
+                const errorMessage = validationResult.description || apiError.message || 'auth.serviceUnavailable';
                 setError('root', {
                     type: 'manual',
                     message: errorMessage
@@ -239,29 +244,40 @@ export const RegistrationForm = () => {
             <Controller
                 name="email"
                 control={control}
-                render={({ field, fieldState }) => (
-                    <Input
-                        {...field}
-                        label={t('auth.email')}
-                        type="email"
-                        fullWidth
-                        autoComplete="email"
-                        autoCapitalize="none"
-                        maxLength={MAX_EMAIL_LENGTH}
-                        error={fieldState.error?.message}
-                        showClearButton
-                        onChange={(e) => {
-                            field.onChange(e);
-                            if (e.target.value) {
-                                localStorage.set('lastEmail', e.target.value);
-                            }
-                        }}
-                        onBlur={() => {
-                            field.onBlur();
-                            handleEmailBlur();
-                        }}
-                    />
-                )}
+                render={({ field, fieldState }) => {
+                    const shouldShowError = fieldState.isDirty
+                        || fieldState.isTouched
+                        || fieldState.error?.type === 'manual'
+                        || fieldState.error?.type === 'server';
+                    const errorMessage = shouldShowError && fieldState.error?.message
+                        ? t(fieldState.error.message) : undefined;
+
+                    return (
+                        <Input
+                            {...field}
+                            label={t('auth.email')}
+                            type="email"
+                            fullWidth
+                            autoComplete="email"
+                            autoCapitalize="none"
+                            maxLength={MAX_EMAIL_LENGTH}
+                            error={errorMessage}
+                            showClearButton
+                            onChange={(e) => {
+                                field.onChange(e);
+                                if (e.target.value) {
+                                    localStorage.set('lastEmail', e.target.value);
+                                } else {
+                                    localStorage.remove('lastEmail');
+                                }
+                            }}
+                            onBlur={() => {
+                                field.onBlur();
+                                handleEmailBlur();
+                            }}
+                        />
+                    );
+                }}
             />
 
             <ControlledInput
@@ -402,7 +418,7 @@ export const RegistrationForm = () => {
 
             {errors.root !== undefined && (
                 <Alert severity="error">
-                    {errors.root.message}
+                    {errors.root.message ? t(errors.root.message) : errors.root.message}
                 </Alert>
             )}
 
