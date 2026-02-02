@@ -1,4 +1,5 @@
 import { AxiosError } from 'axios';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -39,6 +40,10 @@ export const PasswordRecoveryForm = () => {
         mode: 'onChange'
     });
 
+    useEffect(() => {
+        trigger();
+    }, [trigger]);
+
     const submitForm = async (data: PasswordRecoveryFormData) => {
         try {
             await recoveryMutation.mutateAsync({ email: data.email });
@@ -75,12 +80,12 @@ export const PasswordRecoveryForm = () => {
                 name="email"
                 control={control}
                 rules={{
-                    required: t('auth.emailPlaceholder'),
+                    required: 'auth.emailPlaceholder',
                     validate: {
-                        hasAt: (value) => value.includes('@') || t('auth.emailMustContainAt'),
-                        minLength: (value) => value.length > MIN_RECOVERY_EMAIL_LENGTH || t('auth.invalidEmail'),
-                        emailRegex: (value) => EMAIL_REGEX.test(value) || t('auth.invalidEmail'),
-                        maxLength: (value) => value.length <= MAX_EMAIL_LENGTH || t('auth.invalidEmail')
+                        hasAt: (value) => value.includes('@') || 'auth.emailMustContainAt',
+                        minLength: (value) => value.length > MIN_RECOVERY_EMAIL_LENGTH || 'auth.invalidEmail',
+                        emailRegex: (value) => EMAIL_REGEX.test(value) || 'auth.invalidEmail',
+                        maxLength: (value) => value.length <= MAX_EMAIL_LENGTH || 'auth.invalidEmail'
                     }
                 }}
                 label={t('auth.email')}

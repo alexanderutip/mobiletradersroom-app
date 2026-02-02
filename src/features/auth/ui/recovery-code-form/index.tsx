@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
 import { AxiosError } from 'axios';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -40,7 +41,7 @@ export const RecoveryCodeForm = () => {
         trigger,
         formState: { errors, isValid }
     } = useForm<RecoveryCodeFormData>({
-        resolver: zodResolver(createRecoveryCodeSchema(t)),
+        resolver: zodResolver(createRecoveryCodeSchema()),
         defaultValues: {
             code: '',
             newPassword: '',
@@ -49,11 +50,15 @@ export const RecoveryCodeForm = () => {
         mode: 'onChange'
     });
 
+    useEffect(() => {
+        trigger();
+    }, [trigger]);
+
     const submitForm = async (data: RecoveryCodeFormData) => {
         if (!email) {
             setError('root', {
                 type: 'manual',
-                message: t('auth.emailNotFound')
+                message: 'auth.emailNotFound'
             });
 
             return;
@@ -97,7 +102,7 @@ export const RecoveryCodeForm = () => {
 
                 setError('root', {
                     type: 'manual',
-                    message: errorMessage
+                    message: errorMessage || 'auth.serviceUnavailable'
                 });
             }
         }
@@ -141,7 +146,7 @@ export const RecoveryCodeForm = () => {
 
                 {errors.root !== undefined && (
                     <Alert severity="error">
-                        {errors.root.message}
+                        {errors.root.message ? t(errors.root.message) : ''}
                     </Alert>
                 )}
 

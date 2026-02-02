@@ -28,6 +28,7 @@
     "newPassword": "Nova Senha",
     "confirmPassword": "Confirmar Senha",
     "confirm": "Confirmar",
+    "continue": "Continuar",
     "firstNameRequired": "O campo \"Nome\" é obrigatório",
     "lastNameRequired": "O campo \"Sobrenome\" é obrigatório",
     "logout": "Sair",

@@ -29,6 +29,7 @@
     "confirmPassword": "Подтвердите пароль",
     "passwordsDoNotMatch": "Пароли не совпадают",
     "confirm": "Отправить",
+    "continue": "Продолжить",
     "firstNameRequired": "Поле \"Имя\" обязательно для заполнения",
     "lastNameRequired": "Поле \"Фамилия\" обязательно для заполнения",
     "logout": "Выйти",

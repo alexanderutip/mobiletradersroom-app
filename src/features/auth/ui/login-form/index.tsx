@@ -1,4 +1,5 @@
 import { AxiosError } from 'axios';
+import { useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -42,6 +43,10 @@ export const LoginForm = () => {
         mode: 'onChange'
     });
 
+    useEffect(() => {
+        trigger();
+    }, [trigger]);
+
     const submitForm = async (data: LoginFormData) => {
         try {
             const response = await loginMutation.mutateAsync(data);
@@ -64,19 +69,18 @@ export const LoginForm = () => {
                 const apiError = handleApiError(error);
 
                 if (apiError.code === 'INVALID_CREDENTIALS') {
-                    const errorMessage = t('auth.invalidCredentials');
                     setError('email', {
                         type: 'manual',
-                        message: errorMessage
+                        message: 'auth.invalidCredentials'
                     }, { shouldFocus: false });
                     setError('password', {
                         type: 'manual',
-                        message: errorMessage
+                        message: 'auth.invalidCredentials'
                     }, { shouldFocus: false });
                 } else if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
                     navigate('/email-verification', { state: { email: data.email } });
                 } else {
-                    const errorMessage = validationResult.description || apiError.message || t('auth.serviceUnavailable');
+                    const errorMessage = validationResult.description || apiError.message || 'auth.serviceUnavailable';
                     setError('email', {
                         type: 'manual',
                         message: errorMessage
@@ -96,19 +100,23 @@ export const LoginForm = () => {
                 name="email"
                 control={control}
                 rules={{
-                    required: t('auth.emailPlaceholder'),
+                    required: 'auth.emailPlaceholder',
                     validate: {
-                        hasAt: (value) => value.includes('@') || t('auth.emailMustContainAt'),
-                        minLength: (value) => value.length > MIN_EMAIL_LENGTH_FOR_VALIDATION || t('auth.invalidEmail'),
-                        emailRegex: (value) => EMAIL_REGEX.test(value) || t('auth.invalidEmail'),
-                        lengthRange: (value) => (value.length >= MIN_EMAIL_LENGTH && value.length <= MAX_EMAIL_LENGTH) || t('auth.invalidEmail')
+                        hasAt: (value) => value.includes('@') || 'auth.emailMustContainAt',
+                        minLength: (value) => value.length > MIN_EMAIL_LENGTH_FOR_VALIDATION || 'auth.invalidEmail',
+                        emailRegex: (value) => EMAIL_REGEX.test(value) || 'auth.invalidEmail',
+                        lengthRange: (value) => (value.length >= MIN_EMAIL_LENGTH && value.length <= MAX_EMAIL_LENGTH) || 'auth.invalidEmail'
                     }
                 }}
                 render={({ field, fieldState }) => {
-                    const shouldShowError = fieldState.isTouched
+                    const hasValue = field.value !== undefined && field.value !== null && String(field.value).trim() !== '';
+                    const shouldShowError = fieldState.isDirty
+                        || fieldState.isTouched
                         || fieldState.error?.type === 'manual'
-                        || fieldState.error?.type === 'server';
-                    const errorMessage = shouldShowError ? fieldState.error?.message : undefined;
+                        || fieldState.error?.type === 'server'
+                        || (Boolean(fieldState.error) && hasValue);
+                    const errorMessage = shouldShowError && fieldState.error?.message
+                        ? t(fieldState.error.message) : undefined;
 
                     return (
                         <Input
@@ -125,6 +133,8 @@ export const LoginForm = () => {
                                 field.onChange(e);
                                 if (e.target.value) {
                                     localStorage.set('lastEmail', e.target.value);
+                                } else {
+                                    localStorage.remove('lastEmail');
                                 }
                             }}
                         />
@@ -136,7 +146,7 @@ export const LoginForm = () => {
                 name="password"
                 control={control}
                 rules={{
-                    required: t('auth.passwordPlaceholder')
+                    required: 'auth.passwordPlaceholder'
                 }}
                 label={t('auth.password')}
                 type="password"
