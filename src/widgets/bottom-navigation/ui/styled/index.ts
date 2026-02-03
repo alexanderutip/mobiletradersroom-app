@@ -7,7 +7,7 @@ export const StyledNav = styled(Box)(({ theme }) => ({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: theme.palette.background.paper,
+    backgroundColor: theme.palette.background.menu,
     borderTop: `1px solid ${theme.palette.divider}`,
     zIndex: Z_INDEX_BOTTOM_NAVIGATION
 }));
@@ -37,6 +37,8 @@ export const StyledNavButton = styled(Button, {
     }
 }));
 
+const ACTIVE_BORDER_WIDTH = 2;
+
 export const StyledIconContainer = styled(Box, {
     shouldForwardProp: (prop) => prop !== 'active'
 })<{ active?: boolean }>(({ theme, active }) => ({
@@ -47,14 +49,16 @@ export const StyledIconContainer = styled(Box, {
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: '2px',
-    backgroundColor: active ? theme.palette.warning.main : theme.palette.background.paper,
-    border: active ? 'none' : `1px solid ${theme.palette.divider}`,
-    color: active ? theme.palette.common.white : theme.palette.text.disabled
+    backgroundColor: 'transparent',
+    border: active
+        ? `${ACTIVE_BORDER_WIDTH}px solid ${theme.palette.menu.icons}`
+        : `1px solid ${theme.palette.divider}`,
+    color: theme.palette.menu.icons
 }));
 
 export const StyledLabel = styled(Typography, {
     shouldForwardProp: (prop) => prop !== 'active'
-})<{ active?: boolean }>(({ theme, active }) => ({
+})<{ active?: boolean }>(({ theme }) => ({
     fontSize: theme.typography.caption.fontSize,
-    color: active ? theme.palette.text.primary : theme.palette.text.secondary
+    color: theme.palette.menu.labels
 }));

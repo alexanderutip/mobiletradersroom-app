@@ -29,6 +29,8 @@ export const StyledInput = styled(InputBase, {
     padding: '4px 6px',
     paddingLeft: hasLeftIcon ? '16px' : '6px',
     paddingRight: hasRightIcon ? '16px' : '6px',
+    color: theme.palette.text.primary,
+    backgroundColor: theme.palette.background.paper,
     border: `1px solid ${hasError ? theme.palette.error.main : theme.palette.divider}`,
     borderRadius: theme.shape.borderRadius,
     fontSize: theme.typography.body1.fontSize,

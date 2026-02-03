@@ -1,5 +1,7 @@
 import { styled, Box, Container } from '@mui/material';
 
+import { SCREEN_INDENT } from 'shared/constants';
+
 import { AUTH_HEADER_HEIGHT_PX } from '../../auth-page-header/styled';
 
 export const StyledAuthLayout = styled(Box)(({ theme }) => ({
@@ -9,13 +11,13 @@ export const StyledAuthLayout = styled(Box)(({ theme }) => ({
     backgroundColor: theme.palette.background.default
 }));
 
-export const StyledAuthContent = styled(Box)(() => ({
+export const StyledAuthContent = styled(Box)(({ theme }) => ({
     flex: 1,
     paddingTop: `${AUTH_HEADER_HEIGHT_PX}px`,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: '16px 8px',
+    padding: theme.spacing(SCREEN_INDENT),
     boxSizing: 'border-box'
 }));
 

@@ -1,9 +1,10 @@
-import { MenuItem, FormControl } from '@mui/material';
+import { FormControl } from '@mui/material';
 
 import { useLanguageStore } from 'shared/lib/i18n';
 
 import {
     StyledContainer,
+    StyledMenuItem,
     StyledSelect
 } from './styled';
 
@@ -31,12 +32,12 @@ export const LanguageSelector = () => {
                     }}
                 >
                     {LANGUAGES.map((lang) => (
-                        <MenuItem
+                        <StyledMenuItem
                             key={lang.code}
                             value={lang.code}
                         >
                             {lang.label}
-                        </MenuItem>
+                        </StyledMenuItem>
                     ))}
                 </StyledSelect>
             </FormControl>

@@ -7,12 +7,8 @@ export const StyledButton = styled(Button)(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'space-between',
     fontSize: theme.typography.body2.fontSize,
-    color: theme.palette.text.secondary,
-    textTransform: 'none',
-    '&:hover': {
-        backgroundColor: 'transparent',
-        color: theme.palette.text.primary
-    }
+    color: theme.palette.text.primary,
+    textTransform: 'none'
 }));
 
 export const StyledIcon = styled('span', {
@@ -30,5 +26,5 @@ export const StyledContent = styled(Box)(({ theme }) => ({
 
 export const StyledContentText = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
-    color: theme.palette.text.secondary
+    color: theme.palette.text.primary
 }));

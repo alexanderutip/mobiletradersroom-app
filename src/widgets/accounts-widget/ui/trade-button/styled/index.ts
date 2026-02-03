@@ -6,5 +6,7 @@ export const StyledTradeButton = styled(Button)(({ theme }) => ({
     padding: '12px',
     textTransform: 'none',
     fontWeight: 600,
-    borderRadius: theme.shape.borderRadius
+    borderRadius: theme.shape.borderRadius,
+    backgroundColor: theme.palette.primary.dark,
+    color: theme.palette.primary.contrastText
 }));

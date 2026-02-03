@@ -18,7 +18,7 @@ export const StyledPaymentsTitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.h6.fontSize,
     fontWeight: 600,
     marginBottom: theme.spacing(SPACING_ONE),
-    color: theme.palette.text.primary
+    color: theme.palette.text.headlineSecondary
 }));
 
 export const StyledPaymentItem = styled(Box)(({ theme }) => ({

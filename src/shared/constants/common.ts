@@ -10,3 +10,5 @@ export const STALE_TIME = 30000;
 export const RECENT_PAYMENTS_COUNT = 5;
 export const PAYMENT_ARCHIVE_DEFAULT = 2;
 export const PAYMENT_LAST_PERIOD_DEFAULT = 0;
+
+export const SCREEN_INDENT = 4;

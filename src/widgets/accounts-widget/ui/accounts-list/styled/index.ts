@@ -14,10 +14,7 @@ export const StyledExpandButton = styled(Button)(({ theme }) => ({
     marginTop: '8px',
     border: `1px solid ${theme.palette.divider}`,
     borderRadius: theme.shape.borderRadius,
-    backgroundColor: theme.palette.background.default,
-    '&:hover': {
-        backgroundColor: theme.palette.action.hover
-    }
+    backgroundColor: theme.palette.background.paper
 }));
 
 export const StyledExpandIcon = styled(Box, {

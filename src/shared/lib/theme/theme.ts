@@ -39,33 +39,35 @@ const getColor = (path: Array<string>, fallback: string): string => {
 const theme = createTheme({
     palette: {
         primary: {
-            main: getColor(['primary', '600'], '#2563eb'),
-            dark: getColor(['primary', '800'], '#1e40af'),
-            light: getColor(['primary', '400'], '#60a5fa')
+            main: getColor(['primary', 'main'], '#2563eb'),
+            dark: getColor(['primary', 'dark'], '#1e40af'),
+            light: getColor(['primary', 'light'], '#60a5fa')
         },
         secondary: {
-            main: getColor(['secondary', '400'], '#9ca3af'),
-            light: getColor(['secondary', '200'], '#e5e7eb'),
-            dark: getColor(['secondary', '600'], '#4b5563')
+            main: getColor(['secondary', 'main'], '#9ca3af'),
+            light: getColor(['secondary', 'light'], '#e5e7eb'),
+            dark: getColor(['secondary', 'dark'], '#4b5563')
         },
         error: {
-            main: getColor(['error', '600'], '#dc2626'),
-            light: getColor(['error', '200'], '#fecaca'),
-            dark: getColor(['error', '800'], '#991b1b')
+            main: getColor(['error', 'main'], '#dc2626'),
+            light: getColor(['error', 'light'], '#fecaca'),
+            dark: getColor(['error', 'dark'], '#991b1b')
         },
         warning: {
-            main: getColor(['accent', '500'], '#f97316')
+            main: getColor(['accent', 'main'], '#f97316')
         },
         background: {
-            default: getColor(['background', '50'], '#f9fafb'),
-            paper: getColor(['white'], '#ffffff')
+            default: getColor(['background', 'page'], '#111111'),
+            paper: getColor(['card', 'fill'], '#1D1D1D'),
+            header: getColor(['background', 'header'], '#0A0A0A'),
+            menu: getColor(['background', 'menu'], '#0A0A0A')
         },
         text: {
-            primary: getColor(['text', '900'], '#111827'),
-            secondary: getColor(['text', '500'], '#6b7280'),
-            disabled: getColor(['text', '400'], '#9ca3af')
+            primary: getColor(['text', 'primary'], '#E0E0E0'),
+            secondary: getColor(['text', 'secondary'], '#9CA3AF'),
+            disabled: getColor(['text', 'disabled'], '#9ca3af')
         },
-        divider: getColor(['border', '300'], '#d1d5db')
+        divider: getColor(['card', 'stroke'], getColor(['border', 'main'], '#343434'))
     },
     shape: {
         borderRadius: 8
@@ -89,6 +91,14 @@ function isWidgetConfig(value: ThemeValue): value is WidgetConfig {
 }
 
 const extendedTheme: ExtendedTheme = theme;
+
+extendedTheme.palette.text.headlinePrimary = getColor(['text', 'headlinePrimary'], '#C49F5F');
+extendedTheme.palette.text.headlineSecondary = getColor(['text', 'headlineSecondary'], '#E0E0E0');
+
+extendedTheme.palette.menu = {
+    icons: getColor(['menu', 'icons'], '#C49F5F'),
+    labels: getColor(['menu', 'labels'], '#E0E0E0')
+};
 
 if (isThemeColors(themeColors)) {
     extendedTheme.custom = {

@@ -5,13 +5,14 @@ export const StyledGrid = styled(Grid)(() => ({
 }));
 
 export const StyledGridItem = styled(Box)(({ theme }) => ({
-    backgroundColor: theme.palette.grey[50],
+    backgroundColor: theme.palette.background.paper,
     borderRadius: theme.shape.borderRadius,
+    border: `1px solid ${theme.palette.divider}`,
     padding: '4px',
     textAlign: 'center'
 }));
 
 export const StyledItemText = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.caption.fontSize,
-    color: theme.palette.text.disabled
+    color: theme.palette.text.secondary
 }));
