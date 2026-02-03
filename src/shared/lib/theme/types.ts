@@ -11,6 +11,8 @@ export interface ThemeColors {
     border?: ColorShades;
     error?: ColorShades;
     white?: string;
+    menu?: ColorShades;
+    card?: ColorShades;
     [key: string]: ColorShades | string | undefined;
 }
 

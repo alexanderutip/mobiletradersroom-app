@@ -1,6 +1,6 @@
 import { styled, Box } from '@mui/material';
 
-const SPACING_ONE = 1;
+import { SCREEN_INDENT } from 'shared/constants';
 
 export const StyledPage = styled(Box)(({ theme }) => ({
     minHeight: '100vh',
@@ -9,5 +9,5 @@ export const StyledPage = styled(Box)(({ theme }) => ({
 }));
 
 export const StyledContent = styled(Box)(({ theme }) => ({
-    padding: theme.spacing(SPACING_ONE)
+    padding: theme.spacing(SCREEN_INDENT)
 }));

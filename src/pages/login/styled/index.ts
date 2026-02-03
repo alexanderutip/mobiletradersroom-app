@@ -1,13 +1,15 @@
 import { styled, Box, Container, Button as MuiButton } from '@mui/material';
 
+import { SCREEN_INDENT } from 'shared/constants';
+
 export const StyledPage = styled(Box)(({ theme }) => ({
     minHeight: '100vh',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.palette.background.default,
-    padding: '0px 8px',
-    paddingBottom: `56px`
+    padding: `0 ${theme.spacing(SCREEN_INDENT)} 56px`,
+    boxSizing: 'border-box'
 }));
 
 export const StyledContainer = styled(Container)(() => ({

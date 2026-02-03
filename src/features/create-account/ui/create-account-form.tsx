@@ -1,4 +1,4 @@
-import { Alert, Select, InputLabel, CircularProgress } from '@mui/material';
+import { Alert, CircularProgress } from '@mui/material';
 import { Controller } from 'react-hook-form';
 
 import { LEVERAGES } from 'entities/account';
@@ -16,7 +16,9 @@ import {
     StyledForm,
     StyledFormControl,
     StyledDepositField,
-    StyledMenuItem
+    StyledInputLabel,
+    StyledMenuItem,
+    StyledSelect
 } from '../styled';
 
 export const CreateAccountForm = (props: CreateAccountContentProps) => {
@@ -49,15 +51,15 @@ export const CreateAccountForm = (props: CreateAccountContentProps) => {
     return (
         <StyledForm onSubmit={handleSubmit}>
             <StyledFormControl fullWidth>
-                <InputLabel id="account-type-label">
+                <StyledInputLabel id="account-type-label">
                     {t('accounts.create.accountType')}
-                </InputLabel>
+                </StyledInputLabel>
                 <Controller
                     name="accountTypeId"
                     control={control}
                     rules={{ required: true }}
                     render={({ field }) => (
-                        <Select<number>
+                        <StyledSelect
                             labelId="account-type-label"
                             value={field.value || DEFAULT_ACCOUNT_TYPE_ID}
                             onChange={(e) => {
@@ -77,22 +79,22 @@ export const CreateAccountForm = (props: CreateAccountContentProps) => {
                                     {option.label}
                                 </StyledMenuItem>
                             ))}
-                        </Select>
+                        </StyledSelect>
                     )}
                 />
             </StyledFormControl>
 
             {needsLeverageSelection && (
                 <StyledFormControl fullWidth>
-                    <InputLabel id="leverage-label">
+                    <StyledInputLabel id="leverage-label">
                         {t('accounts.create.leverage')}
-                    </InputLabel>
+                    </StyledInputLabel>
                     <Controller
                         name="leverage"
                         control={control}
                         rules={{ required: true }}
                         render={({ field }) => (
-                            <Select<number>
+                            <StyledSelect
                                 labelId="leverage-label"
                                 value={field.value}
                                 onChange={(e) => {
@@ -112,7 +114,7 @@ export const CreateAccountForm = (props: CreateAccountContentProps) => {
                                         {leverage.value}
                                     </StyledMenuItem>
                                 ))}
-                            </Select>
+                            </StyledSelect>
                         )}
                     />
                 </StyledFormControl>
