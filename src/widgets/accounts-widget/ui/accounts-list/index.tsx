@@ -35,21 +35,15 @@ export const AccountsList = ({
         }
 
         const priorityAccounts = selectAccountsByPriority(accounts, ACCOUNTS_DISPLAY_LIMIT);
-        const priorityAccountIds = new Set(priorityAccounts.map((account) => account.account_id));
-        const remainingAccounts = accounts.filter(
-            (account) => !priorityAccountIds.has(account.account_id)
-        );
-        const prioritizedOrder = [...priorityAccounts, ...remainingAccounts];
 
-        if (showAllAccounts) {
-            return prioritizedOrder;
-        }
-
-        if (!isExpanded) {
+        if (!showAllAccounts && !isExpanded) {
             return priorityAccounts;
         }
 
-        return prioritizedOrder;
+        const priorityIds = new Set(priorityAccounts.map((account) => account.account_id));
+        const remaining = accounts.filter((account) => !priorityIds.has(account.account_id));
+
+        return [...priorityAccounts, ...remaining];
     }, [accounts, isExpanded, showAllAccounts]);
 
     const handleToggle = () => {
