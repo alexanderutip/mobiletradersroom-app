@@ -17,13 +17,21 @@ export const StyledTitle = styled(Typography)(({ theme }) => ({
     }
 }));
 
-export const StyledAddButton = styled(IconButton)(({ theme }) => ({
-    width: '32px',
-    height: '32px',
-    borderRadius: '50%',
-    backgroundColor: theme.palette.primary.main,
-    color: theme.palette.primary.contrastText,
-    '&:hover': {
-        backgroundColor: theme.palette.primary.dark
-    }
-}));
+export const StyledAddButton = styled(IconButton)(({ theme }) => {
+    const { cta } = theme.palette.buttons;
+
+    return {
+        width: '32px',
+        height: '32px',
+        borderRadius: '50%',
+        backgroundColor: cta.backgroundActive,
+        color: cta.text,
+        '&:hover': {
+            backgroundColor: cta.backgroundActive
+        },
+        '&:disabled': {
+            backgroundColor: cta.backgroundDisabled,
+            color: cta.text
+        }
+    };
+});

@@ -1,19 +1,67 @@
-export interface ColorShades {
-    [key: string]: string;
+export interface ButtonCtaColors {
+    backgroundActive: string;
+    backgroundDisabled: string;
+    text: string;
+}
+
+export interface ButtonSecondaryColors {
+    backgroundActive: string;
+    backgroundDisabled: string;
+    border: string;
+    textActive: string;
+    textDisabled: string;
+}
+
+export interface SelectorColors {
+    active: {
+        background: string;
+        color: string;
+    };
+}
+
+export interface ButtonColorsRaw {
+    cta?: {
+        active: { background: string; text: string };
+        disabled: { background: string; text: string };
+    };
+    secondary?: {
+        active: { background: string; text: string };
+        disabled: { background: string; text: string; border: string };
+    };
+}
+
+export interface SelectorColorsRaw {
+    default?: { color: string; background: string };
+    active?: { color: string; background: string };
+    disabled?: { color: string; background: string };
 }
 
 export interface ThemeColors {
-    primary?: ColorShades;
-    secondary?: ColorShades;
-    accent?: ColorShades;
-    background?: ColorShades;
-    text?: ColorShades;
-    border?: ColorShades;
-    error?: ColorShades;
+    primary?: { [key: string]: string };
+    secondary?: { [key: string]: string };
+    accent?: { [key: string]: string };
+    background?: { [key: string]: string };
+    text?: { [key: string]: string };
+    border?: { [key: string]: string };
+    error?: { [key: string]: string };
     white?: string;
-    menu?: ColorShades;
-    card?: ColorShades;
-    [key: string]: ColorShades | string | undefined;
+    menu?: { [key: string]: string };
+    card?: { [key: string]: string };
+    buttons?: {
+        cta?: { [key: string]: string };
+        secondary?: { [key: string]: string };
+    };
+    button?: ButtonColorsRaw;
+    selector?: SelectorColorsRaw;
+    input?: { color?: string; fill?: string; stroke?: string };
+    [key: string]:
+        | { [key: string]: string }
+        | string
+        | ButtonColorsRaw
+        | SelectorColorsRaw
+        | { cta?: { [key: string]: string }; secondary?: { [key: string]: string } }
+        | { color?: string; fill?: string; stroke?: string }
+        | undefined;
 }
 
 export interface MenuItemConfig {
@@ -46,3 +94,5 @@ export interface ExtendedTheme extends Theme {
 }
 
 export type ThemeValue = ThemeColors | MenuConfig | WidgetConfig | string | null;
+
+export type ThemeColorsValue = string | { [key: string]: ThemeColorsValue };

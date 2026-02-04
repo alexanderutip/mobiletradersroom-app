@@ -1,5 +1,5 @@
 import '@mui/material/styles';
-import type { ThemeColors, MenuConfig, WidgetConfig } from './types';
+import type { ThemeColors, MenuConfig, WidgetConfig, ButtonCtaColors, ButtonSecondaryColors, SelectorColors } from './types';
 
 declare module '@mui/material/styles' {
 
@@ -14,17 +14,26 @@ declare module '@mui/material/styles' {
     }
 
     interface Palette {
-        menu?: {
+        menu: {
             icons: string;
             labels: string;
+        };
+        buttons: {
+            cta: ButtonCtaColors;
+            secondary: ButtonSecondaryColors;
+        };
+        selector: SelectorColors;
+        input: {
+            fill: string;
+            stroke: string;
         };
     }
 
     interface PaletteOptions {
-        menu?: {
-            icons: string;
-            labels: string;
-        };
+        menu?: Palette['menu'];
+        buttons?: Palette['buttons'];
+        selector?: Palette['selector'];
+        input?: Palette['input'];
     }
 
     interface Theme {
