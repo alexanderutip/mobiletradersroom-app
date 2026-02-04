@@ -36,32 +36,24 @@ export interface SelectorColorsRaw {
     disabled?: { color: string; background: string };
 }
 
+export type ThemeColorValue = string | { [key: string]: ThemeColorValue };
+
 export interface ThemeColors {
-    primary?: { [key: string]: string };
-    secondary?: { [key: string]: string };
-    accent?: { [key: string]: string };
-    background?: { [key: string]: string };
-    text?: { [key: string]: string };
-    border?: { [key: string]: string };
-    error?: { [key: string]: string };
-    white?: string;
-    menu?: { [key: string]: string };
-    card?: { [key: string]: string };
-    buttons?: {
-        cta?: { [key: string]: string };
-        secondary?: { [key: string]: string };
-    };
-    button?: ButtonColorsRaw;
-    selector?: SelectorColorsRaw;
-    input?: { color?: string; fill?: string; stroke?: string };
-    [key: string]:
-        | { [key: string]: string }
-        | string
-        | ButtonColorsRaw
-        | SelectorColorsRaw
-        | { cta?: { [key: string]: string }; secondary?: { [key: string]: string } }
-        | { color?: string; fill?: string; stroke?: string }
-        | undefined;
+    primary?: ThemeColorValue;
+    secondary?: ThemeColorValue;
+    accent?: ThemeColorValue;
+    background?: ThemeColorValue;
+    text?: ThemeColorValue;
+    border?: ThemeColorValue;
+    error?: ThemeColorValue;
+    white?: ThemeColorValue;
+    menu?: ThemeColorValue;
+    card?: ThemeColorValue;
+    buttons?: ThemeColorValue;
+    button?: ThemeColorValue;
+    selector?: ThemeColorValue;
+    input?: ThemeColorValue;
+    [key: string]: ThemeColorValue | undefined;
 }
 
 export interface MenuItemConfig {

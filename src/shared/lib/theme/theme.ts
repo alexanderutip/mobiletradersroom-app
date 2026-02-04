@@ -10,6 +10,7 @@ import type {
     ThemeColors,
     MenuConfig,
     WidgetConfig,
+    ThemeColorValue,
     ExtendedTheme,
     ThemeValue,
     ThemeColorsValue
@@ -24,8 +25,7 @@ const getColor = (path: Array<string>, fallback: string): string => {
         return fallback;
     }
 
-    let value: ThemeColorsValue = themeColors;
-
+    let value: ThemeColorValue | undefined = themeColors;
     for (const key of path) {
         if (isObjectWithKey(value, key)) {
             value = value[key];
