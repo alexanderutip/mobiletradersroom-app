@@ -9,7 +9,7 @@ export const StyledInputContainer = styled(Box, {
 export const StyledLabel = styled(InputLabel)(({ theme }) => ({
     display: 'block',
     fontSize: theme.typography.body2.fontSize,
-    fontWeight: 500,
+    fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.text.secondary,
     marginBottom: '2px'
 }));
@@ -34,6 +34,7 @@ export const StyledInput = styled(InputBase, {
     border: `1px solid ${hasError ? theme.palette.error.main : theme.palette.divider}`,
     borderRadius: theme.shape.borderRadius,
     fontSize: theme.typography.body1.fontSize,
+    fontWeight: theme.typography.body1.fontWeight,
     '&:focus': {
         outline: 'none',
         borderColor: hasError ? theme.palette.error.main : theme.palette.primary.main,
@@ -93,5 +94,6 @@ export const StyledIconButton = styled(IconButton)(({ theme }) => ({
 export const StyledErrorText = styled('p')(({ theme }) => ({
     marginTop: '2px',
     fontSize: theme.typography.body2.fontSize,
+    fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.error.main
 }));

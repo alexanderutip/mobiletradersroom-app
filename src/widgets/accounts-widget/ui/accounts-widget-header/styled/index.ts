@@ -9,7 +9,7 @@ export const StyledHeader = styled(Box)({
 
 export const StyledTitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.h6.fontSize,
-    fontWeight: 600,
+    fontWeight: theme.typography.h6.fontWeight,
     color: theme.palette.text.headlinePrimary,
     cursor: 'pointer',
     '&:hover': {

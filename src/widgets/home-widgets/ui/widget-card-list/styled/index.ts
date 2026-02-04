@@ -17,12 +17,13 @@ export const StyledContent = styled(Box)({
 
 export const StyledTitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
-    fontWeight: 600,
+    fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.headlinePrimary,
     marginBottom: '2px'
 }));
 
 export const StyledSubtitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.caption.fontSize,
+    fontWeight: theme.typography.caption.fontWeight,
     color: theme.palette.text.secondary
 }));
