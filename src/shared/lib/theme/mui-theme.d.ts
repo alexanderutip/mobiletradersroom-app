@@ -14,7 +14,7 @@ declare module '@mui/material/styles' {
     }
 
     interface Palette {
-        menu?: {
+        menu: {
             icons: string;
             labels: string;
         };
