@@ -40,10 +40,12 @@ export const AccountsList = ({
             return priorityAccounts;
         }
 
-        const priorityIds = new Set(priorityAccounts.map((account) => account.account_id));
-        const remaining = accounts.filter((account) => !priorityIds.has(account.account_id));
+        const priorityAccountIds = new Set(priorityAccounts.map((account) => account.account_id));
+        const remainingAccounts = accounts.filter(
+            (account) => !priorityAccountIds.has(account.account_id)
+        );
 
-        return [...priorityAccounts, ...remaining];
+        return [...priorityAccounts, ...remainingAccounts];
     }, [accounts, isExpanded, showAllAccounts]);
 
     const handleToggle = () => {
