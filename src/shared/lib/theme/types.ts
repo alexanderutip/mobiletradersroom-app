@@ -2,18 +2,20 @@ export interface ColorShades {
     [key: string]: string;
 }
 
+export type ThemeColorValue = string | { [key: string]: ThemeColorValue };
+
 export interface ThemeColors {
-    primary?: ColorShades;
-    secondary?: ColorShades;
-    accent?: ColorShades;
-    background?: ColorShades;
-    text?: ColorShades;
-    border?: ColorShades;
-    error?: ColorShades;
+    primary?: ThemeColorValue;
+    secondary?: ThemeColorValue;
+    accent?: ThemeColorValue;
+    background?: ThemeColorValue;
+    text?: ThemeColorValue;
+    border?: ThemeColorValue;
+    error?: ThemeColorValue;
     white?: string;
-    menu?: ColorShades;
-    card?: ColorShades;
-    [key: string]: ColorShades | string | undefined;
+    menu?: ThemeColorValue;
+    card?: ThemeColorValue;
+    [key: string]: ThemeColorValue | undefined;
 }
 
 export interface MenuItemConfig {

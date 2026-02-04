@@ -10,7 +10,7 @@ import type {
     ThemeColors,
     MenuConfig,
     WidgetConfig,
-    ColorShades,
+    ThemeColorValue,
     ExtendedTheme,
     ThemeValue
 } from './types';
@@ -20,7 +20,7 @@ const getColor = (path: Array<string>, fallback: string): string => {
         return fallback;
     }
 
-    let value: ThemeColors | ColorShades | string | undefined = themeColors;
+    let value: ThemeColorValue | undefined = themeColors;
     for (const key of path) {
         if (typeof value === 'object' && value !== null && key in value) {
             value = value[key];
