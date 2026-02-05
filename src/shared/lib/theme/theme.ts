@@ -1,9 +1,8 @@
 import { createTheme } from '@mui/material/styles';
-
 import './mui-theme.d';
+import logoUrl from 'settings/theme/images/logo.svg?url';
 
 import themeColors from 'settings/theme/colors.json';
-import logoUrl from 'settings/theme/images/logo.svg?url';
 import menuConfig from 'settings/theme/menu.json';
 import widgetsConfig from 'settings/theme/widgets.json';
 import logoConfig from 'settings/theme_example/logo.json';
@@ -134,8 +133,17 @@ extendedTheme.palette.input = {
     stroke: getColor(['input', 'stroke'], '#374151')
 };
 
+interface LogoConfig {
+    logoSrc?: string;
+    logoMaxHeight?: number;
+}
+
+const logo: LogoConfig = logoConfig;
 const DEFAULT_LOGO_MAX_HEIGHT = 40;
-const logoMaxHeight = logoConfig?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
+const logoMaxHeight = logo?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
+const logoUrlResolved
+    = (typeof logo?.logoSrc === 'string' && logo.logoSrc)
+    || (typeof logoUrl === 'string' ? logoUrl : null);
 
 if (isThemeColors(themeColors)) {
     extendedTheme.custom = {
@@ -143,7 +151,7 @@ if (isThemeColors(themeColors)) {
         getColor,
         menu: isMenuConfig(menuConfig) ? menuConfig : null,
         widgets: isWidgetConfig(widgetsConfig) ? widgetsConfig : null,
-        logoUrl: typeof logoUrl === 'string' ? logoUrl : null,
+        logoUrl: logoUrlResolved,
         logoMaxHeight
     };
 } else {
@@ -153,7 +161,7 @@ if (isThemeColors(themeColors)) {
         getColor,
         menu: null,
         widgets: null,
-        logoUrl: null,
+        logoUrl: logoUrlResolved,
         logoMaxHeight
     };
 }
