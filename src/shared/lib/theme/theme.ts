@@ -12,8 +12,13 @@ import type {
     WidgetConfig,
     ThemeColorValue,
     ExtendedTheme,
-    ThemeValue
+    ThemeValue,
+    ThemeColorsValue
 } from './types';
+
+function isObjectWithKey(val: ThemeColorsValue, key: string): val is { [k: string]: ThemeColorsValue } {
+    return typeof val === 'object' && val !== null && key in val;
+}
 
 const getColor = (path: Array<string>, fallback: string): string => {
     if (!themeColors) {
@@ -22,7 +27,7 @@ const getColor = (path: Array<string>, fallback: string): string => {
 
     let value: ThemeColorValue | undefined = themeColors;
     for (const key of path) {
-        if (typeof value === 'object' && value !== null && key in value) {
+        if (isObjectWithKey(value, key)) {
             value = value[key];
         } else {
             return fallback;
@@ -98,6 +103,33 @@ extendedTheme.palette.text.headlineSecondary = getColor(['text', 'headlineSecond
 extendedTheme.palette.menu = {
     icons: getColor(['menu', 'icons'], '#C49F5F'),
     labels: getColor(['menu', 'labels'], '#E0E0E0')
+};
+
+extendedTheme.palette.buttons = {
+    cta: {
+        backgroundActive: getColor(['buttons', 'cta', 'backgroundActive'], '#F59E0B'),
+        backgroundDisabled: getColor(['buttons', 'cta', 'backgroundDisabled'], '#C49F5F'),
+        text: getColor(['buttons', 'cta', 'text'], '#1A1A1A')
+    },
+    secondary: {
+        backgroundActive: getColor(['buttons', 'secondary', 'backgroundActive'], '#C49F5F'),
+        backgroundDisabled: getColor(['buttons', 'secondary', 'backgroundDisabled'], '#1D1D1D'),
+        border: getColor(['buttons', 'secondary', 'border'], '#C19E65'),
+        textActive: getColor(['buttons', 'secondary', 'textActive'], '#FFFFFF'),
+        textDisabled: getColor(['buttons', 'secondary', 'textDisabled'], '#C19E65')
+    }
+};
+
+extendedTheme.palette.selector = {
+    active: {
+        background: getColor(['selector', 'active', 'background'], '#302618'),
+        color: getColor(['selector', 'active', 'color'], '#FFFFFF')
+    }
+};
+
+extendedTheme.palette.input = {
+    fill: getColor(['input', 'fill'], '#222222'),
+    stroke: getColor(['input', 'stroke'], '#374151')
 };
 
 if (isThemeColors(themeColors)) {

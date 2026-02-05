@@ -1,10 +1,9 @@
 import { useNavigate } from 'react-router-dom';
 
 import { useTranslation } from 'shared/lib/i18n';
+import { Button } from 'shared/ui/button';
 
 import type { Account } from 'entities/account';
-
-import { StyledTradeButton } from './styled';
 
 interface TradeButtonProps {
     accounts: Array<Account>;
@@ -26,12 +25,13 @@ export const TradeButton = ({ accounts }: TradeButtonProps) => {
     };
 
     return (
-        <StyledTradeButton
+        <Button
+            variant="primary"
+            fullWidth
             onClick={handleClick}
-            variant="contained"
-            color="primary"
+            sx={{ marginTop: 1, padding: '8px', fontWeight: 600 }}
         >
             {buttonText}
-        </StyledTradeButton>
+        </Button>
     );
 };
