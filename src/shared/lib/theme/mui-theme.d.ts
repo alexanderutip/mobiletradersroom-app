@@ -43,6 +43,7 @@ declare module '@mui/material/styles' {
             menu: MenuConfig | null;
             widgets: WidgetConfig | null;
             logoUrl: string | null;
+            logoMaxHeight: number;
         };
     }
 }

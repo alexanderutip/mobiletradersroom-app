@@ -1,10 +1,12 @@
 import { createTheme } from '@mui/material/styles';
 
 import './mui-theme.d';
+
 import themeColors from 'settings/theme/colors.json';
 import logoUrl from 'settings/theme/images/logo.svg?url';
 import menuConfig from 'settings/theme/menu.json';
 import widgetsConfig from 'settings/theme/widgets.json';
+import logoConfig from 'settings/theme_example/logo.json';
 
 import type {
     ThemeColors,
@@ -132,13 +134,17 @@ extendedTheme.palette.input = {
     stroke: getColor(['input', 'stroke'], '#374151')
 };
 
+const DEFAULT_LOGO_MAX_HEIGHT = 40;
+const logoMaxHeight = logoConfig?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
+
 if (isThemeColors(themeColors)) {
     extendedTheme.custom = {
         colors: themeColors,
         getColor,
         menu: isMenuConfig(menuConfig) ? menuConfig : null,
         widgets: isWidgetConfig(widgetsConfig) ? widgetsConfig : null,
-        logoUrl: typeof logoUrl === 'string' ? logoUrl : null
+        logoUrl: typeof logoUrl === 'string' ? logoUrl : null,
+        logoMaxHeight
     };
 } else {
     const emptyColors: ThemeColors = {};
@@ -147,7 +153,8 @@ if (isThemeColors(themeColors)) {
         getColor,
         menu: null,
         widgets: null,
-        logoUrl: null
+        logoUrl: null,
+        logoMaxHeight
     };
 }
 

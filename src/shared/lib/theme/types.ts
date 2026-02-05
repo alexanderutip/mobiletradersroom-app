@@ -82,6 +82,7 @@ export interface ExtendedTheme extends Theme {
         menu: MenuConfig | null;
         widgets: WidgetConfig | null;
         logoUrl: string | null;
+        logoMaxHeight: number;
     };
 }
 
