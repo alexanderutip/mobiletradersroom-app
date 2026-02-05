@@ -1,4 +1,5 @@
 import { BottomNavigation } from 'widgets/bottom-navigation';
+import { FirstDepositWidget } from 'widgets/first-deposit';
 import { WidgetsList } from 'widgets/home-widgets';
 
 import { useTranslation } from 'shared/lib/i18n';
@@ -17,6 +18,7 @@ export const HomePage = () => {
                         {t('menu.home')}
                     </PageTitle>
                 </PageHeader>
+                <FirstDepositWidget />
                 <WidgetsList />
             </Content>
             <BottomNavigation />

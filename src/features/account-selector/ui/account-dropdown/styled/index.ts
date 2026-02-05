@@ -1,8 +1,7 @@
 import { styled, MenuItem, Box, Typography } from '@mui/material';
 
-const SPACING_ONE = 1;
-const SPACING_TWO = 2;
-const SPACING_HALF = 0.5;
+import { SPACING_HALF, SPACING_ONE, SPACING_TWO } from 'shared/constants';
+
 const MENU_ITEM_MIN_WIDTH = '350px';
 const BALANCE_GAP = '4px';
 const BALANCE_AMOUNT_WIDTH = '110px';

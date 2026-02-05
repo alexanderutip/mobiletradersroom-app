@@ -7,5 +7,10 @@
     "details": {
         "title": "Account ",
         "tradingHistory": "Trading History"
+    },
+    "firstDeposit": {
+        "openAccountMessage": "You need to create an account before you start trading",
+        "depositMessage": "You need to fund your account before you start trading",
+        "depositButton": "Deposit"
     }
 }
