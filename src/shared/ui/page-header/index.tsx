@@ -3,26 +3,27 @@ import { useNavigate } from 'react-router-dom';
 
 import { Logo } from '../logo';
 
-import { StyledHeader, StyledBackButton } from './styled';
+import { StyledHeader, StyledHeaderLeft, StyledBackButton } from './styled';
 
 interface PageHeaderProps {
     showBack?: boolean;
+    showLogo?: boolean;
     children?: React.ReactNode;
 }
 
-export const PageHeader = ({ showBack, children }: PageHeaderProps) => {
+export const PageHeader = ({ showBack, showLogo = true, children }: PageHeaderProps) => {
     const navigate = useNavigate();
 
     return (
         <StyledHeader>
-            {showBack === true && (
-                <StyledBackButton onClick={() => navigate(-1)}>
-                    <ArrowBackIcon />
-                </StyledBackButton>
-            )}
-            {showBack !== true && (
-                <Logo alt="Company Logo" />
-            )}
+            <StyledHeaderLeft>
+                {showBack === true && (
+                    <StyledBackButton onClick={() => navigate(-1)}>
+                        <ArrowBackIcon />
+                    </StyledBackButton>
+                )}
+                {showLogo && <Logo alt="Company Logo" />}
+            </StyledHeaderLeft>
             {children}
         </StyledHeader>
     );

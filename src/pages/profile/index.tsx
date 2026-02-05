@@ -6,6 +6,7 @@ import { useAuthStore } from 'features/auth';
 
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui';
+import { PageHeader } from 'shared/ui/page-header';
 import { Page, Content } from 'shared/ui/page-layout';
 import { PageTitle } from 'shared/ui/page-title';
 
@@ -22,9 +23,11 @@ export const ProfilePage = () => {
     return (
         <Page>
             <Content>
-                <PageTitle withMargin>
-                    {t('menu.profile')}
-                </PageTitle>
+                <PageHeader>
+                    <PageTitle>
+                        {t('menu.profile')}
+                    </PageTitle>
+                </PageHeader>
                 <Button
                     type="button"
                     variant="outline"

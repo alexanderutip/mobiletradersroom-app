@@ -2,9 +2,9 @@ import { createTheme } from '@mui/material/styles';
 import './mui-theme.d';
 
 import themeColors from 'settings/theme/colors.json';
+import logoConfig from 'settings/theme/logo.json';
 import menuConfig from 'settings/theme/menu.json';
 import widgetsConfig from 'settings/theme/widgets.json';
-import logoConfig from 'settings/theme_example/logo.json';
 
 import type {
     ThemeColors,

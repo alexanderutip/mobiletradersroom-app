@@ -10,6 +10,8 @@ export const StyledAuthHeader = styled(Box)(({ theme }) => ({
     height: `${AUTH_HEADER_HEIGHT_PX}px`,
     display: 'flex',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '16px',
     padding: '0 16px',
     backgroundColor: theme.palette.background.header,
     borderBottom: `1px solid ${theme.palette.divider}`,
