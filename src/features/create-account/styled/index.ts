@@ -36,20 +36,20 @@ export const StyledSelect = styled(MuiSelect)(({ theme }) => ({
         display: 'none'
     },
     '& .MuiOutlinedInput-root': {
-        backgroundColor: theme.palette.background.paper
+        backgroundColor: theme.palette.input.fill
     },
     '& .MuiSelect-select': {
         color: theme.palette.text.primary
     },
     '& .MuiOutlinedInput-notchedOutline': {
-        borderColor: theme.palette.divider,
+        borderColor: theme.palette.input.stroke,
         transition: 'border-color 0.15s ease'
     },
     '&:hover .MuiOutlinedInput-notchedOutline': {
-        borderColor: theme.palette.text.secondary
+        borderColor: theme.palette.input.stroke
     },
     '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-        borderColor: theme.palette.primary.main
+        borderColor: theme.palette.input.stroke
     },
     '& .MuiSvgIcon-root': {
         color: theme.palette.text.secondary
@@ -59,9 +59,10 @@ export const StyledSelect = styled(MuiSelect)(({ theme }) => ({
 export const StyledMenuItem = styled(MuiMenuItem)(({ theme }) => ({
     color: theme.palette.text.primary,
     '&.Mui-selected': {
-        backgroundColor: theme.palette.action.selected,
+        backgroundColor: theme.palette.selector.active.background,
+        color: theme.palette.selector.active.color,
         '&.Mui-focusVisible': {
-            backgroundColor: theme.palette.action.focus
+            backgroundColor: theme.palette.selector.active.background
         }
     }
 }));

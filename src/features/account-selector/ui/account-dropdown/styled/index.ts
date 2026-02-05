@@ -15,12 +15,13 @@ export const StyledMenuItem = styled(MenuItem)(({ theme }) => ({
     padding: theme.spacing(1, SPACING_TWO),
     minWidth: MENU_ITEM_MIN_WIDTH,
     '&.Mui-selected': {
-        backgroundColor: theme.palette.action.selected,
+        backgroundColor: theme.palette.selector.active.background,
+        color: theme.palette.selector.active.color,
         '&:hover': {
-            backgroundColor: theme.palette.action.hover
+            backgroundColor: theme.palette.selector.active.background
         },
         '&.Mui-focusVisible': {
-            backgroundColor: theme.palette.action.focus
+            backgroundColor: theme.palette.selector.active.background
         }
     }
 }));
