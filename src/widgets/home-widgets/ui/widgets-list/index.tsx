@@ -1,3 +1,5 @@
+import { FirstDepositWidget } from 'widgets/first-deposit';
+
 import { useTranslation } from 'shared/lib/i18n';
 import { useTheme } from 'shared/lib/theme/use-theme';
 
@@ -37,20 +39,15 @@ export const WidgetsList = () => {
     const theme = useTheme();
     const widgetConfig = theme.custom.widgets;
 
-    if (!widgetConfig) {
-        return null;
-    }
-
     const enabledWidgets = widgetConfig
-        .filter((widget: WidgetItemConfig) => widget.enable)
-        .sort((a: WidgetItemConfig, b: WidgetItemConfig) => a.order - b.order);
-
-    if (enabledWidgets.length === 0) {
-        return null;
-    }
+        ? widgetConfig
+            .filter((widget: WidgetItemConfig) => widget.enable)
+            .sort((a: WidgetItemConfig, b: WidgetItemConfig) => a.order - b.order)
+        : [];
 
     return (
         <StyledContainer>
+            <FirstDepositWidget />
             {enabledWidgets.map((widget: WidgetItemConfig) => {
                 const name = t(`widgets.${widget.key}.name`) || widget.key;
                 const subtitle = getVersionLabel(widget.version, language);

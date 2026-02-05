@@ -1,8 +1,10 @@
 import { styled, Button, Box, Typography } from '@mui/material';
 
+import { SPACING_THREE } from 'shared/constants';
+
 export const StyledButton = styled(Button)(({ theme }) => ({
     width: '100%',
-    marginTop: '4px',
+    marginTop: 0,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -19,8 +21,8 @@ export const StyledIcon = styled('span', {
 }));
 
 export const StyledContent = styled(Box)(({ theme }) => ({
-    marginTop: '6px',
-    paddingTop: '6px',
+    marginTop: 0,
+    paddingTop: theme.spacing(SPACING_THREE),
     borderTop: `1px solid ${theme.palette.divider}`
 }));
 

@@ -1,22 +1,25 @@
 import { styled, Box, Typography } from '@mui/material';
 
+import { SPACING_FOUR, SPACING_THREE } from 'shared/constants';
+
 export const StyledCard = styled(Box)(({ theme }) => ({
     backgroundColor: theme.palette.background.paper,
     borderRadius: theme.shape.borderRadius,
     border: `1px solid ${theme.palette.divider}`,
-    padding: '8px',
-    width: '100%'
+    padding: theme.spacing(SPACING_FOUR),
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(SPACING_THREE)
 }));
 
 export const StyledTitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.h6.fontSize,
     fontWeight: 600,
-    color: theme.palette.text.headlinePrimary,
-    marginBottom: '2px'
+    color: theme.palette.text.headlinePrimary
 }));
 
 export const StyledSubtitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
-    color: theme.palette.text.secondary,
-    marginBottom: '6px'
+    color: theme.palette.text.secondary
 }));
