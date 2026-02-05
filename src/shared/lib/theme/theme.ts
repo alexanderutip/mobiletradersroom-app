@@ -1,6 +1,5 @@
 import { createTheme } from '@mui/material/styles';
 import './mui-theme.d';
-import logoUrl from 'settings/theme/images/logo.svg?url';
 
 import themeColors from 'settings/theme/colors.json';
 import menuConfig from 'settings/theme/menu.json';
@@ -141,9 +140,7 @@ interface LogoConfig {
 const logo: LogoConfig = logoConfig;
 const DEFAULT_LOGO_MAX_HEIGHT = 40;
 const logoMaxHeight = logo?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
-const logoUrlResolved
-    = (typeof logo?.logoSrc === 'string' && logo.logoSrc)
-    || (typeof logoUrl === 'string' ? logoUrl : null);
+const logoUrlResolved = typeof logo?.logoSrc === 'string' && logo.logoSrc ? logo.logoSrc : null;
 
 if (isThemeColors(themeColors)) {
     extendedTheme.custom = {
