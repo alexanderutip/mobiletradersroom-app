@@ -7,6 +7,7 @@ export const StyledCard = styled(Box)(({ theme }) => ({
     borderRadius: theme.shape.borderRadius,
     border: `1px solid ${theme.palette.divider}`,
     padding: theme.spacing(SPACING_TWO),
+    marginBottom: theme.spacing(SPACING_TWO),
     width: '100%',
     display: 'flex',
     flexDirection: 'column',
