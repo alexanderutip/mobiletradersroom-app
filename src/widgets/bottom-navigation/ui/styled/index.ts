@@ -60,5 +60,6 @@ export const StyledLabel = styled(Typography, {
     shouldForwardProp: (prop) => prop !== 'active'
 })<{ active?: boolean }>(({ theme }) => ({
     fontSize: theme.typography.caption.fontSize,
+    fontWeight: theme.typography.caption.fontWeight,
     color: theme.palette.menu.labels
 }));

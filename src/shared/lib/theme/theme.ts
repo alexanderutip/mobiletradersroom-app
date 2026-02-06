@@ -79,7 +79,27 @@ const theme = createTheme({
     },
     spacing: 4,
     typography: {
-        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
+        fontFamily: '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif',
+        h4: {
+            fontSize: 30,
+            fontWeight: 700
+        },
+        h6: {
+            fontSize: 20,
+            fontWeight: 700
+        },
+        body1: {
+            fontSize: 16,
+            fontWeight: 400
+        },
+        body2: {
+            fontSize: 14,
+            fontWeight: 400
+        },
+        button: {
+            fontSize: 16,
+            fontWeight: 400
+        }
     }
 });
 
