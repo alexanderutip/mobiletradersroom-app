@@ -12,7 +12,6 @@ export const StyledAuthHeader = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: '16px',
-    padding: '0 16px',
     backgroundColor: theme.palette.background.header,
     borderBottom: `1px solid ${theme.palette.divider}`,
     boxSizing: 'border-box',
