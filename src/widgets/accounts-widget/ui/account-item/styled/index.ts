@@ -33,12 +33,13 @@ export const StyledAccountInfo = styled(Box)(({ theme }) => ({
 
 export const StyledAccountType = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
-    fontWeight: 600,
+    fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.primary
 }));
 
 export const StyledAccountNumber = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.caption.fontSize,
+    fontWeight: theme.typography.caption.fontWeight,
     color: theme.palette.text.secondary
 }));
 
@@ -52,12 +53,13 @@ export const StyledAccountBalance = styled(Box)(({ theme }) => ({
 
 export const StyledBalanceAmount = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
-    fontWeight: 600,
+    fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.primary
 }));
 
 export const StyledBalanceCurrency = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
+    fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.secondary
 }));
 

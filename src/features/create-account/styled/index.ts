@@ -22,6 +22,8 @@ export const StyledDepositField = styled(Box)(() => ({
 }));
 
 export const StyledInputLabel = styled(MuiInputLabel)(({ theme }) => ({
+    fontSize: theme.typography.body2.fontSize,
+    fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.text.secondary,
     '&.Mui-focused': {
         color: theme.palette.text.secondary

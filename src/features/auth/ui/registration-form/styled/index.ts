@@ -50,6 +50,7 @@ export const StyledDocumentsHeader = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     marginBottom: '4px',
     fontSize: theme.typography.body1.fontSize,
+    fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.primary
 }));
 
@@ -60,6 +61,7 @@ export const StyledDocumentItem = styled(Box)({
 
 export const StyledDocumentLabel = styled('label')(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
+    fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.text.secondary,
     marginLeft: '8px'
 }));

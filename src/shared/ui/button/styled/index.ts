@@ -64,7 +64,8 @@ export const StyledButton = styled(MuiButton, {
     return {
         padding: '6px 12px',
         borderRadius: theme.shape.borderRadius,
-        fontWeight: 500,
+        fontWeight: theme.typography.button.fontWeight,
+        fontSize: theme.typography.button.fontSize,
         transition: 'background-color 200ms, color 200ms, border-color 200ms',
         textTransform: 'none',
         ...variants[customVariant]

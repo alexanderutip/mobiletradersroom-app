@@ -45,7 +45,7 @@ export const StyledAccountRow = styled(Box)(({ theme }) => ({
 
 export const StyledAccountType = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
-    fontWeight: 600,
+    fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.primary,
     flexShrink: 0
 }));
@@ -61,7 +61,7 @@ export const StyledAccountBalance = styled(Box)(() => ({
 
 export const StyledBalanceAmount = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
-    fontWeight: 600,
+    fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.primary,
     textAlign: 'right',
     width: BALANCE_AMOUNT_WIDTH,
@@ -70,6 +70,7 @@ export const StyledBalanceAmount = styled(Typography)(({ theme }) => ({
 
 export const StyledBalanceCurrency = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
+    fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.secondary,
     width: CURRENCY_WIDTH,
     display: 'inline-block'

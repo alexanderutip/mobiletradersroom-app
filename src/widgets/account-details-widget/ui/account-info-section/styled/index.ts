@@ -21,12 +21,12 @@ export const StyledInfoRow = styled(Box)(({ theme }) => ({
 
 export const StyledInfoLabel = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
-    color: theme.palette.text.secondary,
-    fontWeight: 500
+    fontWeight: theme.typography.body2.fontWeight,
+    color: theme.palette.text.secondary
 }));
 
 export const StyledInfoValue = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
-    color: theme.palette.text.primary,
-    fontWeight: 600
+    fontWeight: theme.typography.body1.fontWeight,
+    color: theme.palette.text.primary
 }));

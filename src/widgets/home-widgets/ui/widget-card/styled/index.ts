@@ -10,13 +10,14 @@ export const StyledCard = styled(Box)(({ theme }) => ({
 
 export const StyledTitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.h6.fontSize,
-    fontWeight: 600,
+    fontWeight: theme.typography.h6.fontWeight,
     color: theme.palette.text.headlinePrimary,
     marginBottom: '2px'
 }));
 
 export const StyledSubtitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
+    fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.text.secondary,
     marginBottom: '6px'
 }));

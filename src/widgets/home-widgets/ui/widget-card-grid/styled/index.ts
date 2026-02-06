@@ -14,5 +14,6 @@ export const StyledGridItem = styled(Box)(({ theme }) => ({
 
 export const StyledItemText = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.caption.fontSize,
+    fontWeight: theme.typography.caption.fontWeight,
     color: theme.palette.text.secondary
 }));

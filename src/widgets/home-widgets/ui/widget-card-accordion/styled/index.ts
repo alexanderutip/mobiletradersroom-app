@@ -6,7 +6,8 @@ export const StyledButton = styled(Button)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    fontSize: theme.typography.body2.fontSize,
+    fontSize: theme.typography.button.fontSize,
+    fontWeight: theme.typography.button.fontWeight,
     color: theme.palette.text.primary,
     textTransform: 'none'
 }));
@@ -26,5 +27,6 @@ export const StyledContent = styled(Box)(({ theme }) => ({
 
 export const StyledContentText = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
+    fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.text.primary
 }));
