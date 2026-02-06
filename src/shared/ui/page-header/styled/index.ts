@@ -6,7 +6,6 @@ export const StyledHeader = styled(Box)(() => ({
     justifyContent: 'space-between',
     gap: '8px',
     marginBottom: '8px',
-    padding: '0 16px',
     flex: 1
 }));
 
