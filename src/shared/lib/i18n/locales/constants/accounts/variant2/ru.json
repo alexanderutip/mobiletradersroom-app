@@ -7,5 +7,10 @@
     "details": {
         "title": "Счет #",
         "tradingHistory": "История сделок"
+    },
+    "firstDeposit": {
+        "openAccountMessage": "Откройте счет, чтобы приступить к торговле",
+        "depositMessage": "Пополните счет, чтобы приступить к торговле",
+        "depositButton": "Пополнить"
     }
 }

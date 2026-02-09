@@ -7,5 +7,10 @@
     "details": {
         "title": "Conta #",
         "tradingHistory": "Histórico de Negócios"
+    },
+    "firstDeposit": {
+        "openAccountMessage": "Abra uma conta para começar a negociar",
+        "depositMessage": "Deposite na sua conta para começar a negociar",
+        "depositButton": "Depositar"
     }
 }

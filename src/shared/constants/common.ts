@@ -12,3 +12,9 @@ export const PAYMENT_ARCHIVE_DEFAULT = 2;
 export const PAYMENT_LAST_PERIOD_DEFAULT = 0;
 
 export const SCREEN_INDENT = 4;
+
+export const SPACING_HALF = 0.5;
+export const SPACING_ONE = 1;
+export const SPACING_TWO = 2;
+export const SPACING_THREE = 3;
+export const SPACING_FOUR = 4;

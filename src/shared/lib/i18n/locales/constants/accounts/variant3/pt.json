@@ -7,5 +7,10 @@
     "details": {
         "title": "Conta de Negociação ",
         "tradingHistory": "Operações de Negociação"
+    },
+    "firstDeposit": {
+        "openAccountMessage": "Crie uma conta para começar a negociar",
+        "depositMessage": "Deposite na sua conta para começar a negociar",
+        "depositButton": "Depositar"
     }
 }
