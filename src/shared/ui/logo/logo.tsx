@@ -1,27 +1,30 @@
 import { useTheme } from 'shared/lib/theme/use-theme';
 
+import { StyledLogoContainer, StyledLogoImage } from './styled';
+
 interface LogoProps {
     className?: string;
-    width?: number;
-    height?: number;
+    maxHeight?: number;
     alt?: string;
 }
 
-export const Logo = ({ className = '', width = 40, height = 40, alt = 'Logo' }: LogoProps) => {
+export const Logo = ({ className = '', maxHeight, alt = 'Logo' }: LogoProps) => {
     const theme = useTheme();
-    const { logoUrl } = theme.custom;
+    const { logoUrl, logoMaxHeight } = theme.custom;
 
     if (!logoUrl) {
         return null;
     }
 
+    const effectiveMaxHeight = maxHeight ?? logoMaxHeight;
+
     return (
-        <img
-            src={logoUrl}
-            alt={alt}
-            width={width}
-            height={height}
-            className={className}
-        />
+        <StyledLogoContainer className={className}>
+            <StyledLogoImage
+                src={logoUrl}
+                alt={alt}
+                $maxHeight={effectiveMaxHeight}
+            />
+        </StyledLogoContainer>
     );
 };

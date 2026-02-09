@@ -38,13 +38,14 @@ export const StyledLinkContainer = styled(Box)({
 
 export const StyledLink = styled(MuiButton)(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
-    color: theme.palette.primary.main,
+    fontWeight: theme.typography.body2.fontWeight,
+    color: theme.palette.text.headlinePrimary,
     textDecoration: 'underline',
     textTransform: 'none',
     padding: 0,
     minWidth: 'auto',
     '&:hover': {
-        color: theme.palette.primary.dark,
+        color: theme.palette.text.secondary,
         backgroundColor: 'transparent',
         textDecoration: 'underline'
     }

@@ -1,8 +1,6 @@
 import { styled, Box, Typography } from '@mui/material';
 
-const SPACING_ONE = 1;
-const SPACING_TWO = 2;
-const SPACING_HALF = 0.5;
+import { SPACING_HALF, SPACING_ONE, SPACING_TWO } from 'shared/constants';
 
 export const StyledPaymentsSection = styled(Box)(({ theme }) => ({
     display: 'flex',
@@ -16,7 +14,7 @@ export const StyledPaymentsSection = styled(Box)(({ theme }) => ({
 
 export const StyledPaymentsTitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.h6.fontSize,
-    fontWeight: 600,
+    fontWeight: theme.typography.h6.fontWeight,
     marginBottom: theme.spacing(SPACING_ONE),
     color: theme.palette.text.headlineSecondary
 }));
@@ -46,12 +44,14 @@ export const StyledPaymentInfo = styled(Box)(({ theme }) => ({
     gap: theme.spacing(SPACING_HALF)
 }));
 
-export const StyledPaymentSystem = styled(Typography)(() => ({
-    fontWeight: 500
+export const StyledPaymentSystem = styled(Typography)(({ theme }) => ({
+    fontSize: theme.typography.body2.fontSize,
+    fontWeight: theme.typography.body2.fontWeight
 }));
 
 export const StyledPaymentDate = styled(Typography)(() => ({}));
 
-export const StyledPaymentAmount = styled(Typography)(() => ({
-    fontWeight: 600
+export const StyledPaymentAmount = styled(Typography)(({ theme }) => ({
+    fontSize: theme.typography.body1.fontSize,
+    fontWeight: theme.typography.body1.fontWeight
 }));

@@ -7,5 +7,10 @@
     "details": {
         "title": "Счет ",
         "tradingHistory": "История торговли"
+    },
+    "firstDeposit": {
+        "openAccountMessage": "Перед началом торговли необходимо создать счет",
+        "depositMessage": "Перед началом торговли необходимо пополнить счет",
+        "depositButton": "Пополнить"
     }
 }

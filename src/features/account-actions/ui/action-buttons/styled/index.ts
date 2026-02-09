@@ -1,6 +1,6 @@
 import { styled, Box } from '@mui/material';
 
-const SPACING_ONE = 1;
+import { SPACING_ONE } from 'shared/constants';
 
 export const StyledActionsContainer = styled(Box)(({ theme }) => ({
     display: 'flex',

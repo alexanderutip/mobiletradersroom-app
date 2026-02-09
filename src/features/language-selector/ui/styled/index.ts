@@ -23,5 +23,9 @@ export const StyledSelect = styled(Select)(({ theme }) => ({
 }));
 
 export const StyledMenuItem = styled(MuiMenuItem)(({ theme }) => ({
-    color: theme.palette.text.primary
+    color: theme.palette.text.primary,
+    '&.Mui-selected': {
+        backgroundColor: theme.palette.selector.active.background,
+        color: theme.palette.selector.active.color
+    }
 }));

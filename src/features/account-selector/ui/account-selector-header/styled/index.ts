@@ -12,10 +12,11 @@ export const StyledTitleContainer = styled(Box)(({ theme }) => ({
     }
 }));
 
-export const StyledTitle = styled(Typography)(() => ({
+export const StyledTitle = styled(Typography)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
-    gap: '4px'
+    gap: '4px',
+    color: theme.palette.text.headlinePrimary
 }));
 
 interface StyledExpandIconProps {

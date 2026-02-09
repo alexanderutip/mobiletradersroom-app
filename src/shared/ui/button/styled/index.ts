@@ -4,38 +4,59 @@ import { styled } from '@mui/material/styles';
 export const StyledButton = styled(MuiButton, {
     shouldForwardProp: (prop) => prop !== 'customVariant'
 })<{ customVariant?: 'primary' | 'secondary' | 'outline' }>(({ theme, customVariant = 'primary' }) => {
+    const { cta, secondary } = theme.palette.buttons;
+
     const variants: Record<'primary' | 'secondary' | 'outline', Record<string, unknown>> = {
         primary: {
-            backgroundColor: theme.palette.primary.main,
-            color: theme.palette.primary.contrastText || '#ffffff',
+            backgroundColor: cta.backgroundActive,
+            color: cta.text,
             '&:hover': {
-                backgroundColor: theme.palette.primary.dark
+                backgroundColor: cta.backgroundActive
             },
             '&:active': {
-                backgroundColor: theme.palette.primary.dark
+                backgroundColor: cta.backgroundActive
+            },
+            '&:disabled': {
+                backgroundColor: cta.backgroundDisabled,
+                color: cta.text,
+                opacity: 1,
+                cursor: 'not-allowed'
             }
         },
         secondary: {
-            backgroundColor: theme.palette.secondary.light,
-            color: theme.palette.text.primary,
+            backgroundColor: secondary.backgroundActive,
+            color: secondary.textActive,
+            border: '2px solid transparent',
             '&:hover': {
-                backgroundColor: theme.palette.secondary.main
+                backgroundColor: secondary.backgroundActive
             },
             '&:active': {
-                backgroundColor: theme.palette.secondary.dark
+                backgroundColor: secondary.backgroundActive
+            },
+            '&:disabled': {
+                backgroundColor: secondary.backgroundDisabled,
+                borderColor: secondary.border,
+                color: secondary.textDisabled,
+                opacity: 1,
+                cursor: 'not-allowed'
             }
         },
         outline: {
-            border: `2px solid ${theme.palette.primary.main}`,
-            color: theme.palette.primary.main,
-            backgroundColor: 'transparent',
+            backgroundColor: secondary.backgroundActive,
+            color: secondary.textActive,
+            border: `2px solid ${secondary.border}`,
             '&:hover': {
-                backgroundColor: theme.palette.primary.light,
-                opacity: 0.1
+                backgroundColor: secondary.backgroundActive
             },
             '&:active': {
-                backgroundColor: theme.palette.primary.light,
-                opacity: 0.2
+                backgroundColor: secondary.backgroundActive
+            },
+            '&:disabled': {
+                backgroundColor: secondary.backgroundDisabled,
+                borderColor: secondary.border,
+                color: secondary.textDisabled,
+                opacity: 1,
+                cursor: 'not-allowed'
             }
         }
     };
@@ -43,13 +64,10 @@ export const StyledButton = styled(MuiButton, {
     return {
         padding: '6px 12px',
         borderRadius: theme.shape.borderRadius,
-        fontWeight: 500,
-        transition: 'background-color 200ms, color 200ms',
+        fontWeight: theme.typography.button.fontWeight,
+        fontSize: theme.typography.button.fontSize,
+        transition: 'background-color 200ms, color 200ms, border-color 200ms',
         textTransform: 'none',
-        '&:disabled': {
-            opacity: 0.5,
-            cursor: 'not-allowed'
-        },
         ...variants[customVariant]
     };
 });

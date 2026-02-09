@@ -1,8 +1,8 @@
 import { createTheme } from '@mui/material/styles';
-
 import './mui-theme.d';
+
 import themeColors from 'settings/theme/colors.json';
-import logoUrl from 'settings/theme/images/logo.svg?url';
+import logoConfig from 'settings/theme/logo.json';
 import menuConfig from 'settings/theme/menu.json';
 import widgetsConfig from 'settings/theme/widgets.json';
 
@@ -12,8 +12,13 @@ import type {
     WidgetConfig,
     ThemeColorValue,
     ExtendedTheme,
-    ThemeValue
+    ThemeValue,
+    ThemeColorsValue
 } from './types';
+
+function isObjectWithKey(val: ThemeColorsValue, key: string): val is { [k: string]: ThemeColorsValue } {
+    return typeof val === 'object' && val !== null && key in val;
+}
 
 const getColor = (path: Array<string>, fallback: string): string => {
     if (!themeColors) {
@@ -22,7 +27,7 @@ const getColor = (path: Array<string>, fallback: string): string => {
 
     let value: ThemeColorValue | undefined = themeColors;
     for (const key of path) {
-        if (typeof value === 'object' && value !== null && key in value) {
+        if (isObjectWithKey(value, key)) {
             value = value[key];
         } else {
             return fallback;
@@ -74,7 +79,27 @@ const theme = createTheme({
     },
     spacing: 4,
     typography: {
-        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
+        fontFamily: '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif',
+        h4: {
+            fontSize: 30,
+            fontWeight: 700
+        },
+        h6: {
+            fontSize: 20,
+            fontWeight: 700
+        },
+        body1: {
+            fontSize: 16,
+            fontWeight: 400
+        },
+        body2: {
+            fontSize: 14,
+            fontWeight: 400
+        },
+        button: {
+            fontSize: 16,
+            fontWeight: 400
+        }
     }
 });
 
@@ -100,13 +125,51 @@ extendedTheme.palette.menu = {
     labels: getColor(['menu', 'labels'], '#E0E0E0')
 };
 
+extendedTheme.palette.buttons = {
+    cta: {
+        backgroundActive: getColor(['buttons', 'cta', 'backgroundActive'], '#F59E0B'),
+        backgroundDisabled: getColor(['buttons', 'cta', 'backgroundDisabled'], '#C49F5F'),
+        text: getColor(['buttons', 'cta', 'text'], '#1A1A1A')
+    },
+    secondary: {
+        backgroundActive: getColor(['buttons', 'secondary', 'backgroundActive'], '#C49F5F'),
+        backgroundDisabled: getColor(['buttons', 'secondary', 'backgroundDisabled'], '#1D1D1D'),
+        border: getColor(['buttons', 'secondary', 'border'], '#C19E65'),
+        textActive: getColor(['buttons', 'secondary', 'textActive'], '#FFFFFF'),
+        textDisabled: getColor(['buttons', 'secondary', 'textDisabled'], '#C19E65')
+    }
+};
+
+extendedTheme.palette.selector = {
+    active: {
+        background: getColor(['selector', 'active', 'background'], '#302618'),
+        color: getColor(['selector', 'active', 'color'], '#FFFFFF')
+    }
+};
+
+extendedTheme.palette.input = {
+    fill: getColor(['input', 'fill'], '#222222'),
+    stroke: getColor(['input', 'stroke'], '#374151')
+};
+
+interface LogoConfig {
+    logoSrc?: string;
+    logoMaxHeight?: number;
+}
+
+const logo: LogoConfig = logoConfig;
+const DEFAULT_LOGO_MAX_HEIGHT = 40;
+const logoMaxHeight = logo?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
+const logoUrlResolved = typeof logo?.logoSrc === 'string' && logo.logoSrc ? logo.logoSrc : null;
+
 if (isThemeColors(themeColors)) {
     extendedTheme.custom = {
         colors: themeColors,
         getColor,
         menu: isMenuConfig(menuConfig) ? menuConfig : null,
         widgets: isWidgetConfig(widgetsConfig) ? widgetsConfig : null,
-        logoUrl: typeof logoUrl === 'string' ? logoUrl : null
+        logoUrl: logoUrlResolved,
+        logoMaxHeight
     };
 } else {
     const emptyColors: ThemeColors = {};
@@ -115,7 +178,8 @@ if (isThemeColors(themeColors)) {
         getColor,
         menu: null,
         widgets: null,
-        logoUrl: null
+        logoUrl: logoUrlResolved,
+        logoMaxHeight
     };
 }
 

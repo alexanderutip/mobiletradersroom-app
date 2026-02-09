@@ -7,5 +7,10 @@
     "details": {
         "title": "Conta ",
         "tradingHistory": "Histórico de Negociação"
+    },
+    "firstDeposit": {
+        "openAccountMessage": "Você precisa criar uma conta antes de começar a negociar",
+        "depositMessage": "Você precisa depositar na sua conta antes de começar a negociar",
+        "depositButton": "Depositar"
     }
 }

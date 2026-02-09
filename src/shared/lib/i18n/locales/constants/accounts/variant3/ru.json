@@ -7,5 +7,10 @@
     "details": {
         "title": "Торговый счет ",
         "tradingHistory": "Торговые операции"
+    },
+    "firstDeposit": {
+        "openAccountMessage": "Для начала торговли создайте счет",
+        "depositMessage": "Для начала торговли пополните счет",
+        "depositButton": "Пополнить"
     }
 }

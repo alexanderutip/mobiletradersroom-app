@@ -1,17 +1,19 @@
 import { styled, Box, Button } from '@mui/material';
 
-export const StyledAccountsList = styled(Box)({
+import { SPACING_TWO, SPACING_THREE } from 'shared/constants';
+
+export const StyledAccountsList = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: '8px',
+    gap: theme.spacing(SPACING_TWO),
     width: '100%'
-});
+}));
 
 export const StyledExpandButton = styled(Button)(({ theme }) => ({
     textTransform: 'none',
     color: theme.palette.text.primary,
-    padding: '12px',
-    marginTop: '8px',
+    padding: theme.spacing(SPACING_THREE),
+    marginTop: theme.spacing(SPACING_TWO),
     border: `1px solid ${theme.palette.divider}`,
     borderRadius: theme.shape.borderRadius,
     backgroundColor: theme.palette.background.paper
