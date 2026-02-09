@@ -13,27 +13,27 @@ interface AccountsListProps {
     accounts: Array<Account>;
     showAccountType?: boolean;
     showChevron?: boolean;
-    showExpand?: boolean;
+    collapse?: boolean;
 }
 
 export const AccountsList = ({
     accounts,
     showAccountType = false,
     showChevron = false,
-    showExpand = true
+    collapse = false
 }: AccountsListProps) => {
     const [isExpanded, setIsExpanded] = useState(false);
 
-    const shouldShowExpand
-        = showExpand && accounts.length > ACCOUNTS_DISPLAY_LIMIT;
+    const showExpand
+        = collapse && accounts.length > ACCOUNTS_DISPLAY_LIMIT;
 
     const displayedAccounts = useMemo(() => {
-        if (shouldShowExpand && !isExpanded) {
+        if (showExpand && !isExpanded) {
             return selectAccountsByPriority(accounts, ACCOUNTS_DISPLAY_LIMIT);
         }
 
         return accounts;
-    }, [accounts, isExpanded, shouldShowExpand]);
+    }, [accounts, isExpanded, showExpand]);
 
     const handleToggle = () => {
         setIsExpanded((prev) => !prev);
@@ -53,7 +53,7 @@ export const AccountsList = ({
                     showChevron={showChevron}
                 />
             ))}
-            {shouldShowExpand && (
+            {showExpand && (
                 <StyledExpandButton
                     onClick={handleToggle}
                     variant="text"

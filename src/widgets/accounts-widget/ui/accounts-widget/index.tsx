@@ -27,7 +27,10 @@ export const AccountsWidget = () => {
             <AccountsWidgetHeader
                 canAddAccount={canAddAccount}
             />
-            <AccountsList accounts={sortedAccounts} />
+            <AccountsList
+                accounts={sortedAccounts}
+                collapse
+            />
             <TradeButton accounts={sortedAccounts} />
         </StyledCard>
     );
