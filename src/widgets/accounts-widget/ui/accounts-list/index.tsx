@@ -14,39 +14,32 @@ interface AccountsListProps {
     showAccountType?: boolean;
     showChevron?: boolean;
     showExpand?: boolean;
-    showAllAccounts?: boolean;
 }
 
 export const AccountsList = ({
     accounts,
     showAccountType = false,
     showChevron = false,
-    showExpand = true,
-    showAllAccounts = false
+    showExpand = true
 }: AccountsListProps) => {
     const [isExpanded, setIsExpanded] = useState(false);
 
     const shouldShowExpand
-        = !showAllAccounts && showExpand && accounts.length > ACCOUNTS_DISPLAY_LIMIT;
+        = showExpand && accounts.length > ACCOUNTS_DISPLAY_LIMIT;
 
     const displayedAccounts = useMemo(() => {
         if (accounts.length <= ACCOUNTS_DISPLAY_LIMIT) {
             return accounts;
         }
 
-        const priorityAccounts = selectAccountsByPriority(accounts, ACCOUNTS_DISPLAY_LIMIT);
+        const isCollapsedOnHome = showExpand && !isExpanded;
 
-        if (!showAllAccounts && !isExpanded) {
-            return priorityAccounts;
+        if (isCollapsedOnHome) {
+            return selectAccountsByPriority(accounts, ACCOUNTS_DISPLAY_LIMIT);
         }
 
-        const priorityAccountIds = new Set(priorityAccounts.map((account) => account.account_id));
-        const remainingAccounts = accounts.filter(
-            (account) => !priorityAccountIds.has(account.account_id)
-        );
-
-        return [...priorityAccounts, ...remainingAccounts];
-    }, [accounts, isExpanded, showAllAccounts]);
+        return accounts;
+    }, [accounts, isExpanded, showExpand]);
 
     const handleToggle = () => {
         setIsExpanded((prev) => !prev);

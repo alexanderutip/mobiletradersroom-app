@@ -42,7 +42,7 @@ export const AccountsPage = () => {
                     accounts={sortedAccounts}
                     showAccountType
                     showChevron
-                    showAllAccounts
+                    showExpand={false}
                 />
                 {canAddAccount && (
                     <StyledCreateButton>
