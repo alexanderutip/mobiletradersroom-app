@@ -28,18 +28,12 @@ export const AccountsList = ({
         = showExpand && accounts.length > ACCOUNTS_DISPLAY_LIMIT;
 
     const displayedAccounts = useMemo(() => {
-        if (accounts.length <= ACCOUNTS_DISPLAY_LIMIT) {
-            return accounts;
-        }
-
-        const isCollapsedOnHome = showExpand && !isExpanded;
-
-        if (isCollapsedOnHome) {
+        if (shouldShowExpand && !isExpanded) {
             return selectAccountsByPriority(accounts, ACCOUNTS_DISPLAY_LIMIT);
         }
 
         return accounts;
-    }, [accounts, isExpanded, showExpand]);
+    }, [accounts, isExpanded, shouldShowExpand]);
 
     const handleToggle = () => {
         setIsExpanded((prev) => !prev);
