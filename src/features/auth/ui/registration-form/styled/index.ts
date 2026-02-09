@@ -67,15 +67,16 @@ export const StyledDocumentLabel = styled('label')(({ theme }) => ({
 }));
 
 export const StyledDocumentLink = styled(Link)(({ theme }) => ({
-    color: theme.palette.primary.main,
+    color: theme.palette.text.headlinePrimary,
     textDecoration: 'underline',
     cursor: 'pointer',
     '&:hover': {
-        color: theme.palette.primary.dark,
-        textDecoration: 'underline'
+        color: theme.palette.text.secondary,
+        textDecoration: 'underline',
+        backgroundColor: 'transparent'
     },
     '&:visited': {
-        color: theme.palette.primary.main
+        color: theme.palette.text.headlinePrimary
     }
 }));
 

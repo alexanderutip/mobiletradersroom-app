@@ -1,47 +1,51 @@
+import { Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
 import { LoginForm } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
 
 import { useTranslation } from 'shared/lib/i18n';
-import { Button } from 'shared/ui';
+import { Button, AuthLayout } from 'shared/ui';
 
-import {
-    StyledPage,
-    StyledContainer,
-    StyledLinkContainer,
-    StyledLink,
-    StyledFooter
-} from './styled';
+import { StyledLinkContainer, StyledLink } from './styled';
 
 export const LoginPage = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
 
     return (
-        <StyledPage>
-            <StyledContainer>
-                <LoginForm />
-                <StyledLinkContainer>
-                    <StyledLink
-                        type="button"
-                        onClick={() => navigate('/password-recovery')}
-                    >
-                        {t('auth.passwordRecovery')}
-                    </StyledLink>
-                </StyledLinkContainer>
-                <Button
+        <AuthLayout>
+            <LoginForm />
+            <StyledLinkContainer>
+                <StyledLink
                     type="button"
-                    variant="outline"
-                    fullWidth
-                    onClick={() => navigate('/registration')}
+                    onClick={() => navigate('/password-recovery')}
                 >
-                    {t('auth.register')}
-                </Button>
-            </StyledContainer>
-            <StyledFooter>
+                    {t('auth.passwordRecovery')}
+                </StyledLink>
+            </StyledLinkContainer>
+            <Button
+                type="button"
+                variant="outline"
+                fullWidth
+                onClick={() => navigate('/registration')}
+            >
+                {t('auth.register')}
+            </Button>
+            <Box
+                sx={{
+                    position: 'fixed',
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    padding: '16px 0'
+                }}
+            >
                 <LanguageSelector />
-            </StyledFooter>
-        </StyledPage>
+            </Box>
+        </AuthLayout>
     );
 };
