@@ -1,7 +1,9 @@
 import { styled, Box } from '@mui/material';
 
-export const StyledContainer = styled(Box)(() => ({
+import { SPACING_TWO } from 'shared/constants';
+
+export const StyledContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: '8px'
+    gap: theme.spacing(SPACING_TWO)
 }));

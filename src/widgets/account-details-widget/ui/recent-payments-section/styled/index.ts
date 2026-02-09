@@ -1,8 +1,6 @@
 import { styled, Box, Typography } from '@mui/material';
 
-const SPACING_ONE = 1;
-const SPACING_TWO = 2;
-const SPACING_HALF = 0.5;
+import { SPACING_HALF, SPACING_ONE, SPACING_TWO } from 'shared/constants';
 
 export const StyledPaymentsSection = styled(Box)(({ theme }) => ({
     display: 'flex',
