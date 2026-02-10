@@ -1,13 +1,18 @@
 import { styled, Box, Select, MenuItem as MuiMenuItem } from '@mui/material';
 
+import { GAP_TINY_PX } from 'shared/constants';
+
+const PADDING_Y = 2;
+const PADDING_X = 4;
+
 export const StyledContainer = styled(Box)(() => ({
     display: 'flex',
     alignItems: 'center',
-    gap: '4px'
+    gap: `${GAP_TINY_PX}px`
 }));
 
 export const StyledSelect = styled(Select)(({ theme }) => ({
-    padding: '2px 4px',
+    padding: `${PADDING_Y}px ${PADDING_X}px`,
     borderRadius: theme.shape.borderRadius,
     color: theme.palette.text.primary,
     backgroundColor: theme.palette.background.paper,

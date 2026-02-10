@@ -1,5 +1,5 @@
 import '@mui/material/styles';
-import type { ThemeColors, MenuConfig, WidgetConfig, ButtonCtaColors, ButtonSecondaryColors, SelectorColors } from './types';
+import type { ThemeColors, MenuConfig, WidgetConfig, ThemeSpacingConfig, ButtonCtaColors, ButtonSecondaryColors, SelectorColors } from './types';
 
 declare module '@mui/material/styles' {
 
@@ -44,6 +44,7 @@ declare module '@mui/material/styles' {
             widgets: WidgetConfig | null;
             logoUrl: string | null;
             logoMaxHeight: number;
+            spacing: ThemeSpacingConfig;
         };
     }
 }

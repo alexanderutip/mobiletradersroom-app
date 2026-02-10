@@ -1,5 +1,9 @@
 import { styled, Box, Typography, IconButton } from '@mui/material';
 
+import { OPACITY_HOVER } from 'shared/constants';
+
+const ADD_BUTTON_SIZE = 32;
+
 export const StyledHeader = styled(Box)({
     display: 'flex',
     alignItems: 'center',
@@ -13,7 +17,7 @@ export const StyledTitle = styled(Typography)(({ theme }) => ({
     color: theme.palette.text.headlinePrimary,
     cursor: 'pointer',
     '&:hover': {
-        opacity: 0.8
+        opacity: OPACITY_HOVER
     }
 }));
 
@@ -21,8 +25,8 @@ export const StyledAddButton = styled(IconButton)(({ theme }) => {
     const { cta } = theme.palette.buttons;
 
     return {
-        width: '32px',
-        height: '32px',
+        width: `${ADD_BUTTON_SIZE}px`,
+        height: `${ADD_BUTTON_SIZE}px`,
         borderRadius: '50%',
         backgroundColor: cta.backgroundActive,
         color: cta.text,

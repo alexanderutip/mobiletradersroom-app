@@ -1,4 +1,5 @@
 import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material';
+import { List, ListItem } from '@mui/material';
 import { useMemo, useState } from 'react';
 
 import { selectAccountsByPriority, type Account } from 'entities/account';
@@ -14,6 +15,7 @@ interface AccountsListProps {
     showAccountType?: boolean;
     showChevron?: boolean;
     showExpand?: boolean;
+    activeAccountId?: number | null;
 }
 
 export const AccountsList = ({
@@ -55,14 +57,29 @@ export const AccountsList = ({
 
     return (
         <StyledAccountsList>
-            {displayedAccounts.map((account) => (
-                <AccountItem
-                    key={account.account_id}
-                    account={account}
-                    showAccountType={showAccountType}
-                    showChevron={showChevron}
-                />
-            ))}
+            <List
+                disablePadding
+                component="ul"
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: (theme) => theme.spacing(theme.custom.spacing.gap.two)
+                }}
+            >
+                {displayedAccounts.map((account) => (
+                    <ListItem
+                        key={account.account_id}
+                        disablePadding
+                        sx={{ listStyle: 'none' }}
+                    >
+                        <AccountItem
+                            account={account}
+                            showAccountType={showAccountType}
+                            showChevron={showChevron}
+                        />
+                    </ListItem>
+                ))}
+            </List>
             {shouldShowExpand && (
                 <StyledExpandButton
                     onClick={handleToggle}

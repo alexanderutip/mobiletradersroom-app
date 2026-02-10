@@ -1,31 +1,22 @@
-import { styled, Box, Typography } from '@mui/material';
+import { styled, Box, ListItemButton, Typography } from '@mui/material';
 
-import { SPACING_HALF, SPACING_ONE, SPACING_TWO } from 'shared/constants';
+import { GAP_TINY_PX } from 'shared/constants';
 
-export const StyledAccountItem = styled(Box)(({ theme }) => ({
+export const StyledAccountItem = styled(ListItemButton)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: theme.spacing(SPACING_TWO),
+    padding: theme.spacing(theme.custom.spacing.gap.two),
     borderRadius: theme.shape.borderRadius,
     border: `1px solid ${theme.palette.divider}`,
-    backgroundColor: theme.palette.background.paper,
-    cursor: 'pointer',
-    transition: 'all 0.2s ease',
-    marginBottom: theme.spacing(SPACING_ONE),
-    '&:hover': {
-        backgroundColor: theme.palette.action.hover,
-        borderColor: theme.palette.primary.main
-    },
-    '&:last-child': {
-        marginBottom: 0
-    }
+    boxSizing: 'border-box',
+    backgroundColor: theme.palette.background.paper
 }));
 
 export const StyledAccountInfo = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(SPACING_HALF),
+    gap: theme.spacing(theme.custom.spacing.gap.half),
     flex: 1
 }));
 
@@ -45,8 +36,8 @@ export const StyledAccountBalance = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: '4px',
-    marginRight: theme.spacing(SPACING_ONE)
+    gap: `${GAP_TINY_PX}px`,
+    marginRight: theme.spacing(theme.custom.spacing.gap.one)
 }));
 
 export const StyledBalanceAmount = styled(Typography)(({ theme }) => ({

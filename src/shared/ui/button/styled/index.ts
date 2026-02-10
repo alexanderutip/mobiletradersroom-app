@@ -1,6 +1,11 @@
 import { Button as MuiButton } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
+const BUTTON_PADDING_Y = 1.5;
+const BUTTON_PADDING_X = 3;
+const BORDER_WIDTH = 2;
+const TRANSITION_MS = 200;
+
 export const StyledButton = styled(MuiButton, {
     shouldForwardProp: (prop) => prop !== 'customVariant'
 })<{ customVariant?: 'primary' | 'secondary' | 'outline' }>(({ theme, customVariant = 'primary' }) => {
@@ -26,7 +31,7 @@ export const StyledButton = styled(MuiButton, {
         secondary: {
             backgroundColor: secondary.backgroundActive,
             color: secondary.textActive,
-            border: '2px solid transparent',
+            border: `${BORDER_WIDTH}px solid transparent`,
             '&:hover': {
                 backgroundColor: secondary.backgroundActive
             },
@@ -44,7 +49,7 @@ export const StyledButton = styled(MuiButton, {
         outline: {
             backgroundColor: secondary.backgroundActive,
             color: secondary.textActive,
-            border: `2px solid ${secondary.border}`,
+            border: `${BORDER_WIDTH}px solid ${secondary.border}`,
             '&:hover': {
                 backgroundColor: secondary.backgroundActive
             },
@@ -62,11 +67,12 @@ export const StyledButton = styled(MuiButton, {
     };
 
     return {
-        padding: '6px 12px',
+        padding: theme.spacing(theme.custom.spacing.button?.paddingY ?? BUTTON_PADDING_Y,
+            theme.custom.spacing.button?.paddingX ?? BUTTON_PADDING_X),
         borderRadius: theme.shape.borderRadius,
         fontWeight: theme.typography.button.fontWeight,
         fontSize: theme.typography.button.fontSize,
-        transition: 'background-color 200ms, color 200ms, border-color 200ms',
+        transition: `background-color ${TRANSITION_MS}ms, color ${TRANSITION_MS}ms, border-color ${TRANSITION_MS}ms`,
         textTransform: 'none',
         ...variants[customVariant]
     };

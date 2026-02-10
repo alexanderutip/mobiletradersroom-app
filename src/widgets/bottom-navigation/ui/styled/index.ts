@@ -2,6 +2,12 @@ import { styled, Box, Button, Typography } from '@mui/material';
 
 import { Z_INDEX_BOTTOM_NAVIGATION } from '../../constants';
 
+const HEIGHT = 64;
+const ICON_SIZE = 32;
+const PADDING_X = 2;
+const LABEL_MARGIN = 2;
+const ACTIVE_BORDER_WIDTH = 2;
+
 export const StyledNav = styled(Box)(({ theme }) => ({
     position: 'fixed',
     bottom: 0,
@@ -16,8 +22,8 @@ export const StyledNavContainer = styled(Box)(() => ({
     display: 'flex',
     justifyContent: 'space-around',
     alignItems: 'center',
-    height: '64px',
-    padding: '0px 2px'
+    height: `${HEIGHT}px`,
+    padding: `0px ${PADDING_X}px`
 }));
 
 export const StyledNavButton = styled(Button, {
@@ -37,18 +43,16 @@ export const StyledNavButton = styled(Button, {
     }
 }));
 
-const ACTIVE_BORDER_WIDTH = 2;
-
 export const StyledIconContainer = styled(Box, {
     shouldForwardProp: (prop) => prop !== 'active'
 })<{ active?: boolean }>(({ theme, active }) => ({
-    width: '32px',
-    height: '32px',
+    width: `${ICON_SIZE}px`,
+    height: `${ICON_SIZE}px`,
     borderRadius: theme.shape.borderRadius,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: '2px',
+    marginBottom: `${LABEL_MARGIN}px`,
     backgroundColor: 'transparent',
     border: active
         ? `${ACTIVE_BORDER_WIDTH}px solid ${theme.palette.menu.icons}`

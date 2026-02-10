@@ -1,18 +1,21 @@
 import { styled, MenuItem, Box, Typography } from '@mui/material';
 
-import { SPACING_HALF, SPACING_ONE, SPACING_TWO } from 'shared/constants';
-
-const MENU_ITEM_MIN_WIDTH = '350px';
-const BALANCE_GAP = '4px';
-const BALANCE_AMOUNT_WIDTH = '110px';
-const CURRENCY_WIDTH = '45px';
+const BALANCE_GAP = '8px';
+const LIST_PADDING_VERTICAL = 1.5;
+const LIST_PADDING_HORIZONTAL = 4;
 
 export const StyledMenuItem = styled(MenuItem)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: theme.spacing(1, SPACING_TWO),
-    minWidth: MENU_ITEM_MIN_WIDTH,
+    paddingTop: theme.spacing(theme.custom.spacing.list?.paddingVertical ?? LIST_PADDING_VERTICAL),
+    paddingBottom: theme.spacing(theme.custom.spacing.list?.paddingVertical ?? LIST_PADDING_VERTICAL),
+    paddingLeft: theme.spacing(theme.custom.spacing.list?.paddingHorizontal ?? LIST_PADDING_HORIZONTAL),
+    paddingRight: theme.spacing(theme.custom.spacing.list?.paddingHorizontal ?? LIST_PADDING_HORIZONTAL),
+    width: '100%',
+    maxWidth: '100%',
+    minWidth: 0,
+    boxSizing: 'border-box',
     '&.Mui-selected': {
         backgroundColor: theme.palette.selector.active.background,
         color: theme.palette.selector.active.color,
@@ -28,9 +31,10 @@ export const StyledMenuItem = styled(MenuItem)(({ theme }) => ({
 export const StyledAccountInfo = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(SPACING_HALF),
+    gap: theme.spacing(theme.custom.spacing.gap.half),
     flex: 1,
-    width: '100%'
+    minWidth: 0,
+    overflow: 'hidden'
 }));
 
 export const StyledAccountRow = styled(Box)(({ theme }) => ({
@@ -38,7 +42,7 @@ export const StyledAccountRow = styled(Box)(({ theme }) => ({
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
-    gap: theme.spacing(SPACING_ONE),
+    gap: theme.spacing(theme.custom.spacing.gap.one),
     width: '100%'
 }));
 
@@ -54,8 +58,7 @@ export const StyledAccountBalance = styled(Box)(() => ({
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: BALANCE_GAP,
-    flexShrink: 0,
-    width: `calc(${BALANCE_AMOUNT_WIDTH} + ${BALANCE_GAP} + ${CURRENCY_WIDTH})`
+    flexShrink: 0
 }));
 
 export const StyledBalanceAmount = styled(Typography)(({ theme }) => ({
@@ -63,14 +66,17 @@ export const StyledBalanceAmount = styled(Typography)(({ theme }) => ({
     fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.primary,
     textAlign: 'right',
-    width: BALANCE_AMOUNT_WIDTH,
-    display: 'inline-block'
+    display: 'inline-block',
+    padding: 0,
+    boxSizing: 'border-box'
 }));
 
 export const StyledBalanceCurrency = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
     fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.secondary,
-    width: CURRENCY_WIDTH,
-    display: 'inline-block'
+    display: 'inline-block',
+    textAlign: 'right',
+    padding: 0,
+    boxSizing: 'border-box'
 }));

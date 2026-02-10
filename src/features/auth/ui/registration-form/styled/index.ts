@@ -1,9 +1,9 @@
 import { styled, Box, Paper, Link, Button as MuiButton } from '@mui/material';
 
-export const StyledForm = styled('form')(() => ({
+export const StyledForm = styled('form')(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: '8px'
+    gap: theme.spacing(theme.custom.spacing.form.gap)
 }));
 
 export const StyledCountryContainer = styled(Box)({
@@ -14,18 +14,21 @@ export const StyledSuggestions = styled(Paper)(({ theme }) => ({
     position: 'absolute',
     zIndex: 10,
     width: '100%',
-    marginTop: '2px',
+    marginTop: theme.spacing(theme.custom.spacing.form.suggestionsOffsetTop),
     backgroundColor: theme.palette.background.paper,
     border: `1px solid ${theme.palette.divider}`,
     borderRadius: theme.shape.borderRadius,
     boxShadow: theme.shadows[3],
-    maxHeight: '240px',
+    maxHeight: theme.spacing(theme.custom.spacing.form.suggestionsMaxHeight),
     overflow: 'auto'
 }));
 
 export const StyledSuggestionButton = styled(MuiButton)(({ theme }) => ({
     width: '100%',
-    padding: '4px 8px',
+    padding: theme.spacing(
+        theme.custom.spacing.form.suggestionItemPaddingY,
+        theme.custom.spacing.form.suggestionItemPaddingX
+    ),
     justifyContent: 'flex-start',
     textTransform: 'none',
     color: theme.palette.text.primary,
@@ -38,17 +41,17 @@ export const StyledSuggestionButton = styled(MuiButton)(({ theme }) => ({
     }
 }));
 
-export const StyledDocumentsContainer = styled(Box)({
+export const StyledDocumentsContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: '8px',
-    marginTop: '8px'
-});
+    gap: theme.spacing(theme.custom.spacing.form.gap),
+    marginTop: theme.spacing(theme.custom.spacing.form.marginMedium)
+}));
 
 export const StyledDocumentsHeader = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
-    marginBottom: '4px',
+    marginBottom: theme.spacing(theme.custom.spacing.form.marginSmall),
     fontSize: theme.typography.body1.fontSize,
     fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.primary
@@ -63,7 +66,7 @@ export const StyledDocumentLabel = styled('label')(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
     fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.text.secondary,
-    marginLeft: '8px'
+    marginLeft: theme.spacing(theme.custom.spacing.form.marginMedium)
 }));
 
 export const StyledDocumentLink = styled(Link)(({ theme }) => ({
@@ -80,7 +83,7 @@ export const StyledDocumentLink = styled(Link)(({ theme }) => ({
     }
 }));
 
-export const StyledButtonsContainer = styled(Box)(() => ({
+export const StyledButtonsContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
-    gap: '8px'
+    gap: theme.spacing(theme.custom.spacing.form.gap)
 }));

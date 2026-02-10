@@ -9,6 +9,6 @@ export const StyledTitle = styled(Typography)<StyledTitleProps>(({ theme, withMa
     fontWeight: theme.typography.h4.fontWeight,
     color: theme.palette.text.headlinePrimary,
     ...(withMargin && {
-        marginBottom: '8px'
+        marginBottom: theme.spacing(theme.custom.spacing.title?.marginBottom ?? 1)
     })
 }));

@@ -5,6 +5,8 @@ import { useTranslation } from 'shared/lib/i18n';
 
 import type { Account } from 'entities/account';
 
+const SCREEN_INDENT = 32;
+
 import {
     StyledMenuItem,
     StyledAccountInfo,
@@ -57,8 +59,9 @@ export const AccountDropdown = ({
                     '& .MuiList-root': {
                         padding: 0
                     },
-                    maxWidth: 'calc(100vw - 32px)',
-                    width: 'calc(100vw - 32px)'
+                    maxWidth: `calc(100vw - ${SCREEN_INDENT}px)`,
+                    width: `calc(100vw - ${SCREEN_INDENT}px)`,
+                    overflow: 'hidden'
                 }
             }}
         >

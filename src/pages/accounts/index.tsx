@@ -1,9 +1,10 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { AccountsList, MAX_ACCOUNTS_COUNT } from 'widgets/accounts-widget';
 
 import { useBalanceInfoQuery, sortAccounts } from 'entities/account';
 
+import { NUMBER_RADIX } from 'shared/constants';
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
 import { PageHeader } from 'shared/ui/page-header';
@@ -14,8 +15,16 @@ import { StyledCreateButton } from './styled';
 
 export const AccountsPage = () => {
     const navigate = useNavigate();
+    const { accountId } = useParams<{ accountId?: string }>();
     const { t } = useTranslation();
     const { data: accounts = [], isLoading } = useBalanceInfoQuery();
+
+    const activeAccountId = accountId
+        ? Number.parseInt(accountId, NUMBER_RADIX)
+        : null;
+    const activeAccountIdValid = (activeAccountId !== null && !Number.isNaN(activeAccountId))
+        ? activeAccountId
+        : null;
 
     const title = t('accounts.widget.title');
 
@@ -43,6 +52,7 @@ export const AccountsPage = () => {
                     showAccountType
                     showChevron
                     showExpand={false}
+                    activeAccountId={activeAccountIdValid}
                 />
                 {canAddAccount && (
                     <StyledCreateButton>

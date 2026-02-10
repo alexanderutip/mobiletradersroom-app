@@ -7,10 +7,12 @@ import {
     InputLabel as MuiInputLabel
 } from '@mui/material';
 
-export const StyledForm = styled('form')(() => ({
+const BORDER_TRANSITION_MS = 150;
+
+export const StyledForm = styled('form')(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: '16px'
+    gap: theme.spacing(theme.custom.spacing.form.gap)
 }));
 
 export const StyledFormControl = styled(MuiFormControl)(() => ({
@@ -43,7 +45,7 @@ export const StyledSelect = styled(MuiSelect)(({ theme }) => ({
     },
     '& .MuiOutlinedInput-notchedOutline': {
         borderColor: theme.palette.input.stroke,
-        transition: 'border-color 0.15s ease'
+        transition: `border-color ${BORDER_TRANSITION_MS}ms ease`
     },
     '&:hover .MuiOutlinedInput-notchedOutline': {
         borderColor: theme.palette.input.stroke
