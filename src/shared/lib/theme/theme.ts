@@ -1,6 +1,8 @@
 import { createTheme } from '@mui/material/styles';
 import './mui-theme.d';
 
+import { DEFAULT_SPACING } from 'shared/constants';
+
 import themeColors from 'settings/theme/colors.json';
 import logoConfig from 'settings/theme/logo.json';
 import menuConfig from 'settings/theme/menu.json';
@@ -36,38 +38,6 @@ const DEFAULT_TYPOGRAPHY = {
 
 const DEFAULT_FONT_FAMILY
     = '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif';
-
-const SPACING = {
-    screenIndent: 4,
-    contentPadding: 4,
-    headerToContentGap: 2,
-    gapHalf: 0.5,
-    gapOne: 1,
-    gapTwo: 2,
-    gapThree: 3,
-    gapFour: 4,
-    buttonPaddingY: 1.5,
-    buttonPaddingX: 3,
-    inputPaddingY: 0.5,
-    inputPaddingX: 1.5,
-    inputPaddingXWithIcon: 4,
-    inputLabelMarginBottom: 0.5,
-    inputErrorMarginTop: 0.5,
-    footerPaddingY: 4,
-    linkMarginBottom: 2,
-    containerGap: 3,
-    titleMarginBottom: 1,
-    pageBottomOffset: 14,
-    listPaddingHorizontal: 4,
-    listPaddingVertical: 1.5,
-    formGap: 2,
-    formMarginSmall: 1,
-    formMarginMedium: 2,
-    formSuggestionsOffsetTop: 0.5,
-    formSuggestionsMaxHeight: 60,
-    formSuggestionItemPaddingY: 1,
-    formSuggestionItemPaddingX: 2
-} as const;
 
 const getColor = (path: Array<string>, fallback: string): string => {
     if (!themeColors) {
@@ -226,42 +196,6 @@ const logo: LogoConfig = logoConfig;
 const DEFAULT_LOGO_MAX_HEIGHT = 40;
 const logoMaxHeight = logo?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
 const logoUrlResolved = typeof logo?.logoSrc === 'string' && logo.logoSrc ? logo.logoSrc : null;
-
-const DEFAULT_SPACING: ThemeSpacingConfig = {
-    screen: { indent: SPACING.screenIndent },
-    content: { padding: SPACING.contentPadding },
-    layout: { headerToContentGap: SPACING.headerToContentGap },
-    gap: {
-        half: SPACING.gapHalf,
-        one: SPACING.gapOne,
-        two: SPACING.gapTwo,
-        three: SPACING.gapThree,
-        four: SPACING.gapFour
-    },
-    button: { paddingY: SPACING.buttonPaddingY, paddingX: SPACING.buttonPaddingX },
-    input: {
-        paddingY: SPACING.inputPaddingY,
-        paddingX: SPACING.inputPaddingX,
-        paddingXWithIcon: SPACING.inputPaddingXWithIcon,
-        labelMarginBottom: SPACING.inputLabelMarginBottom,
-        errorMarginTop: SPACING.inputErrorMarginTop
-    },
-    footer: { paddingY: SPACING.footerPaddingY },
-    link: { marginBottom: SPACING.linkMarginBottom },
-    container: { gap: SPACING.containerGap },
-    title: { marginBottom: SPACING.titleMarginBottom },
-    page: { bottomOffset: SPACING.pageBottomOffset },
-    list: { paddingHorizontal: SPACING.listPaddingHorizontal, paddingVertical: SPACING.listPaddingVertical },
-    form: {
-        gap: SPACING.formGap,
-        marginSmall: SPACING.formMarginSmall,
-        marginMedium: SPACING.formMarginMedium,
-        suggestionsOffsetTop: SPACING.formSuggestionsOffsetTop,
-        suggestionsMaxHeight: SPACING.formSuggestionsMaxHeight,
-        suggestionItemPaddingY: SPACING.formSuggestionItemPaddingY,
-        suggestionItemPaddingX: SPACING.formSuggestionItemPaddingX
-    }
-};
 
 const spacing: ThemeSpacingConfig = {
     screen: spacingConfig?.screen ?? DEFAULT_SPACING.screen,

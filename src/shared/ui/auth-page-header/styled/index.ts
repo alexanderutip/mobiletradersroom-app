@@ -2,8 +2,6 @@ import { styled, Box } from '@mui/material';
 
 export const AUTH_HEADER_HEIGHT_PX = 56;
 
-const HEADER_GAP = 16;
-
 export const StyledAuthHeader = styled(Box)(({ theme }) => ({
     position: 'fixed',
     top: 0,
@@ -13,7 +11,7 @@ export const StyledAuthHeader = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: `${HEADER_GAP}px`,
+    gap: theme.spacing(theme.custom.spacing.gap.four),
     padding: `0 ${theme.spacing(theme.custom.spacing.screen.indent)}`,
     backgroundColor: theme.palette.background.header,
     borderBottom: `1px solid ${theme.palette.divider}`,

@@ -1,14 +1,12 @@
 import { styled, Box, Typography } from '@mui/material';
 
-const PADDING_X = 2;
-
 export const StyledContainer = styled(Box)(({ theme }) => ({
     minHeight: '100vh',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.palette.background.default,
-    padding: theme.spacing(0, PADDING_X)
+    padding: theme.spacing(0, theme.custom.spacing.gap.two)
 }));
 
 export const StyledContent = styled(Box)({

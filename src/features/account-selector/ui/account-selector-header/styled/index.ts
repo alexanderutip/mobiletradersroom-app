@@ -1,13 +1,13 @@
 import { styled, Box, Typography } from '@mui/material';
 
-import { GAP_TINY_PX, OPACITY_HOVER } from 'shared/constants';
+import { OPACITY_HOVER } from 'shared/constants';
 
 const EXPAND_TRANSITION_MS = 200;
 
 export const StyledTitleContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
-    gap: theme.spacing(1),
+    gap: theme.spacing(theme.custom.spacing.gap.one),
     cursor: 'pointer',
     userSelect: 'none',
     flex: 1,
@@ -19,7 +19,7 @@ export const StyledTitleContainer = styled(Box)(({ theme }) => ({
 export const StyledTitle = styled(Typography)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
-    gap: `${GAP_TINY_PX}px`,
+    gap: theme.spacing(theme.custom.spacing.gap.one),
     color: theme.palette.text.headlinePrimary
 }));
 

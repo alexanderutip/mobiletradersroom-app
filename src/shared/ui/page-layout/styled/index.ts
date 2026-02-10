@@ -1,11 +1,11 @@
 import { styled, Box } from '@mui/material';
 
-const PAGE_BOTTOM = 16;
+import { DEFAULT_SPACING } from 'shared/constants';
 
 export const StyledPage = styled(Box)(({ theme }) => ({
     minHeight: '100vh',
     backgroundColor: theme.palette.background.default,
-    paddingBottom: theme.spacing(PAGE_BOTTOM)
+    paddingBottom: theme.spacing(theme.custom.spacing.page?.bottomOffset ?? DEFAULT_SPACING.page.bottomOffset)
 }));
 
 export const StyledContent = styled(Box)(({ theme }) => ({

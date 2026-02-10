@@ -4,8 +4,6 @@ import { Z_INDEX_BOTTOM_NAVIGATION } from '../../constants';
 
 const HEIGHT = 64;
 const ICON_SIZE = 32;
-const PADDING_X = 2;
-const LABEL_MARGIN = 2;
 const ACTIVE_BORDER_WIDTH = 2;
 
 export const StyledNav = styled(Box)(({ theme }) => ({
@@ -18,12 +16,12 @@ export const StyledNav = styled(Box)(({ theme }) => ({
     zIndex: Z_INDEX_BOTTOM_NAVIGATION
 }));
 
-export const StyledNavContainer = styled(Box)(() => ({
+export const StyledNavContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'space-around',
     alignItems: 'center',
     height: `${HEIGHT}px`,
-    padding: `0px ${PADDING_X}px`
+    padding: theme.spacing(0, theme.custom.spacing.gap.two)
 }));
 
 export const StyledNavButton = styled(Button, {
@@ -52,7 +50,7 @@ export const StyledIconContainer = styled(Box, {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: `${LABEL_MARGIN}px`,
+    marginBottom: theme.spacing(theme.custom.spacing.gap.two),
     backgroundColor: 'transparent',
     border: active
         ? `${ACTIVE_BORDER_WIDTH}px solid ${theme.palette.menu.icons}`
