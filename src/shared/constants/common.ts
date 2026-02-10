@@ -11,10 +11,8 @@ export const RECENT_PAYMENTS_COUNT = 5;
 export const PAYMENT_ARCHIVE_DEFAULT = 2;
 export const PAYMENT_LAST_PERIOD_DEFAULT = 0;
 
-/** @deprecated Use theme.custom.spacing.screen.indent (from settings/theme/spacing.json) */
 export const SCREEN_INDENT = 4;
 
-/** @deprecated Use theme.custom.spacing.gap.* (from settings/theme/spacing.json) */
 export const SPACING_HALF = 0.5;
 export const SPACING_ONE = 1;
 export const SPACING_TWO = 2;
