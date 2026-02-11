@@ -8,7 +8,11 @@ import { StyledAuthHeader, AUTH_HEADER_HEIGHT_PX } from './styled';
 
 export { AUTH_HEADER_HEIGHT_PX };
 
-export const AuthPageHeader = () => {
+interface AuthPageHeaderProps {
+    showLogo?: boolean;
+}
+
+export const AuthPageHeader = ({ showLogo = true }: AuthPageHeaderProps) => {
     const location = useLocation();
     const navigate = useNavigate();
     const { t } = useTranslation();
@@ -16,7 +20,7 @@ export const AuthPageHeader = () => {
 
     return (
         <StyledAuthHeader>
-            <Logo alt="Company Logo" />
+            {showLogo && <Logo alt="Company Logo" />}
             {!isLoginPage && (
                 <Button
                     type="button"

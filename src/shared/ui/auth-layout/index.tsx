@@ -6,11 +6,12 @@ import { StyledAuthLayout, StyledAuthContent, StyledAuthContainer } from './styl
 
 interface AuthLayoutProps {
     children: ReactNode;
+    showLogo?: boolean;
 }
 
-export const AuthLayout = ({ children }: AuthLayoutProps) => (
+export const AuthLayout = ({ children, showLogo = true }: AuthLayoutProps) => (
     <StyledAuthLayout>
-        <AuthPageHeader />
+        <AuthPageHeader showLogo={showLogo} />
         <StyledAuthContent>
             <StyledAuthContainer>
                 {children}
