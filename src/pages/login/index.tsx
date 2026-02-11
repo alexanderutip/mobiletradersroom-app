@@ -14,7 +14,7 @@ export const LoginPage = () => {
     const { t } = useTranslation();
 
     return (
-        <AuthLayout>
+        <AuthLayout showLogo>
             <LoginForm />
             <StyledLinkContainer>
                 <StyledLink

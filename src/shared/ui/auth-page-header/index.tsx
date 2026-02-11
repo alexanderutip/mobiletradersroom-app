@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
@@ -8,13 +8,15 @@ import { StyledAuthHeader, AUTH_HEADER_HEIGHT_PX } from './styled';
 
 export { AUTH_HEADER_HEIGHT_PX };
 
-export const AuthPageHeader = () => {
-    const location = useLocation();
+interface AuthPageHeaderProps {
+    showLogo?: boolean;
+}
+
+export const AuthPageHeader = ({ showLogo = false }: AuthPageHeaderProps) => {
     const navigate = useNavigate();
     const { t } = useTranslation();
-    const isLoginPage = location.pathname === '/login';
 
-    if (isLoginPage) {
+    if (showLogo) {
         return (
             <StyledAuthHeader>
                 <Logo alt="Company Logo" />
