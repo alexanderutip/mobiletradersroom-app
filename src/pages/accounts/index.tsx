@@ -8,7 +8,6 @@ import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
 import { PageHeader } from 'shared/ui/page-header';
 import { Page, Content } from 'shared/ui/page-layout';
-import { PageTitle } from 'shared/ui/page-title';
 
 import { StyledCreateButton } from './styled';
 
@@ -16,8 +15,6 @@ export const AccountsPage = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const { data: accounts = [], isLoading } = useBalanceInfoQuery();
-
-    const title = t('accounts.widget.title');
 
     const sortedAccounts = sortAccounts(accounts);
     const canAddAccount = accounts.length < MAX_ACCOUNTS_COUNT;
@@ -33,11 +30,10 @@ export const AccountsPage = () => {
     return (
         <Page>
             <Content>
-                <PageHeader showBack>
-                    <PageTitle>
-                        {title}
-                    </PageTitle>
-                </PageHeader>
+                <PageHeader
+                    showBack
+                    title={t('accounts.widget.title')}
+                />
                 <AccountsList
                     accounts={sortedAccounts}
                     showAccountType

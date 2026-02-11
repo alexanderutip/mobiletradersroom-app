@@ -15,7 +15,10 @@ export const ErrorState = ({ t }: ErrorStateProps) => {
     return (
         <Page>
             <Content>
-                <PageHeader showBack />
+                <PageHeader
+                    showBack
+                    title={t('accounts.widget.title')}
+                />
                 <Alert severity="error">
                     {t('accounts.details.accountNotFound')}
                 </Alert>
