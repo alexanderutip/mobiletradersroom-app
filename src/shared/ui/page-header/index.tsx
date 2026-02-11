@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { Logo } from '../logo';
 
-import { StyledHeader, StyledHeaderLeft, StyledBackButton } from './styled';
+import { StyledHeader, StyledHeaderLeft, StyledHeaderRight, StyledBackButton } from './styled';
 
 interface PageHeaderProps {
     showBack?: boolean;
@@ -24,7 +24,7 @@ export const PageHeader = ({ showBack, showLogo = true, children }: PageHeaderPr
                 )}
                 {showLogo && <Logo alt="Company Logo" />}
             </StyledHeaderLeft>
-            {children}
+            {children ? <StyledHeaderRight>{children}</StyledHeaderRight> : null}
         </StyledHeader>
     );
 };

@@ -6,7 +6,6 @@ export const StyledTitleContainer = styled(Box)(({ theme }) => ({
     gap: theme.spacing(1),
     cursor: 'pointer',
     userSelect: 'none',
-    flex: 1,
     '&:hover': {
         opacity: 0.8
     }
