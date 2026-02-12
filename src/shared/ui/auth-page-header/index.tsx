@@ -19,9 +19,18 @@ export const AuthPageHeader = ({ showLogo = true }: AuthPageHeaderProps) => {
     const isLoginPage = location.pathname === '/login';
 
     return (
-        <StyledAuthHeader>
+        <StyledAuthHeader $backOnLeft={!showLogo && !isLoginPage}>
+            {!showLogo && !isLoginPage && (
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => navigate(-1)}
+                >
+                    {t('common.back')}
+                </Button>
+            )}
             {showLogo && <Logo alt="Company Logo" />}
-            {!isLoginPage && (
+            {showLogo && !isLoginPage && (
                 <Button
                     type="button"
                     variant="outline"

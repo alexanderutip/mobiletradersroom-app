@@ -4,7 +4,9 @@ import { SCREEN_INDENT } from 'shared/constants';
 
 export const AUTH_HEADER_HEIGHT_PX = 56;
 
-export const StyledAuthHeader = styled(Box)(({ theme }) => ({
+export const StyledAuthHeader = styled(Box, {
+    shouldForwardProp: (prop) => prop !== '$backOnLeft'
+})<{ $backOnLeft?: boolean }>(({ theme, $backOnLeft }) => ({
     position: 'fixed',
     top: 0,
     left: 0,
@@ -12,7 +14,7 @@ export const StyledAuthHeader = styled(Box)(({ theme }) => ({
     height: `${AUTH_HEADER_HEIGHT_PX}px`,
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: $backOnLeft ? 'flex-start' : 'space-between',
     gap: '16px',
     padding: `0 ${theme.spacing(SCREEN_INDENT)}`,
     backgroundColor: theme.palette.background.header,
