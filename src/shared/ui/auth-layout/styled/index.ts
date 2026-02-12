@@ -13,11 +13,10 @@ export const StyledAuthLayout = styled(Box)(({ theme }) => ({
 
 export const StyledAuthContent = styled(Box)(({ theme }) => ({
     flex: 1,
-    paddingTop: `${AUTH_HEADER_HEIGHT_PX}px`,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: theme.spacing(SCREEN_INDENT),
+    padding: `calc(${AUTH_HEADER_HEIGHT_PX}px + ${theme.spacing(SCREEN_INDENT)}) ${theme.spacing(SCREEN_INDENT)} ${theme.spacing(SCREEN_INDENT)}`,
     boxSizing: 'border-box'
 }));
 
