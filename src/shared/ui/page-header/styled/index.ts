@@ -16,6 +16,13 @@ export const StyledHeaderLeft = styled(Box)(() => ({
     minWidth: 0
 }));
 
+export const StyledHeaderRight = styled(Box)(() => ({
+    marginLeft: 'auto',
+    display: 'flex',
+    alignItems: 'center',
+    flexShrink: 0
+}));
+
 export const StyledBackButton = styled(IconButton)(({ theme }) => ({
     color: theme.palette.text.primary,
     padding: theme.spacing(1)
