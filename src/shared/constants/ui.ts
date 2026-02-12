@@ -17,10 +17,10 @@ export const DEFAULT_SPACING = {
     },
     footer: { paddingY: 4 },
     link: { marginBottom: 2 },
-    container: { gap: 3 },
+    container: { gap: 4 },
     title: { marginBottom: 1 },
     page: { bottomOffset: 14 },
-    list: { paddingVertical: 1.5, paddingHorizontal: 4 },
+    list: { paddingVertical: 2, paddingHorizontal: 4 },
     form: {
         gap: 2,
         marginSmall: 1,

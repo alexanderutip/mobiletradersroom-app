@@ -8,5 +8,5 @@ export const StyledCard = styled(Box)(({ theme }) => ({
     width: '100%',
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(theme.custom.spacing.gap.three)
+    gap: theme.spacing(theme.custom.spacing.gap.four)
 }));

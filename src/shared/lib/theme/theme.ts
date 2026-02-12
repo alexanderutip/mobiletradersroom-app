@@ -162,16 +162,20 @@ extendedTheme.palette.menu = {
 
 extendedTheme.palette.buttons = {
     cta: {
+        background: getColor(['buttons', 'cta', 'background'], '#C49F5F'),
         backgroundActive: getColor(['buttons', 'cta', 'backgroundActive'], '#F59E0B'),
-        backgroundDisabled: getColor(['buttons', 'cta', 'backgroundDisabled'], '#C49F5F'),
-        text: getColor(['buttons', 'cta', 'text'], '#1A1A1A')
+        backgroundDisabled: getColor(['buttons', 'cta', 'backgroundDisabled'], '#79684A'),
+        text: getColor(['buttons', 'cta', 'text'], '#1A1A1A'),
+        textDisabled: getColor(['buttons', 'cta', 'textDisabled'], '#9CA3AF')
     },
     secondary: {
+        background: getColor(['buttons', 'secondary', 'background'], '#111111'),
         backgroundActive: getColor(['buttons', 'secondary', 'backgroundActive'], '#C49F5F'),
         backgroundDisabled: getColor(['buttons', 'secondary', 'backgroundDisabled'], '#1D1D1D'),
         border: getColor(['buttons', 'secondary', 'border'], '#C19E65'),
-        textActive: getColor(['buttons', 'secondary', 'textActive'], '#FFFFFF'),
-        textDisabled: getColor(['buttons', 'secondary', 'textDisabled'], '#C19E65')
+        text: getColor(['buttons', 'secondary', 'text'], '#C19E65'),
+        textActive: getColor(['buttons', 'secondary', 'textActive'], '#1A1A1A'),
+        textDisabled: getColor(['buttons', 'secondary', 'textDisabled'], '#9CA3AF')
     }
 };
 

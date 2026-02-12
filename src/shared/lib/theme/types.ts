@@ -1,13 +1,17 @@
 export interface ButtonCtaColors {
+    background: string;
     backgroundActive: string;
     backgroundDisabled: string;
     text: string;
+    textDisabled: string;
 }
 
 export interface ButtonSecondaryColors {
+    background: string;
     backgroundActive: string;
     backgroundDisabled: string;
     border: string;
+    text: string;
     textActive: string;
     textDisabled: string;
 }

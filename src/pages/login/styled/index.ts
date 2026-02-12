@@ -31,9 +31,8 @@ export const StyledFooter = styled(Box)(({ theme }) => ({
     padding: theme.spacing(theme.custom.spacing.footer?.paddingY ?? DEFAULT_SPACING.footer.paddingY, 0)
 }));
 
-export const StyledLinkContainer = styled(Box)(({ theme }) => ({
-    textAlign: 'center',
-    marginBottom: theme.spacing(theme.custom.spacing.link?.marginBottom ?? DEFAULT_SPACING.link.marginBottom)
+export const StyledLinkContainer = styled(Box)(() => ({
+    textAlign: 'center'
 }));
 
 export const StyledLink = styled(MuiButton)(({ theme }) => ({
@@ -44,9 +43,9 @@ export const StyledLink = styled(MuiButton)(({ theme }) => ({
     textTransform: 'none',
     padding: 0,
     minWidth: 'auto',
-    '&:hover': {
-        color: theme.palette.text.secondary,
+    backgroundColor: 'transparent',
+    '&:active': {
         backgroundColor: 'transparent',
-        textDecoration: 'underline'
+        color: theme.palette.text.headlinePrimary
     }
 }));

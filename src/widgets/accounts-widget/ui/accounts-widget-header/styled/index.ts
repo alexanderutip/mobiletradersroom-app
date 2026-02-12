@@ -4,14 +4,16 @@ import { OPACITY_HOVER } from 'shared/constants';
 
 const ADD_BUTTON_SIZE = 32;
 
-export const StyledHeader = styled(Box)({
+export const StyledHeader = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: theme.spacing(theme.custom.spacing.gap.four),
     width: '100%'
-});
+}));
 
 export const StyledTitle = styled(Typography)(({ theme }) => ({
+    flex: 1,
+    minWidth: 0,
     fontSize: theme.typography.h6.fontSize,
     fontWeight: theme.typography.h6.fontWeight,
     color: theme.palette.text.headlinePrimary,
@@ -28,14 +30,14 @@ export const StyledAddButton = styled(IconButton)(({ theme }) => {
         width: `${ADD_BUTTON_SIZE}px`,
         height: `${ADD_BUTTON_SIZE}px`,
         borderRadius: '50%',
-        backgroundColor: cta.backgroundActive,
+        backgroundColor: cta.background,
         color: cta.text,
-        '&:hover': {
+        '&:active': {
             backgroundColor: cta.backgroundActive
         },
         '&:disabled': {
             backgroundColor: cta.backgroundDisabled,
-            color: cta.text
+            color: cta.textDisabled
         }
     };
 });

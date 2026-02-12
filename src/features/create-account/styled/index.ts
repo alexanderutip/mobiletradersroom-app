@@ -7,6 +7,8 @@ import {
     InputLabel as MuiInputLabel
 } from '@mui/material';
 
+import { DEFAULT_SPACING } from 'shared/constants';
+
 const BORDER_TRANSITION_MS = 150;
 
 export const StyledForm = styled('form')(({ theme }) => ({
@@ -59,6 +61,10 @@ export const StyledSelect = styled(MuiSelect)(({ theme }) => ({
 }));
 
 export const StyledMenuItem = styled(MuiMenuItem)(({ theme }) => ({
+    paddingTop: theme.spacing(theme.custom.spacing.list?.paddingVertical ?? DEFAULT_SPACING.list.paddingVertical),
+    paddingBottom: theme.spacing(theme.custom.spacing.list?.paddingVertical ?? DEFAULT_SPACING.list.paddingVertical),
+    paddingLeft: theme.spacing(theme.custom.spacing.list?.paddingHorizontal ?? DEFAULT_SPACING.list.paddingHorizontal),
+    paddingRight: theme.spacing(theme.custom.spacing.list?.paddingHorizontal ?? DEFAULT_SPACING.list.paddingHorizontal),
     color: theme.palette.text.primary,
     '&.Mui-selected': {
         backgroundColor: theme.palette.selector.active.background,

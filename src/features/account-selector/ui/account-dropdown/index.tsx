@@ -96,7 +96,7 @@ export const AccountDropdown = ({
                                 </StyledAccountBalance>
                             </StyledAccountRow>
                             <Typography
-                                variant="caption"
+                                variant="body2"
                                 color="text.secondary"
                             >
                                 {account.group}
