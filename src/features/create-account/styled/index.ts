@@ -59,6 +59,10 @@ export const StyledSelect = styled(MuiSelect)(({ theme }) => ({
 }));
 
 export const StyledMenuItem = styled(MuiMenuItem)(({ theme }) => ({
+    paddingTop: theme.spacing(theme.custom.spacing.list.paddingVertical),
+    paddingBottom: theme.spacing(theme.custom.spacing.list.paddingVertical),
+    paddingLeft: theme.spacing(theme.custom.spacing.list.paddingHorizontal),
+    paddingRight: theme.spacing(theme.custom.spacing.list.paddingHorizontal),
     color: theme.palette.text.primary,
     '&.Mui-selected': {
         backgroundColor: theme.palette.selector.active.background,

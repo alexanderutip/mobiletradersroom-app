@@ -21,6 +21,7 @@ export const LoginPage = () => {
             <StyledLinkContainer>
                 <StyledLink
                     type="button"
+                    disableRipple
                     onClick={() => navigate('/password-recovery')}
                 >
                     {t('auth.passwordRecovery')}

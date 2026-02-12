@@ -23,7 +23,10 @@ export const StyledPaymentItem = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     gap: theme.spacing(theme.custom.spacing.gap.two),
-    padding: theme.spacing(theme.custom.spacing.gap.two),
+    padding: theme.spacing(
+        theme.custom.spacing.list.paddingVertical,
+        theme.custom.spacing.list.paddingHorizontal
+    ),
     borderRadius: theme.shape.borderRadius,
     '&:hover': {
         backgroundColor: theme.palette.action.hover

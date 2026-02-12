@@ -1,8 +1,6 @@
 import { Button as MuiButton } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { DEFAULT_SPACING } from 'shared/constants';
-
 const BORDER_WIDTH = 2;
 const TRANSITION_MS = 200;
 
@@ -13,30 +11,25 @@ export const StyledButton = styled(MuiButton, {
 
     const variants: Record<'primary' | 'secondary' | 'outline', Record<string, unknown>> = {
         primary: {
-            backgroundColor: cta.backgroundActive,
+            backgroundColor: cta.background,
             color: cta.text,
-            '&:hover': {
-                backgroundColor: cta.backgroundActive
-            },
             '&:active': {
                 backgroundColor: cta.backgroundActive
             },
             '&:disabled': {
                 backgroundColor: cta.backgroundDisabled,
-                color: cta.text,
+                color: cta.textDisabled,
                 opacity: 1,
                 cursor: 'not-allowed'
             }
         },
         secondary: {
-            backgroundColor: secondary.backgroundActive,
-            color: secondary.textActive,
-            border: `${BORDER_WIDTH}px solid transparent`,
-            '&:hover': {
-                backgroundColor: secondary.backgroundActive
-            },
+            backgroundColor: secondary.background,
+            color: secondary.text,
+            border: `${BORDER_WIDTH}px solid ${secondary.border}`,
             '&:active': {
-                backgroundColor: secondary.backgroundActive
+                backgroundColor: secondary.backgroundActive,
+                color: secondary.textActive
             },
             '&:disabled': {
                 backgroundColor: secondary.backgroundDisabled,
@@ -47,14 +40,12 @@ export const StyledButton = styled(MuiButton, {
             }
         },
         outline: {
-            backgroundColor: secondary.backgroundActive,
-            color: secondary.textActive,
+            backgroundColor: secondary.background,
+            color: secondary.text,
             border: `${BORDER_WIDTH}px solid ${secondary.border}`,
-            '&:hover': {
-                backgroundColor: secondary.backgroundActive
-            },
             '&:active': {
-                backgroundColor: secondary.backgroundActive
+                backgroundColor: secondary.backgroundActive,
+                color: secondary.textActive
             },
             '&:disabled': {
                 backgroundColor: secondary.backgroundDisabled,
@@ -68,8 +59,8 @@ export const StyledButton = styled(MuiButton, {
 
     return {
         padding: theme.spacing(
-            theme.custom.spacing.button?.paddingY ?? DEFAULT_SPACING.button.paddingY,
-            theme.custom.spacing.button?.paddingX ?? DEFAULT_SPACING.button.paddingX
+            theme.custom.spacing.button.paddingY,
+            theme.custom.spacing.button.paddingX
         ),
         borderRadius: theme.shape.borderRadius,
         fontWeight: theme.typography.button.fontWeight,

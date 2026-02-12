@@ -61,7 +61,7 @@ export const StyledIconContainer = styled(Box, {
 export const StyledLabel = styled(Typography, {
     shouldForwardProp: (prop) => prop !== 'active'
 })<{ active?: boolean }>(({ theme }) => ({
-    fontSize: theme.typography.caption.fontSize,
-    fontWeight: theme.typography.caption.fontWeight,
+    fontSize: theme.typography.body2.fontSize,
+    fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.menu.labels
 }));

@@ -1,7 +1,5 @@
 import { styled, Box, InputBase, InputLabel, IconButton } from '@mui/material';
 
-import { DEFAULT_SPACING } from 'shared/constants';
-
 const ICON_BUTTON_SIZE = 28;
 const ICON_SIZE = 24;
 const AUTOFILL_TRANSITION_DURATION_S = 5000;
@@ -17,8 +15,7 @@ export const StyledLabel = styled(InputLabel)(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
     fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.text.secondary,
-    marginBottom: theme.spacing(theme.custom.spacing.input?.labelMarginBottom
-        ?? DEFAULT_SPACING.input.labelMarginBottom)
+    marginBottom: theme.spacing(theme.custom.spacing.input.labelMarginBottom)
 }));
 
 export const StyledInputWrapper = styled(Box)({
@@ -33,9 +30,7 @@ export const StyledInput = styled(InputBase, {
     hasError?: boolean;
 }>(({ theme, hasLeftIcon, hasRightIcon, hasError }) => {
     const { input } = theme.custom.spacing;
-    const py = input?.paddingY ?? DEFAULT_SPACING.input.paddingY;
-    const px = input?.paddingX ?? DEFAULT_SPACING.input.paddingX;
-    const pxIcon = input?.paddingXWithIcon ?? DEFAULT_SPACING.input.paddingXWithIcon;
+    const { paddingY: py, paddingX: px, paddingXWithIcon: pxIcon } = input;
 
     return {
         width: '100%',
@@ -63,7 +58,7 @@ export const StyledInput = styled(InputBase, {
 
 export const StyledIconContainer = styled(Box)(({ theme }) => ({
     position: 'absolute',
-    left: theme.spacing(theme.custom.spacing.input?.paddingX ?? DEFAULT_SPACING.input.paddingX),
+    left: theme.spacing(theme.custom.spacing.input.paddingX),
     top: '50%',
     transform: 'translateY(-50%)',
     color: theme.palette.text.disabled,
@@ -74,7 +69,7 @@ export const StyledIconContainer = styled(Box)(({ theme }) => ({
 
 export const StyledRightIconContainer = styled(Box)(({ theme }) => ({
     position: 'absolute',
-    right: theme.spacing(theme.custom.spacing.input?.paddingX ?? DEFAULT_SPACING.input.paddingX),
+    right: theme.spacing(theme.custom.spacing.input.paddingX),
     top: '50%',
     transform: 'translateY(-50%)',
     color: theme.palette.text.disabled,
@@ -85,11 +80,11 @@ export const StyledRightIconContainer = styled(Box)(({ theme }) => ({
 
 export const StyledIconButton = styled(IconButton)(({ theme }) => ({
     position: 'absolute',
-    right: theme.spacing(theme.custom.spacing.input?.paddingX ?? DEFAULT_SPACING.input.paddingX),
+    right: theme.spacing(theme.custom.spacing.input.paddingX),
     top: '50%',
     transform: 'translateY(-50%)',
     color: theme.palette.text.disabled,
-    padding: theme.spacing(theme.custom.spacing.input?.paddingY ?? DEFAULT_SPACING.input.paddingY),
+    padding: theme.spacing(theme.custom.spacing.input.paddingY),
     minWidth: `${ICON_BUTTON_SIZE}px`,
     width: `${ICON_BUTTON_SIZE}px`,
     height: `${ICON_BUTTON_SIZE}px`,
@@ -108,7 +103,7 @@ export const StyledIconButton = styled(IconButton)(({ theme }) => ({
 }));
 
 export const StyledErrorText = styled('p')(({ theme }) => ({
-    marginTop: theme.spacing(theme.custom.spacing.input?.errorMarginTop ?? DEFAULT_SPACING.input.errorMarginTop),
+    marginTop: theme.spacing(theme.custom.spacing.input.errorMarginTop),
     fontSize: theme.typography.body2.fontSize,
     fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.error.main

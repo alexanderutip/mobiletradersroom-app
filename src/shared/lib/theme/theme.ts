@@ -162,16 +162,20 @@ extendedTheme.palette.menu = {
 
 extendedTheme.palette.buttons = {
     cta: {
+        background: getColor(['buttons', 'cta', 'background'], '#C49F5F'),
         backgroundActive: getColor(['buttons', 'cta', 'backgroundActive'], '#F59E0B'),
-        backgroundDisabled: getColor(['buttons', 'cta', 'backgroundDisabled'], '#C49F5F'),
-        text: getColor(['buttons', 'cta', 'text'], '#1A1A1A')
+        backgroundDisabled: getColor(['buttons', 'cta', 'backgroundDisabled'], '#79684A'),
+        text: getColor(['buttons', 'cta', 'text'], '#1A1A1A'),
+        textDisabled: getColor(['buttons', 'cta', 'textDisabled'], '#9CA3AF')
     },
     secondary: {
+        background: getColor(['buttons', 'secondary', 'background'], '#111111'),
         backgroundActive: getColor(['buttons', 'secondary', 'backgroundActive'], '#C49F5F'),
         backgroundDisabled: getColor(['buttons', 'secondary', 'backgroundDisabled'], '#1D1D1D'),
         border: getColor(['buttons', 'secondary', 'border'], '#C19E65'),
-        textActive: getColor(['buttons', 'secondary', 'textActive'], '#FFFFFF'),
-        textDisabled: getColor(['buttons', 'secondary', 'textDisabled'], '#C19E65')
+        text: getColor(['buttons', 'secondary', 'text'], '#C19E65'),
+        textActive: getColor(['buttons', 'secondary', 'textActive'], '#1A1A1A'),
+        textDisabled: getColor(['buttons', 'secondary', 'textDisabled'], '#9CA3AF')
     }
 };
 
@@ -198,19 +202,19 @@ const logoMaxHeight = logo?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
 const logoUrlResolved = typeof logo?.logoSrc === 'string' && logo.logoSrc ? logo.logoSrc : null;
 
 const spacing: ThemeSpacingConfig = {
-    screen: spacingConfig?.screen ?? DEFAULT_SPACING.screen,
-    content: spacingConfig?.content ?? DEFAULT_SPACING.content,
-    layout: spacingConfig?.layout ?? DEFAULT_SPACING.layout,
-    gap: spacingConfig?.gap ?? DEFAULT_SPACING.gap,
-    button: spacingConfig?.button ?? DEFAULT_SPACING.button,
-    input: spacingConfig?.input ?? DEFAULT_SPACING.input,
-    footer: spacingConfig?.footer ?? DEFAULT_SPACING.footer,
-    link: spacingConfig?.link ?? DEFAULT_SPACING.link,
-    container: spacingConfig?.container ?? DEFAULT_SPACING.container,
-    title: spacingConfig?.title ?? DEFAULT_SPACING.title,
-    page: spacingConfig?.page ?? DEFAULT_SPACING.page,
-    list: spacingConfig?.list ?? DEFAULT_SPACING.list,
-    form: spacingConfig?.form ?? DEFAULT_SPACING.form
+    screen: { ...DEFAULT_SPACING.screen, ...spacingConfig?.screen },
+    content: { ...DEFAULT_SPACING.content, ...spacingConfig?.content },
+    layout: { ...DEFAULT_SPACING.layout, ...spacingConfig?.layout },
+    gap: { ...DEFAULT_SPACING.gap, ...spacingConfig?.gap },
+    button: { ...DEFAULT_SPACING.button, ...spacingConfig?.button },
+    input: { ...DEFAULT_SPACING.input, ...spacingConfig?.input },
+    footer: { ...DEFAULT_SPACING.footer, ...spacingConfig?.footer },
+    link: { ...DEFAULT_SPACING.link, ...spacingConfig?.link },
+    container: { ...DEFAULT_SPACING.container, ...spacingConfig?.container },
+    title: { ...DEFAULT_SPACING.title, ...spacingConfig?.title },
+    page: { ...DEFAULT_SPACING.page, ...spacingConfig?.page },
+    list: { ...DEFAULT_SPACING.list, ...spacingConfig?.list },
+    form: { ...DEFAULT_SPACING.form, ...spacingConfig?.form }
 };
 
 if (isThemeColors(themeColors)) {

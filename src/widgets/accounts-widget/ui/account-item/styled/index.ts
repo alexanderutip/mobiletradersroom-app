@@ -4,7 +4,10 @@ export const StyledAccountItem = styled(ListItemButton)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: theme.spacing(theme.custom.spacing.gap.two),
+    padding: theme.spacing(
+        theme.custom.spacing.list.paddingVertical,
+        theme.custom.spacing.list.paddingHorizontal
+    ),
     borderRadius: theme.shape.borderRadius,
     border: `1px solid ${theme.palette.divider}`,
     boxSizing: 'border-box',
@@ -25,8 +28,8 @@ export const StyledAccountType = styled(Typography)(({ theme }) => ({
 }));
 
 export const StyledAccountNumber = styled(Typography)(({ theme }) => ({
-    fontSize: theme.typography.caption.fontSize,
-    fontWeight: theme.typography.caption.fontWeight,
+    fontSize: theme.typography.body2.fontSize,
+    fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.text.secondary
 }));
 

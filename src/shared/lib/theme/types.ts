@@ -1,13 +1,17 @@
 export interface ButtonCtaColors {
+    background: string;
     backgroundActive: string;
     backgroundDisabled: string;
     text: string;
+    textDisabled: string;
 }
 
 export interface ButtonSecondaryColors {
+    background: string;
     backgroundActive: string;
     backgroundDisabled: string;
     border: string;
+    text: string;
     textActive: string;
     textDisabled: string;
 }
@@ -90,22 +94,22 @@ export interface ExtendedTheme extends Theme {
 export interface ThemeSpacingConfig {
     screen: { indent: number };
     content: { padding: number };
-    layout?: { headerToContentGap: number };
+    layout: { headerToContentGap: number };
     gap: { half: number; one: number; two: number; three: number; four: number };
-    button?: { paddingY: number; paddingX: number };
-    input?: {
+    button: { paddingY: number; paddingX: number };
+    input: {
         paddingY: number;
         paddingX: number;
         paddingXWithIcon: number;
         labelMarginBottom: number;
         errorMarginTop: number;
     };
-    footer?: { paddingY: number };
-    link?: { marginBottom: number };
-    container?: { gap: number };
-    title?: { marginBottom: number };
-    page?: { bottomOffset: number };
-    list?: { paddingHorizontal: number; paddingVertical: number };
+    footer: { paddingY: number };
+    link: { marginBottom: number };
+    container: { gap: number };
+    title: { marginBottom: number };
+    page: { bottomOffset: number };
+    list: { paddingHorizontal: number; paddingVertical: number };
     form: {
         gap: number;
         marginSmall: number;

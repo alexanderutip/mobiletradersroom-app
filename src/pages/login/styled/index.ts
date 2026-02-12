@@ -1,6 +1,6 @@
 import { styled, Box, Container, Button as MuiButton } from '@mui/material';
 
-import { AUTH_FORM_MAX_WIDTH_PX, DEFAULT_SPACING } from 'shared/constants';
+import { AUTH_FORM_MAX_WIDTH_PX } from 'shared/constants';
 
 export const StyledPage = styled(Box)(({ theme }) => ({
     minHeight: '100vh',
@@ -8,7 +8,7 @@ export const StyledPage = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.palette.background.default,
-    padding: `0 ${theme.spacing(theme.custom.spacing.screen.indent)} ${theme.spacing(theme.custom.spacing.page?.bottomOffset ?? DEFAULT_SPACING.page.bottomOffset)}`,
+    padding: `0 ${theme.spacing(theme.custom.spacing.screen.indent)} ${theme.spacing(theme.custom.spacing.page.bottomOffset)}`,
     boxSizing: 'border-box'
 }));
 
@@ -17,7 +17,7 @@ export const StyledContainer = styled(Container)(({ theme }) => ({
     maxWidth: `${AUTH_FORM_MAX_WIDTH_PX}px`,
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(theme.custom.spacing.container?.gap ?? DEFAULT_SPACING.container.gap)
+    gap: theme.spacing(theme.custom.spacing.container.gap)
 }));
 
 export const StyledFooter = styled(Box)(({ theme }) => ({
@@ -28,12 +28,11 @@ export const StyledFooter = styled(Box)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: theme.spacing(theme.custom.spacing.footer?.paddingY ?? DEFAULT_SPACING.footer.paddingY, 0)
+    padding: theme.spacing(theme.custom.spacing.footer.paddingY, 0)
 }));
 
-export const StyledLinkContainer = styled(Box)(({ theme }) => ({
-    textAlign: 'center',
-    marginBottom: theme.spacing(theme.custom.spacing.link?.marginBottom ?? DEFAULT_SPACING.link.marginBottom)
+export const StyledLinkContainer = styled(Box)(() => ({
+    textAlign: 'center'
 }));
 
 export const StyledLink = styled(MuiButton)(({ theme }) => ({
@@ -44,9 +43,9 @@ export const StyledLink = styled(MuiButton)(({ theme }) => ({
     textTransform: 'none',
     padding: 0,
     minWidth: 'auto',
-    '&:hover': {
-        color: theme.palette.text.secondary,
+    backgroundColor: 'transparent',
+    '&:active': {
         backgroundColor: 'transparent',
-        textDecoration: 'underline'
+        color: theme.palette.text.headlinePrimary
     }
 }));

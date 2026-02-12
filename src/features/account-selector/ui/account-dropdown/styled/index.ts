@@ -1,17 +1,15 @@
 import { styled, MenuItem, Box, Typography } from '@mui/material';
 
-import { DEFAULT_SPACING } from 'shared/constants';
-
 const BALANCE_GAP = '8px';
 
 export const StyledMenuItem = styled(MenuItem)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: theme.spacing(theme.custom.spacing.list?.paddingVertical ?? DEFAULT_SPACING.list.paddingVertical),
-    paddingBottom: theme.spacing(theme.custom.spacing.list?.paddingVertical ?? DEFAULT_SPACING.list.paddingVertical),
-    paddingLeft: theme.spacing(theme.custom.spacing.list?.paddingHorizontal ?? DEFAULT_SPACING.list.paddingHorizontal),
-    paddingRight: theme.spacing(theme.custom.spacing.list?.paddingHorizontal ?? DEFAULT_SPACING.list.paddingHorizontal),
+    paddingTop: theme.spacing(theme.custom.spacing.list.paddingVertical),
+    paddingBottom: theme.spacing(theme.custom.spacing.list.paddingVertical),
+    paddingLeft: theme.spacing(theme.custom.spacing.list.paddingHorizontal),
+    paddingRight: theme.spacing(theme.custom.spacing.list.paddingHorizontal),
     width: '100%',
     maxWidth: '100%',
     minWidth: 0,

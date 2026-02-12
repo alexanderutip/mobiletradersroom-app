@@ -84,11 +84,14 @@ export const RecentPaymentsSection = ({ accountId }: RecentPaymentsSectionProps)
                         {getPaymentIcon(payment.payment_type)}
                     </StyledPaymentIcon>
                     <StyledPaymentInfo>
-                        <StyledPaymentSystem variant="body2">
+                        <StyledPaymentSystem
+                            variant="body2"
+                            color="text.secondary"
+                        >
                             {payment.merchant_name || payment.description}
                         </StyledPaymentSystem>
                         <StyledPaymentDate
-                            variant="caption"
+                            variant="body2"
                             color="text.secondary"
                         >
                             {formatDate(payment.date)}
