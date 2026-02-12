@@ -2,7 +2,6 @@ import { styled, Box, Button, Typography } from '@mui/material';
 
 import { Z_INDEX_BOTTOM_NAVIGATION } from '../../constants';
 
-const HEIGHT = 64;
 const ICON_SIZE = 32;
 const ACTIVE_BORDER_WIDTH = 2;
 
@@ -13,14 +12,14 @@ export const StyledNav = styled(Box)(({ theme }) => ({
     right: 0,
     backgroundColor: theme.palette.background.menu,
     borderTop: `1px solid ${theme.palette.divider}`,
-    zIndex: Z_INDEX_BOTTOM_NAVIGATION
+    zIndex: Z_INDEX_BOTTOM_NAVIGATION,
+    padding: '8px'
 }));
 
 export const StyledNavContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'space-around',
     alignItems: 'center',
-    height: `${HEIGHT}px`,
     padding: theme.spacing(0, theme.custom.spacing.gap.two)
 }));
 

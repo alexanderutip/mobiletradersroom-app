@@ -3,7 +3,7 @@ import { styled, Box } from '@mui/material';
 export const StyledActionsContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(theme.custom.spacing.gap.one),
+    gap: theme.spacing(theme.custom.spacing.gap.two),
     width: '100%'
 }));
 
