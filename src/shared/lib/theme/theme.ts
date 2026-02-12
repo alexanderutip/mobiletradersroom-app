@@ -202,19 +202,19 @@ const logoMaxHeight = logo?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
 const logoUrlResolved = typeof logo?.logoSrc === 'string' && logo.logoSrc ? logo.logoSrc : null;
 
 const spacing: ThemeSpacingConfig = {
-    screen: spacingConfig?.screen ?? DEFAULT_SPACING.screen,
-    content: spacingConfig?.content ?? DEFAULT_SPACING.content,
-    layout: spacingConfig?.layout ?? DEFAULT_SPACING.layout,
-    gap: spacingConfig?.gap ?? DEFAULT_SPACING.gap,
-    button: spacingConfig?.button ?? DEFAULT_SPACING.button,
-    input: spacingConfig?.input ?? DEFAULT_SPACING.input,
-    footer: spacingConfig?.footer ?? DEFAULT_SPACING.footer,
-    link: spacingConfig?.link ?? DEFAULT_SPACING.link,
-    container: spacingConfig?.container ?? DEFAULT_SPACING.container,
-    title: spacingConfig?.title ?? DEFAULT_SPACING.title,
-    page: spacingConfig?.page ?? DEFAULT_SPACING.page,
-    list: spacingConfig?.list ?? DEFAULT_SPACING.list,
-    form: spacingConfig?.form ?? DEFAULT_SPACING.form
+    screen: { ...DEFAULT_SPACING.screen, ...spacingConfig?.screen },
+    content: { ...DEFAULT_SPACING.content, ...spacingConfig?.content },
+    layout: { ...DEFAULT_SPACING.layout, ...spacingConfig?.layout },
+    gap: { ...DEFAULT_SPACING.gap, ...spacingConfig?.gap },
+    button: { ...DEFAULT_SPACING.button, ...spacingConfig?.button },
+    input: { ...DEFAULT_SPACING.input, ...spacingConfig?.input },
+    footer: { ...DEFAULT_SPACING.footer, ...spacingConfig?.footer },
+    link: { ...DEFAULT_SPACING.link, ...spacingConfig?.link },
+    container: { ...DEFAULT_SPACING.container, ...spacingConfig?.container },
+    title: { ...DEFAULT_SPACING.title, ...spacingConfig?.title },
+    page: { ...DEFAULT_SPACING.page, ...spacingConfig?.page },
+    list: { ...DEFAULT_SPACING.list, ...spacingConfig?.list },
+    form: { ...DEFAULT_SPACING.form, ...spacingConfig?.form }
 };
 
 if (isThemeColors(themeColors)) {

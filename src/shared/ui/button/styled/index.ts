@@ -1,8 +1,6 @@
 import { Button as MuiButton } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { DEFAULT_SPACING } from 'shared/constants';
-
 const BORDER_WIDTH = 2;
 const TRANSITION_MS = 200;
 
@@ -61,8 +59,8 @@ export const StyledButton = styled(MuiButton, {
 
     return {
         padding: theme.spacing(
-            theme.custom.spacing.button?.paddingY ?? DEFAULT_SPACING.button.paddingY,
-            theme.custom.spacing.button?.paddingX ?? DEFAULT_SPACING.button.paddingX
+            theme.custom.spacing.button.paddingY,
+            theme.custom.spacing.button.paddingX
         ),
         borderRadius: theme.shape.borderRadius,
         fontWeight: theme.typography.button.fontWeight,

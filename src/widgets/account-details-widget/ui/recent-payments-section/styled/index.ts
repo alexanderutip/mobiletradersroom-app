@@ -1,7 +1,5 @@
 import { styled, Box, Typography } from '@mui/material';
 
-import { DEFAULT_SPACING } from 'shared/constants';
-
 const ICON_MIN_WIDTH = 32;
 
 export const StyledPaymentsSection = styled(Box)(({ theme }) => ({
@@ -26,8 +24,8 @@ export const StyledPaymentItem = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     gap: theme.spacing(theme.custom.spacing.gap.two),
     padding: theme.spacing(
-        theme.custom.spacing.list?.paddingVertical ?? DEFAULT_SPACING.list.paddingVertical,
-        theme.custom.spacing.list?.paddingHorizontal ?? DEFAULT_SPACING.list.paddingHorizontal
+        theme.custom.spacing.list.paddingVertical,
+        theme.custom.spacing.list.paddingHorizontal
     ),
     borderRadius: theme.shape.borderRadius,
     '&:hover': {

@@ -1,7 +1,5 @@
 import { styled, Box, Select, MenuItem as MuiMenuItem } from '@mui/material';
 
-import { DEFAULT_SPACING } from 'shared/constants';
-
 export const StyledContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
@@ -9,8 +7,7 @@ export const StyledContainer = styled(Box)(({ theme }) => ({
 }));
 
 export const StyledSelect = styled(Select)(({ theme }) => ({
-    padding: theme.spacing(theme.custom.spacing.gap.two, theme.custom.spacing.list?.paddingHorizontal
-        ?? DEFAULT_SPACING.list.paddingHorizontal),
+    padding: theme.spacing(theme.custom.spacing.gap.two, theme.custom.spacing.list.paddingHorizontal),
     borderRadius: theme.shape.borderRadius,
     color: theme.palette.text.primary,
     backgroundColor: theme.palette.background.paper,
