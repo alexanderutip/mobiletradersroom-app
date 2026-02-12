@@ -10,7 +10,7 @@ export const HomePage = () => {
     const { t } = useTranslation();
 
     return (
-        <Page>
+        <Page withBottomMenu>
             <Content>
                 <PageHeader>
                     <PageTitle>

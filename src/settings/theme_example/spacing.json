@@ -39,7 +39,8 @@
     "marginBottom": 1
   },
   "page": {
-    "bottomOffset": 14
+    "bottomOffset": 4,
+    "bottomOffsetWithMenu": 19.5
   },
   "list": {
     "paddingHorizontal": 4,

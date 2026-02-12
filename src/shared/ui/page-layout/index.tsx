@@ -8,14 +8,15 @@ interface PageLayoutProps {
 
 interface PageProps {
     children: ReactNode;
+    withBottomMenu?: boolean;
 }
 
 interface ContentProps {
     children: ReactNode;
 }
 
-export const Page = ({ children }: PageProps) => (
-    <StyledPage>
+export const Page = ({ children, withBottomMenu }: PageProps) => (
+    <StyledPage withBottomMenu={withBottomMenu}>
         {children}
     </StyledPage>
 );

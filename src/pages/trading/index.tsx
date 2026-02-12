@@ -9,7 +9,7 @@ export const TradingPage = () => {
     const { t } = useTranslation();
 
     return (
-        <Page>
+        <Page withBottomMenu>
             <Content>
                 <PageHeader>
                     <PageTitle>

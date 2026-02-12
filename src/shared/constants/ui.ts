@@ -19,7 +19,7 @@ export const DEFAULT_SPACING = {
     link: { marginBottom: 2 },
     container: { gap: 4 },
     title: { marginBottom: 1 },
-    page: { bottomOffset: 14 },
+    page: { bottomOffset: 4, bottomOffsetWithMenu: 19.5 },
     list: { paddingVertical: 2, paddingHorizontal: 4 },
     form: {
         gap: 2,

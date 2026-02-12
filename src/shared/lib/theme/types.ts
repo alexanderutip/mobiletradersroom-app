@@ -108,7 +108,7 @@ export interface ThemeSpacingConfig {
     link: { marginBottom: number };
     container: { gap: number };
     title: { marginBottom: number };
-    page: { bottomOffset: number };
+    page: { bottomOffset: number; bottomOffsetWithMenu: number };
     list: { paddingHorizontal: number; paddingVertical: number };
     form: {
         gap: number;
