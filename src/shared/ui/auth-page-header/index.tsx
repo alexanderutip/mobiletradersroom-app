@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
@@ -8,19 +8,20 @@ import { StyledAuthHeader, AUTH_HEADER_HEIGHT_PX } from './styled';
 
 export { AUTH_HEADER_HEIGHT_PX };
 
+export type AuthHeaderVariant = 'login' | 'backOnly';
+
 interface AuthPageHeaderProps {
-    showLogo?: boolean;
+    variant?: AuthHeaderVariant;
 }
 
-export const AuthPageHeader = ({ showLogo = true }: AuthPageHeaderProps) => {
-    const location = useLocation();
+export const AuthPageHeader = ({ variant = 'login' }: AuthPageHeaderProps) => {
     const navigate = useNavigate();
     const { t } = useTranslation();
-    const isLoginPage = location.pathname === '/login';
+    const showBack = variant === 'backOnly';
 
     return (
-        <StyledAuthHeader $backOnLeft={!showLogo && !isLoginPage}>
-            {!showLogo && !isLoginPage && (
+        <StyledAuthHeader $backOnLeft={showBack}>
+            {showBack && (
                 <Button
                     type="button"
                     variant="outline"
@@ -29,16 +30,7 @@ export const AuthPageHeader = ({ showLogo = true }: AuthPageHeaderProps) => {
                     {t('common.back')}
                 </Button>
             )}
-            {showLogo && <Logo alt="Company Logo" />}
-            {showLogo && !isLoginPage && (
-                <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => navigate(-1)}
-                >
-                    {t('common.back')}
-                </Button>
-            )}
+            {variant === 'login' && <Logo alt="Company Logo" />}
         </StyledAuthHeader>
     );
 };
