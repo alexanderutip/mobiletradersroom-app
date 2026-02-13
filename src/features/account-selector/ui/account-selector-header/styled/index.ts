@@ -1,21 +1,24 @@
 import { styled, Box, Typography } from '@mui/material';
 
+import { OPACITY_HOVER } from 'shared/constants';
+
+const EXPAND_TRANSITION_MS = 200;
+
 export const StyledTitleContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
-    gap: theme.spacing(1),
+    gap: theme.spacing(theme.custom.spacing.gap.one),
     cursor: 'pointer',
     userSelect: 'none',
-    flex: 1,
     '&:hover': {
-        opacity: 0.8
+        opacity: OPACITY_HOVER
     }
 }));
 
 export const StyledTitle = styled(Typography)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
-    gap: '4px',
+    gap: theme.spacing(theme.custom.spacing.gap.one),
     color: theme.palette.text.headlinePrimary
 }));
 
@@ -29,6 +32,6 @@ export const StyledExpandIcon = styled(Box, {
     display: 'flex',
     alignItems: 'center',
     color: theme.palette.text.secondary,
-    transition: 'transform 0.2s ease',
+    transition: `transform ${EXPAND_TRANSITION_MS}ms ease`,
     transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)'
 }));

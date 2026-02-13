@@ -8,7 +8,6 @@ import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui';
 import { PageHeader } from 'shared/ui/page-header';
 import { Page, Content } from 'shared/ui/page-layout';
-import { PageTitle } from 'shared/ui/page-title';
 
 export const ProfilePage = () => {
     const navigate = useNavigate();
@@ -21,13 +20,9 @@ export const ProfilePage = () => {
     };
 
     return (
-        <Page>
+        <Page withBottomMenu>
             <Content>
-                <PageHeader>
-                    <PageTitle>
-                        {t('menu.profile')}
-                    </PageTitle>
-                </PageHeader>
+                <PageHeader title={t('menu.profile')} />
                 <Button
                     type="button"
                     variant="outline"

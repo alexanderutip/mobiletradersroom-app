@@ -1,11 +1,9 @@
 import { styled, Box } from '@mui/material';
 
-import { SPACING_ONE } from 'shared/constants';
-
 export const StyledActionsContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(SPACING_ONE),
+    gap: theme.spacing(theme.custom.spacing.gap.two),
     width: '100%'
 }));
 

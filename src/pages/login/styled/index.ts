@@ -1,6 +1,6 @@
 import { styled, Box, Container, Button as MuiButton } from '@mui/material';
 
-import { SCREEN_INDENT } from 'shared/constants';
+import { AUTH_FORM_MAX_WIDTH_PX } from 'shared/constants';
 
 export const StyledPage = styled(Box)(({ theme }) => ({
     minHeight: '100vh',
@@ -8,19 +8,19 @@ export const StyledPage = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.palette.background.default,
-    padding: `0 ${theme.spacing(SCREEN_INDENT)} 56px`,
+    padding: `0 ${theme.spacing(theme.custom.spacing.screen.indent)} ${theme.spacing(theme.custom.spacing.page.bottomOffset)}`,
     boxSizing: 'border-box'
 }));
 
-export const StyledContainer = styled(Container)(() => ({
+export const StyledContainer = styled(Container)(({ theme }) => ({
     width: '100%',
-    maxWidth: '448px',
+    maxWidth: `${AUTH_FORM_MAX_WIDTH_PX}px`,
     display: 'flex',
     flexDirection: 'column',
-    gap: '12px'
+    gap: theme.spacing(theme.custom.spacing.container.gap)
 }));
 
-export const StyledFooter = styled(Box)({
+export const StyledFooter = styled(Box)(({ theme }) => ({
     position: 'fixed',
     bottom: 0,
     left: 0,
@@ -28,13 +28,12 @@ export const StyledFooter = styled(Box)({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: '16px 0'
-});
+    padding: theme.spacing(theme.custom.spacing.footer.paddingY, 0)
+}));
 
-export const StyledLinkContainer = styled(Box)({
-    textAlign: 'center',
-    marginBottom: '1em'
-});
+export const StyledLinkContainer = styled(Box)(() => ({
+    textAlign: 'center'
+}));
 
 export const StyledLink = styled(MuiButton)(({ theme }) => ({
     fontSize: theme.typography.body2.fontSize,
@@ -44,9 +43,9 @@ export const StyledLink = styled(MuiButton)(({ theme }) => ({
     textTransform: 'none',
     padding: 0,
     minWidth: 'auto',
-    '&:hover': {
-        color: theme.palette.text.secondary,
+    backgroundColor: 'transparent',
+    '&:active': {
         backgroundColor: 'transparent',
-        textDecoration: 'underline'
+        color: theme.palette.text.headlinePrimary
     }
 }));

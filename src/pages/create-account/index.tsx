@@ -9,7 +9,6 @@ import { useTranslation } from 'shared/lib/i18n';
 import { NotificationSnackbar } from 'shared/ui/notification-snackbar';
 import { PageHeader } from 'shared/ui/page-header';
 import { Page, Content } from 'shared/ui/page-layout';
-import { PageTitle } from 'shared/ui/page-title';
 
 export const CreateAccountPage = () => {
     const { t } = useTranslation();
@@ -28,11 +27,10 @@ export const CreateAccountPage = () => {
         return (
             <Page>
                 <Content>
-                    <PageHeader showBack>
-                        <PageTitle>
-                            {t('accounts.widget.title')}
-                        </PageTitle>
-                    </PageHeader>
+                    <PageHeader
+                        showBack
+                        title={t('accounts.widget.title')}
+                    />
                     <Alert severity="error">
                         {errorMessage || t('accounts.create.loadError')}
                     </Alert>
@@ -44,11 +42,10 @@ export const CreateAccountPage = () => {
     return (
         <Page>
             <Content>
-                <PageHeader showBack>
-                    <PageTitle>
-                        {t('accounts.widget.title')}
-                    </PageTitle>
-                </PageHeader>
+                <PageHeader
+                    showBack
+                    title={t('accounts.widget.title')}
+                />
 
                 <CreateAccountForm
                     onSuccess={setNotification}
