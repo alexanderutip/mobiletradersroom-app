@@ -20,7 +20,7 @@ export const ProfilePage = () => {
     };
 
     return (
-        <Page>
+        <Page withBottomMenu>
             <Content>
                 <PageHeader title={t('menu.profile')} />
                 <Button

@@ -13,12 +13,15 @@ export const LoginPage = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
 
+    const FOOTER_PADDING_Y = 16;
+
     return (
         <AuthLayout showLogo>
             <LoginForm />
             <StyledLinkContainer>
                 <StyledLink
                     type="button"
+                    disableRipple
                     onClick={() => navigate('/password-recovery')}
                 >
                     {t('auth.passwordRecovery')}
@@ -41,7 +44,7 @@ export const LoginPage = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    padding: '16px 0'
+                    padding: `${FOOTER_PADDING_Y}px 0`
                 }}
             >
                 <LanguageSelector />

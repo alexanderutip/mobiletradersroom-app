@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Logo } from '../logo';
 import { PageTitle } from '../page-title';
 
-import { StyledHeader, StyledHeaderLeft, StyledBackButton } from './styled';
+import { StyledHeader, StyledHeaderLeft, StyledHeaderRight, StyledBackButton } from './styled';
 
 interface PageHeaderProps {
     showBack?: boolean;
@@ -28,7 +28,7 @@ export const PageHeader = ({ showBack, title, children }: PageHeaderProps) => {
                     typeof title === 'string' ? <PageTitle>{title}</PageTitle> : title
                 )}
             </StyledHeaderLeft>
-            {children}
+            {children ? <StyledHeaderRight>{children}</StyledHeaderRight> : null}
         </StyledHeader>
     );
 };

@@ -8,7 +8,7 @@ export const PaymentsPage = () => {
     const { t } = useTranslation();
 
     return (
-        <Page>
+        <Page withBottomMenu>
             <Content>
                 <PageHeader title={t('menu.payments')} />
             </Content>

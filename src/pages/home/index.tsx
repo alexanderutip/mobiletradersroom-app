@@ -5,7 +5,7 @@ import { PageHeader } from 'shared/ui/page-header';
 import { Page, Content } from 'shared/ui/page-layout';
 
 export const HomePage = () => (
-    <Page>
+    <Page withBottomMenu>
         <Content>
             <PageHeader />
             <WidgetsList />
