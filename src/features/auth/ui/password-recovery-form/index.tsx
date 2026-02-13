@@ -104,7 +104,7 @@ export const PasswordRecoveryForm = () => {
                     fullWidth
                     disabled={isPending || !isValid}
                 >
-                    {isPending ? t('auth.sendRecoveryCode') + '...' : t('auth.sendRecoveryCode')}
+                    {isPending ? t('auth.continue') + '...' : t('auth.continue')}
                 </Button>
             </StyledButtonsContainer>
         </StyledForm>
