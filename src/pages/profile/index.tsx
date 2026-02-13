@@ -21,7 +21,7 @@ export const ProfilePage = () => {
     };
 
     return (
-        <Page>
+        <Page withBottomMenu>
             <Content>
                 <PageHeader>
                     <PageTitle>

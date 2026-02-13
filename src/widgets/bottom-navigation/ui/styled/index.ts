@@ -2,6 +2,9 @@ import { styled, Box, Button, Typography } from '@mui/material';
 
 import { Z_INDEX_BOTTOM_NAVIGATION } from '../../constants';
 
+const ICON_SIZE = 32;
+const ACTIVE_BORDER_WIDTH = 2;
+
 export const StyledNav = styled(Box)(({ theme }) => ({
     position: 'fixed',
     bottom: 0,
@@ -9,15 +12,15 @@ export const StyledNav = styled(Box)(({ theme }) => ({
     right: 0,
     backgroundColor: theme.palette.background.menu,
     borderTop: `1px solid ${theme.palette.divider}`,
-    zIndex: Z_INDEX_BOTTOM_NAVIGATION
+    zIndex: Z_INDEX_BOTTOM_NAVIGATION,
+    padding: '8px'
 }));
 
-export const StyledNavContainer = styled(Box)(() => ({
+export const StyledNavContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'space-around',
     alignItems: 'center',
-    height: '64px',
-    padding: '0px 2px'
+    padding: theme.spacing(0, theme.custom.spacing.gap.two)
 }));
 
 export const StyledNavButton = styled(Button, {
@@ -37,18 +40,16 @@ export const StyledNavButton = styled(Button, {
     }
 }));
 
-const ACTIVE_BORDER_WIDTH = 2;
-
 export const StyledIconContainer = styled(Box, {
     shouldForwardProp: (prop) => prop !== 'active'
 })<{ active?: boolean }>(({ theme, active }) => ({
-    width: '32px',
-    height: '32px',
+    width: `${ICON_SIZE}px`,
+    height: `${ICON_SIZE}px`,
     borderRadius: theme.shape.borderRadius,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: '2px',
+    marginBottom: theme.spacing(theme.custom.spacing.gap.two),
     backgroundColor: 'transparent',
     border: active
         ? `${ACTIVE_BORDER_WIDTH}px solid ${theme.palette.menu.icons}`
@@ -59,7 +60,7 @@ export const StyledIconContainer = styled(Box, {
 export const StyledLabel = styled(Typography, {
     shouldForwardProp: (prop) => prop !== 'active'
 })<{ active?: boolean }>(({ theme }) => ({
-    fontSize: theme.typography.caption.fontSize,
-    fontWeight: theme.typography.caption.fontWeight,
+    fontSize: theme.typography.body2.fontSize,
+    fontWeight: theme.typography.body2.fontWeight,
     color: theme.palette.menu.labels
 }));

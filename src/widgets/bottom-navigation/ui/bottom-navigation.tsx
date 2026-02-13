@@ -100,7 +100,7 @@ export const BottomNavigation = () => {
                             </StyledIconContainer>
                             <StyledLabel
                                 active={active}
-                                variant="caption"
+                                variant="body2"
                             >
                                 {t(item.labelKey)}
                             </StyledLabel>

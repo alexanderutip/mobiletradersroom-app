@@ -1,5 +1,7 @@
 import { styled, Box, Typography } from '@mui/material';
 
+const Z_INDEX = 9999;
+
 export const StyledOverlay = styled(Box)(({ theme }) => ({
     position: 'fixed',
     top: 0,
@@ -10,11 +12,9 @@ export const StyledOverlay = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 9999,
-    padding: theme.spacing(PADDING_MULTIPLIER)
+    zIndex: Z_INDEX,
+    padding: theme.spacing(theme.custom.spacing.gap.two)
 }));
-
-const PADDING_MULTIPLIER = 2;
 
 export const StyledMessage = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.h5.fontSize,

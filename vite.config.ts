@@ -30,7 +30,19 @@ export default defineConfig(() => {
         icons: './src/shared/ui/icons',
     };
 
+    const themeDir = path.resolve(__dirname, './src/settings/theme');
+    const themeExampleDir = path.resolve(__dirname, './src/settings/theme_example');
+    const themeHasSpacing = fs.existsSync(path.join(themeDir, 'spacing.json'));
+    const themeHasTypography = fs.existsSync(path.join(themeDir, 'typography.json'));
+    const themeResolveDir = fs.existsSync(themeDir) ? themeDir : themeExampleDir;
+
     const alias: Record<string, string> = {
+        ...(themeResolveDir === themeDir && !themeHasSpacing
+            ? { 'settings/theme/spacing.json': path.join(themeExampleDir, 'spacing.json') }
+            : {}),
+        ...(themeResolveDir === themeDir && !themeHasTypography
+            ? { 'settings/theme/typography.json': path.join(themeExampleDir, 'typography.json') }
+            : {}),
         'app': path.resolve(__dirname, './src/app'),
         'pages': path.resolve(__dirname, './src/pages'),
         'widgets': path.resolve(__dirname, './src/widgets'),
@@ -39,6 +51,7 @@ export default defineConfig(() => {
         'shared': path.resolve(__dirname, './src/shared'),
         'assets': path.resolve(__dirname, './src/assets'),
         'settings': path.resolve(__dirname, './src/settings'),
+        'settings/theme': themeResolveDir,
         '@locales': path.resolve(__dirname, `./src/shared/lib/i18n/locales`),
     };
 
