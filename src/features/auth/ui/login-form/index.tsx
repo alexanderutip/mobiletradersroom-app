@@ -64,8 +64,11 @@ export const LoginForm = () => {
             const validationResult = setServerValidationErrors(error, setError);
 
             if (validationResult.hasFieldErrors) {
-                await trigger();
-            } else {
+                setError('email', { type: 'server', message: '' }, { shouldFocus: false });
+                setError('password', { type: 'server', message: '' }, { shouldFocus: false });
+            }
+
+            if (!validationResult.hasFieldErrors) {
                 const apiError = handleApiError(error);
 
                 if (apiError.code === 'INVALID_CREDENTIALS') {
@@ -109,14 +112,7 @@ export const LoginForm = () => {
                     }
                 }}
                 render={({ field, fieldState }) => {
-                    const hasValue = field.value !== undefined && field.value !== null && String(field.value).trim() !== '';
-                    const shouldShowError = fieldState.isDirty
-                        || fieldState.isTouched
-                        || fieldState.error?.type === 'manual'
-                        || fieldState.error?.type === 'server'
-                        || (Boolean(fieldState.error) && hasValue);
-                    const errorMessage = shouldShowError && fieldState.error?.message
-                        ? t(fieldState.error.message) : undefined;
+                    const isServerOrManualError = fieldState.error?.type === 'manual' || fieldState.error?.type === 'server';
 
                     return (
                         <Input
@@ -127,7 +123,7 @@ export const LoginForm = () => {
                             autoComplete="email"
                             autoCapitalize="none"
                             maxLength={MAX_EMAIL_LENGTH}
-                            error={errorMessage}
+                            error={isServerOrManualError ? '' : undefined}
                             showClearButton
                             onChange={(e) => {
                                 field.onChange(e);
@@ -136,6 +132,7 @@ export const LoginForm = () => {
                                 } else {
                                     localStorage.remove('lastEmail');
                                 }
+                                trigger(['email', 'password']);
                             }}
                         />
                     );
@@ -153,6 +150,9 @@ export const LoginForm = () => {
                 fullWidth
                 autoComplete="current-password"
                 showPasswordToggle
+                showErrorText={false}
+                showErrorOnlyForServer
+                onChangeAfter={() => trigger(['email', 'password'])}
             />
 
             <Button

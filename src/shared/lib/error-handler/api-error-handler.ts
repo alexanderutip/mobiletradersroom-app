@@ -7,7 +7,7 @@ import {
     HTTP_STATUS_CONFLICT,
     HTTP_STATUS_INTERNAL_SERVER_ERROR,
     HTTP_STATUS_NO_RESPONSE,
-    ERROR_NUMBER_INVALID_CREDENTIALS,
+    ERROR_NUMBER_INCORRECT_LOGIN_OR_PASSWORD,
     ERROR_NUMBER_USER_NOT_EXIST,
     ERROR_NUMBER_USER_NOT_ACTIVE
 } from 'shared/constants';
@@ -32,7 +32,7 @@ function handleErrorNumber(
     errorNumber: number,
     defaultStatus: number = HTTP_STATUS_BAD_REQUEST
 ): ApiErrorResponse | null {
-    if (errorNumber === ERROR_NUMBER_INVALID_CREDENTIALS) {
+    if (errorNumber === ERROR_NUMBER_INCORRECT_LOGIN_OR_PASSWORD) {
         return {
             message: i18n.t('auth.invalidCredentials'),
             code: 'INVALID_CREDENTIALS',
@@ -79,9 +79,13 @@ function processResponseData(
 
     const data = isApiErrorData(responseData) ? responseData : undefined;
 
-    if (data?.error_number !== undefined) {
+    const rawErrorNumber = data?.error_number;
+    const errorNumber = typeof rawErrorNumber === 'number'
+        ? rawErrorNumber
+        : Number(rawErrorNumber);
+    if (!Number.isNaN(errorNumber)) {
         const errorNumberResult = handleErrorNumber(
-            data.error_number,
+            errorNumber,
             status || HTTP_STATUS_BAD_REQUEST
         );
 
@@ -159,6 +163,16 @@ export const handleApiError = (error: Error | AxiosError | ErrorResponse): ApiEr
 
         if (processedError) {
             return processedError;
+        }
+
+        const data = isApiErrorData(responseData) ? responseData : undefined;
+        const description = typeof data?.description === 'string' ? data.description.toLowerCase() : '';
+        if (description.includes('incorrect login') || description.includes('incorrect password') || description.includes('invalid credential')) {
+            return {
+                message: i18n.t('auth.invalidCredentials'),
+                code: 'INVALID_CREDENTIALS',
+                status: HTTP_STATUS_BAD_REQUEST
+            };
         }
 
         return {
