@@ -7,10 +7,12 @@ import {
     InputLabel as MuiInputLabel
 } from '@mui/material';
 
-export const StyledForm = styled('form')(() => ({
+const BORDER_TRANSITION_MS = 150;
+
+export const StyledForm = styled('form')(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: '16px'
+    gap: theme.spacing(theme.custom.spacing.form.gap)
 }));
 
 export const StyledFormControl = styled(MuiFormControl)(() => ({
@@ -43,7 +45,7 @@ export const StyledSelect = styled(MuiSelect)(({ theme }) => ({
     },
     '& .MuiOutlinedInput-notchedOutline': {
         borderColor: theme.palette.input.stroke,
-        transition: 'border-color 0.15s ease'
+        transition: `border-color ${BORDER_TRANSITION_MS}ms ease`
     },
     '&:hover .MuiOutlinedInput-notchedOutline': {
         borderColor: theme.palette.input.stroke
@@ -57,6 +59,10 @@ export const StyledSelect = styled(MuiSelect)(({ theme }) => ({
 }));
 
 export const StyledMenuItem = styled(MuiMenuItem)(({ theme }) => ({
+    paddingTop: theme.spacing(theme.custom.spacing.list.paddingVertical),
+    paddingBottom: theme.spacing(theme.custom.spacing.list.paddingVertical),
+    paddingLeft: theme.spacing(theme.custom.spacing.list.paddingHorizontal),
+    paddingRight: theme.spacing(theme.custom.spacing.list.paddingHorizontal),
     color: theme.palette.text.primary,
     '&.Mui-selected': {
         backgroundColor: theme.palette.selector.active.background,

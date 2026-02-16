@@ -1,10 +1,8 @@
 import { styled, Box } from '@mui/material';
 
-import { SPACING_TWO } from 'shared/constants';
-
 export const StyledWidget = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(SPACING_TWO),
+    gap: theme.spacing(theme.custom.spacing.gap.two),
     width: '100%'
 }));

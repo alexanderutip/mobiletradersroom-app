@@ -3,7 +3,13 @@ import { CircularProgress } from '@mui/material';
 
 import { useAccountPaymentsQuery } from 'entities/payment';
 
-import { DECIMAL_PLACES, RECENT_PAYMENTS_COUNT } from 'shared/constants';
+import {
+    CIRCULAR_PROGRESS_SIZE,
+    DECIMAL_PLACES,
+    PAYMENT_ARCHIVE_DEFAULT,
+    PAYMENT_LAST_PERIOD_DEFAULT,
+    RECENT_PAYMENTS_COUNT
+} from 'shared/constants';
 import { useTranslation } from 'shared/lib/i18n';
 
 import {
@@ -25,14 +31,14 @@ export const RecentPaymentsSection = ({ accountId }: RecentPaymentsSectionProps)
     const { t } = useTranslation();
     const { data: payments = [], isLoading } = useAccountPaymentsQuery({
         accountId,
-        archive: 2,
-        lastPeriod: 0
+        archive: PAYMENT_ARCHIVE_DEFAULT,
+        lastPeriod: PAYMENT_LAST_PERIOD_DEFAULT
     });
 
     if (isLoading) {
         return (
             <StyledPaymentsSection>
-                <CircularProgress size={24} />
+                <CircularProgress size={CIRCULAR_PROGRESS_SIZE} />
             </StyledPaymentsSection>
         );
     }
@@ -78,11 +84,14 @@ export const RecentPaymentsSection = ({ accountId }: RecentPaymentsSectionProps)
                         {getPaymentIcon(payment.payment_type)}
                     </StyledPaymentIcon>
                     <StyledPaymentInfo>
-                        <StyledPaymentSystem variant="body2">
+                        <StyledPaymentSystem
+                            variant="body2"
+                            color="text.secondary"
+                        >
                             {payment.merchant_name || payment.description}
                         </StyledPaymentSystem>
                         <StyledPaymentDate
-                            variant="caption"
+                            variant="body2"
                             color="text.secondary"
                         >
                             {formatDate(payment.date)}

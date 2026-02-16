@@ -1,13 +1,17 @@
 import { styled, Box } from '@mui/material';
 
-import { SCREEN_INDENT } from 'shared/constants';
-
-export const StyledPage = styled(Box)(({ theme }) => ({
+export const StyledPage = styled(Box, {
+    shouldForwardProp: (prop) => prop !== 'withBottomMenu'
+})<{ withBottomMenu?: boolean }>(({ theme, withBottomMenu }) => ({
     minHeight: '100vh',
     backgroundColor: theme.palette.background.default,
-    paddingBottom: '64px'
+    paddingBottom: theme.spacing(
+        withBottomMenu
+            ? theme.custom.spacing.page.bottomOffsetWithMenu
+            : theme.custom.spacing.page.bottomOffset
+    )
 }));
 
 export const StyledContent = styled(Box)(({ theme }) => ({
-    padding: theme.spacing(SCREEN_INDENT)
+    padding: theme.spacing(theme.custom.spacing.screen.indent)
 }));

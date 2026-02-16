@@ -102,12 +102,8 @@ export const AccountDetailsPage = () => {
             <Content>
                 <PageHeader
                     showBack
-                    showLogo={false}
-                >
-                    <AccountSelectorHeader
-                        accountId={accountIdNumber}
-                    />
-                </PageHeader>
+                    title={<AccountSelectorHeader accountId={accountIdNumber} />}
+                />
                 <AccountDetailsWidget
                     accountId={accountIdNumber}
                 />

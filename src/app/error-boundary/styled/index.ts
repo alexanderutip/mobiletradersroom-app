@@ -6,7 +6,7 @@ export const StyledContainer = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.palette.background.default,
-    padding: '0px 8px'
+    padding: theme.spacing(0, theme.custom.spacing.gap.two)
 }));
 
 export const StyledContent = styled(Box)({
@@ -17,12 +17,12 @@ export const StyledTitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.h4.fontSize,
     fontWeight: theme.typography.h4.fontWeight,
     color: theme.palette.text.headlinePrimary,
-    marginBottom: '8px'
+    marginBottom: theme.spacing(theme.custom.spacing.gap.two)
 }));
 
 export const StyledMessage = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.body1.fontSize,
     fontWeight: theme.typography.body1.fontWeight,
     color: theme.palette.text.secondary,
-    marginBottom: '8px'
+    marginBottom: theme.spacing(theme.custom.spacing.gap.two)
 }));

@@ -2,16 +2,17 @@ import { ArrowBack as ArrowBackIcon } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 
 import { Logo } from '../logo';
+import { PageTitle } from '../page-title';
 
 import { StyledHeader, StyledHeaderLeft, StyledHeaderRight, StyledBackButton } from './styled';
 
 interface PageHeaderProps {
     showBack?: boolean;
-    showLogo?: boolean;
+    title?: React.ReactNode;
     children?: React.ReactNode;
 }
 
-export const PageHeader = ({ showBack, showLogo = true, children }: PageHeaderProps) => {
+export const PageHeader = ({ showBack, title, children }: PageHeaderProps) => {
     const navigate = useNavigate();
 
     return (
@@ -22,7 +23,10 @@ export const PageHeader = ({ showBack, showLogo = true, children }: PageHeaderPr
                         <ArrowBackIcon />
                     </StyledBackButton>
                 )}
-                {showLogo && <Logo alt="Company Logo" />}
+                {!title && <Logo alt="Company Logo" />}
+                {!!title && (
+                    typeof title === 'string' ? <PageTitle>{title}</PageTitle> : title
+                )}
             </StyledHeaderLeft>
             {children ? <StyledHeaderRight>{children}</StyledHeaderRight> : null}
         </StyledHeader>
