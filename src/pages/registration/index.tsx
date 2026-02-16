@@ -3,7 +3,7 @@ import { RegistrationForm } from 'features/auth';
 import { AuthLayout } from 'shared/ui';
 
 export const RegistrationPage = () => (
-    <AuthLayout>
+    <AuthLayout variant="backOnly">
         <RegistrationForm />
     </AuthLayout>
 );

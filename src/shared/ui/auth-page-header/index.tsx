@@ -8,31 +8,29 @@ import { StyledAuthHeader, AUTH_HEADER_HEIGHT_PX } from './styled';
 
 export { AUTH_HEADER_HEIGHT_PX };
 
+export type AuthHeaderVariant = 'login' | 'backOnly';
+
 interface AuthPageHeaderProps {
-    showLogo?: boolean;
+    variant?: AuthHeaderVariant;
 }
 
-export const AuthPageHeader = ({ showLogo = false }: AuthPageHeaderProps) => {
+export const AuthPageHeader = ({ variant = 'login' }: AuthPageHeaderProps) => {
     const navigate = useNavigate();
     const { t } = useTranslation();
-
-    if (showLogo) {
-        return (
-            <StyledAuthHeader>
-                <Logo alt="Company Logo" />
-            </StyledAuthHeader>
-        );
-    }
+    const showBack = variant === 'backOnly';
 
     return (
-        <StyledAuthHeader alignLeft>
-            <Button
-                type="button"
-                variant="outline"
-                onClick={() => navigate(-1)}
-            >
-                {t('common.back')}
-            </Button>
+        <StyledAuthHeader $backOnLeft={showBack}>
+            {showBack && (
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => navigate(-1)}
+                >
+                    {t('common.back')}
+                </Button>
+            )}
+            {variant === 'login' && <Logo alt="Company Logo" />}
         </StyledAuthHeader>
     );
 };

@@ -16,7 +16,7 @@ export const LoginPage = () => {
     const FOOTER_PADDING_Y = 16;
 
     return (
-        <AuthLayout showLogo>
+        <AuthLayout>
             <LoginForm />
             <StyledLinkContainer>
                 <StyledLink
