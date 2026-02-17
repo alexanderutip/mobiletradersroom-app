@@ -1,0 +1,17 @@
+{
+  "baseUnit": 8,
+  "borderRadius": 10,
+  "screen": { "indent": 2 },
+  "content": { "padding": 2 },
+  "layout": { "headerToContentGap": 2 },
+  "gap": { "half": 0.5, "one": 1, "two": 2, "three": 3, "four": 4 },
+  "button": { "paddingY": 2, "paddingX": 2 },
+  "input": { "paddingY": 1, "paddingX": 2, "paddingXWithIcon": 4, "labelMarginBottom": 0.5, "errorMarginTop": 0.5 },
+  "footer": { "paddingY": 2 },
+  "link": { "marginBottom": 2 },
+  "container": { "gap": 2 },
+  "title": { "marginBottom": 1 },
+  "page": { "bottomOffset": 2, "bottomOffsetWithMenu": 10 },
+  "list": { "paddingHorizontal": 2, "paddingVertical": 2 },
+  "form": { "gap": 2, "marginSmall": 1, "marginMedium": 2, "suggestionsOffsetTop": 0.5, "suggestionsMaxHeight": 60, "suggestionItemPaddingY": 1, "suggestionItemPaddingX": 2 }
+}
