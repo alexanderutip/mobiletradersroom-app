@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState, useRef } from 'react';
 import { useCountriesQuery, type Country } from 'entities/country';
 
 import { SUGGESTIONS_CONTAINER_DATA_ATTR } from 'shared/constants';
-import { configService } from 'shared/lib/config';
 
 import {
     COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS,
@@ -41,13 +40,11 @@ export function useRegistrationCountryField({
     const { data: allCountries } = useCountriesQuery();
     const { detectedCountryCode, isDetectingCountry } = useRegistrationCountryDetection();
 
-    const { blockReg, countries: blockedCountries } = configService.getBlockAccessByCountries();
-
     const filteredSuggestions = useMemo(
         () => (allCountries
-            ? filterCountrySuggestions(allCountries, countrySearchQuery, blockReg, blockedCountries)
+            ? filterCountrySuggestions(allCountries, countrySearchQuery)
             : []),
-        [allCountries, countrySearchQuery, blockReg, blockedCountries]
+        [allCountries, countrySearchQuery]
     );
 
     useEffect(() => {
@@ -120,10 +117,7 @@ export function useRegistrationCountryField({
             if (trimmed === '') {
                 clearErrors('country');
             } else {
-                const matched = findCountryByInput(allCountries, trimmed, {
-                    blockReg,
-                    blockedCountries
-                });
+                const matched = findCountryByInput(allCountries, trimmed);
 
                 if (matched) {
                     setSelectedCountry(matched);

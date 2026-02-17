@@ -1,10 +1,10 @@
+import { configService } from 'shared/lib/config';
+
 import type { Country } from 'entities/country';
 
-export function isCountryBlocked(
-    country: Country,
-    blockReg: boolean,
-    blockedCountries: Array<string>
-): boolean {
+export function isCountryBlocked(country: Country): boolean {
+    const { blockReg, countries: blockedCountries } = configService.getBlockAccessByCountries();
+
     if (!blockReg || blockedCountries.length === 0) {
         return false;
     }
@@ -25,31 +25,21 @@ export function findCountryByCode(
     );
 }
 
-export interface FindCountryByInputOptions {
-    blockReg: boolean;
-    blockedCountries: Array<string>;
-}
-
 export function findCountryByInput(
     countries: Array<Country>,
-    trimmedValue: string,
-    options?: FindCountryByInputOptions
+    searchQuery: string
 ): Country | undefined {
-    if (trimmedValue === '') {
+    if (searchQuery === '') {
         return undefined;
     }
 
-    const lower = trimmedValue.toLowerCase();
+    const lower = searchQuery.toLowerCase();
     const matched = countries.find(
         (c) => c.name !== 'Default'
             && (c.name.toLowerCase() === lower || c.code.toLowerCase() === lower)
     );
 
-    if (!matched) {
-        return undefined;
-    }
-
-    if (isCountryBlocked(matched, options?.blockReg ?? false, options?.blockedCountries ?? [])) {
+    if (!matched || isCountryBlocked(matched)) {
         return undefined;
     }
 
