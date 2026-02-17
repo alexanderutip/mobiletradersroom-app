@@ -43,7 +43,7 @@ export const RegistrationCountryField = ({
         countryContainerRef,
         filteredSuggestions,
         isDetectingCountry,
-        handleCountrySelect,
+        setSelectedCountry,
         handleCountryChange,
         handleCountryBlur
     } = useRegistrationCountryField({
@@ -97,7 +97,7 @@ export const RegistrationCountryField = ({
                             type="button"
                             onMouseDown={(e) => {
                                 e.preventDefault();
-                                handleCountrySelect(countryItem);
+                                setSelectedCountry(countryItem);
                             }}
                         >
                             {countryItem.name}

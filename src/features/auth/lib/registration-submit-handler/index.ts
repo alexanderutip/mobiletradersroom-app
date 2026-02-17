@@ -4,43 +4,18 @@ import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { setServerValidationErrors } from 'shared/lib/forms';
 import { localStorage } from 'shared/lib/storage';
 
-import type { Country } from 'entities/country';
-import type { UseFormSetError } from 'react-hook-form';
-import type { NavigateFunction } from 'react-router-dom';
+import type { CreateRegistrationSubmitHandlerParams } from './types';
+import type { RegistrationFormData } from '../../ui/registration-form/types';
 
-export interface RegistrationFormSubmitData {
-    email: string;
-    password: string;
-    name: string;
-    surname: string;
-    country: string;
-    phone: string;
-}
+export type { CreateRegistrationSubmitHandlerParams, RegistrationSubmitPayload } from './types';
 
-export interface CreateRegistrationSubmitHandlerParams<T extends RegistrationFormSubmitData> {
-    registerMutation: { mutateAsync: (payload: RegistrationSubmitPayload) => Promise<unknown> };
-    navigate: NavigateFunction;
-    setError: UseFormSetError<T>;
-    selectedCountry: Country | null;
-}
-
-export interface RegistrationSubmitPayload {
-    email: string;
-    password: string;
-    passwordRepeat: string;
-    name: string;
-    surname: string;
-    country?: string;
-    phone?: string;
-}
-
-export function createRegistrationSubmitHandler<T extends RegistrationFormSubmitData>({
+export function createRegistrationSubmitHandler({
     registerMutation,
     navigate,
     setError,
     selectedCountry
-}: CreateRegistrationSubmitHandlerParams<T>) {
-    return async (data: T) => {
+}: CreateRegistrationSubmitHandlerParams) {
+    return async (data: RegistrationFormData) => {
         try {
             await registerMutation.mutateAsync({
                 email: data.email,

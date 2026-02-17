@@ -52,39 +52,26 @@ export function useRegistrationCountryField({
 
     useEffect(() => {
         if (
-            initialCountrySetRef.current
-            || !detectedCountryCode
-            || !allCountries
-            || allCountries.length === 0
+            !initialCountrySetRef.current
+            && detectedCountryCode
+            && allCountries
+            && allCountries.length > 0
         ) {
-            return;
+            const matched = findCountryByCode(allCountries, detectedCountryCode);
+
+            if (matched) {
+                initialCountrySetRef.current = true;
+                setSelectedCountry(matched);
+            }
         }
 
-        const matched = findCountryByCode(allCountries, detectedCountryCode);
-
-        if (matched) {
-            initialCountrySetRef.current = true;
-            setSelectedCountry(matched);
-            setValue('country', matched.name);
-            setValue('phone', formatPhoneCode(matched.phoneCode));
-        }
-    }, [detectedCountryCode, allCountries, setValue]);
-
-    useEffect(() => {
         if (selectedCountry) {
             setValue('phone', formatPhoneCode(selectedCountry.phoneCode));
             setValue('country', selectedCountry.name);
             setShowCountrySuggestions(false);
             setCountrySearchQuery('');
         }
-    }, [selectedCountry, setValue]);
-
-    useEffect(() => () => {
-        if (countrySuggestionsTimeoutRef.current) {
-            clearTimeout(countrySuggestionsTimeoutRef.current);
-            countrySuggestionsTimeoutRef.current = null;
-        }
-    }, []);
+    }, [detectedCountryCode, allCountries, selectedCountry, setValue]);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -101,12 +88,13 @@ export function useRegistrationCountryField({
 
         return () => {
             document.removeEventListener('mousedown', handleClickOutside, true);
+
+            if (countrySuggestionsTimeoutRef.current) {
+                clearTimeout(countrySuggestionsTimeoutRef.current);
+                countrySuggestionsTimeoutRef.current = null;
+            }
         };
     }, []);
-
-    const handleCountrySelect = (countryItem: Country) => {
-        setSelectedCountry(countryItem);
-    };
 
     const handleCountryChange = (value: string) => {
         const previousCountryCode = selectedCountry?.code;
@@ -132,7 +120,10 @@ export function useRegistrationCountryField({
             if (trimmed === '') {
                 clearErrors('country');
             } else {
-                const matched = findCountryByInput(allCountries, trimmed);
+                const matched = findCountryByInput(allCountries, trimmed, {
+                    blockReg,
+                    blockedCountries
+                });
 
                 if (matched) {
                     setSelectedCountry(matched);
@@ -168,7 +159,7 @@ export function useRegistrationCountryField({
         countryContainerRef,
         filteredSuggestions,
         isDetectingCountry,
-        handleCountrySelect,
+        setSelectedCountry,
         handleCountryChange,
         handleCountryBlur
     };

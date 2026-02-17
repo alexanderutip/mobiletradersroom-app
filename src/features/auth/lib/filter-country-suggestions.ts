@@ -1,3 +1,5 @@
+import { isCountryBlocked } from './country-field-helpers';
+
 import type { Country } from 'entities/country';
 
 export function filterCountrySuggestions(
@@ -17,13 +19,9 @@ export function filterCountrySuggestions(
     }
 
     filtered = filtered.filter((countryItem) => countryItem.name !== 'Default');
-
-    if (blockReg) {
-        const blockedUpper = blockedCountries.map((code) => code.toUpperCase());
-        filtered = filtered.filter(
-            (countryItem) => !blockedUpper.includes(countryItem.code.toUpperCase())
-        );
-    }
+    filtered = filtered.filter(
+        (countryItem) => !isCountryBlocked(countryItem, blockReg, blockedCountries)
+    );
 
     return filtered.sort((a, b) => a.name.localeCompare(b.name));
 }
