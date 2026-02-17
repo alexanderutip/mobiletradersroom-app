@@ -5,8 +5,10 @@ import { useCountriesQuery, type Country } from 'entities/country';
 import { SUGGESTIONS_CONTAINER_DATA_ATTR } from 'shared/constants';
 import { configService } from 'shared/lib/config';
 
+import { COUNTRY_SUGGESTIONS_CLASS, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS } from '../constants';
 import { findCountryByCode, findCountryByInput, formatPhoneCode } from '../lib/country-field-helpers';
 import { filterCountrySuggestions } from '../lib/filter-country-suggestions';
+import { shouldCloseSuggestionsAfterBlur } from '../lib/suggestions-close-on-blur';
 
 import { useRegistrationCountryDetection } from './use-registration-country-detection';
 
@@ -152,6 +154,29 @@ export function useRegistrationCountryField<T extends { country: string; phone: 
         }
     };
 
+    const handleCountryInputBlur = (value: string, blurEvent: FocusEvent) => {
+        handleCountryBlur(value);
+
+        if (countrySuggestionsTimeoutRef.current) {
+            clearTimeout(countrySuggestionsTimeoutRef.current);
+            countrySuggestionsTimeoutRef.current = null;
+        }
+
+        const suggestionsSelector = `.${COUNTRY_SUGGESTIONS_CLASS}`;
+
+        countrySuggestionsTimeoutRef.current = setTimeout(() => {
+            if (shouldCloseSuggestionsAfterBlur(
+                countryContainerRef,
+                blurEvent.relatedTarget,
+                suggestionsSelector
+            )) {
+                setShowCountrySuggestions(false);
+            }
+
+            countrySuggestionsTimeoutRef.current = null;
+        }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
+    };
+
     return {
         selectedCountry,
         countrySearchQuery,
@@ -165,6 +190,7 @@ export function useRegistrationCountryField<T extends { country: string; phone: 
         isDetectingCountry,
         handleCountrySelect,
         handleCountryChange,
-        handleCountryBlur
+        handleCountryBlur,
+        handleCountryInputBlur
     };
 }

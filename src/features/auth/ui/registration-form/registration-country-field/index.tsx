@@ -5,7 +5,7 @@ import { SUGGESTIONS_CONTAINER_DATA_ATTR } from 'shared/constants';
 import { useTranslation } from 'shared/lib/i18n';
 import { Input } from 'shared/ui';
 
-import { COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS } from '../../../constants';
+import { COUNTRY_SUGGESTIONS_CLASS } from '../../../constants';
 import { useRegistrationCountryField } from '../../../model/use-registration-country-field';
 
 import type { RegistrationFormData } from '../types';
@@ -41,12 +41,11 @@ export const RegistrationCountryField = ({
         showCountrySuggestions,
         setShowCountrySuggestions,
         countryContainerRef,
-        countrySuggestionsTimeoutRef,
         filteredSuggestions,
         isDetectingCountry,
         handleCountrySelect,
         handleCountryChange,
-        handleCountryBlur
+        handleCountryInputBlur
     } = useRegistrationCountryField({
         setValue,
         setError,
@@ -67,68 +66,45 @@ export const RegistrationCountryField = ({
                 name="country"
                 control={control}
                 render={({ field, fieldState }) => (
-                    <>
-                        <Input
-                            {...field}
-                            label={t('auth.country')}
-                            type="text"
-                            showClearButton
-                            onChange={(e) => {
-                                field.onChange(e);
-                                handleCountryChange(e.target.value);
-                            }}
-                            onBlur={(e) => {
-                                handleCountryBlur(field.value);
-                                field.onBlur();
-
-                                if (countrySuggestionsTimeoutRef.current) {
-                                    clearTimeout(countrySuggestionsTimeoutRef.current);
-                                }
-
-                                const blurRelatedTarget = e.relatedTarget;
-
-                                countrySuggestionsTimeoutRef.current = setTimeout(() => {
-                                    const focusInSuggestions = document.activeElement?.closest('.country-suggestions');
-                                    const focusInCountryField
-                                        = countryContainerRef.current?.contains(document.activeElement);
-
-                                    const focusMovedInsideContainer = blurRelatedTarget !== null
-                                        && countryContainerRef.current?.contains(blurRelatedTarget);
-
-                                    if (!focusInSuggestions && !focusInCountryField && !focusMovedInsideContainer) {
-                                        setShowCountrySuggestions(false);
-                                    }
-
-                                    countrySuggestionsTimeoutRef.current = null;
-                                }, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS);
-                            }}
-                            onFocus={() => {
-                                setShowCountrySuggestions(true);
-                            }}
-                            error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
-                            fullWidth
-                            autoComplete="country"
-                            placeholder={isDetectingCountry ? t('auth.detectingCountry') : undefined}
-                        />
-                        {showCountrySuggestions && filteredSuggestions.length > 0 && (
-                            <StyledSuggestions className="country-suggestions">
-                                {filteredSuggestions.map((countryItem) => (
-                                    <StyledSuggestionButton
-                                        key={countryItem.id}
-                                        type="button"
-                                        onMouseDown={(e) => {
-                                            e.preventDefault();
-                                            handleCountrySelect(countryItem);
-                                        }}
-                                    >
-                                        {countryItem.name}
-                                    </StyledSuggestionButton>
-                                ))}
-                            </StyledSuggestions>
-                        )}
-                    </>
+                    <Input
+                        {...field}
+                        label={t('auth.country')}
+                        type="text"
+                        showClearButton
+                        onChange={(e) => {
+                            field.onChange(e);
+                            handleCountryChange(e.target.value);
+                        }}
+                        onBlur={(e) => {
+                            handleCountryInputBlur(field.value, e.nativeEvent);
+                            field.onBlur();
+                        }}
+                        onFocus={() => {
+                            setShowCountrySuggestions(true);
+                        }}
+                        error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
+                        fullWidth
+                        autoComplete="country"
+                        placeholder={isDetectingCountry ? t('auth.detectingCountry') : undefined}
+                    />
                 )}
             />
+            {showCountrySuggestions && filteredSuggestions.length > 0 && (
+                <StyledSuggestions className={COUNTRY_SUGGESTIONS_CLASS}>
+                    {filteredSuggestions.map((countryItem) => (
+                        <StyledSuggestionButton
+                            key={countryItem.id}
+                            type="button"
+                            onMouseDown={(e) => {
+                                e.preventDefault();
+                                handleCountrySelect(countryItem);
+                            }}
+                        >
+                            {countryItem.name}
+                        </StyledSuggestionButton>
+                    ))}
+                </StyledSuggestions>
+            )}
         </StyledCountryContainer>
     );
 };
