@@ -52,7 +52,8 @@ export const Input = ({
     const shouldShowEyeIcon = showPasswordToggle && isPassword;
     const hasValue = value !== undefined && value !== null && String(value).length > 0;
     const shouldShowClearButton = showClearButton && !shouldShowEyeIcon && isFocused && hasValue;
-    const hasError = Boolean(error);
+    const hasError = error !== undefined && error !== null;
+    const hasErrorText = typeof error === 'string' && error.length > 0;
     const hasLeftIcon = Boolean(leftIcon);
     const hasRightIcon = shouldShowEyeIcon || shouldShowClearButton || Boolean(rightIcon);
     const showCustomRightIcon = hasRightIcon && !shouldShowEyeIcon && !shouldShowClearButton;
@@ -134,7 +135,7 @@ export const Input = ({
                     </StyledRightIconContainer>
                 )}
             </StyledInputWrapper>
-            {hasError && (
+            {hasErrorText && (
                 <StyledErrorText>{error}</StyledErrorText>
             )}
         </StyledInputContainer>
