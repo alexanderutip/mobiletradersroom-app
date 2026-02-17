@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { useCountriesQuery, Country } from 'entities/country';
 import { useDocumentsQuery } from 'entities/document';
 
+import { SUGGESTIONS_CONTAINER_DATA_ATTR } from 'shared/constants';
 import { configService } from 'shared/lib/config';
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { ControlledInput, setServerValidationErrors, type FieldNameMapping } from 'shared/lib/forms';
@@ -24,6 +25,7 @@ import {
 } from '../../constants';
 import { createRegistrationSchema } from '../../lib/registration-schema';
 import { isRegistrationEmailValid } from '../../lib/registration-validation';
+import { useRegistrationCountryDetection } from '../../model/use-registration-country-detection';
 
 import type { RegistrationFormData } from './types';
 
@@ -49,11 +51,13 @@ export const RegistrationForm = () => {
     const [documentAgreements, setDocumentAgreements] = useState<Record<string, boolean>>({});
     const countrySuggestionsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const countryContainerRef = useRef<HTMLDivElement>(null);
+    const initialCountrySetRef = useRef(false);
 
     const registerMutation = useRegister();
     const { isPending } = registerMutation;
     const verifyEmailMutation = useVerifyEmail();
     const { data: allCountries } = useCountriesQuery();
+    const { detectedCountryCode, isDetectingCountry } = useRegistrationCountryDetection();
     const { data: documents } = useDocumentsQuery();
 
     const blockAccessConfig = configService.getBlockAccessByCountries();
@@ -65,6 +69,7 @@ export const RegistrationForm = () => {
         handleSubmit,
         setError,
         setValue,
+        clearErrors,
         watch,
         trigger,
         formState: { errors, isValid }
@@ -126,6 +131,32 @@ export const RegistrationForm = () => {
     }, [documents]);
 
     useEffect(() => {
+        if (
+            initialCountrySetRef.current
+            || !detectedCountryCode
+            || !allCountries
+            || allCountries.length === 0
+        ) {
+            return;
+        }
+
+        const codeUpper = detectedCountryCode.toUpperCase();
+        const matched = allCountries.find(
+            (c) => c.code.toUpperCase() === codeUpper && c.name !== 'Default'
+        );
+
+        if (matched) {
+            initialCountrySetRef.current = true;
+            setSelectedCountry(matched);
+            setValue('country', matched.name);
+            const phoneCode = matched.phoneCode.startsWith('+')
+                ? matched.phoneCode
+                : `+${matched.phoneCode}`;
+            setValue('phone', phoneCode);
+        }
+    }, [detectedCountryCode, allCountries, setValue]);
+
+    useEffect(() => {
         if (selectedCountry) {
             const phoneCode = selectedCountry.phoneCode.startsWith('+')
                 ? selectedCountry.phoneCode
@@ -142,6 +173,24 @@ export const RegistrationForm = () => {
             clearTimeout(countrySuggestionsTimeoutRef.current);
             countrySuggestionsTimeoutRef.current = null;
         }
+    }, []);
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            const { target } = event;
+
+            if (target instanceof Element && target.closest(`[${SUGGESTIONS_CONTAINER_DATA_ATTR}]`)) {
+                return;
+            }
+
+            setShowCountrySuggestions(false);
+        };
+
+        document.addEventListener('mousedown', handleClickOutside, true);
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside, true);
+        };
     }, []);
 
     const handleCountrySelect = (countryItem: Country) => {
@@ -174,12 +223,47 @@ export const RegistrationForm = () => {
         setSelectedCountry(null);
         setCountrySearchQuery(value);
         setShowCountrySuggestions(true);
+        clearErrors('country');
 
-        if (previousCountryCode && value !== selectedCountry?.name) {
+        if (value === '') {
+            setValue('phone', '');
+        } else if (previousCountryCode && value !== selectedCountry?.name) {
             const phoneWasFilled = phone.trim().length > 0;
             if (!phoneWasFilled) {
                 setValue('phone', '');
             }
+        }
+    };
+
+    const handleCountryBlur = (value: string) => {
+        const trimmed = value.trim();
+
+        if (!allCountries || allCountries.length === 0) {
+            return;
+        }
+
+        if (trimmed === '') {
+            clearErrors('country');
+
+            return;
+        }
+
+        const matched = allCountries.find(
+            (c) => c.name !== 'Default'
+                && (c.name.toLowerCase() === trimmed.toLowerCase()
+                    || c.code.toLowerCase() === trimmed.toLowerCase())
+        );
+
+        if (matched) {
+            setSelectedCountry(matched);
+            setValue('country', matched.name);
+            const phoneCode = matched.phoneCode.startsWith('+')
+                ? matched.phoneCode
+                : `+${matched.phoneCode}`;
+            setValue('phone', phoneCode);
+            clearErrors('country');
+        } else {
+            setError('country', { type: 'manual', message: 'auth.chooseCountryFromList' });
         }
     };
 
@@ -199,7 +283,7 @@ export const RegistrationForm = () => {
                 passwordRepeat: data.password,
                 name: data.firstName,
                 surname: data.lastName,
-                country: data.country === 'Default' || !selectedCountry ? undefined : selectedCountry.code,
+                country: selectedCountry ? selectedCountry.code : undefined,
                 phone: data.phone || undefined
             });
 
@@ -298,6 +382,7 @@ export const RegistrationForm = () => {
                 type="text"
                 fullWidth
                 autoComplete="given-name"
+                showClearButton
             />
 
             <ControlledInput
@@ -307,9 +392,13 @@ export const RegistrationForm = () => {
                 type="text"
                 fullWidth
                 autoComplete="family-name"
+                showClearButton
             />
 
-            <StyledCountryContainer ref={countryContainerRef}>
+            <StyledCountryContainer
+                ref={countryContainerRef}
+                {...{ [SUGGESTIONS_CONTAINER_DATA_ATTR]: true }}
+            >
                 <Controller
                     name="country"
                     control={control}
@@ -319,11 +408,13 @@ export const RegistrationForm = () => {
                                 {...field}
                                 label={t('auth.country')}
                                 type="text"
+                                showClearButton
                                 onChange={(e) => {
                                     field.onChange(e);
                                     handleCountryChange(e.target.value);
                                 }}
                                 onBlur={(e) => {
+                                    handleCountryBlur(field.value);
                                     field.onBlur();
 
                                     if (countrySuggestionsTimeoutRef.current) {
@@ -350,10 +441,10 @@ export const RegistrationForm = () => {
                                 onFocus={() => {
                                     setShowCountrySuggestions(true);
                                 }}
-                                error={fieldState.error?.message}
+                                error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
                                 fullWidth
                                 autoComplete="country"
-                                placeholder="Default"
+                                placeholder={isDetectingCountry ? t('auth.detectingCountry') : undefined}
                             />
                             {showCountrySuggestions && filteredSuggestions.length > 0 && (
                                 <StyledSuggestions className="country-suggestions">
@@ -383,6 +474,7 @@ export const RegistrationForm = () => {
                 type="tel"
                 fullWidth
                 autoComplete="tel"
+                showClearButton
             />
 
             {!!(documents && documents.length > 0) && (
