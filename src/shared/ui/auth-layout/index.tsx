@@ -1,4 +1,4 @@
-import { AuthPageHeader } from 'shared/ui/auth-page-header';
+import { AuthPageHeader, type AuthHeaderVariant } from 'shared/ui/auth-page-header';
 
 import type { ReactNode } from 'react';
 
@@ -6,11 +6,12 @@ import { StyledAuthLayout, StyledAuthContent, StyledAuthContainer } from './styl
 
 interface AuthLayoutProps {
     children: ReactNode;
+    variant?: AuthHeaderVariant;
 }
 
-export const AuthLayout = ({ children }: AuthLayoutProps) => (
+export const AuthLayout = ({ children, variant = 'login' }: AuthLayoutProps) => (
     <StyledAuthLayout>
-        <AuthPageHeader />
+        <AuthPageHeader variant={variant} />
         <StyledAuthContent>
             <StyledAuthContainer>
                 {children}
