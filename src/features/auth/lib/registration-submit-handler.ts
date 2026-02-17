@@ -1,7 +1,7 @@
 import { AxiosError } from 'axios';
 
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
-import { setServerValidationErrors, type FieldNameMapping } from 'shared/lib/forms';
+import { setServerValidationErrors } from 'shared/lib/forms';
 import { localStorage } from 'shared/lib/storage';
 
 import type { Country } from 'entities/country';
@@ -11,8 +11,8 @@ import type { NavigateFunction } from 'react-router-dom';
 export interface RegistrationFormSubmitData {
     email: string;
     password: string;
-    firstName: string;
-    lastName: string;
+    name: string;
+    surname: string;
     country: string;
     phone: string;
 }
@@ -34,11 +34,6 @@ export interface RegistrationSubmitPayload {
     phone?: string;
 }
 
-const FIELD_MAPPING: FieldNameMapping = {
-    name: 'firstName',
-    surname: 'lastName'
-};
-
 export function createRegistrationSubmitHandler<T extends RegistrationFormSubmitData>({
     registerMutation,
     navigate,
@@ -51,8 +46,8 @@ export function createRegistrationSubmitHandler<T extends RegistrationFormSubmit
                 email: data.email,
                 password: data.password,
                 passwordRepeat: data.password,
-                name: data.firstName,
-                surname: data.lastName,
+                name: data.name,
+                surname: data.surname,
                 country: selectedCountry ? selectedCountry.code : undefined,
                 phone: data.phone || undefined
             });
@@ -72,11 +67,7 @@ export function createRegistrationSubmitHandler<T extends RegistrationFormSubmit
                 localStorage.set('last_registration_error', requestResponseData);
             }
 
-            const validationResult = setServerValidationErrors(
-                error,
-                setError,
-                FIELD_MAPPING
-            );
+            const validationResult = setServerValidationErrors(error, setError);
 
             if (!validationResult.hasFieldErrors) {
                 const apiError = handleApiError(error);

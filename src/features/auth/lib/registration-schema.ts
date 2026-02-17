@@ -60,10 +60,10 @@ export const createRegistrationSchema = () =>
                 (value) => !PASSWORD_FORBIDDEN_CHARS_REGEX.test(value),
                 { message: 'auth.passwordRequirements' }
             ),
-        firstName: z
+        name: z
             .string()
             .min(1, 'auth.firstNameRequired'),
-        lastName: z
+        surname: z
             .string()
             .min(1, 'auth.lastNameRequired'),
         country: z

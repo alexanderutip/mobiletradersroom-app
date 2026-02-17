@@ -44,8 +44,8 @@ export const RegistrationForm = () => {
         defaultValues: {
             email: localStorage.get('lastEmail') || '',
             password: '',
-            firstName: '',
-            lastName: '',
+            name: '',
+            surname: '',
             country: '',
             phone: ''
         },
@@ -88,7 +88,7 @@ export const RegistrationForm = () => {
             />
 
             <ControlledInput
-                name="firstName"
+                name="name"
                 control={control}
                 label={t('auth.firstName')}
                 type="text"
@@ -98,7 +98,7 @@ export const RegistrationForm = () => {
             />
 
             <ControlledInput
-                name="lastName"
+                name="surname"
                 control={control}
                 label={t('auth.lastName')}
                 type="text"
