@@ -1,6 +1,6 @@
 import { styled, Box, Container } from '@mui/material';
 
-import { AUTH_FORM_MAX_WIDTH_PX } from 'shared/constants';
+import { AUTH_FORM_MAX_WIDTH_PX, SCREEN_INDENT } from 'shared/constants';
 
 import { AUTH_HEADER_HEIGHT_PX } from '../../auth-page-header/styled';
 
@@ -20,7 +20,7 @@ export const StyledAuthContent = styled(Box)(({ theme }) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: theme.spacing(theme.custom.spacing.screen.indent),
+        padding: `calc(${AUTH_HEADER_HEIGHT_PX}px + ${theme.spacing(SCREEN_INDENT)}) ${theme.spacing(SCREEN_INDENT)} ${theme.spacing(SCREEN_INDENT)}`,
         boxSizing: 'border-box'
     };
 });
