@@ -1,7 +1,11 @@
 export { Button } from './button';
 export { Input } from './input';
 export { AuthLayout } from './auth-layout';
-export { AuthPageHeader, AUTH_HEADER_HEIGHT_PX } from './auth-page-header';
+export {
+    AuthPageHeader,
+    AUTH_HEADER_HEIGHT_PX,
+    type AuthHeaderVariant
+} from './auth-page-header';
 export { PageHeader } from './page-header';
 export { Page, Content, PageLayout } from './page-layout';
 export { PageTitle } from './page-title';
