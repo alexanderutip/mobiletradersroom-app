@@ -45,7 +45,7 @@ export const RegistrationCountryField = ({
         isDetectingCountry,
         handleCountrySelect,
         handleCountryChange,
-        handleCountryInputBlur
+        handleCountryBlur
     } = useRegistrationCountryField({
         setValue,
         setError,
@@ -76,7 +76,7 @@ export const RegistrationCountryField = ({
                             handleCountryChange(e.target.value);
                         }}
                         onBlur={(e) => {
-                            handleCountryInputBlur(field.value, e.nativeEvent);
+                            handleCountryBlur(field.value, e.nativeEvent);
                             field.onBlur();
                         }}
                         onFocus={() => {

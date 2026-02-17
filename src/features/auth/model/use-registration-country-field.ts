@@ -5,28 +5,32 @@ import { useCountriesQuery, type Country } from 'entities/country';
 import { SUGGESTIONS_CONTAINER_DATA_ATTR } from 'shared/constants';
 import { configService } from 'shared/lib/config';
 
-import { COUNTRY_SUGGESTIONS_CLASS, COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS } from '../constants';
+import {
+    COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS,
+    COUNTRY_SUGGESTIONS_SELECTOR
+} from '../constants';
 import { findCountryByCode, findCountryByInput, formatPhoneCode } from '../lib/country-field-helpers';
 import { filterCountrySuggestions } from '../lib/filter-country-suggestions';
-import { shouldCloseSuggestionsAfterBlur } from '../lib/suggestions-close-on-blur';
+import { shouldCloseSuggestions } from '../lib/suggestions-close-on-blur';
 
 import { useRegistrationCountryDetection } from './use-registration-country-detection';
 
+import type { RegistrationFormData } from '../ui/registration-form/types';
 import type { UseFormClearErrors, UseFormSetError } from 'react-hook-form';
 
-export interface UseRegistrationCountryFieldParams<T extends { country: string; phone: string }> {
+export interface UseRegistrationCountryFieldParams {
     setValue: (name: 'country' | 'phone', value: string) => void;
-    setError: UseFormSetError<T>;
-    clearErrors: UseFormClearErrors<T>;
+    setError: UseFormSetError<RegistrationFormData>;
+    clearErrors: UseFormClearErrors<RegistrationFormData>;
     phone: string;
 }
 
-export function useRegistrationCountryField<T extends { country: string; phone: string }>({
+export function useRegistrationCountryField({
     setValue,
     setError,
     clearErrors,
     phone
-}: UseRegistrationCountryFieldParams<T>) {
+}: UseRegistrationCountryFieldParams) {
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
     const [countrySearchQuery, setCountrySearchQuery] = useState('');
     const [showCountrySuggestions, setShowCountrySuggestions] = useState(false);
@@ -37,22 +41,14 @@ export function useRegistrationCountryField<T extends { country: string; phone: 
     const { data: allCountries } = useCountriesQuery();
     const { detectedCountryCode, isDetectingCountry } = useRegistrationCountryDetection();
 
-    const blockAccessConfig = configService.getBlockAccessByCountries();
-    const { blockReg } = blockAccessConfig;
-    const blockedCountries = blockAccessConfig.countries;
+    const { blockReg, countries: blockedCountries } = configService.getBlockAccessByCountries();
 
-    const filteredSuggestions = useMemo(() => {
-        if (!allCountries) {
-            return [];
-        }
-
-        return filterCountrySuggestions(
-            allCountries,
-            countrySearchQuery,
-            blockReg,
-            blockedCountries
-        );
-    }, [allCountries, countrySearchQuery, blockReg, blockedCountries]);
+    const filteredSuggestions = useMemo(
+        () => (allCountries
+            ? filterCountrySuggestions(allCountries, countrySearchQuery, blockReg, blockedCountries)
+            : []),
+        [allCountries, countrySearchQuery, blockReg, blockedCountries]
+    );
 
     useEffect(() => {
         if (
@@ -129,46 +125,34 @@ export function useRegistrationCountryField<T extends { country: string; phone: 
         }
     };
 
-    const handleCountryBlur = (value: string) => {
+    const handleCountryBlur = (value: string, blurEvent: FocusEvent) => {
         const trimmed = value.trim();
 
-        if (!allCountries || allCountries.length === 0) {
-            return;
+        if (allCountries && allCountries.length > 0) {
+            if (trimmed === '') {
+                clearErrors('country');
+            } else {
+                const matched = findCountryByInput(allCountries, trimmed);
+
+                if (matched) {
+                    setSelectedCountry(matched);
+                    clearErrors('country');
+                } else {
+                    setError('country', { type: 'manual', message: 'auth.chooseCountryFromList' });
+                }
+            }
         }
-
-        if (trimmed === '') {
-            clearErrors('country');
-
-            return;
-        }
-
-        const matched = findCountryByInput(allCountries, trimmed);
-
-        if (matched) {
-            setSelectedCountry(matched);
-            setValue('country', matched.name);
-            setValue('phone', formatPhoneCode(matched.phoneCode));
-            clearErrors('country');
-        } else {
-            setError('country', { type: 'manual', message: 'auth.chooseCountryFromList' });
-        }
-    };
-
-    const handleCountryInputBlur = (value: string, blurEvent: FocusEvent) => {
-        handleCountryBlur(value);
 
         if (countrySuggestionsTimeoutRef.current) {
             clearTimeout(countrySuggestionsTimeoutRef.current);
             countrySuggestionsTimeoutRef.current = null;
         }
 
-        const suggestionsSelector = `.${COUNTRY_SUGGESTIONS_CLASS}`;
-
         countrySuggestionsTimeoutRef.current = setTimeout(() => {
-            if (shouldCloseSuggestionsAfterBlur(
+            if (shouldCloseSuggestions(
                 countryContainerRef,
                 blurEvent.relatedTarget,
-                suggestionsSelector
+                COUNTRY_SUGGESTIONS_SELECTOR
             )) {
                 setShowCountrySuggestions(false);
             }
@@ -179,18 +163,13 @@ export function useRegistrationCountryField<T extends { country: string; phone: 
 
     return {
         selectedCountry,
-        countrySearchQuery,
         showCountrySuggestions,
         setShowCountrySuggestions,
-        setCountrySearchQuery,
         countryContainerRef,
-        countrySuggestionsTimeoutRef,
         filteredSuggestions,
-        allCountries,
         isDetectingCountry,
         handleCountrySelect,
         handleCountryChange,
-        handleCountryBlur,
-        handleCountryInputBlur
+        handleCountryBlur
     };
 }

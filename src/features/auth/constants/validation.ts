@@ -16,6 +16,7 @@ export const MAX_DROPDOWN_HEIGHT = 60;
 
 export const COUNTRY_SUGGESTIONS_CLOSE_DELAY_MS = 200;
 export const COUNTRY_SUGGESTIONS_CLASS = 'country-suggestions';
+export const COUNTRY_SUGGESTIONS_SELECTOR = `.${COUNTRY_SUGGESTIONS_CLASS}`;
 
 export const EMAIL_REGEX = /^[a-zA-Z0-9@._-]+$/;
 export const PASSWORD_UPPERCASE_REGEX = /[A-Z]/;
