@@ -98,6 +98,8 @@ export interface ExtendedTheme extends Theme {
 export interface ThemeSpacingConfig {
     baseUnit?: number;
     borderRadius?: number;
+    gapSmall: number;
+    gapLarge: number;
     screen: { indent: number };
     content: { padding: number };
     layout: { headerToContentGap: number };

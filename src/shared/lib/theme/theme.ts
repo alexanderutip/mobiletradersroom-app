@@ -211,6 +211,8 @@ const logoUrlResolved = typeof logo?.logoSrc === 'string' && logo.logoSrc ? logo
 const spacing: ThemeSpacingConfig = {
     baseUnit: spacingConfig?.baseUnit ?? SPACING_UNIT,
     borderRadius: spacingConfig?.borderRadius ?? BORDER_RADIUS,
+    gapSmall: spacingConfig?.gapSmall ?? DEFAULT_SPACING.gapSmall,
+    gapLarge: spacingConfig?.gapLarge ?? DEFAULT_SPACING.gapLarge,
     screen: { ...DEFAULT_SPACING.screen, ...spacingConfig?.screen },
     content: { ...DEFAULT_SPACING.content, ...spacingConfig?.content },
     layout: { ...DEFAULT_SPACING.layout, ...spacingConfig?.layout },

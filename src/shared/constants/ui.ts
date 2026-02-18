@@ -3,6 +3,8 @@ export const AUTH_FORM_MAX_WIDTH_PX = 448;
 export const OPACITY_HOVER = 0.8;
 
 export const DEFAULT_SPACING = {
+    gapSmall: 2,
+    gapLarge: 4,
     screen: { indent: 4 },
     content: { padding: 4 },
     layout: { headerToContentGap: 2 },

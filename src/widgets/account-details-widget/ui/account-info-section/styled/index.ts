@@ -3,7 +3,7 @@ import { styled, Box, Typography } from '@mui/material';
 export const StyledInfoSection = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(theme.custom.spacing.container.gap),
+    gap: theme.spacing(theme.custom.spacing.gapLarge),
     padding: theme.spacing(theme.custom.spacing.content.padding),
     backgroundColor: theme.palette.background.paper,
     borderRadius: theme.shape.borderRadius,
