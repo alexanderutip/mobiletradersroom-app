@@ -94,9 +94,9 @@ const theme = createTheme({
         divider: getColor(['card', 'stroke'], getColor(['border', 'main'], '#343434'))
     },
     shape: {
-        borderRadius: BORDER_RADIUS
+        borderRadius: spacingConfig?.borderRadius ?? BORDER_RADIUS
     },
-    spacing: SPACING_UNIT,
+    spacing: spacingConfig?.baseUnit ?? SPACING_UNIT,
     typography: (() => ({
         fontFamily: typographyConfig?.fontFamily ?? DEFAULT_FONT_FAMILY,
         h4: {
@@ -157,6 +157,7 @@ extendedTheme.palette.text.headlineSecondary = getColor(['text', 'headlineSecond
 
 extendedTheme.palette.menu = {
     icons: getColor(['menu', 'icons'], '#C49F5F'),
+    iconsDisabled: getColor(['menu', 'iconsDisabled'], '#A7AEB6'),
     labels: getColor(['menu', 'labels'], '#E0E0E0')
 };
 
@@ -183,12 +184,18 @@ extendedTheme.palette.selector = {
     active: {
         background: getColor(['selector', 'active', 'background'], '#302618'),
         color: getColor(['selector', 'active', 'color'], '#FFFFFF')
+    },
+    disabled: {
+        background: getColor(['selector', 'disabled', 'background'], '#FFFFFF'),
+        color: getColor(['selector', 'disabled', 'color'], '#A6A6A6')
     }
 };
 
 extendedTheme.palette.input = {
     fill: getColor(['input', 'fill'], '#222222'),
-    stroke: getColor(['input', 'stroke'], '#374151')
+    stroke: getColor(['input', 'stroke'], '#374151'),
+    iconBackground: getColor(['input', 'iconBackground'], '#656565'),
+    iconColor: getColor(['input', 'iconColor'], '#000000')
 };
 
 interface LogoConfig {
@@ -202,6 +209,10 @@ const logoMaxHeight = logo?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
 const logoUrlResolved = typeof logo?.logoSrc === 'string' && logo.logoSrc ? logo.logoSrc : null;
 
 const spacing: ThemeSpacingConfig = {
+    baseUnit: spacingConfig?.baseUnit ?? SPACING_UNIT,
+    borderRadius: spacingConfig?.borderRadius ?? BORDER_RADIUS,
+    gapSmall: spacingConfig?.gapSmall ?? DEFAULT_SPACING.gapSmall,
+    gapLarge: spacingConfig?.gapLarge ?? DEFAULT_SPACING.gapLarge,
     screen: { ...DEFAULT_SPACING.screen, ...spacingConfig?.screen },
     content: { ...DEFAULT_SPACING.content, ...spacingConfig?.content },
     layout: { ...DEFAULT_SPACING.layout, ...spacingConfig?.layout },
