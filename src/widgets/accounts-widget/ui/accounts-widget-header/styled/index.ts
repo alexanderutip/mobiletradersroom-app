@@ -16,7 +16,7 @@ export const StyledTitle = styled(Typography)(({ theme }) => ({
     minWidth: 0,
     fontSize: theme.typography.h6.fontSize,
     fontWeight: theme.typography.h6.fontWeight,
-    color: theme.palette.text.headlinePrimary,
+    color: theme.palette.text.headlineSecondary,
     cursor: 'pointer',
     '&:hover': {
         opacity: OPACITY_HOVER

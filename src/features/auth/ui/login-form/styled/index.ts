@@ -6,7 +6,10 @@ const LOGO_CONTAINER_HEIGHT_PX = 140;
 export const StyledForm = styled('form')(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(theme.custom.spacing.form.gap)
+    gap: theme.spacing(theme.custom.spacing.form.gap),
+    '& > button': {
+        marginTop: theme.spacing(theme.custom.spacing.form.gap)
+    }
 }));
 
 /** Контейнер логотипа: ширина страницы, боковые отступы 80px, блок с картинкой по центру */
