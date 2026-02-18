@@ -23,6 +23,8 @@
         "verificationCode": "Verification Code",
         "enterCode": "Enter verification code",
         "passwordRecovery": "Password Recovery",
+        "passwordRecoveryTitle": "Password Recovery",
+        "passwordRecoveryDescription": "Enter the email you provided during registration",
         "sendRecoveryCode": "Send Code",
         "emailNotFound": "Email not found",
         "recoveryCode": "Recovery Code",

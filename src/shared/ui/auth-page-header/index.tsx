@@ -2,7 +2,6 @@ import { useNavigate } from 'react-router-dom';
 
 import { useTranslation } from 'shared/lib/i18n';
 import { Button } from 'shared/ui/button';
-import { Logo } from 'shared/ui/logo';
 
 import { StyledAuthHeader, AUTH_HEADER_HEIGHT_PX } from './styled';
 
@@ -30,7 +29,6 @@ export const AuthPageHeader = ({ variant = 'login' }: AuthPageHeaderProps) => {
                     {t('common.back')}
                 </Button>
             )}
-            {variant === 'login' && <Logo alt="Company Logo" />}
         </StyledAuthHeader>
     );
 };

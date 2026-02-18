@@ -92,10 +92,6 @@ export const EmailVerificationForm = () => {
 
     return (
         <StyledContainer>
-            <Alert severity="info">
-                {t('auth.activateAccount')}
-            </Alert>
-
             <StyledForm onSubmit={handleSubmit(submitForm)}>
                 <ControlledInput
                     name="code"

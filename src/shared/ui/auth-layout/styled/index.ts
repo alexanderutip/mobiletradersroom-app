@@ -11,16 +11,20 @@ export const StyledAuthLayout = styled(Box)(({ theme }) => ({
     backgroundColor: theme.palette.background.default
 }));
 
-export const StyledAuthContent = styled(Box)(({ theme }) => {
-    const headerGap = theme.spacing(theme.custom.spacing.layout.headerToContentGap);
+export const StyledAuthContent = styled(Box, {
+    shouldForwardProp: (prop) => prop !== '$hasHeader'
+})<{ $hasHeader?: boolean }>(({ theme, $hasHeader = true }) => {
+    const topPadding = $hasHeader
+        ? `calc(${AUTH_HEADER_HEIGHT_PX}px + ${theme.spacing(SCREEN_INDENT)})`
+        : theme.spacing(SCREEN_INDENT);
 
     return {
         flex: 1,
-        paddingTop: `calc(${AUTH_HEADER_HEIGHT_PX}px + ${headerGap})`,
+        paddingTop: topPadding,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: `calc(${AUTH_HEADER_HEIGHT_PX}px + ${theme.spacing(SCREEN_INDENT)}) ${theme.spacing(SCREEN_INDENT)} ${theme.spacing(SCREEN_INDENT)}`,
+        padding: `${topPadding} ${theme.spacing(SCREEN_INDENT)} ${theme.spacing(SCREEN_INDENT)}`,
         boxSizing: 'border-box'
     };
 });
