@@ -7,6 +7,7 @@ import {
     HTTP_STATUS_CONFLICT,
     HTTP_STATUS_INTERNAL_SERVER_ERROR,
     HTTP_STATUS_NO_RESPONSE,
+    ERROR_NUMBER_INVALID_CREDENTIALS,
     ERROR_NUMBER_INCORRECT_LOGIN_OR_PASSWORD,
     ERROR_NUMBER_USER_NOT_EXIST,
     ERROR_NUMBER_USER_NOT_ACTIVE
@@ -32,7 +33,7 @@ function handleErrorNumber(
     errorNumber: number,
     defaultStatus: number = HTTP_STATUS_BAD_REQUEST
 ): ApiErrorResponse | null {
-    if (errorNumber === ERROR_NUMBER_INCORRECT_LOGIN_OR_PASSWORD) {
+    if (errorNumber === ERROR_NUMBER_INVALID_CREDENTIALS || errorNumber === ERROR_NUMBER_INCORRECT_LOGIN_OR_PASSWORD) {
         return {
             message: i18n.t('auth.invalidCredentials'),
             code: 'INVALID_CREDENTIALS',
