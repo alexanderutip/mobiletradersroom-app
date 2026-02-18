@@ -12,7 +12,7 @@ const BORDER_TRANSITION_MS = 150;
 export const StyledForm = styled('form')(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(theme.custom.spacing.form.gap)
+    gap: theme.spacing(theme.custom.spacing.container.gap)
 }));
 
 export const StyledFormControl = styled(MuiFormControl)(() => ({
