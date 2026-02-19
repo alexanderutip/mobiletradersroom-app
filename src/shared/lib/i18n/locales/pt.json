@@ -51,6 +51,12 @@
         "profile": "Perfil",
         "trading": "Negociação"
     },
+    "profile": {
+        "personalData": "Dados pessoais",
+        "changePassword": "Alterar senha",
+        "fullName": "Nome e sobrenome",
+        "email": "Email"
+    },
     "countryBlock": {
         "serviceUnavailable": "Serviço não disponível no seu país"
     },

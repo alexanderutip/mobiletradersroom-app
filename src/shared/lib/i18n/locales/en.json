@@ -51,6 +51,12 @@
         "profile": "Profile",
         "trading": "Trading"
     },
+    "profile": {
+        "personalData": "Personal data",
+        "changePassword": "Change password",
+        "fullName": "Full name",
+        "email": "Email"
+    },
     "countryBlock": {
         "serviceUnavailable": "Service is not available in your country"
     },
