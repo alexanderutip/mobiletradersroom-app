@@ -105,7 +105,7 @@ export const EmailVerificationForm = () => {
                     fullWidth
                     autoComplete="one-time-code"
                     autoFocus
-                    placeholder="Введите код"
+                    placeholder={t('auth.enterCode')}
                 />
 
                 {errors.root !== undefined && (
