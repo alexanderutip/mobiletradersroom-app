@@ -1,6 +1,6 @@
 import { styled, Box, Container } from '@mui/material';
 
-import { AUTH_FORM_MAX_WIDTH_PX, SCREEN_INDENT } from 'shared/constants';
+import { AUTH_FORM_MAX_WIDTH_PX } from 'shared/constants';
 
 import { AUTH_HEADER_HEIGHT_PX } from '../../auth-page-header/styled';
 
@@ -14,17 +14,17 @@ export const StyledAuthLayout = styled(Box)(({ theme }) => ({
 export const StyledAuthContent = styled(Box, {
     shouldForwardProp: (prop) => prop !== '$hasHeader'
 })<{ $hasHeader?: boolean }>(({ theme, $hasHeader = true }) => {
+    const indent = theme.spacing(theme.custom.spacing.screen.indent);
     const topPadding = $hasHeader
-        ? `calc(${AUTH_HEADER_HEIGHT_PX}px + ${theme.spacing(SCREEN_INDENT)})`
-        : theme.spacing(SCREEN_INDENT);
+        ? `calc(${AUTH_HEADER_HEIGHT_PX}px + ${indent})`
+        : indent;
 
     return {
         flex: 1,
-        paddingTop: topPadding,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: `${topPadding} ${theme.spacing(SCREEN_INDENT)} ${theme.spacing(SCREEN_INDENT)}`,
+        padding: `${topPadding} ${indent} ${indent}`,
         boxSizing: 'border-box'
     };
 });
