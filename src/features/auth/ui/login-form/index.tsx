@@ -102,9 +102,11 @@ export const LoginForm = () => {
                     }
                 }}
                 render={({ field, fieldState }) => {
+                    const isServerError = fieldState.error?.type === 'manual';
                     const errorMessage = fieldState.error?.message
                         ? t(fieldState.error.message)
                         : undefined;
+                    const error = isServerError ? '' : errorMessage;
 
                     return (
                         <Input
@@ -115,7 +117,7 @@ export const LoginForm = () => {
                             autoComplete="email"
                             autoCapitalize="none"
                             maxLength={MAX_EMAIL_LENGTH}
-                            error={errorMessage}
+                            error={error}
                             showClearButton
                             onChange={(e) => {
                                 field.onChange(e);
@@ -144,6 +146,7 @@ export const LoginForm = () => {
                 fullWidth
                 autoComplete="current-password"
                 showPasswordToggle
+                showErrorTextOnlyForValidation
                 onChangeAfter={() => trigger('password')}
             />
 

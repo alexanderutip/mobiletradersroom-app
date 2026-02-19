@@ -10,6 +10,7 @@ export interface ControlledInputProps<TFieldValues extends FieldValues> extends 
     rules?: RegisterOptions<TFieldValues, FieldPath<TFieldValues>>;
     showErrorText?: boolean;
     showErrorOnlyForServer?: boolean;
+    showErrorTextOnlyForValidation?: boolean;
     onChangeAfter?: () => void;
 }
 
@@ -19,6 +20,7 @@ export const ControlledInput = <TFieldValues extends FieldValues>({
     rules,
     showErrorText = true,
     showErrorOnlyForServer = false,
+    showErrorTextOnlyForValidation = false,
     onChangeAfter,
     onChange: inputOnChange,
     ...inputProps
@@ -45,9 +47,9 @@ export const ControlledInput = <TFieldValues extends FieldValues>({
 
                 if (!shouldShowError) {
                     error = undefined;
-                }
-
-                if (showErrorText) {
+                } else if (showErrorTextOnlyForValidation && isServerOrManualError) {
+                    error = '';
+                } else if (showErrorText) {
                     error = errorMessage;
                 }
 
