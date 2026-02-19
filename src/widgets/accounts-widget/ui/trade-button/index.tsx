@@ -1,6 +1,5 @@
-import { useNavigate } from 'react-router-dom';
-
 import { useTranslation } from 'shared/lib/i18n';
+import { navigationService } from 'shared/lib/navigation';
 import { Button } from 'shared/ui/button';
 
 import type { Account } from 'entities/account';
@@ -10,18 +9,17 @@ interface TradeButtonProps {
 }
 
 export const TradeButton = ({ accounts }: TradeButtonProps) => {
-    const navigate = useNavigate();
     const { t } = useTranslation();
-
+    const terminalUrl = navigationService.getMobileWebTerminalUrl();
     const hasFunds = accounts.some((account) => account.balance > 0);
     const buttonText = t('accounts.widget.tradeButton');
 
-    if (!hasFunds) {
+    if (!hasFunds || !terminalUrl) {
         return null;
     }
 
     const handleClick = () => {
-        navigate('/trading');
+        navigationService.navigate(terminalUrl);
     };
 
     return (

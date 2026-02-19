@@ -61,6 +61,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         localStorage.remove('user');
         localStorage.remove('userId');
         localStorage.remove('tokenExpire');
+        localStorage.remove('acsToken');
+        localStorage.remove('acsUserId');
         localStorage.remove('connectionInfo');
     },
     init: () => {

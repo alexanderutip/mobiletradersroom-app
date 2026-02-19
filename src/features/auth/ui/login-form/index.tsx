@@ -9,6 +9,7 @@ import { useTranslation } from 'shared/lib/i18n';
 import { localStorage } from 'shared/lib/storage';
 import { Button, Input } from 'shared/ui';
 
+import { loginACS } from '../../api/auth-api';
 import { useLogin } from '../../api/use-login';
 import {
     MAX_EMAIL_LENGTH,
@@ -55,6 +56,14 @@ export const LoginForm = () => {
                 email: data.email,
                 isEmailVerified: true
             }, response);
+
+            try {
+                const acsResponse = await loginACS(response.token);
+
+                localStorage.set('acsToken', String(acsResponse.token));
+                localStorage.set('acsUserId', String(acsResponse.acsUserId));
+            } catch {}
+
             navigate('/', { replace: true });
         } catch (error) {
             if (!(error instanceof Error) && !(error instanceof AxiosError)) {

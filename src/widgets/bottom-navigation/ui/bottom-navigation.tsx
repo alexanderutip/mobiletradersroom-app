@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 import { useTranslation } from 'shared/lib/i18n';
+import { navigationService } from 'shared/lib/navigation';
 import { useTheme } from 'shared/lib/theme/use-theme';
 import { HomeIcon, PaymentsIcon, ProfileIcon, TradingIcon } from 'shared/ui/icons';
 
@@ -21,65 +22,63 @@ interface NavItem {
     key: string;
 }
 
-const ALL_MENU_ITEMS: Record<string, Omit<NavItem, 'key'>> = {
-    home: { path: '/', labelKey: 'menu.home', icon: <HomeIcon /> },
-    payments: { path: '/payments', labelKey: 'menu.payments', icon: <PaymentsIcon /> },
-    profile: { path: '/profile', labelKey: 'menu.profile', icon: <ProfileIcon /> },
-    trading: { path: '/trading', labelKey: 'menu.trading', icon: <TradingIcon /> }
+const DEFAULT_MENU_CONFIG = [
+    { key: 'payments', order: 1, enable: true },
+    { key: 'trading', order: 2, enable: true },
+    { key: 'profile', order: 3, enable: true }
+];
+
+const HOME_ITEM: NavItem = {
+    path: '/',
+    labelKey: 'menu.home',
+    icon: <HomeIcon />,
+    key: 'home'
+};
+
+const getMenuItems = (): Record<string, Omit<NavItem, 'key'>> => {
+    const tradingUrl = navigationService.getMobileWebTerminalUrl();
+
+    return {
+        payments: { path: '/payments', labelKey: 'menu.payments', icon: <PaymentsIcon /> },
+        profile: { path: '/profile', labelKey: 'menu.profile', icon: <ProfileIcon /> },
+        ...(tradingUrl && {
+            trading: { path: tradingUrl, labelKey: 'menu.trading', icon: <TradingIcon /> }
+        })
+    };
 };
 
 export const BottomNavigation = () => {
-    const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
     const theme = useTheme();
-    const menuConfig = theme.custom.menu;
+    const menuConfig = theme.custom.menu ?? DEFAULT_MENU_CONFIG;
 
     const navItems = useMemo(() => {
-        const homeItem: NavItem = {
-            ...ALL_MENU_ITEMS.home,
-            key: 'home'
-        };
+        const menuItems = getMenuItems();
+        const config = Array.isArray(menuConfig) ? menuConfig : DEFAULT_MENU_CONFIG;
 
-        const config = menuConfig || [];
-
-        if (config.length === 0) {
-            const defaultItems: Array<NavItem> = [
-                { ...ALL_MENU_ITEMS.payments, key: 'payments' },
-                { ...ALL_MENU_ITEMS.profile, key: 'profile' },
-                { ...ALL_MENU_ITEMS.trading, key: 'trading' }
-            ];
-
-            return [homeItem, ...defaultItems];
-        }
-
-        const configCopy = [...config];
-
-        const otherItems: Array<NavItem> = configCopy
-            .filter((item) => item.enable && item.key !== 'home')
+        const otherItems: Array<NavItem> = config
+            .filter((item) => item.enable && menuItems[item.key])
             .sort((a, b) => a.order - b.order)
-            .map((item) => {
-                const menuItem = ALL_MENU_ITEMS[item.key];
-                if (!menuItem) {
-                    return null;
-                }
+            .map((item) => ({ ...menuItems[item.key], key: item.key }));
 
-                return {
-                    ...menuItem,
-                    key: item.key
-                };
-            })
-            .filter((item): item is NavItem => item !== null && item.path !== undefined);
-
-        return [homeItem, ...otherItems];
+        return [HOME_ITEM, ...otherItems];
     }, [menuConfig]);
 
     const isActive = (path: string): boolean => {
+        if (path.startsWith('http')) {
+            return false;
+        }
+
         if (path === '/') {
             return location.pathname === '/';
         }
 
         return location.pathname.startsWith(path);
+    };
+
+    const handleNavClick = (item: NavItem) => {
+        navigationService.navigate(item.path);
     };
 
     return (
@@ -92,7 +91,7 @@ export const BottomNavigation = () => {
                         <StyledNavButton
                             key={item.path}
                             type="button"
-                            onClick={() => navigate(item.path)}
+                            onClick={() => handleNavClick(item)}
                             active={active}
                         >
                             <StyledIconContainer active={active}>

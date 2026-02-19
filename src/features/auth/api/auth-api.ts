@@ -1,11 +1,14 @@
 import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
-import { getAuthRequestParams } from 'shared/lib/api-request-params';
+import { getAuthRequestParams, getRandParam, getRequestKey } from 'shared/lib/api-request-params';
+import { localStorage } from 'shared/lib/storage';
 
 import type { LoginResponse } from '../types';
 import type {
     LoginRequest,
     LoginResponseRaw,
+    LoginACSResponseRaw,
+    LoginACSResponse,
     RegisterRequest,
     RegisterResponseRaw,
     RegisterResponse,
@@ -49,6 +52,45 @@ export async function login(data: LoginRequest): Promise<LoginResponse> {
     }
 
     const error: Error & AuthErrorResponse = new Error(response.data.description || 'Login failed');
+
+    error.response = {
+        data: {
+            result: response.data.result,
+            error_number: response.data.error_number,
+            description: response.data.description,
+            errors: response.data.errors
+        }
+    };
+
+    throw error;
+}
+
+export async function loginACS(authToken: string): Promise<LoginACSResponse> {
+    const randParam = getRandParam();
+    const requestData = {
+        key: getRequestKey(randParam),
+        rand_param: randParam,
+        auth_token: authToken
+    };
+
+    const response = await getWebOfficeClient().post<LoginACSResponseRaw>(
+        buildApiPath('page', 'LoginACS'),
+        requestData
+    );
+
+    if (response.data.result === 'success' && response.data.values) {
+        const { acs_user_id, token, live_time_token } = response.data.values;
+
+        return {
+            acsUserId: acs_user_id,
+            token,
+            liveTimeToken: live_time_token
+        };
+    }
+
+    const error: Error & AuthErrorResponse = new Error(
+        response.data.description || 'Login ACS failed'
+    );
 
     error.response = {
         data: {
@@ -130,6 +172,13 @@ export const verifyEmailCode = async (
             password: data.password
         });
 
+        try {
+            const acsResponse = await loginACS(loginResponse.token);
+
+            localStorage.set('acsToken', String(acsResponse.token));
+            localStorage.set('acsUserId', String(acsResponse.acsUserId));
+        } catch {}
+
         return {
             token: loginResponse.token,
             userId: loginResponse.userId,
@@ -204,11 +253,22 @@ export const changePasswordWithActivationKey = async (
     );
 
     if (response.data.result === 'success') {
+        const token = response.data.values?.auth_token;
+
+        if (token) {
+            try {
+                const acsResponse = await loginACS(token);
+
+                localStorage.set('acsToken', String(acsResponse.token));
+                localStorage.set('acsUserId', String(acsResponse.acsUserId));
+            } catch {}
+        }
+
         return {
             result: 'success',
             description: response.data.description,
             userId: response.data.values?.user_id,
-            token: response.data.values?.auth_token,
+            token,
             userEmail: response.data.values?.user_email
         };
     }
