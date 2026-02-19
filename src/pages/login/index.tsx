@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
-import { LoginForm } from 'features/auth';
+import { LoginForm, LoginLogoContainer } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
 
 import { useTranslation } from 'shared/lib/i18n';
@@ -16,7 +16,8 @@ export const LoginPage = () => {
     const FOOTER_PADDING_Y = 16;
 
     return (
-        <AuthLayout>
+        <AuthLayout showHeader={false}>
+            <LoginLogoContainer />
             <LoginForm />
             <StyledLinkContainer>
                 <StyledLink

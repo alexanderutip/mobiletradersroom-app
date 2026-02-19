@@ -1,4 +1,5 @@
 export { LoginForm } from './ui/login-form/index';
+export { LoginLogoContainer } from './ui/login-form/login-logo-container';
 export { RegistrationForm } from './ui/registration-form';
 export { EmailVerificationForm } from './ui/email-verification-form';
 export { PasswordRecoveryForm } from './ui/password-recovery-form';
