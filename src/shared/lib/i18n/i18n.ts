@@ -93,28 +93,38 @@ class I18nService {
         return typeof value === 'string' ? value : undefined;
     }
 
-    t(key: TranslationKey, language?: Language): string {
+    private interpolate(text: string, params: Record<string, string>): string {
+        return text.replace(/\{\{(\w+)\}\}/g, (_, name) => (name in params ? params[name] : `{{${name}}}`));
+    }
+
+    t(key: TranslationKey, language?: Language, interpolation?: Record<string, string>): string {
         const lang = language || this.currentLanguage;
         const keys = key.split('.');
+
+        let value: string | undefined;
 
         if (keys.length >= MIN_KEYS_FOR_CONSTANTS) {
             const [prefix, ...restKeys] = keys;
 
             if (prefix && constants[prefix] && restKeys.length > 0) {
-                const constantValue = this.getNestedValue(
+                value = this.getNestedValue(
                     constants[prefix][lang],
                     restKeys
                 );
-
-                if (constantValue) {
-                    return constantValue;
-                }
             }
         }
 
-        const value = this.getNestedValue(translations[lang], keys);
+        if (value === undefined) {
+            value = this.getNestedValue(translations[lang], keys);
+        }
 
-        return value || key;
+        const result = value || key;
+
+        if (interpolation && Object.keys(interpolation).length > 0) {
+            return this.interpolate(result, interpolation);
+        }
+
+        return result;
     }
 }
 
@@ -129,7 +139,8 @@ export const useTranslation = () => {
     const language = useLanguageStore((state) => state.language);
 
     return {
-        t: (key: TranslationKey) => i18n.t(key, language),
+        t: (key: TranslationKey, interpolation?: Record<string, string>) =>
+            i18n.t(key, language, interpolation),
         language,
         setLanguage: (lang: Language) => {
             useLanguageStore.getState().setLanguage(lang);

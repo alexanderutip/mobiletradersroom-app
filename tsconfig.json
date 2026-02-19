@@ -24,7 +24,7 @@
             "shared/*": ["./src/shared/*"],
             "assets/*": ["./src/assets/*"],
             "settings/*": ["./src/settings/*"],
-            "settings/theme/*": ["./src/settings/theme_example/*"],
+            "settings/theme/*": ["./src/settings/theme/*"],
             "@locales/*": ["./src/shared/lib/i18n/locales/*"],
             "@constants/menu/*": ["./src/shared/lib/i18n/locales/constants/menu/variant1/*"],
             "@constants/auth/*": ["./src/shared/lib/i18n/locales/constants/auth/variant1/*"],
