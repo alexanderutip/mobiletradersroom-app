@@ -119,12 +119,14 @@ export const LoginForm = () => {
                             showClearButton
                             onChange={(e) => {
                                 field.onChange(e);
+
                                 if (e.target.value) {
                                     localStorage.set('lastEmail', e.target.value);
                                 } else {
                                     localStorage.remove('lastEmail');
                                 }
-                                trigger(['email', 'password']);
+
+                                trigger('email');
                             }}
                         />
                     );
@@ -142,7 +144,7 @@ export const LoginForm = () => {
                 fullWidth
                 autoComplete="current-password"
                 showPasswordToggle
-                onChangeAfter={() => trigger(['email', 'password'])}
+                onChangeAfter={() => trigger('password')}
             />
 
             <Button
