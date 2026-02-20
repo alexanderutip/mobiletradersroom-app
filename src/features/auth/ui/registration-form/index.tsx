@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, FormControlLabel, Checkbox } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 import { AxiosError } from 'axios';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { useForm, Controller } from 'react-hook-form';
@@ -43,6 +44,7 @@ import {
 export const RegistrationForm = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
+    const theme = useTheme();
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
     const [countrySearchQuery, setCountrySearchQuery] = useState('');
     const [showCountrySuggestions, setShowCountrySuggestions] = useState(false);
@@ -397,6 +399,11 @@ export const RegistrationForm = () => {
                                     <Checkbox
                                         checked={documentAgreements[doc.id] || false}
                                         onChange={() => handleDocumentToggle(doc.id)}
+                                        sx={{
+                                            '&.Mui-checked': {
+                                                color: theme.palette.buttons?.cta?.background
+                                            }
+                                        }}
                                     />
                                 )}
                                 label={(
