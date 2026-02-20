@@ -50,6 +50,12 @@
         "profile": "Профиль",
         "trading": "Торговля"
     },
+    "profile": {
+        "personalData": "Личные данные",
+        "changePassword": "Изменить пароль",
+        "fullName": "Имя и фамилия",
+        "email": "Email"
+    },
     "countryBlock": {
         "serviceUnavailable": "Сервис недоступен в вашей стране"
     },

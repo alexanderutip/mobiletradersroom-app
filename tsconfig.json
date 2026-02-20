@@ -29,6 +29,7 @@
             "@constants/menu/*": ["./src/shared/lib/i18n/locales/constants/menu/variant1/*"],
             "@constants/auth/*": ["./src/shared/lib/i18n/locales/constants/auth/variant1/*"],
             "@constants/accounts/*": ["./src/shared/lib/i18n/locales/constants/accounts/variant1/*"],
+            "@constants/profile/*": ["./src/shared/lib/i18n/locales/constants/profile/variant1/*"],
             "@icons/menu/*": ["./src/shared/ui/icons/menu/variant1/*"]
         }
     },
