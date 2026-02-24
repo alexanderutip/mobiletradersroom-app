@@ -37,17 +37,23 @@ export const fetchDocuments = async (): Promise<Array<Document>> => {
         }
     );
 
-    if (response.data.result === 'success' && response.data.values) {
-        const documentsArray = Object.entries(response.data.values)
-            .map(([sort, doc]) => ({
-                id: sort,
-                title: doc.name,
-                url: doc.link
-            }))
-            .sort((a, b) => Number(a.id) - Number(b.id));
-
-        return documentsArray;
+    if (response.data.result !== 'success') {
+        throw new Error(response.data.description || 'Failed to fetch documents');
     }
 
-    throw new Error(response.data.description || 'Failed to fetch documents');
+    const { values } = response.data;
+
+    if (values === undefined || Object.keys(values).length === 0) {
+        return [];
+    }
+
+    const documentsArray = Object.entries(values)
+        .map(([sort, doc]) => ({
+            id: sort,
+            title: doc.name,
+            url: doc.link
+        }))
+        .sort((a, b) => Number(a.id) - Number(b.id));
+
+    return documentsArray;
 };
