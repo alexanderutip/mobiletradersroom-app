@@ -3,18 +3,17 @@ import { styled, Box, Typography } from '@mui/material';
 export const StyledInfoSection = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(theme.custom.spacing.gap.one),
-    padding: theme.spacing(theme.custom.spacing.gap.two),
+    gap: theme.spacing(theme.custom.spacing.gapLarge),
+    padding: theme.spacing(theme.custom.spacing.content.padding),
     backgroundColor: theme.palette.background.paper,
     borderRadius: theme.shape.borderRadius,
     border: `1px solid ${theme.palette.divider}`
 }));
 
-export const StyledInfoRow = styled(Box)(({ theme }) => ({
+export const StyledInfoRow = styled(Box)(() => ({
     display: 'flex',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: theme.spacing(theme.custom.spacing.gap.one, 0)
+    alignItems: 'center'
 }));
 
 export const StyledInfoLabel = styled(Typography)(({ theme }) => ({

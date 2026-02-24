@@ -17,7 +17,7 @@ export const StyledContainer = styled(Container)(({ theme }) => ({
     maxWidth: `${AUTH_FORM_MAX_WIDTH_PX}px`,
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(theme.custom.spacing.container.gap)
+    gap: theme.spacing(theme.custom.spacing.gapLarge)
 }));
 
 export const StyledFooter = styled(Box)(({ theme }) => ({

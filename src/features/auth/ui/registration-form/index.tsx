@@ -27,6 +27,9 @@ export const RegistrationForm = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
 
+    const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+    const [areAllDocumentsAgreed, setAreAllDocumentsAgreed] = useState(false);
+
     const registerMutation = useRegister();
     const { isPending } = registerMutation;
 
@@ -49,12 +52,10 @@ export const RegistrationForm = () => {
             country: '',
             phone: ''
         },
-        mode: 'onChange'
+        mode: 'all'
     });
 
     const phone = watch('phone');
-    const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
-    const [areAllDocumentsAgreed, setAreAllDocumentsAgreed] = useState(true);
 
     useEffect(() => {
         trigger();

@@ -1,5 +1,4 @@
 import { AxiosError } from 'axios';
-import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -37,12 +36,8 @@ export const PasswordRecoveryForm = () => {
         defaultValues: {
             email: ''
         },
-        mode: 'onChange'
+        mode: 'all'
     });
-
-    useEffect(() => {
-        trigger();
-    }, [trigger]);
 
     const submitForm = async (data: PasswordRecoveryFormData) => {
         try {

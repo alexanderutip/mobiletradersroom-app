@@ -24,6 +24,8 @@
         "verificationCode": "Код подтверждения",
         "enterCode": "Введите код подтверждения",
         "passwordRecovery": "Восстановить доступ",
+        "passwordRecoveryTitle": "Восстановление пароля",
+        "passwordRecoveryDescription": "Введите email, который вы указали при регистрации",
         "sendRecoveryCode": "Отправить код",
         "emailNotFound": "Указанный email не найден",
         "recoveryCode": "Код подтверждения",

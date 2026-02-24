@@ -29,9 +29,6 @@ export const TradeButton = ({ accounts }: TradeButtonProps) => {
             variant="primary"
             fullWidth
             onClick={handleClick}
-            sx={(theme) => ({
-                marginTop: theme.spacing(theme.custom.spacing.gap.one)
-            })}
         >
             {buttonText}
         </Button>

@@ -1,4 +1,8 @@
 {
+  "baseUnit": 4,
+  "gapSmall": 2,
+  "gapLarge": 4,
+  "borderRadius": 8,
   "screen": {
     "indent": 4
   },

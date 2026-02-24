@@ -16,6 +16,7 @@ declare module '@mui/material/styles' {
     interface Palette {
         menu: {
             icons: string;
+            iconsDisabled?: string;
             labels: string;
         };
         buttons: {
@@ -26,6 +27,8 @@ declare module '@mui/material/styles' {
         input: {
             fill: string;
             stroke: string;
+            iconBackground?: string;
+            iconColor?: string;
         };
     }
 

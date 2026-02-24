@@ -1,0 +1,8 @@
+[
+  { "key": "profile", "order": 1, "enable": true, "version": "default" },
+  { "key": "accounts", "order": 2, "enable": true, "version": "list" },
+  { "key": "deposit", "order": 3, "enable": true, "version": "grid" },
+  { "key": "trade", "order": 4, "enable": true, "version": "accordion" },
+  { "key": "graph", "order": 5, "enable": true, "version": "default" },
+  { "key": "symbols", "order": 6, "enable": true, "version": "list" }
+]

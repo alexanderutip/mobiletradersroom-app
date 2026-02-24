@@ -7,12 +7,13 @@ import { StyledAuthLayout, StyledAuthContent, StyledAuthContainer } from './styl
 interface AuthLayoutProps {
     children: ReactNode;
     variant?: AuthHeaderVariant;
+    showHeader?: boolean;
 }
 
-export const AuthLayout = ({ children, variant = 'login' }: AuthLayoutProps) => (
+export const AuthLayout = ({ children, variant = 'login', showHeader = true }: AuthLayoutProps) => (
     <StyledAuthLayout>
-        <AuthPageHeader variant={variant} />
-        <StyledAuthContent>
+        {showHeader && <AuthPageHeader variant={variant} />}
+        <StyledAuthContent $hasHeader={showHeader}>
             <StyledAuthContainer>
                 {children}
             </StyledAuthContainer>
