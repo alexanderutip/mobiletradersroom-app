@@ -6,7 +6,14 @@ import { Controller, useForm } from 'react-hook-form';
 import { BottomNavigation } from 'widgets/bottom-navigation';
 
 import { useCountriesQuery } from 'entities/country';
-import { useAccountInfoQuery, useUpdateAccountInfoMutation } from 'entities/profile';
+import {
+    useAccountInfoQuery,
+    useUpdateAccountInfoMutation,
+    COUNTRY_NAME_EXCLUDED,
+    GENDER_FORM_TO_API,
+    isAcceptedAvatarType,
+    AVATAR_MAX_SIZE_BYTES
+} from 'entities/profile';
 
 import { MILLISECONDS_PER_SECOND } from 'shared/constants/api';
 import { ControlledInput } from 'shared/lib/forms';
@@ -16,13 +23,6 @@ import { Button, Input } from 'shared/ui';
 import { PageHeader } from 'shared/ui/page-header';
 import { Page, Content } from 'shared/ui/page-layout';
 
-import {
-    AVATAR_MAX_SIZE_BYTES,
-    COUNTRY_NAME_EXCLUDED,
-    GENDER_API_FEMALE,
-    GENDER_API_MALE,
-    GENDER_API_NOT_SPECIFIED
-} from './lib/constants';
 import {
     DEFAULT_BIRTH_DATE,
     DEFAULT_GENDER,
@@ -44,14 +44,6 @@ import {
     StyledSelect,
     StyledMenuItem
 } from './styled';
-
-const GENDER_FORM_TO_API: Record<PersonalDataFormValues['gender'], number> = {
-    not_specified: GENDER_API_NOT_SPECIFIED,
-    male: GENDER_API_MALE,
-    female: GENDER_API_FEMALE
-};
-
-const AVATAR_ACCEPTED_TYPES = ['image/jpeg', 'image/png'];
 
 function fileToDataUrl(file: File): Promise<string> {
     return new Promise((resolve, reject) => {
@@ -112,7 +104,7 @@ export const ProfilePersonalDataPage = () => {
             return;
         }
 
-        if (!AVATAR_ACCEPTED_TYPES.includes(file.type)) {
+        if (!isAcceptedAvatarType(file.type)) {
             showError(t('profile.avatarInvalidFormat'));
 
             return;
@@ -157,7 +149,7 @@ export const ProfilePersonalDataPage = () => {
         let avatarPayload: string | undefined;
         if (avatarFileRef.current) {
             const file = avatarFileRef.current;
-            if (!AVATAR_ACCEPTED_TYPES.includes(file.type)) {
+            if (!isAcceptedAvatarType(file.type)) {
                 showError(t('profile.avatarInvalidFormat'));
 
                 return;

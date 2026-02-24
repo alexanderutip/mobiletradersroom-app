@@ -1,9 +1,0 @@
-const AVATAR_MAX_SIZE_MB = 5;
-const BYTES_PER_KB = 1024;
-
-export const AVATAR_MAX_SIZE_BYTES = AVATAR_MAX_SIZE_MB * BYTES_PER_KB * BYTES_PER_KB;
-export const COUNTRY_NAME_EXCLUDED = 'Default';
-
-export const GENDER_API_NOT_SPECIFIED = 0;
-export const GENDER_API_MALE = 1;
-export const GENDER_API_FEMALE = 2;
