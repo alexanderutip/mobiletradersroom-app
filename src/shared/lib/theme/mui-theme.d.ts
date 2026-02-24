@@ -26,6 +26,7 @@ declare module '@mui/material/styles' {
         selector: SelectorColors;
         input: {
             fill: string;
+            fillDisabled?: string;
             stroke: string;
             iconBackground?: string;
             iconColor?: string;

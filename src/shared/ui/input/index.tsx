@@ -21,6 +21,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     rightIcon?: ReactNode;
     showPasswordToggle?: boolean;
     showClearButton?: boolean;
+    readOnlyStyle?: boolean;
 }
 
 const RADIX_BASE = 36;
@@ -35,6 +36,7 @@ export const Input = ({
     rightIcon,
     showPasswordToggle = false,
     showClearButton = false,
+    readOnlyStyle = false,
     id,
     type,
     value,
@@ -89,6 +91,7 @@ export const Input = ({
                     hasLeftIcon={hasLeftIcon}
                     hasRightIcon={hasRightIcon}
                     hasError={hasError}
+                    readOnlyStyle={readOnlyStyle}
                     inputRef={inputRef}
                     inputProps={{
                         id: inputId,

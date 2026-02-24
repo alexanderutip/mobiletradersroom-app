@@ -23,22 +23,28 @@ export const StyledInputWrapper = styled(Box)({
 });
 
 export const StyledInput = styled(InputBase, {
-    shouldForwardProp: (prop) => prop !== 'hasLeftIcon' && prop !== 'hasRightIcon' && prop !== 'hasError'
+    shouldForwardProp: (prop) =>
+        prop !== 'hasLeftIcon' && prop !== 'hasRightIcon' && prop !== 'hasError' && prop !== 'readOnlyStyle'
 })<{
     hasLeftIcon?: boolean;
     hasRightIcon?: boolean;
     hasError?: boolean;
-}>(({ theme, hasLeftIcon, hasRightIcon, hasError }) => {
+    readOnlyStyle?: boolean;
+}>(({ theme, hasLeftIcon, hasRightIcon, hasError, readOnlyStyle }) => {
     const { input } = theme.custom.spacing;
     const { paddingY: py, paddingX: px, paddingXWithIcon: pxIcon } = input;
+    const fill = readOnlyStyle && theme.palette.input.fillDisabled
+        ? theme.palette.input.fillDisabled
+        : theme.palette.input.fill;
+    const textColor = readOnlyStyle ? theme.palette.text.secondary : theme.palette.text.primary;
 
     return {
         width: '100%',
         padding: theme.spacing(py, px),
         paddingLeft: theme.spacing(hasLeftIcon ? pxIcon : px),
         paddingRight: theme.spacing(hasRightIcon ? pxIcon : px),
-        color: theme.palette.text.primary,
-        backgroundColor: theme.palette.input.fill,
+        color: textColor,
+        backgroundColor: fill,
         border: `1px solid ${hasError ? theme.palette.error.main : theme.palette.input.stroke}`,
         borderRadius: theme.shape.borderRadius,
         fontSize: theme.typography.body1.fontSize,
@@ -49,8 +55,11 @@ export const StyledInput = styled(InputBase, {
         '&:focus-visible': {
             outline: 'none'
         },
+        '& input': {
+            color: textColor
+        },
         '& input:-webkit-autofill': {
-            WebkitTextFillColor: theme.palette.text.primary,
+            WebkitTextFillColor: textColor,
             transition: `background-color ${AUTOFILL_TRANSITION_DURATION_S}s ease 0s`
         }
     };

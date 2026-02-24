@@ -10,7 +10,7 @@
     "lint:fix": "eslint **/*.{js,jsx,ts,tsx} --fix",
     "preview": "vite preview",
     "prepare": "husky",
-    "type-check": "tsc --noEmit"
+    "tsc": "tsc --noEmit"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

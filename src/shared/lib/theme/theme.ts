@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material/styles';
-import './mui-theme.d';
 
+import './mui-theme.d';
 import { DEFAULT_SPACING } from 'shared/constants';
 
 import themeColors from 'settings/theme/colors.json';
@@ -193,6 +193,7 @@ extendedTheme.palette.selector = {
 
 extendedTheme.palette.input = {
     fill: getColor(['input', 'fill'], '#222222'),
+    fillDisabled: getColor(['input', 'fillDisabled'], 'rgba(255, 255, 255, 0.04)'),
     stroke: getColor(['input', 'stroke'], '#374151'),
     iconBackground: getColor(['input', 'iconBackground'], '#656565'),
     iconColor: getColor(['input', 'iconColor'], '#000000')
