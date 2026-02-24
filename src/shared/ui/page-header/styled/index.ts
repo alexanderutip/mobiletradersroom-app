@@ -4,9 +4,9 @@ export const StyledHeader = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
+    width: '100%',
     gap: theme.spacing(theme.custom.spacing.gap.two),
-    marginBottom: theme.spacing(theme.custom.spacing.layout.headerToContentGap),
-    flex: 1
+    marginBottom: theme.spacing(theme.custom.spacing.layout.headerToContentGap)
 }));
 
 export const StyledHeaderLeft = styled(Box)(({ theme }) => ({

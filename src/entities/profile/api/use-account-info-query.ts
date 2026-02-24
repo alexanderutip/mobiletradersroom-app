@@ -6,7 +6,7 @@ import { STALE_TIME } from 'shared/constants';
 
 import { fetchAccountInfo } from './profile-api';
 
-const ACCOUNT_INFO_QUERY_KEY = ['accountInfo'];
+export const ACCOUNT_INFO_QUERY_KEY = ['accountInfo'];
 
 export const useAccountInfoQuery = () => {
     const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
