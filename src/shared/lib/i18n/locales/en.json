@@ -15,6 +15,8 @@
         "firstName": "First Name",
         "lastName": "Last Name",
         "country": "Country",
+        "detectingCountry": "Detecting country…",
+        "chooseCountryFromList": "Choose country from the list",
         "phone": "Phone",
         "emailTaken": "Email is already taken",
         "passwordRequirements": "Password must be at least 8 characters long and contain uppercase and lowercase Latin letters, as well as at least one digit. Symbols & ? ' \" > < are not allowed.",
