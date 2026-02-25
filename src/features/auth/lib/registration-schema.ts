@@ -12,6 +12,8 @@ import {
     PASSWORD_FORBIDDEN_CHARS_REGEX
 } from '../constants';
 
+import { registrationCountryValidation } from './registration-country-validation';
+
 export const createRegistrationSchema = () =>
     z.object({
         email: z
@@ -67,7 +69,17 @@ export const createRegistrationSchema = () =>
             .string()
             .min(1, 'auth.lastNameRequired'),
         country: z
-            .string(),
+            .string()
+            .refine(
+                (value) => {
+                    if (!registrationCountryValidation.getShouldValidateOnBlur()) {
+                        return true;
+                    }
+
+                    return registrationCountryValidation.validateCountryValue(value);
+                },
+                { message: 'auth.chooseCountryFromList' }
+            ),
         phone: z
             .string()
     });

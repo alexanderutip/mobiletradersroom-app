@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -33,17 +33,18 @@ export const RegistrationForm = () => {
     const registerMutation = useRegister();
     const { isPending } = registerMutation;
 
+    const registrationSchema = useMemo(() => createRegistrationSchema(), []);
+
     const {
         control,
         handleSubmit,
         setError,
         setValue,
         clearErrors,
-        watch,
         trigger,
         formState: { errors, isValid }
     } = useForm<RegistrationFormData>({
-        resolver: zodResolver(createRegistrationSchema()),
+        resolver: zodResolver(registrationSchema),
         defaultValues: {
             email: localStorage.get('lastEmail') || '',
             password: '',
@@ -54,8 +55,6 @@ export const RegistrationForm = () => {
         },
         mode: 'all'
     });
-
-    const phone = watch('phone');
 
     useEffect(() => {
         trigger();
@@ -111,9 +110,7 @@ export const RegistrationForm = () => {
             <RegistrationCountryField
                 control={control}
                 setValue={setValue}
-                setError={setError}
                 clearErrors={clearErrors}
-                phone={phone}
                 onSelectedCountryChange={setSelectedCountry}
             />
 
