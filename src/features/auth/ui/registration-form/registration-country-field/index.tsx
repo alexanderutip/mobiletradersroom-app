@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Controller, type Control, type UseFormClearErrors, type UseFormSetError } from 'react-hook-form';
+import { Controller, type Control, type UseFormClearErrors } from 'react-hook-form';
 
 import { SUGGESTIONS_CONTAINER_DATA_ATTR } from 'shared/constants';
 import { useTranslation } from 'shared/lib/i18n';
@@ -20,18 +20,14 @@ import {
 export interface RegistrationCountryFieldProps {
     control: Control<RegistrationFormData>;
     setValue: (name: 'country' | 'phone', value: string) => void;
-    setError: UseFormSetError<RegistrationFormData>;
     clearErrors: UseFormClearErrors<RegistrationFormData>;
-    phone: string;
     onSelectedCountryChange?: (country: Country | null) => void;
 }
 
 export const RegistrationCountryField = ({
     control,
     setValue,
-    setError,
     clearErrors,
-    phone,
     onSelectedCountryChange
 }: RegistrationCountryFieldProps) => {
     const { t } = useTranslation();
@@ -48,9 +44,7 @@ export const RegistrationCountryField = ({
         handleCountryBlur
     } = useRegistrationCountryField({
         setValue,
-        setError,
-        clearErrors,
-        phone
+        clearErrors
     });
 
     useEffect(() => {

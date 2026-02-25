@@ -6,8 +6,7 @@ import { geoIpService } from 'shared/lib/geo-ip';
 const REGISTRATION_COUNTRY_QUERY_KEY = ['registration', 'detect-country'];
 
 export const useRegistrationCountryDetection = () => {
-    const blockAccessConfig = configService.getBlockAccessByCountries();
-    const { geoServices } = blockAccessConfig;
+    const { geoServices } = configService.getBlockAccessByCountries();
 
     const { data: countryCode, isLoading } = useQuery<string | null>({
         queryKey: [...REGISTRATION_COUNTRY_QUERY_KEY, geoServices],
