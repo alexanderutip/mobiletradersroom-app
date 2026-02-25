@@ -5,6 +5,10 @@ import { i18n } from '../i18n';
 
 import type { QueryMeta } from './types';
 
+const redirectToHome = () => {
+    window.location.href = '/';
+};
+
 export const createQueryErrorHandler = (showError: (message: string) => void) =>
     (error: unknown, query?: { meta?: QueryMeta }) => {
         if (query?.meta?.skipGlobalErrorHandler) {
@@ -19,8 +23,10 @@ export const createQueryErrorHandler = (showError: (message: string) => void) =>
             }
 
             showError(apiError.message);
+            redirectToHome();
         } else {
             showError(i18n.t('auth.serviceUnavailable'));
+            redirectToHome();
         }
     };
 
@@ -45,7 +51,9 @@ export const createMutationErrorHandler = (showError: (message: string) => void)
         }
 
         showError(apiError.message);
+        redirectToHome();
     } else {
         showError(i18n.t('auth.serviceUnavailable'));
+        redirectToHome();
     }
 };
