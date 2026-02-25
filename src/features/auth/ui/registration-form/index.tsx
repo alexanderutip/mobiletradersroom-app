@@ -68,7 +68,6 @@ export const RegistrationForm = () => {
         setError,
         setValue,
         watch,
-        trigger,
         formState: { errors, isValid }
     } = useForm<RegistrationFormData>({
         resolver: zodResolver(createRegistrationSchema()),
@@ -80,12 +79,8 @@ export const RegistrationForm = () => {
             country: '',
             phone: ''
         },
-        mode: 'onChange'
+        mode: 'all'
     });
-
-    useEffect(() => {
-        trigger();
-    }, [trigger]);
 
     const email = watch('email');
     const phone = watch('phone');

@@ -6,6 +6,7 @@ export {
     AUTH_HEADER_HEIGHT_PX,
     type AuthHeaderVariant
 } from './auth-page-header';
+export { AuthPageHeading } from './auth-page-heading';
 export { PageHeader } from './page-header';
 export { Page, Content, PageLayout } from './page-layout';
 export { PageTitle } from './page-title';

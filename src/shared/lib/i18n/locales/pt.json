@@ -23,6 +23,8 @@
         "verificationCode": "Código de verificação",
         "enterCode": "Digite o código de verificação",
         "passwordRecovery": "Recuperação de Senha",
+        "passwordRecoveryTitle": "Recuperação de Senha",
+        "passwordRecoveryDescription": "Digite o email que você informou no cadastro",
         "sendRecoveryCode": "Enviar Código",
         "recoveryCode": "Código de Recuperação",
         "enterRecoveryCode": "Digite o código do email",

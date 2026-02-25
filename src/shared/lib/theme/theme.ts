@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material/styles';
-import './mui-theme.d';
 
+import './mui-theme.d';
 import { DEFAULT_SPACING } from 'shared/constants';
 
 import themeColors from 'settings/theme/colors.json';
