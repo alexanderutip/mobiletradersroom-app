@@ -54,3 +54,49 @@ export const updateAccountInfo = async (
 
     throw new Error(response.data.description || 'Failed to update account info');
 };
+
+export interface ChangePasswordRequest {
+    current_password: string;
+    new_password: string;
+    password_repeat: string;
+}
+
+export interface ChangePasswordResponse {
+    result: string;
+    description?: string;
+    error_number?: number;
+}
+
+class ChangePasswordError extends Error {
+    response?: { data?: { error_number?: number } };
+
+    constructor(message: string, errorNumber?: number) {
+        super(message);
+        this.response = { data: { error_number: errorNumber } };
+    }
+}
+
+export const changePassword = async (
+    data: ChangePasswordRequest
+): Promise<void> => {
+    const params = getAuthRequestParams({
+        additionalParams: {
+            current_password: data.current_password,
+            new_password: data.new_password,
+            password_repeat: data.password_repeat
+        }
+    });
+
+    const response = await getWebOfficeClient().post<ChangePasswordResponse>(
+        buildApiPath('page', 'ChangePassword'),
+        params
+    );
+
+    if (response.data.result !== 'success') {
+        const error = new ChangePasswordError(
+            response.data.description || 'Failed to change password',
+            response.data.error_number
+        );
+        throw error;
+    }
+};

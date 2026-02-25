@@ -4,15 +4,16 @@ import { useNavigate } from 'react-router-dom';
 import { Logo } from '../logo';
 import { PageTitle } from '../page-title';
 
-import { StyledHeader, StyledHeaderLeft, StyledHeaderRight, StyledBackButton } from './styled';
+import { StyledHeader, StyledHeaderLeft, StyledHeaderCenter, StyledHeaderRight, StyledBackButton } from './styled';
 
 interface PageHeaderProps {
     showBack?: boolean;
+    showLogo?: boolean;
     title?: React.ReactNode;
     children?: React.ReactNode;
 }
 
-export const PageHeader = ({ showBack, title, children }: PageHeaderProps) => {
+export const PageHeader = ({ showBack, showLogo, title, children }: PageHeaderProps) => {
     const navigate = useNavigate();
 
     return (
@@ -23,11 +24,13 @@ export const PageHeader = ({ showBack, title, children }: PageHeaderProps) => {
                         <ArrowBackIcon />
                     </StyledBackButton>
                 )}
-                {!title && <Logo alt="Company Logo" />}
+            </StyledHeaderLeft>
+            <StyledHeaderCenter $alignLeft={!showBack && !children}>
+                {!!showLogo && <Logo alt="Company Logo" />}
                 {!!title && (
                     typeof title === 'string' ? <PageTitle>{title}</PageTitle> : title
                 )}
-            </StyledHeaderLeft>
+            </StyledHeaderCenter>
             {children ? <StyledHeaderRight>{children}</StyledHeaderRight> : null}
         </StyledHeader>
     );
