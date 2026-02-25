@@ -45,10 +45,10 @@ export const ControlledInput = <TFieldValues extends FieldValues>({
 
                 if (!shouldShowError) {
                     error = undefined;
-                }
-
-                if (showErrorText) {
+                } else if (showErrorText) {
                     error = errorMessage;
+                } else {
+                    error = errorMessage ? '' : undefined;
                 }
 
                 const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

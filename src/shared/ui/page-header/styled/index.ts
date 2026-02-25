@@ -13,11 +13,19 @@ export const StyledHeaderLeft = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     gap: theme.spacing(theme.custom.spacing.list.paddingVertical),
-    minWidth: 0
+    minWidth: 0,
+    flexShrink: 0
+}));
+
+export const StyledHeaderCenter = styled(Box)<{ $alignLeft?: boolean }>(({ $alignLeft }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    flex: 1,
+    minWidth: 0,
+    justifyContent: $alignLeft ? 'flex-start' : 'end'
 }));
 
 export const StyledHeaderRight = styled(Box)(() => ({
-    marginLeft: 'auto',
     display: 'flex',
     alignItems: 'center',
     flexShrink: 0
