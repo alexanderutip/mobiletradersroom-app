@@ -56,5 +56,5 @@ export const StyledBalanceCurrency = styled(Typography)(({ theme }) => ({
 export const StyledChevronIcon = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
-    color: theme.palette.text.secondary
+    color: theme.palette.background.default
 }));
