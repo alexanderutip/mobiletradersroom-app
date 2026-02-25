@@ -11,14 +11,31 @@ export const StyledSelect = styled(Select)(({ theme }) => ({
     borderRadius: theme.shape.borderRadius,
     color: theme.palette.text.primary,
     backgroundColor: theme.palette.background.paper,
+    WebkitTapHighlightColor: 'transparent',
     '& .MuiSelect-select': {
-        color: theme.palette.text.primary
+        color: theme.palette.text.primary,
+        '&:focus': {
+            outline: 'none',
+            backgroundColor: 'transparent'
+        }
     },
     '& .MuiSvgIcon-root': {
         color: theme.palette.text.secondary
     },
     '&:focus': {
         outline: 'none'
+    },
+    '&:focus-visible': {
+        outline: 'none'
+    },
+    '&.Mui-focused': {
+        outline: 'none',
+        boxShadow: 'none'
+    },
+    '&.MuiOutlinedInput-root': {
+        '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+            borderColor: 'transparent'
+        }
     }
 }));
 

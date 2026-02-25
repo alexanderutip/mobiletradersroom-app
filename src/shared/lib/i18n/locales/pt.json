@@ -39,6 +39,7 @@
         "passwordRepeat": "Repita a senha",
         "passwordsDoNotMatch": "As senhas não coincidem",
         "agreeWithDocuments": "Eu concordo com:",
+        "documentsFetchFailed": "Falha ao carregar documentos",
         "emailNotFound": "O email especificado não foi encontrado"
     },
     "language": {

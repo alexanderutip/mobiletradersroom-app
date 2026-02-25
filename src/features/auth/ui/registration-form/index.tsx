@@ -26,7 +26,6 @@ import { StyledForm, StyledButtonsContainer } from './styled';
 export const RegistrationForm = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
-
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
     const [areAllDocumentsAgreed, setAreAllDocumentsAgreed] = useState(false);
 

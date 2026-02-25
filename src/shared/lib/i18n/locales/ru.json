@@ -38,7 +38,8 @@
         "lastNameRequired": "Поле \"Фамилия\" обязательно для заполнения",
         "logout": "Выйти",
         "passwordRepeat": "Повторите пароль",
-        "agreeWithDocuments": "Я согласен(а) с:"
+        "agreeWithDocuments": "Я согласен(а) с:",
+        "documentsFetchFailed": "Не удалось загрузить документы"
     },
     "language": {
         "english": "English",
