@@ -21,13 +21,11 @@ import type { UseFormClearErrors } from 'react-hook-form';
 export interface UseRegistrationCountryFieldParams {
     setValue: (name: 'country' | 'phone', value: string) => void;
     clearErrors: UseFormClearErrors<RegistrationFormData>;
-    countryBlurredRef: { current: boolean };
 }
 
 export function useRegistrationCountryField({
     setValue,
-    clearErrors,
-    countryBlurredRef
+    clearErrors
 }: UseRegistrationCountryFieldParams) {
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
     const [countrySearchQuery, setCountrySearchQuery] = useState('');
@@ -35,6 +33,7 @@ export function useRegistrationCountryField({
     const countrySuggestionsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const countryContainerRef = useRef<HTMLDivElement>(null);
     const initialCountrySetRef = useRef(false);
+    const countryBlurredRef = useRef(false);
 
     const { data: allCountries } = useCountriesQuery();
     const { detectedCountryCode, isDetectingCountry } = useRegistrationCountryDetection();
@@ -88,7 +87,7 @@ export function useRegistrationCountryField({
 
             return Boolean(findCountryByInput(allCountries, trimmed));
         };
-    }, [allCountries, countryBlurredRef]);
+    }, [allCountries]);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -125,6 +124,8 @@ export function useRegistrationCountryField({
     };
 
     const handleCountryBlur = (value: string, blurEvent: FocusEvent) => {
+        countryBlurredRef.current = true;
+
         const trimmed = value.trim();
 
         if (allCountries && allCountries.length > 0) {

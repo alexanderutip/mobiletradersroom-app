@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Controller, type Control, type UseFormClearErrors } from 'react-hook-form';
 
 import { SUGGESTIONS_CONTAINER_DATA_ATTR } from 'shared/constants';
@@ -31,7 +31,6 @@ export const RegistrationCountryField = ({
     onSelectedCountryChange
 }: RegistrationCountryFieldProps) => {
     const { t } = useTranslation();
-    const countryBlurredRef = useRef(false);
 
     const {
         selectedCountry,
@@ -45,8 +44,7 @@ export const RegistrationCountryField = ({
         handleCountryBlur
     } = useRegistrationCountryField({
         setValue,
-        clearErrors,
-        countryBlurredRef
+        clearErrors
     });
 
     useEffect(() => {
@@ -72,7 +70,6 @@ export const RegistrationCountryField = ({
                             handleCountryChange(e.target.value);
                         }}
                         onBlur={(e) => {
-                            countryBlurredRef.current = true;
                             handleCountryBlur(field.value, e.nativeEvent);
                             field.onBlur();
                         }}
