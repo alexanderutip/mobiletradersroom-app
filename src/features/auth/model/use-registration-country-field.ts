@@ -110,10 +110,6 @@ export function useRegistrationCountryField({
         setCountrySearchQuery(value);
         setShowCountrySuggestions(true);
         clearErrors('country');
-
-        if (value === '') {
-            setValue('phone', '');
-        }
     };
 
     const handleCountryBlur = (value: string, blurEvent: FocusEvent) => {
