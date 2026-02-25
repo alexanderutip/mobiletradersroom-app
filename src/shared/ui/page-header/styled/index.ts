@@ -17,12 +17,12 @@ export const StyledHeaderLeft = styled(Box)(({ theme }) => ({
     flexShrink: 0
 }));
 
-export const StyledHeaderCenter = styled(Box)<{ $alignLeft?: boolean }>(({ $alignLeft }) => ({
+export const StyledHeaderCenter = styled(Box)<{ $alignRight?: boolean }>(({ $alignRight }) => ({
     display: 'flex',
     alignItems: 'center',
     flex: 1,
     minWidth: 0,
-    justifyContent: $alignLeft ? 'flex-start' : 'end'
+    justifyContent: $alignRight ? 'end' : 'flex-start'
 }));
 
 export const StyledHeaderRight = styled(Box)(() => ({

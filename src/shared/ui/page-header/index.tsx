@@ -11,9 +11,10 @@ interface PageHeaderProps {
     showLogo?: boolean;
     title?: React.ReactNode;
     children?: React.ReactNode;
+    isAlignRight?: boolean;
 }
 
-export const PageHeader = ({ showBack, showLogo, title, children }: PageHeaderProps) => {
+export const PageHeader = ({ showBack, showLogo, title, children, isAlignRight }: PageHeaderProps) => {
     const navigate = useNavigate();
 
     return (
@@ -25,7 +26,7 @@ export const PageHeader = ({ showBack, showLogo, title, children }: PageHeaderPr
                     </StyledBackButton>
                 )}
             </StyledHeaderLeft>
-            <StyledHeaderCenter $alignLeft={!showBack && !children}>
+            <StyledHeaderCenter $alignRight={isAlignRight}>
                 {!!showLogo && <Logo alt="Company Logo" />}
                 {!!title && (
                     typeof title === 'string' ? <PageTitle>{title}</PageTitle> : title
