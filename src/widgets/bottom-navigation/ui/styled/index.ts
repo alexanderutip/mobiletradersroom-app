@@ -3,7 +3,6 @@ import { styled, Box, Button, Typography } from '@mui/material';
 import { Z_INDEX_BOTTOM_NAVIGATION } from '../../constants';
 
 const ICON_SIZE = 32;
-const ACTIVE_BORDER_WIDTH = 2;
 
 export const StyledNav = styled(Box)(({ theme }) => ({
     position: 'fixed',
@@ -40,21 +39,17 @@ export const StyledNavButton = styled(Button, {
     }
 }));
 
-export const StyledIconContainer = styled(Box, {
-    shouldForwardProp: (prop) => prop !== 'active'
-})<{ active?: boolean }>(({ theme, active }) => ({
+export const StyledIconContainer = styled(Box)(({ theme }) => ({
     width: `${ICON_SIZE}px`,
     height: `${ICON_SIZE}px`,
-    borderRadius: theme.shape.borderRadius,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: theme.spacing(theme.custom.spacing.gap.two),
-    backgroundColor: 'transparent',
-    border: active
-        ? `${ACTIVE_BORDER_WIDTH}px solid ${theme.palette.menu.icons}`
-        : `1px solid ${theme.palette.divider}`,
-    color: theme.palette.menu.icons
+    '& svg': {
+        color: 'unset',
+        fill: 'unset'
+    }
 }));
 
 export const StyledLabel = styled(Typography, {
