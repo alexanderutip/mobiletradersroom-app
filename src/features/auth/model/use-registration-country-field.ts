@@ -33,7 +33,6 @@ export function useRegistrationCountryField({
     const countrySuggestionsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const countryContainerRef = useRef<HTMLDivElement>(null);
     const initialCountrySetRef = useRef(false);
-    const countryBlurredRef = useRef(false);
 
     const { data: allCountries } = useCountriesQuery();
     const { detectedCountryCode, isDetectingCountry } = useRegistrationCountryDetection();
@@ -70,12 +69,6 @@ export function useRegistrationCountryField({
     }, [detectedCountryCode, allCountries, selectedCountry, setValue, clearErrors]);
 
     useEffect(() => {
-        registrationCountryValidation.getShouldValidateOnBlur = () => {
-            const value = countryBlurredRef.current;
-            countryBlurredRef.current = false;
-
-            return value;
-        };
         registrationCountryValidation.validateCountryValue = (value) => {
             const trimmed = value.trim();
             if (trimmed === '') {
@@ -124,7 +117,7 @@ export function useRegistrationCountryField({
     };
 
     const handleCountryBlur = (value: string, blurEvent: FocusEvent) => {
-        countryBlurredRef.current = true;
+        registrationCountryValidation.markCountryBlurred();
 
         const trimmed = value.trim();
 

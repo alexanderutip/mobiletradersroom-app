@@ -67,8 +67,6 @@ export const RegistrationForm = () => {
         selectedCountry
     });
 
-    const isFormValid = (): boolean => isValid && areAllDocumentsAgreed;
-
     return (
         <StyledForm onSubmit={handleSubmit(submitForm)}>
             <RegistrationEmailField
@@ -139,7 +137,7 @@ export const RegistrationForm = () => {
                     type="submit"
                     variant="primary"
                     fullWidth
-                    disabled={isPending || !isFormValid()}
+                    disabled={isPending || !isValid || !areAllDocumentsAgreed}
                 >
                     {isPending ? t('auth.register') + '...' : t('auth.register')}
                 </Button>

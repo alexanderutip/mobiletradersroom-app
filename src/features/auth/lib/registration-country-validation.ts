@@ -1,4 +1,14 @@
+let countryBlurred = false;
+
 export const registrationCountryValidation = {
-    getShouldValidateOnBlur: (): boolean => false,
+    markCountryBlurred: (): void => {
+        countryBlurred = true;
+    },
+    getShouldValidateOnBlur: (): boolean => {
+        const value = countryBlurred;
+        countryBlurred = false;
+
+        return value;
+    },
     validateCountryValue: (_value: string): boolean => true
 };
