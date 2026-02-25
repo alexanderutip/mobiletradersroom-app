@@ -37,7 +37,8 @@
         "lastNameRequired": "Last name is required",
         "logout": "Logout",
         "passwordRepeat": "Repeat password",
-        "agreeWithDocuments": "I agree with:"
+        "agreeWithDocuments": "I agree with:",
+        "documentsFetchFailed": "Failed to load documents"
     },
     "language": {
         "english": "English",
