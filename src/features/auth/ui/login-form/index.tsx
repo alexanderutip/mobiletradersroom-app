@@ -1,5 +1,4 @@
 import { AxiosError } from 'axios';
-import { useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -40,12 +39,8 @@ export const LoginForm = () => {
             email: localStorage.get('lastEmail') || '',
             password: ''
         },
-        mode: 'onChange'
+        mode: 'all'
     });
-
-    useEffect(() => {
-        trigger();
-    }, [trigger]);
 
     const submitForm = async (data: LoginFormData) => {
         try {
@@ -62,11 +57,6 @@ export const LoginForm = () => {
             }
 
             const validationResult = setServerValidationErrors(error, setError);
-
-            if (validationResult.hasFieldErrors) {
-                setError('email', { type: 'server', message: '' }, { shouldFocus: false });
-                setError('password', { type: 'server', message: '' }, { shouldFocus: false });
-            }
 
             if (!validationResult.hasFieldErrors) {
                 const apiError = handleApiError(error);
@@ -112,7 +102,11 @@ export const LoginForm = () => {
                     }
                 }}
                 render={({ field, fieldState }) => {
-                    const isServerOrManualError = fieldState.error?.type === 'manual' || fieldState.error?.type === 'server';
+                    const isServerError = fieldState.error?.type === 'manual';
+                    const errorMessage = fieldState.error?.message
+                        ? t(fieldState.error.message)
+                        : undefined;
+                    const error = isServerError ? '' : errorMessage;
 
                     return (
                         <Input
@@ -123,16 +117,18 @@ export const LoginForm = () => {
                             autoComplete="email"
                             autoCapitalize="none"
                             maxLength={MAX_EMAIL_LENGTH}
-                            error={isServerOrManualError ? '' : undefined}
+                            error={error}
                             showClearButton
                             onChange={(e) => {
                                 field.onChange(e);
+
                                 if (e.target.value) {
                                     localStorage.set('lastEmail', e.target.value);
                                 } else {
                                     localStorage.remove('lastEmail');
                                 }
-                                trigger(['email', 'password']);
+
+                                trigger('email');
                             }}
                         />
                     );
@@ -150,9 +146,8 @@ export const LoginForm = () => {
                 fullWidth
                 autoComplete="current-password"
                 showPasswordToggle
-                showErrorText={false}
-                showErrorOnlyForServer
-                onChangeAfter={() => trigger(['email', 'password'])}
+                showErrorTextOnlyForValidation
+                onChangeAfter={() => trigger('password')}
             />
 
             <Button
