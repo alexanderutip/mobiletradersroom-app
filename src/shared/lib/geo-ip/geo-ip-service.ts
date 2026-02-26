@@ -7,6 +7,8 @@ import type { GeoIpApiResponse } from './types';
 const CACHE_KEY = 'geoip_country_code';
 const REQUEST_TIMEOUT = 5000;
 
+const DEFAULT_FALLBACK_GEO_URL = 'https://ip-api.com/json/?fields=countryCode';
+
 function parseGeoIpResponse(data: GeoIpApiResponse): string | null {
     if (typeof data.countryCode === 'string' && data.countryCode.length > 0) {
         return data.countryCode.toUpperCase();
@@ -46,11 +48,9 @@ class GeoIpService {
             return cached;
         }
 
-        if (!services?.length) {
-            return null;
-        }
+        const urls = services?.length > 0 ? services : [DEFAULT_FALLBACK_GEO_URL];
 
-        for (const serviceUrl of services) {
+        for (const serviceUrl of urls) {
             const countryCode = await this.fetchFromService(serviceUrl);
 
             if (countryCode) {

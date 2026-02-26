@@ -1,3 +1,5 @@
+export const SUGGESTIONS_CONTAINER_DATA_ATTR = 'data-suggestions-container';
+
 export const GAP_TINY_PX = 4;
 export const AUTH_FORM_MAX_WIDTH_PX = 448;
 export const OPACITY_HOVER = 0.8;
