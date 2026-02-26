@@ -45,7 +45,7 @@ export const StyledDocumentsContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(theme.custom.spacing.form.gap),
-    marginTop: theme.spacing(theme.custom.spacing.form.marginMedium)
+    marginTop: theme.spacing(theme.custom.spacing.form.gap)
 }));
 
 export const StyledDocumentsHeader = styled(Box)(({ theme }) => ({
@@ -85,5 +85,6 @@ export const StyledDocumentLink = styled(Link)(({ theme }) => ({
 
 export const StyledButtonsContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
-    gap: theme.spacing(theme.custom.spacing.form.gap)
+    gap: theme.spacing(theme.custom.spacing.form.gap),
+    marginTop: theme.spacing(theme.custom.spacing.form.gap)
 }));

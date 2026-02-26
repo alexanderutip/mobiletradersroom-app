@@ -15,6 +15,8 @@
         "firstName": "Имя",
         "lastName": "Фамилия",
         "country": "Страна",
+        "detectingCountry": "Определение страны…",
+        "chooseCountryFromList": "Выберите страну из списка",
         "phone": "Телефон",
         "emailTaken": "Email уже занят",
         "passwordRequirements": "Пароль должен состоять не менее чем из 8 символов и содержать латинские буквы в верхнем и нижнем регистре, а также хотя бы одну цифру. Символы & ? ' \" > < недопустимы.",
@@ -22,6 +24,8 @@
         "verificationCode": "Код подтверждения",
         "enterCode": "Введите код подтверждения",
         "passwordRecovery": "Восстановить доступ",
+        "passwordRecoveryTitle": "Восстановление пароля",
+        "passwordRecoveryDescription": "Введите email, который вы указали при регистрации",
         "sendRecoveryCode": "Отправить код",
         "emailNotFound": "Указанный email не найден",
         "recoveryCode": "Код подтверждения",
@@ -34,7 +38,8 @@
         "lastNameRequired": "Поле \"Фамилия\" обязательно для заполнения",
         "logout": "Выйти",
         "passwordRepeat": "Повторите пароль",
-        "agreeWithDocuments": "Я согласен(а) с:"
+        "agreeWithDocuments": "Я согласен(а) с:",
+        "documentsFetchFailed": "Не удалось загрузить документы"
     },
     "language": {
         "english": "English",

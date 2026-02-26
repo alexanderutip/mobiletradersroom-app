@@ -1,9 +1,18 @@
 import { PasswordRecoveryForm } from 'features/auth';
 
-import { AuthLayout } from 'shared/ui';
+import { useTranslation } from 'shared/lib/i18n';
+import { AuthLayout, AuthPageHeading } from 'shared/ui';
 
-export const PasswordRecoveryPage = () => (
-    <AuthLayout variant="backOnly">
-        <PasswordRecoveryForm />
-    </AuthLayout>
-);
+export const PasswordRecoveryPage = () => {
+    const { t } = useTranslation();
+
+    return (
+        <AuthLayout variant="backOnly">
+            <AuthPageHeading
+                title={t('auth.passwordRecoveryTitle')}
+                description={t('auth.passwordRecoveryDescription')}
+            />
+            <PasswordRecoveryForm />
+        </AuthLayout>
+    );
+};

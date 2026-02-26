@@ -1,6 +1,5 @@
 import { Alert } from '@mui/material';
 import { AxiosError } from 'axios';
-import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -41,12 +40,8 @@ export const EmailVerificationForm = () => {
         defaultValues: {
             code: ''
         },
-        mode: 'onChange'
+        mode: 'all'
     });
-
-    useEffect(() => {
-        trigger();
-    }, [trigger]);
 
     const submitForm = async (data: EmailVerificationFormData) => {
         if (!email) {
@@ -92,10 +87,6 @@ export const EmailVerificationForm = () => {
 
     return (
         <StyledContainer>
-            <Alert severity="info">
-                {t('auth.activateAccount')}
-            </Alert>
-
             <StyledForm onSubmit={handleSubmit(submitForm)}>
                 <ControlledInput
                     name="code"
@@ -109,7 +100,7 @@ export const EmailVerificationForm = () => {
                     fullWidth
                     autoComplete="one-time-code"
                     autoFocus
-                    placeholder="Введите код"
+                    placeholder={t('auth.enterCode')}
                 />
 
                 {errors.root !== undefined && (

@@ -3,7 +3,16 @@ import { useNavigate, useLocation } from 'react-router-dom';
 
 import { useTranslation } from 'shared/lib/i18n';
 import { useTheme } from 'shared/lib/theme/use-theme';
-import { HomeIcon, PaymentsIcon, ProfileIcon, TradingIcon } from 'shared/ui/icons';
+import {
+    HomeIcon,
+    HomeIconActive,
+    PaymentsIcon,
+    PaymentsIconActive,
+    ProfileIcon,
+    ProfileIconActive,
+    TradingIcon,
+    TradingIconActive
+} from 'shared/ui/icons';
 
 import {
     StyledNav,
@@ -18,14 +27,15 @@ interface NavItem {
     path: string;
     labelKey: string;
     icon: React.ReactNode;
+    iconActive: React.ReactNode;
     key: string;
 }
 
 const ALL_MENU_ITEMS: Record<string, Omit<NavItem, 'key'>> = {
-    home: { path: '/', labelKey: 'menu.home', icon: <HomeIcon /> },
-    payments: { path: '/payments', labelKey: 'menu.payments', icon: <PaymentsIcon /> },
-    profile: { path: '/profile', labelKey: 'menu.profile', icon: <ProfileIcon /> },
-    trading: { path: '/trading', labelKey: 'menu.trading', icon: <TradingIcon /> }
+    home: { path: '/', labelKey: 'menu.home', icon: <HomeIcon />, iconActive: <HomeIconActive /> },
+    payments: { path: '/payments', labelKey: 'menu.payments', icon: <PaymentsIcon />, iconActive: <PaymentsIconActive /> },
+    profile: { path: '/profile', labelKey: 'menu.profile', icon: <ProfileIcon />, iconActive: <ProfileIconActive /> },
+    trading: { path: '/trading', labelKey: 'menu.trading', icon: <TradingIcon />, iconActive: <TradingIconActive /> }
 };
 
 export const BottomNavigation = () => {
@@ -95,8 +105,8 @@ export const BottomNavigation = () => {
                             onClick={() => navigate(item.path)}
                             active={active}
                         >
-                            <StyledIconContainer active={active}>
-                                {item.icon}
+                            <StyledIconContainer>
+                                {active ? item.iconActive : item.icon}
                             </StyledIconContainer>
                             <StyledLabel
                                 active={active}
