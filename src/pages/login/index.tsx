@@ -1,10 +1,14 @@
 import { Box } from '@mui/material';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { LoginForm, LoginLogoContainer } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
 
 import { useTranslation } from 'shared/lib/i18n';
+import { useNotification } from 'shared/lib/notifications';
+import { REDIRECT_ERROR_KEY } from 'shared/lib/notifications/query-error-handler';
+import { sessionStorage } from 'shared/lib/storage';
 import { Button, AuthLayout } from 'shared/ui';
 
 import { StyledLinkContainer, StyledLink } from './styled';
@@ -12,6 +16,15 @@ import { StyledLinkContainer, StyledLink } from './styled';
 export const LoginPage = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
+    const { showError } = useNotification();
+
+    useEffect(() => {
+        const errorMessage = sessionStorage.get<string>(REDIRECT_ERROR_KEY);
+        if (errorMessage) {
+            sessionStorage.remove(REDIRECT_ERROR_KEY);
+            showError(errorMessage);
+        }
+    }, [showError]);
 
     const FOOTER_PADDING_Y = 16;
 
