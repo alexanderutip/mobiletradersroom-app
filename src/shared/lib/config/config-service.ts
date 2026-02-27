@@ -6,7 +6,7 @@ const DEFAULT_CONFIG: WebOfficeConfig = {
     blockAccessByCountries: {
         blockAccess: false,
         countries: ['RU'],
-        geoServices: [],
+        geoServices: ['https://ipland.org/v1/countries', 'https://ipgeodata.org/v1/countries'],
         blockReg: false
     }
 };

@@ -16,11 +16,7 @@ const themeExampleDir = path.resolve(__dirname, './src/settings/theme_example');
 const themeFallbackDir = (() => {
     if (fs.existsSync(themeDir)) return themeDir;
     if (fs.existsSync(themeExampleDir)) return themeExampleDir;
-    const settingsDir = path.resolve(__dirname, './src/settings');
-    const fallback = ['theme_AtualInvest', 'theme_MarketsWitt'].find((name) =>
-        fs.existsSync(path.join(settingsDir, name))
-    );
-    return fallback ? path.join(settingsDir, fallback) : themeDir;
+    return themeExampleDir;
 })();
 const themeResolveDir = themeFallbackDir;
 
@@ -44,14 +40,7 @@ export default defineConfig(() => {
         constants: './src/shared/lib/i18n/locales/constants',
     };
 
-    const settingsDir = path.resolve(__dirname, './src/settings');
-    const themeContentFallbackDir = (() => {
-        if (fs.existsSync(themeExampleDir)) return themeExampleDir;
-        const fallback = ['theme_AtualInvest', 'theme_MarketsWitt'].find((name) =>
-            fs.existsSync(path.join(settingsDir, name))
-        );
-        return fallback ? path.join(settingsDir, fallback) : themeResolveDir;
-    })();
+    const themeContentFallbackDir = fs.existsSync(themeExampleDir) ? themeExampleDir : themeResolveDir;
     const themeJsonFiles = ['colors', 'logo', 'menu', 'spacing', 'typography', 'widgets'] as const;
     const themeJsonAliases = themeJsonFiles.reduce<Record<string, string>>((acc, name) => {
         const file = `${name}.json`;
