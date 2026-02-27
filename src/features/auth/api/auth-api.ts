@@ -3,6 +3,8 @@ import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams, getRandParam, getRequestKey } from 'shared/lib/api-request-params';
 import { localStorage } from 'shared/lib/storage';
 
+import { authStore } from '../model/auth-store';
+
 import type { LoginResponse } from '../types';
 import type {
     LoginRequest,
@@ -175,8 +177,10 @@ export const verifyEmailCode = async (
         try {
             const acsResponse = await loginACS(loginResponse.token);
 
-            localStorage.set('acsToken', String(acsResponse.token));
-            localStorage.set('acsUserId', String(acsResponse.acsUserId));
+            authStore.getState().setAcsCredentials(
+                String(acsResponse.token),
+                String(acsResponse.acsUserId)
+            );
         } catch {}
 
         return {
@@ -259,8 +263,10 @@ export const changePasswordWithActivationKey = async (
             try {
                 const acsResponse = await loginACS(token);
 
-                localStorage.set('acsToken', String(acsResponse.token));
-                localStorage.set('acsUserId', String(acsResponse.acsUserId));
+                authStore.getState().setAcsCredentials(
+                    String(acsResponse.token),
+                    String(acsResponse.acsUserId)
+                );
             } catch {}
         }
 

@@ -28,6 +28,7 @@ export const LoginForm = () => {
     const loginMutation = useLogin();
     const { isPending } = loginMutation;
     const setAuth = useAuthStore((state) => state.setAuth);
+    const setAcsCredentials = useAuthStore((state) => state.setAcsCredentials);
 
     const {
         control,
@@ -55,8 +56,7 @@ export const LoginForm = () => {
             try {
                 const acsResponse = await loginACS(response.token);
 
-                localStorage.set('acsToken', String(acsResponse.token));
-                localStorage.set('acsUserId', String(acsResponse.acsUserId));
+                setAcsCredentials(String(acsResponse.token), String(acsResponse.acsUserId));
             } catch {}
 
             navigate('/', { replace: true });
