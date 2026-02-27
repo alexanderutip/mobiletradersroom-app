@@ -15,6 +15,8 @@
         "firstName": "Nome",
         "lastName": "Sobrenome",
         "country": "País",
+        "detectingCountry": "Detectando país…",
+        "chooseCountryFromList": "Selecione o país da lista",
         "phone": "Telefone",
         "emailTaken": "Email já está em uso",
         "passwordRequirements": "A senha deve ter pelo menos 8 caracteres e conter letras latinas maiúsculas e minúsculas, bem como pelo menos um dígito. Os símbolos & ? ' \" > < não são permitidos.",
@@ -23,6 +25,8 @@
         "verificationCode": "Código de verificação",
         "enterCode": "Digite o código de verificação",
         "passwordRecovery": "Recuperação de Senha",
+        "passwordRecoveryTitle": "Recuperação de Senha",
+        "passwordRecoveryDescription": "Digite o email que você informou no cadastro",
         "sendRecoveryCode": "Enviar Código",
         "recoveryCode": "Código de Recuperação",
         "enterRecoveryCode": "Digite o código do email",
@@ -35,6 +39,7 @@
         "passwordRepeat": "Repita a senha",
         "passwordsDoNotMatch": "As senhas não coincidem",
         "agreeWithDocuments": "Eu concordo com:",
+        "documentsFetchFailed": "Falha ao carregar documentos",
         "emailNotFound": "O email especificado não foi encontrado"
     },
     "language": {

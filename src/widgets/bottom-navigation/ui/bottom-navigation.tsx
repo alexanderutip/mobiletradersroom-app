@@ -4,7 +4,16 @@ import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'shared/lib/i18n';
 import { navigationService } from 'shared/lib/navigation';
 import { useTheme } from 'shared/lib/theme/use-theme';
-import { HomeIcon, PaymentsIcon, ProfileIcon, TradingIcon } from 'shared/ui/icons';
+import {
+    HomeIcon,
+    HomeIconActive,
+    PaymentsIcon,
+    PaymentsIconActive,
+    ProfileIcon,
+    ProfileIconActive,
+    TradingIcon,
+    TradingIconActive
+} from 'shared/ui/icons';
 
 import {
     StyledNav,
@@ -19,6 +28,7 @@ interface NavItem {
     path: string;
     labelKey: string;
     icon: React.ReactNode;
+    iconActive: React.ReactNode;
     key: string;
 }
 
@@ -28,21 +38,35 @@ const DEFAULT_MENU_CONFIG = [
     { key: 'profile', order: 3, enable: true }
 ];
 
-const HOME_ITEM: NavItem = {
-    path: '/',
-    labelKey: 'menu.home',
-    icon: <HomeIcon />,
-    key: 'home'
-};
-
 const getMenuItems = (): Record<string, Omit<NavItem, 'key'>> => {
     const tradingUrl = navigationService.getMobileWebTerminalUrl();
 
     return {
-        payments: { path: '/payments', labelKey: 'menu.payments', icon: <PaymentsIcon /> },
-        profile: { path: '/profile', labelKey: 'menu.profile', icon: <ProfileIcon /> },
+        home: {
+            path: '/',
+            labelKey: 'menu.home',
+            icon: <HomeIcon />,
+            iconActive: <HomeIconActive />
+        },
+        payments: {
+            path: '/payments',
+            labelKey: 'menu.payments',
+            icon: <PaymentsIcon />,
+            iconActive: <PaymentsIconActive />
+        },
+        profile: {
+            path: '/profile',
+            labelKey: 'menu.profile',
+            icon: <ProfileIcon />,
+            iconActive: <ProfileIconActive />
+        },
         ...(tradingUrl && {
-            trading: { path: tradingUrl, labelKey: 'menu.trading', icon: <TradingIcon /> }
+            trading: {
+                path: tradingUrl,
+                labelKey: 'menu.trading',
+                icon: <TradingIcon />,
+                iconActive: <TradingIconActive />
+            }
         })
     };
 };
@@ -62,7 +86,10 @@ export const BottomNavigation = () => {
             .sort((a, b) => a.order - b.order)
             .map((item) => ({ ...menuItems[item.key], key: item.key }));
 
-        return [HOME_ITEM, ...otherItems];
+        return [
+            { ...menuItems.home, key: 'home' },
+            ...otherItems
+        ];
     }, [menuConfig]);
 
     const isActive = (path: string): boolean => {
@@ -94,8 +121,8 @@ export const BottomNavigation = () => {
                             onClick={() => handleNavClick(item)}
                             active={active}
                         >
-                            <StyledIconContainer active={active}>
-                                {item.icon}
+                            <StyledIconContainer>
+                                {active ? item.iconActive : item.icon}
                             </StyledIconContainer>
                             <StyledLabel
                                 active={active}

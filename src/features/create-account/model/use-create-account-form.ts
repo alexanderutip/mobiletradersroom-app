@@ -74,7 +74,8 @@ export const useCreateAccountForm = ({ onSuccess }: CreateAccountContentProps) =
     );
 
     const isDemoAccount = selectedAccountType?.demo_group ?? false;
-    const needsLeverageSelection = selectedAccountType?.leverage === LEVERAGE_NOT_SET;
+    const needsLeverageSelection = !isDemoAccount
+        && selectedAccountType?.leverage === LEVERAGE_NOT_SET;
 
     const submitForm = async (data: CreateAccountFormData) => {
         const timeoutId = await handleSubmitUtil({

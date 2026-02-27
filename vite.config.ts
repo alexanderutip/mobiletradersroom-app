@@ -8,7 +8,7 @@ import buildExampleConfigJson from './build_example.config.json'
 
 interface BuildConfig {
     [key: string]: {
-      [key: string]: number;
+      [key: string]: number | string;
     };
 }
 
@@ -61,9 +61,8 @@ export default defineConfig(() => {
 
             if (basePath) {
                 Object.entries(items).forEach(([key, value]) => {
-                    if (typeof value === 'number') {
-                        alias[`@${type}/${key}`] = path.resolve(__dirname, `${basePath}/${key}/variant${value}`);
-                    }
+                    const folderName = typeof value === 'string' ? value : `variant${value}`;
+                    alias[`@${type}/${key}`] = path.resolve(__dirname, `${basePath}/${key}/${folderName}`);
                 });
             }
         }

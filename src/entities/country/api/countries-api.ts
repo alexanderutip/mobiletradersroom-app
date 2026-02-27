@@ -1,6 +1,7 @@
 import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams } from 'shared/lib/api-request-params';
+import { i18n } from 'shared/lib/i18n';
 
 import type { Country } from '../types';
 
@@ -37,7 +38,7 @@ export const fetchCountries = async (): Promise<Array<Country>> => {
         }));
     }
 
-    throw new Error(response.data.description || 'Failed to fetch countries');
+    throw new Error(i18n.t('auth.serviceUnavailable'));
 };
 
 export const searchCountries = async (query: string): Promise<Array<Country>> => {
