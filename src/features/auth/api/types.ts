@@ -148,9 +148,9 @@ export interface AuthErrorResponse {
     response?: {
         data?: {
             result?: string;
-            error_number?: number;
+            error_number?: number | string;
             description?: string;
-            errors?: Record<string, Array<string>>;
+            errors?: Record<string, Array<string>> | Array<string>;
         };
     };
 }
