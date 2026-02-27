@@ -61,6 +61,28 @@ const getColor = (path: Array<string>, fallback: string): string => {
 };
 
 const theme = createTheme({
+    components: {
+        MuiCheckbox: {
+            styleOverrides: {
+                root: ({ theme }) => ({
+                    color: theme.palette.text.secondary,
+                    '&.Mui-checked': {
+                        color: theme.palette.text.headlinePrimary
+                    },
+                    '&.Mui-disabled': {
+                        color: theme.palette.text.disabled
+                    }
+                })
+            }
+        },
+        MuiCircularProgress: {
+            styleOverrides: {
+                root: {
+                    color: getColor(['text', 'headlinePrimary'], '#C49F5F')
+                }
+            }
+        }
+    },
     palette: {
         primary: {
             main: getColor(['primary', 'main'], '#2563eb'),
