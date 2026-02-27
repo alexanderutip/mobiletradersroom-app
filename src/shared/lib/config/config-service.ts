@@ -1,60 +1,59 @@
 import type { WebOfficeConfig } from './types';
 
+const DEFAULT_CONFIG: WebOfficeConfig = {
+    webofficeDomain: '',
+    apiKey: '',
+    blockAccessByCountries: {
+        blockAccess: false,
+        countries: ['RU'],
+        geoServices: [],
+        blockReg: false
+    }
+};
+
 class ConfigService {
     private getConfig(): WebOfficeConfig {
         if (typeof window === 'undefined') {
-            throw new Error('Config service can only be used in browser environment');
+            return DEFAULT_CONFIG;
         }
 
-        if (!window.config) {
-            throw new Error('window.config is not defined. Make sure config.js is loaded before the application.');
+        if (!window.config || typeof window.config !== 'object') {
+            return DEFAULT_CONFIG;
         }
 
-        return window.config;
+        const defaultBlock = DEFAULT_CONFIG.blockAccessByCountries!;
+        const userBlock = window.config.blockAccessByCountries;
+
+        return {
+            ...DEFAULT_CONFIG,
+            ...window.config,
+            blockAccessByCountries: userBlock
+                ? {
+                    blockAccess: userBlock.blockAccess ?? defaultBlock.blockAccess,
+                    countries: userBlock.countries?.length ? userBlock.countries : defaultBlock.countries,
+                    geoServices: userBlock.geoServices?.length ? userBlock.geoServices : defaultBlock.geoServices,
+                    blockReg: userBlock.blockReg ?? defaultBlock.blockReg
+                }
+                : defaultBlock
+        };
     }
 
     getWebOfficeDomain(): string {
         const config = this.getConfig();
-        if (!config.webofficeDomain) {
-            throw new Error('webofficeDomain is not configured in config.js');
-        }
 
-        return config.webofficeDomain;
+        return config.webofficeDomain ?? DEFAULT_CONFIG.webofficeDomain;
     }
 
     getApiKey(): string {
         const config = this.getConfig();
-        if (!config.apiKey) {
-            throw new Error('apiKey is not configured in config.js');
-        }
 
-        return config.apiKey;
+        return config.apiKey ?? DEFAULT_CONFIG.apiKey;
     }
 
     getBlockAccessByCountries(): NonNullable<WebOfficeConfig['blockAccessByCountries']> {
-        try {
-            const config = this.getConfig();
+        const config = this.getConfig();
 
-            const blockConfig = config.blockAccessByCountries;
-
-            return {
-                blockAccess: blockConfig?.blockAccess ?? false,
-                countries: blockConfig?.countries && blockConfig.countries.length > 0
-                    ? blockConfig.countries
-                    : ['RU'],
-                geoServices: blockConfig?.geoServices && blockConfig.geoServices.length > 0
-                    ? blockConfig.geoServices
-                    : [],
-                blockReg: blockConfig?.blockReg ?? false
-            };
-        } catch {
-            return {
-                blockAccess: false,
-                countries: ['RU'],
-                geoServices: [],
-                blockReg: false
-            };
-        }
+        return config.blockAccessByCountries ?? DEFAULT_CONFIG.blockAccessByCountries!;
     }
 }
 
