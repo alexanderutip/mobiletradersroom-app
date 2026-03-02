@@ -26,7 +26,9 @@
       "features/*": ["./src/features/*"],
       "entities/*": ["./src/entities/*"],
       "shared/*": ["./src/shared/*"],
-      "assets/*": ["./src/assets/*"]
+      "assets/*": ["./src/assets/*"],
+      "settings/theme/*": ["./src/settings/theme_example/*"],
+      "@icons/menu/*": ["./src/settings/theme_example/icons/menu/*"]
     },
 
     /* Linting */

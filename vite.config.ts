@@ -45,9 +45,9 @@ export default defineConfig(() => {
     const themeJsonAliases = themeJsonFiles.reduce<Record<string, string>>((acc, name) => {
         const file = `${name}.json`;
         const inResolve = path.join(themeResolveDir, file);
-        if (!fs.existsSync(inResolve) && themeContentFallbackDir !== themeResolveDir) {
-            acc[`settings/theme/${file}`] = path.join(themeContentFallbackDir, file);
-        }
+        const inExample = path.join(themeExampleDir, file);
+        const targetPath = fs.existsSync(inResolve) ? inResolve : (fs.existsSync(inExample) ? inExample : inResolve);
+        acc[`settings/theme/${file}`] = targetPath;
         return acc;
     }, {});
 

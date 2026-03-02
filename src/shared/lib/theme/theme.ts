@@ -30,8 +30,8 @@ const widgetsConfig: WidgetConfig | undefined = Array.isArray(widgetsConfigRaw)
     ? widgetsConfigRaw
     : undefined;
 
-function isObjectWithKey(val: ThemeColorsValue, key: string): val is { [k: string]: ThemeColorsValue } {
-    return typeof val === 'object' && val !== null && key in val;
+function isObjectWithKey(val: ThemeColorsValue | undefined, key: string): val is { [k: string]: ThemeColorsValue } {
+    return val !== null && typeof val === 'object' && key in val;
 }
 
 const BORDER_RADIUS = 8;

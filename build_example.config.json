@@ -2,7 +2,6 @@
   "constants": {
     "menu": 1,
     "auth": 1,
-    "accounts": 1,
-    "profile": 1
+    "accounts": 1
   }
 }
