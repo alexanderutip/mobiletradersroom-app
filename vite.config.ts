@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 import path from 'path'
 import fs from 'fs'
-import buildExampleConfigJson from './build_example.config.json'
+import buildExampleConfigJson from './src/settings/theme_example/build_example.config.json'
 
 interface BuildConfig {
     [key: string]: {
