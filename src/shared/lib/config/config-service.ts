@@ -31,6 +31,10 @@ class ConfigService {
         return config.apiKey;
     }
 
+    getMobileWebTerminal(): string | undefined {
+        return this.getConfig().mobileWebTerminal;
+    }
+
     getBlockAccessByCountries(): NonNullable<WebOfficeConfig['blockAccessByCountries']> {
         try {
             const config = this.getConfig();

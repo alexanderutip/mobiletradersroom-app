@@ -1,10 +1,13 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { useAuthStore } from 'features/auth';
+
 import { useBalanceInfoQuery, Account } from 'entities/account';
 import { useSettingsStore } from 'entities/settings';
 
 import { useTranslation } from 'shared/lib/i18n';
+import { navigationService } from 'shared/lib/navigation';
 import { Button } from 'shared/ui/button';
 
 import {
@@ -19,6 +22,7 @@ interface ActionButtonsProps {
 export const ActionButtons = ({ account }: ActionButtonsProps) => {
     const navigate = useNavigate();
     const { t } = useTranslation();
+    const acsToken = useAuthStore((state) => state.acsToken);
     const { data: allAccounts = [] } = useBalanceInfoQuery();
     const getDemoAccountDeposits = useSettingsStore((state) => state.getDemoAccountDeposits);
 
@@ -31,10 +35,11 @@ export const ActionButtons = ({ account }: ActionButtonsProps) => {
     );
 
     const demoAccountDeposits = getDemoAccountDeposits();
+    const terminalUrl = navigationService.getMobileWebTerminalUrl();
     const canShowDeposit = isLiveAccount || demoAccountDeposits === 1;
     const canShowTransfer = isLiveAccount && liveAccountsCount > 1;
     const canShowWithdraw = isLiveAccount;
-    const canShowTrading = hasFunds;
+    const canShowTrading = hasFunds && Boolean(terminalUrl);
 
     const handleDeposit = () => {
         navigate('/payments/deposit', { state: { accountId: account.account_id } });
@@ -49,7 +54,7 @@ export const ActionButtons = ({ account }: ActionButtonsProps) => {
     };
 
     const handleTrading = () => {
-        navigate('/trading');
+        navigationService.navigate(terminalUrl);
     };
 
     const tradeButtonText = t('accounts.widget.tradeButton');

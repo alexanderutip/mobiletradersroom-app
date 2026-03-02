@@ -8,12 +8,16 @@ const getInitialState = () => {
     try {
         const savedToken = localStorage.get('token');
         const savedUser = localStorage.get('user');
+        const acsToken = localStorage.get('acsToken');
+        const acsUserId = localStorage.get('acsUserId');
 
         if (savedToken && savedUser) {
             return {
                 user: savedUser,
                 isAuthenticated: true,
-                token: savedToken
+                token: savedToken,
+                acsToken,
+                acsUserId
             };
         }
     } catch {}
@@ -21,7 +25,9 @@ const getInitialState = () => {
     return {
         user: null,
         isAuthenticated: false,
-        token: null
+        token: null,
+        acsToken: null,
+        acsUserId: null
     };
 };
 
@@ -56,22 +62,39 @@ export const useAuthStore = create<AuthState>((set, get) => ({
             localStorage.set('lastVisitedPage', window.location.pathname);
         }
 
-        set({ user: null, isAuthenticated: false, token: null });
+        set({
+            user: null,
+            isAuthenticated: false,
+            token: null,
+            acsToken: null,
+            acsUserId: null
+        });
         localStorage.remove('token');
         localStorage.remove('user');
         localStorage.remove('userId');
         localStorage.remove('tokenExpire');
+        localStorage.remove('acsToken');
+        localStorage.remove('acsUserId');
         localStorage.remove('connectionInfo');
+    },
+    setAcsCredentials: (acsToken, acsUserId) => {
+        set({ acsToken, acsUserId });
+        localStorage.set('acsToken', acsToken);
+        localStorage.set('acsUserId', acsUserId);
     },
     init: () => {
         const savedToken = localStorage.get('token');
         const savedUser = localStorage.get('user');
+        const acsToken = localStorage.get('acsToken');
+        const acsUserId = localStorage.get('acsUserId');
 
         if (savedToken && savedUser) {
             set({
                 user: savedUser,
                 isAuthenticated: true,
-                token: savedToken
+                token: savedToken,
+                acsToken,
+                acsUserId
             });
         }
     }

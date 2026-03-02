@@ -18,6 +18,24 @@ export interface LoginResponseRaw {
     };
 }
 
+export interface LoginACSResponseRaw {
+    result: string;
+    description?: string;
+    error_number?: string;
+    errors?: Array<string>;
+    values?: {
+        acs_user_id: number;
+        token: number;
+        live_time_token: number;
+    };
+}
+
+export interface LoginACSResponse {
+    acsUserId: number;
+    token: number;
+    liveTimeToken: number;
+}
+
 export interface RegisterRequest {
     email: string;
     password: string;
@@ -130,9 +148,9 @@ export interface AuthErrorResponse {
     response?: {
         data?: {
             result?: string;
-            error_number?: number;
+            error_number?: number | string;
             description?: string;
-            errors?: Record<string, Array<string>>;
+            errors?: Record<string, Array<string>> | Array<string>;
         };
     };
 }
