@@ -51,8 +51,26 @@ export default defineConfig(() => {
         return acc;
     }, {});
 
+    const themeMenuIconsDir = path.join(themeResolveDir, 'icons/menu');
+    const themeExampleMenuIconsDir = path.join(themeExampleDir, 'icons/menu');
+    const menuIconFiles = fs.existsSync(themeExampleMenuIconsDir)
+        ? fs.readdirSync(themeExampleMenuIconsDir).filter((name) => name.endsWith('.svg'))
+        : [];
+    const menuIconAliases = menuIconFiles.reduce<Record<string, string>>((acc, file) => {
+        const inTheme = path.join(themeMenuIconsDir, file);
+        const inExample = path.join(themeExampleMenuIconsDir, file);
+        const targetPath = fs.existsSync(inTheme) ? inTheme : inExample;
+
+        if (fs.existsSync(targetPath)) {
+            acc[`@icons/menu/${file}`] = targetPath;
+        }
+
+        return acc;
+    }, {});
+
     const alias: Record<string, string> = {
         ...themeJsonAliases,
+        ...menuIconAliases,
         'app': path.resolve(__dirname, './src/app'),
         'pages': path.resolve(__dirname, './src/pages'),
         'widgets': path.resolve(__dirname, './src/widgets'),
