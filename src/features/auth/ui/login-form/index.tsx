@@ -8,6 +8,7 @@ import { useTranslation } from 'shared/lib/i18n';
 import { localStorage } from 'shared/lib/storage';
 import { Button, Input } from 'shared/ui';
 
+import { loginACS } from '../../api/auth-api';
 import { useLogin } from '../../api/use-login';
 import {
     MAX_EMAIL_LENGTH,
@@ -27,6 +28,7 @@ export const LoginForm = () => {
     const loginMutation = useLogin();
     const { isPending } = loginMutation;
     const setAuth = useAuthStore((state) => state.setAuth);
+    const setAcsCredentials = useAuthStore((state) => state.setAcsCredentials);
 
     const {
         control,
@@ -50,6 +52,13 @@ export const LoginForm = () => {
                 email: data.email,
                 isEmailVerified: true
             }, response);
+
+            try {
+                const acsResponse = await loginACS(response.token);
+
+                setAcsCredentials(String(acsResponse.token), String(acsResponse.acsUserId));
+            } catch {}
+
             navigate('/', { replace: true });
         } catch (error) {
             if (!(error instanceof Error) && !(error instanceof AxiosError)) {

@@ -1,6 +1,7 @@
 export interface WebOfficeConfig {
     webofficeDomain: string;
     apiKey: string;
+    mobileWebTerminal?: string;
     blockAccessByCountries?: {
         blockAccess: boolean;
         countries: Array<string>;

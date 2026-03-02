@@ -39,7 +39,7 @@ export const fetchDocuments = async (): Promise<Array<Document>> => {
     );
 
     if (response.data.result !== 'success') {
-        throw new Error(i18n.t('auth.documentsFetchFailed'));
+        throw new Error(i18n.t('auth.serviceUnavailable'));
     }
 
     const { values } = response.data;
