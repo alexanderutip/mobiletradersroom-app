@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 
+import { useAuthStore } from 'features/auth';
+
 import { useTranslation } from 'shared/lib/i18n';
 import { navigationService } from 'shared/lib/navigation';
 import { useTheme } from 'shared/lib/theme/use-theme';
@@ -75,6 +77,7 @@ export const BottomNavigation = () => {
     const location = useLocation();
     const { t } = useTranslation();
     const theme = useTheme();
+    const acsToken = useAuthStore((state) => state.acsToken);
     const menuConfig = theme.custom.menu ?? DEFAULT_MENU_CONFIG;
 
     const navItems = useMemo(() => {
@@ -90,7 +93,7 @@ export const BottomNavigation = () => {
             { ...menuItems.home, key: 'home' },
             ...otherItems
         ];
-    }, [menuConfig]);
+    }, [menuConfig, acsToken]);
 
     const isActive = (path: string): boolean => {
         if (path.startsWith('http')) {
