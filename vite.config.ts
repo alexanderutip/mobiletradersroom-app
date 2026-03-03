@@ -40,10 +40,11 @@ export default defineConfig(() => {
         constants: './src/shared/lib/i18n/locales/constants',
     };
 
-    const themeContentFallbackDir = fs.existsSync(themeExampleDir) ? themeExampleDir : themeResolveDir;
-    const themeJsonFiles = ['colors', 'logo', 'menu', 'spacing', 'typography', 'widgets'] as const;
-    const themeJsonAliases = themeJsonFiles.reduce<Record<string, string>>((acc, name) => {
-        const file = `${name}.json`;
+    const themeExampleJsonFiles = fs.existsSync(themeExampleDir)
+        ? fs.readdirSync(themeExampleDir)
+            .filter((name) => name.endsWith('.json') && !/^build(_example)?\.config\.json$/.test(name))
+        : [];
+    const themeJsonAliases = themeExampleJsonFiles.reduce<Record<string, string>>((acc, file) => {
         const inResolve = path.join(themeResolveDir, file);
         const inExample = path.join(themeExampleDir, file);
         const targetPath = fs.existsSync(inResolve) ? inResolve : (fs.existsSync(inExample) ? inExample : inResolve);
@@ -51,26 +52,18 @@ export default defineConfig(() => {
         return acc;
     }, {});
 
-    const themeMenuIconsDir = path.join(themeResolveDir, 'icons/menu');
+    const themeMenuIconsDir = path.join(themeDir, 'icons/menu');
     const themeExampleMenuIconsDir = path.join(themeExampleDir, 'icons/menu');
-    const menuIconFiles = fs.existsSync(themeExampleMenuIconsDir)
+    const requiredMenuIconFiles = fs.existsSync(themeExampleMenuIconsDir)
         ? fs.readdirSync(themeExampleMenuIconsDir).filter((name) => name.endsWith('.svg'))
         : [];
-    const menuIconAliases = menuIconFiles.reduce<Record<string, string>>((acc, file) => {
-        const inTheme = path.join(themeMenuIconsDir, file);
-        const inExample = path.join(themeExampleMenuIconsDir, file);
-        const targetPath = fs.existsSync(inTheme) ? inTheme : inExample;
-
-        if (fs.existsSync(targetPath)) {
-            acc[`@icons/menu/${file}`] = targetPath;
-        }
-
-        return acc;
-    }, {});
+    const themeHasAllIcons = requiredMenuIconFiles.length > 0 && requiredMenuIconFiles.every((file) =>
+        fs.existsSync(path.join(themeMenuIconsDir, file))
+    );
+    const effectiveIconsDir = themeHasAllIcons ? themeMenuIconsDir : themeExampleMenuIconsDir;
 
     const alias: Record<string, string> = {
         ...themeJsonAliases,
-        ...menuIconAliases,
         'app': path.resolve(__dirname, './src/app'),
         'pages': path.resolve(__dirname, './src/pages'),
         'widgets': path.resolve(__dirname, './src/widgets'),
@@ -81,7 +74,7 @@ export default defineConfig(() => {
         'settings': path.resolve(__dirname, './src/settings'),
         'settings/theme': themeResolveDir,
         '@locales': path.resolve(__dirname, `./src/shared/lib/i18n/locales`),
-        '@icons/menu': path.join(themeResolveDir, 'icons/menu'),
+        '@icons/menu': effectiveIconsDir,
     };
 
     Object.entries(buildConfig).forEach(([type, items]) => {
@@ -97,17 +90,22 @@ export default defineConfig(() => {
         }
     });
 
+  const themeLogoDir = path.join(themeDir, 'logo');
+  const exampleLogoDir = path.join(themeExampleDir, 'logo');
+  const effectiveLogoDir = fs.existsSync(themeLogoDir) && fs.readdirSync(themeLogoDir).length > 0
+    ? themeLogoDir
+    : (fs.existsSync(exampleLogoDir) ? exampleLogoDir : themeLogoDir);
+
   const copyThemeLogoPlugin = {
     name: 'copy-theme-logo',
     buildStart() {
-      const logoDir = path.join(themeResolveDir, 'logo');
       const publicLogoDir = path.resolve(__dirname, 'public/theme/logo');
-      if (fs.existsSync(logoDir)) {
+      if (fs.existsSync(effectiveLogoDir)) {
         if (!fs.existsSync(publicLogoDir)) {
           fs.mkdirSync(publicLogoDir, { recursive: true });
         }
-        fs.readdirSync(logoDir).forEach((file) => {
-          fs.copyFileSync(path.join(logoDir, file), path.join(publicLogoDir, file));
+        fs.readdirSync(effectiveLogoDir).forEach((file) => {
+          fs.copyFileSync(path.join(effectiveLogoDir, file), path.join(publicLogoDir, file));
         });
       }
     },
