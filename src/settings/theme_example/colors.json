@@ -1,0 +1,67 @@
+{
+    "primary": {
+        "main": "#2563eb",
+        "dark": "#1e40af",
+        "light": "#60a5fa"
+    },
+    "secondary": {
+        "main": "#9ca3af",
+        "light": "#e5e7eb",
+        "dark": "#4b5563"
+    },
+    "accent": {
+        "main": "#f97316"
+    },
+    "background": {
+        "page": "#111111",
+        "header": "#0A0A0A",
+        "menu": "#0A0A0A",
+        "surface": "#f9fafb"
+    },
+    "text": {
+        "primary": "#E0E0E0",
+        "secondary": "#9CA3AF",
+        "disabled": "#9ca3af",
+        "hint": "#6b7280",
+        "onPrimary": "#111827",
+        "headlinePrimary": "#C49F5F",
+        "headlineSecondary": "#E0E0E0"
+    },
+    "border": {
+        "light": "#e5e7eb",
+        "main": "#d1d5db"
+    },
+    "menu": {
+        "icons": "#C49F5F",
+        "labels": "#E0E0E0"
+    },
+    "card": {
+        "fill": "#1D1D1D",
+        "stroke": "#343434"
+    },
+    "error": {
+        "main": "#dc2626",
+        "light": "#fecaca",
+        "dark": "#991b1b"
+    },
+    "white": "#ffffff",
+    "button": {
+        "cta": {
+            "active": { "background": "#F59E0B", "text": "#1A1A1A" },
+            "disabled": { "background": "#C49F5F", "text": "#1A1A1A" }
+        },
+        "secondary": {
+            "active": { "background": "#C49F5F", "text": "#1A1A1A" },
+            "disabled": { "background": "#1D1D1D", "text": "#C19E65", "border": "#C19E65" }
+        }
+    },
+    "selector": {
+        "default": { "color": "#302618", "background": "#ffffff" },
+        "active": { "color": "#ffffff", "background": "#302618" },
+        "disabled": { "color": "#f9fafb", "background": "#f9fafb" }
+    },
+    "input": {
+        "fill": "#222222",
+        "stroke": "#374151"
+    }
+}

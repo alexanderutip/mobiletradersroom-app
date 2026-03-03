@@ -7,6 +7,8 @@ class LocalStorageService {
 
     get(key: 'token'): ILocalStorage['token'];
     get(key: 'userId'): ILocalStorage['userId'];
+    get(key: 'acsToken'): ILocalStorage['acsToken'];
+    get(key: 'acsUserId'): ILocalStorage['acsUserId'];
     get(key: 'lang'): ILocalStorage['lang'] | null;
     get(key: 'connectionInfo'): ILocalStorage['connectionInfo'];
     get(key: 'blockNotifications'): ILocalStorage['blockNotifications'] | null;
@@ -24,6 +26,8 @@ class LocalStorageService {
 
     set(key: 'token', value: ILocalStorage['token']): void;
     set(key: 'userId', value: ILocalStorage['userId']): void;
+    set(key: 'acsToken', value: ILocalStorage['acsToken']): void;
+    set(key: 'acsUserId', value: ILocalStorage['acsUserId']): void;
     set(key: 'lang', value: ILocalStorage['lang']): void;
     set(key: 'connectionInfo', value: ILocalStorage['connectionInfo']): void;
     set(key: 'blockNotifications', value: ILocalStorage['blockNotifications']): void;

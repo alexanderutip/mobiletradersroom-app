@@ -76,7 +76,7 @@ export interface WidgetItemConfig {
     key: string;
     order: number;
     enable: boolean;
-    version: 'default' | 'list' | 'grid' | 'accordion';
+    version: string;
 }
 
 export type WidgetConfig = Array<WidgetItemConfig>;
