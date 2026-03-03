@@ -3,12 +3,12 @@ import { createTheme } from '@mui/material/styles';
 import './mui-theme.d';
 import { DEFAULT_SPACING } from 'shared/constants';
 
-import themeColors from 'settings/theme/colors.json';
-import logoConfig from 'settings/theme/logo.json';
-import menuConfig from 'settings/theme/menu.json';
-import spacingConfig from 'settings/theme/spacing.json';
-import typographyConfig from 'settings/theme/typography.json';
-import widgetsConfig from 'settings/theme/widgets.json';
+import themeColorsRaw from 'settings/theme/colors.json';
+import logoConfigRaw from 'settings/theme/logo.json';
+import menuConfigRaw from 'settings/theme/menu.json';
+import spacingConfigRaw from 'settings/theme/spacing.json';
+import typographyConfigRaw from 'settings/theme/typography.json';
+import widgetsConfigRaw from 'settings/theme/widgets.json';
 
 import type {
     ThemeColors,
@@ -21,8 +21,17 @@ import type {
     ThemeColorsValue
 } from './types';
 
-function isObjectWithKey(val: ThemeColorsValue, key: string): val is { [k: string]: ThemeColorsValue } {
-    return typeof val === 'object' && val !== null && key in val;
+const themeColors = themeColorsRaw ?? undefined;
+const logoConfig = logoConfigRaw ?? undefined;
+const menuConfig: MenuConfig | undefined = Array.isArray(menuConfigRaw) ? menuConfigRaw : undefined;
+const spacingConfig = spacingConfigRaw && typeof spacingConfigRaw === 'object' ? spacingConfigRaw : undefined;
+const typographyConfig = typographyConfigRaw && typeof typographyConfigRaw === 'object' ? typographyConfigRaw : undefined;
+const widgetsConfig: WidgetConfig | undefined = Array.isArray(widgetsConfigRaw)
+    ? widgetsConfigRaw
+    : undefined;
+
+function isObjectWithKey(val: ThemeColorsValue | undefined, key: string): val is { [k: string]: ThemeColorsValue } {
+    return val !== null && typeof val === 'object' && key in val;
 }
 
 const BORDER_RADIUS = 8;
@@ -136,14 +145,6 @@ function isThemeColors(value: ThemeValue): value is ThemeColors {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function isMenuConfig(value: ThemeValue): value is MenuConfig {
-    return Array.isArray(value);
-}
-
-function isWidgetConfig(value: ThemeValue): value is WidgetConfig {
-    return Array.isArray(value);
-}
-
 const extendedTheme: ExtendedTheme = theme;
 
 extendedTheme.palette.action = {
@@ -203,7 +204,7 @@ interface LogoConfig {
     logoMaxHeight?: number;
 }
 
-const logo: LogoConfig = logoConfig;
+const logo: LogoConfig | undefined = logoConfig;
 const DEFAULT_LOGO_MAX_HEIGHT = 40;
 const logoMaxHeight = logo?.logoMaxHeight ?? DEFAULT_LOGO_MAX_HEIGHT;
 const logoUrlResolved = typeof logo?.logoSrc === 'string' && logo.logoSrc ? logo.logoSrc : null;
@@ -232,8 +233,8 @@ if (isThemeColors(themeColors)) {
     extendedTheme.custom = {
         colors: themeColors,
         getColor,
-        menu: isMenuConfig(menuConfig) ? menuConfig : null,
-        widgets: isWidgetConfig(widgetsConfig) ? widgetsConfig : null,
+        menu: menuConfig ?? null,
+        widgets: widgetsConfig ?? null,
         logoUrl: logoUrlResolved,
         logoMaxHeight,
         spacing

@@ -24,12 +24,12 @@
             "shared/*": ["./src/shared/*"],
             "assets/*": ["./src/assets/*"],
             "settings/*": ["./src/settings/*"],
-            "settings/theme/*": ["./src/settings/theme/*"],
+            "settings/theme/*": ["./src/settings/theme_example/*"],
             "@locales/*": ["./src/shared/lib/i18n/locales/*"],
             "@constants/menu/*": ["./src/shared/lib/i18n/locales/constants/menu/variant1/*"],
             "@constants/auth/*": ["./src/shared/lib/i18n/locales/constants/auth/variant1/*"],
             "@constants/accounts/*": ["./src/shared/lib/i18n/locales/constants/accounts/variant1/*"],
-            "@icons/menu/*": ["./src/shared/ui/icons/menu/AtualInvest/*"]
+            "@icons/menu/*": ["./src/settings/theme_example/icons/menu/*"]
         }
     },
     "include": ["**/*.ts", "**/*.tsx"],
