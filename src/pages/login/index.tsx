@@ -1,13 +1,10 @@
 import { Box } from '@mui/material';
 import { useEffect, useRef } from 'react';
-import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import { LoginForm, LoginLogoContainer } from 'features/auth';
-import { activateByLink, loginACS } from 'features/auth/api/auth-api';
-import { useAuthStore } from 'features/auth/model/auth-store';
 import { LanguageSelector } from 'features/language-selector';
 
-import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { useTranslation } from 'shared/lib/i18n';
 import { useNotification } from 'shared/lib/notifications';
 import { REDIRECT_ERROR_KEY } from 'shared/lib/notifications/query-error-handler';
@@ -36,12 +33,8 @@ function getActivationState(
 export const LoginPage = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    const [searchParams, setSearchParams] = useSearchParams();
     const { t } = useTranslation();
     const { showError, showSuccess } = useNotification();
-    const setAuth = useAuthStore((state) => state.setAuth);
-    const setAcsCredentials = useAuthStore((state) => state.setAcsCredentials);
-    const activationHandled = useRef(false);
 
     useEffect(() => {
         const errorMessage = sessionStorage.get<string>(REDIRECT_ERROR_KEY);
@@ -59,44 +52,6 @@ export const LoginPage = () => {
             showSuccess(t('auth.activationLinkSentToEmail', { email: state.email }));
         }
     }, [location.state, showSuccess, t]);
-
-    useEffect(() => {
-        const key = searchParams.get('key');
-        const type = searchParams.get('type');
-        if (!key || !type || activationHandled.current) {
-            return;
-        }
-        activationHandled.current = true;
-
-        activateByLink({ activationKey: key, activationType: type })
-            .then(async (response) => {
-                setAuth(
-                    {
-                        id: String(response.userId),
-                        email: response.userEmail ?? '',
-                        isEmailVerified: true
-                    },
-                    {
-                        result: 'success',
-                        token: response.token,
-                        tokenExpire: '',
-                        userId: response.userId
-                    }
-                );
-                try {
-                    const acsResponse = await loginACS(response.token);
-                    setAcsCredentials(String(acsResponse.token), String(acsResponse.acsUserId));
-                } catch {}
-                setSearchParams({}, { replace: true });
-                navigate('/', { replace: true });
-            })
-            .catch((err) => {
-                activationHandled.current = false;
-                const apiError = handleApiError(err);
-                showError(apiError.message);
-                setSearchParams({}, { replace: true });
-            });
-    }, [searchParams, navigate, setSearchParams, setAuth, setAcsCredentials, showError]);
 
     return (
         <AuthLayout showHeader={false}>

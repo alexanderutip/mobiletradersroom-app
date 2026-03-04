@@ -15,9 +15,6 @@ import type {
     RegisterResponse,
     ActivateRequest,
     ActivateResponse,
-    ActivateByLinkRequest,
-    ActivateByLinkResponseRaw,
-    ActivateByLinkResponse,
     VerifyEmailCodeRequest,
     VerifyEmailCodeResponse,
     VerifyEmailResponse,
@@ -161,46 +158,6 @@ export const activate = async (data: ActivateRequest): Promise<ActivateResponse>
     );
 
     return response.data;
-};
-
-export const activateByLink = async (
-    data: ActivateByLinkRequest
-): Promise<ActivateByLinkResponse> => {
-    const requestData = getAuthRequestParams({
-        isAuthRequired: false,
-        additionalParams: {
-            activation_key: data.activationKey,
-            activation_type: data.activationType
-        }
-    });
-
-    const response = await getWebOfficeClient().get<ActivateByLinkResponseRaw>(
-        buildApiPath('page', 'Activation'),
-        { params: requestData }
-    );
-
-    if (response.data.result === 'success' && response.data.values) {
-        const { user_id, auth_token, user_email } = response.data.values;
-
-        return {
-            userId: user_id,
-            token: auth_token,
-            userEmail: user_email
-        };
-    }
-
-    const error: Error & AuthErrorResponse = new Error(
-        response.data.description || 'Activation failed'
-    );
-    error.response = {
-        data: {
-            result: response.data.result,
-            error_number: response.data.error_number,
-            description: response.data.description,
-            errors: undefined
-        }
-    };
-    throw error;
 };
 
 export const verifyEmailCode = async (
