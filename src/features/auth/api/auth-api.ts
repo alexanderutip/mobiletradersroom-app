@@ -1,7 +1,6 @@
 import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams, getRandParam, getRequestKey } from 'shared/lib/api-request-params';
-import { localStorage } from 'shared/lib/storage';
 
 import { authStore } from '../model/auth-store';
 
@@ -16,6 +15,9 @@ import type {
     RegisterResponse,
     ActivateRequest,
     ActivateResponse,
+    ActivateByLinkRequest,
+    ActivateByLinkResponseRaw,
+    ActivateByLinkResponse,
     VerifyEmailCodeRequest,
     VerifyEmailCodeResponse,
     VerifyEmailResponse,
@@ -115,6 +117,7 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
             second_name: data.surname,
             login: data.login || data.email,
             password: data.password,
+            send_email: 1,
             ...(data.passwordRepeat && { password_repeat: data.passwordRepeat }),
             ...(data.country && { country: data.country }),
             ...(data.patronymic && { patronymic: data.patronymic }),
@@ -158,6 +161,46 @@ export const activate = async (data: ActivateRequest): Promise<ActivateResponse>
     );
 
     return response.data;
+};
+
+export const activateByLink = async (
+    data: ActivateByLinkRequest
+): Promise<ActivateByLinkResponse> => {
+    const requestData = getAuthRequestParams({
+        isAuthRequired: false,
+        additionalParams: {
+            activation_key: data.activationKey,
+            activation_type: data.activationType
+        }
+    });
+
+    const response = await getWebOfficeClient().get<ActivateByLinkResponseRaw>(
+        buildApiPath('page', 'Activation'),
+        { params: requestData }
+    );
+
+    if (response.data.result === 'success' && response.data.values) {
+        const { user_id, auth_token, user_email } = response.data.values;
+
+        return {
+            userId: user_id,
+            token: auth_token,
+            userEmail: user_email
+        };
+    }
+
+    const error: Error & AuthErrorResponse = new Error(
+        response.data.description || 'Activation failed'
+    );
+    error.response = {
+        data: {
+            result: response.data.result,
+            error_number: response.data.error_number,
+            description: response.data.description,
+            errors: undefined
+        }
+    };
+    throw error;
 };
 
 export const verifyEmailCode = async (

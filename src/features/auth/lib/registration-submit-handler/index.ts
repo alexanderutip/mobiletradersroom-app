@@ -2,7 +2,7 @@ import { AxiosError } from 'axios';
 
 import { handleApiError } from 'shared/lib/error-handler/api-error-handler';
 import { setServerValidationErrors } from 'shared/lib/forms';
-import { localStorage } from 'shared/lib/storage';
+import { localStorage, sessionStorage } from 'shared/lib/storage';
 
 import type { CreateRegistrationSubmitHandlerParams } from './types';
 import type { RegistrationFormData } from '../../ui/registration-form/types';
@@ -27,7 +27,12 @@ export function createRegistrationSubmitHandler({
                 phone: data.phone || undefined
             });
 
-            navigate('/email-verification', { state: { email: data.email } });
+            sessionStorage.remove('pendingActivationPassword');
+            sessionStorage.remove('pendingActivationEmail');
+            navigate('/login', {
+                state: { activationLinkSent: true, email: data.email },
+                replace: true
+            });
         } catch (error) {
             if (!(error instanceof Error) && !(error instanceof AxiosError)) {
                 return;

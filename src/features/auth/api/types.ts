@@ -79,6 +79,31 @@ export interface ActivateResponse {
     result: string;
 }
 
+export interface ActivateByLinkRequest {
+    activationKey: string;
+    activationType: string;
+}
+
+export interface ActivateByLinkResponseRaw {
+    result: string;
+    description?: string;
+    error_number?: number;
+    values?: {
+        user_id: number;
+        auth_token: string;
+        user_email?: string;
+        send_password?: number;
+        account?: number;
+        [key: string]: unknown;
+    };
+}
+
+export interface ActivateByLinkResponse {
+    userId: number;
+    token: string;
+    userEmail?: string;
+}
+
 export interface VerifyEmailCodeRequest {
     email: string;
     code: string;

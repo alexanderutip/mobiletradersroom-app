@@ -41,5 +41,9 @@
     "lastNameRequired": "Last name is required",
     "logout": "Logout",
     "passwordRepeat": "Repeat password",
-    "agreeWithDocuments": "I agree with:"
+    "agreeWithDocuments": "I agree with:",
+    "activationLinkSentToEmail": "An email with an activation link has been sent to {{email}}. To complete registration, follow the link in the email.",
+    "wrongConfirmationCode": "Wrong verification code",
+    "resendCode": "Resend code",
+    "back": "Back"
 }

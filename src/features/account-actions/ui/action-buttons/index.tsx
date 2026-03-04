@@ -1,8 +1,6 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { useAuthStore } from 'features/auth';
-
 import { useBalanceInfoQuery, Account } from 'entities/account';
 import { useSettingsStore } from 'entities/settings';
 
@@ -22,7 +20,6 @@ interface ActionButtonsProps {
 export const ActionButtons = ({ account }: ActionButtonsProps) => {
     const navigate = useNavigate();
     const { t } = useTranslation();
-    const acsToken = useAuthStore((state) => state.acsToken);
     const { data: allAccounts = [] } = useBalanceInfoQuery();
     const getDemoAccountDeposits = useSettingsStore((state) => state.getDemoAccountDeposits);
 

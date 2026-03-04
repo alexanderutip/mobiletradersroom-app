@@ -41,5 +41,9 @@
     "passwordRepeat": "Repita a senha",
     "passwordsDoNotMatch": "As senhas não coincidem",
     "agreeWithDocuments": "Eu concordo com:",
-    "emailNotFound": "O email especificado não foi encontrado"
+    "emailNotFound": "O email especificado não foi encontrado",
+    "activationLinkSentToEmail": "Um e-mail com o link de ativação foi enviado para {{email}}. Para concluir o cadastro, acesse o link no e-mail.",
+    "wrongConfirmationCode": "Código de verificação incorreto",
+    "resendCode": "Reenviar código",
+    "back": "Voltar"
 }

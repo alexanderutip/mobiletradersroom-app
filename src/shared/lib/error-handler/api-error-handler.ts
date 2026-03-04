@@ -10,7 +10,8 @@ import {
     ERROR_NUMBER_INVALID_CREDENTIALS,
     ERROR_NUMBER_INCORRECT_LOGIN_OR_PASSWORD,
     ERROR_NUMBER_USER_NOT_EXIST,
-    ERROR_NUMBER_USER_NOT_ACTIVE
+    ERROR_NUMBER_USER_NOT_ACTIVE,
+    ERROR_NUMBER_WRONG_ACTIVATION_KEY
 } from 'shared/constants';
 import { isErrorResponse, type ErrorResponse } from 'shared/lib/forms/types';
 import { i18n } from 'shared/lib/i18n';
@@ -54,6 +55,14 @@ function handleErrorNumber(
             message: i18n.t('auth.activateAccount'),
             code: 'USER_NOT_ACTIVE',
             status: HTTP_STATUS_FORBIDDEN
+        };
+    }
+
+    if (errorNumber === ERROR_NUMBER_WRONG_ACTIVATION_KEY) {
+        return {
+            message: i18n.t('auth.wrongConfirmationCode'),
+            code: 'WRONG_ACTIVATION_KEY',
+            status: HTTP_STATUS_BAD_REQUEST
         };
     }
 
