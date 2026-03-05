@@ -12,7 +12,6 @@ interface TradeButtonProps {
 
 export const TradeButton = ({ accounts }: TradeButtonProps) => {
     const { t } = useTranslation();
-    const acsToken = useAuthStore((state) => state.acsToken);
     const terminalUrl = navigationService.getMobileWebTerminalUrl();
     const hasFunds = accounts.some((account) => account.balance > 0);
     const buttonText = t('accounts.widget.tradeButton');

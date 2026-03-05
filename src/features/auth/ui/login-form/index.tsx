@@ -80,7 +80,9 @@ export const LoginForm = () => {
                         message: 'auth.invalidCredentials'
                     }, { shouldFocus: false });
                 } else if (apiError.code === 'EMAIL_NOT_VERIFIED' || apiError.code === 'USER_NOT_ACTIVE') {
-                    navigate('/email-verification', { state: { email: data.email } });
+                    const msg = 'auth.activateAccount';
+                    setError('email', { type: 'manual', message: msg }, { shouldFocus: false });
+                    setError('password', { type: 'manual', message: msg }, { shouldFocus: false });
                 } else {
                     const errorMessage = validationResult.description || apiError.message || 'auth.serviceUnavailable';
                     setError('email', {

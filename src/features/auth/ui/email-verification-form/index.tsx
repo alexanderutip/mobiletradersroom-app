@@ -76,10 +76,9 @@ export const EmailVerificationForm = () => {
                 await trigger();
             } else {
                 const apiError = handleApiError(err);
-                const errorMessage = validationResult.description || apiError.message;
                 setError('root', {
                     type: 'manual',
-                    message: errorMessage || 'auth.serviceUnavailable'
+                    message: validationResult.description || apiError.message || 'auth.serviceUnavailable'
                 });
             }
         }
@@ -103,9 +102,9 @@ export const EmailVerificationForm = () => {
                     placeholder={t('auth.enterCode')}
                 />
 
-                {errors.root !== undefined && (
+                {errors.root !== undefined && !!errors.root.message && (
                     <Alert severity="error">
-                        {errors.root.message ? t(errors.root.message) : ''}
+                        {t(errors.root.message)}
                     </Alert>
                 )}
 

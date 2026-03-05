@@ -1,7 +1,6 @@
 import { getWebOfficeClient } from 'shared/api/weboffice-client';
 import { buildApiPath } from 'shared/constants/api';
 import { getAuthRequestParams, getRandParam, getRequestKey } from 'shared/lib/api-request-params';
-import { localStorage } from 'shared/lib/storage';
 
 import { authStore } from '../model/auth-store';
 
@@ -115,6 +114,7 @@ export const register = async (data: RegisterRequest): Promise<RegisterResponse>
             second_name: data.surname,
             login: data.login || data.email,
             password: data.password,
+            send_email: 1,
             ...(data.passwordRepeat && { password_repeat: data.passwordRepeat }),
             ...(data.country && { country: data.country }),
             ...(data.patronymic && { patronymic: data.patronymic }),

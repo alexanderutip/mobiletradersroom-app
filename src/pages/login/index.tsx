@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import { LoginForm, LoginLogoContainer } from 'features/auth';
 import { LanguageSelector } from 'features/language-selector';
@@ -13,10 +13,28 @@ import { Button, AuthLayout } from 'shared/ui';
 
 import { StyledLinkContainer, StyledLink } from './styled';
 
+function getActivationState(
+    raw: unknown
+): { activationLinkSent: true; email: string } | null {
+    if (raw === null || typeof raw !== 'object') {
+        return null;
+    }
+
+    const activationLinkSent = Object.getOwnPropertyDescriptor(raw, 'activationLinkSent')?.value;
+    const email = Object.getOwnPropertyDescriptor(raw, 'email')?.value;
+
+    if (activationLinkSent === true && typeof email === 'string') {
+        return { activationLinkSent: true, email };
+    }
+
+    return null;
+}
+
 export const LoginPage = () => {
     const navigate = useNavigate();
+    const location = useLocation();
     const { t } = useTranslation();
-    const { showError } = useNotification();
+    const { showError, showSuccess } = useNotification();
 
     useEffect(() => {
         const errorMessage = sessionStorage.get<string>(REDIRECT_ERROR_KEY);
@@ -26,7 +44,14 @@ export const LoginPage = () => {
         }
     }, [showError]);
 
-    const FOOTER_PADDING_Y = 16;
+    const activationSnackbarShown = useRef(false);
+    useEffect(() => {
+        const state = getActivationState(location.state);
+        if (state && !activationSnackbarShown.current) {
+            activationSnackbarShown.current = true;
+            showSuccess(t('auth.activationLinkSentToEmail', { email: state.email }));
+        }
+    }, [location.state, showSuccess, t]);
 
     return (
         <AuthLayout showHeader={false}>
@@ -50,7 +75,7 @@ export const LoginPage = () => {
                 {t('auth.register')}
             </Button>
             <Box
-                sx={{
+                sx={(theme) => ({
                     position: 'fixed',
                     bottom: 0,
                     left: 0,
@@ -58,8 +83,8 @@ export const LoginPage = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    padding: `${FOOTER_PADDING_Y}px 0`
-                }}
+                    padding: theme.spacing(theme.custom.spacing.footer.paddingY, 0)
+                })}
             >
                 <LanguageSelector />
             </Box>
