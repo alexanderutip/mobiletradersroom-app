@@ -7,6 +7,9 @@ import authRu from '@constants/auth/ru.json';
 import menuEn from '@constants/menu/en.json';
 import menuPt from '@constants/menu/pt.json';
 import menuRu from '@constants/menu/ru.json';
+import profileEn from '@constants/profile/en.json';
+import profilePt from '@constants/profile/pt.json';
+import profileRu from '@constants/profile/ru.json';
 import enTranslations from '@locales/en.json';
 import ptTranslations from '@locales/pt.json';
 import ruTranslations from '@locales/ru.json';
@@ -40,6 +43,11 @@ const constants: Record<string, Record<Language, Translations>> = {
         ru: authRu,
         en: authEn,
         pt: authPt
+    },
+    profile: {
+        ru: profileRu,
+        en: profileEn,
+        pt: profilePt
     }
 };
 

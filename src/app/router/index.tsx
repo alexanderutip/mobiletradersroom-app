@@ -8,7 +8,11 @@ import { HomePage } from 'pages/home';
 import { LoginPage } from 'pages/login';
 import { PasswordRecoveryPage } from 'pages/password-recovery';
 import { PaymentsPage } from 'pages/payments';
-import { ProfilePage } from 'pages/profile';
+import {
+    ProfilePage,
+    ProfilePersonalDataPage,
+    ProfileChangePasswordPage
+} from 'pages/profile';
 import { RecoveryCodePage } from 'pages/recovery-code';
 import { RegistrationPage } from 'pages/registration';
 
@@ -37,6 +41,22 @@ export const router = createBrowserRouter([
         element: (
             <ProtectedRoute>
                 <ProfilePage />
+            </ProtectedRoute>
+        )
+    },
+    {
+        path: '/profile/personal-data',
+        element: (
+            <ProtectedRoute>
+                <ProfilePersonalDataPage />
+            </ProtectedRoute>
+        )
+    },
+    {
+        path: '/profile/change-password',
+        element: (
+            <ProtectedRoute>
+                <ProfileChangePasswordPage />
             </ProtectedRoute>
         )
     },

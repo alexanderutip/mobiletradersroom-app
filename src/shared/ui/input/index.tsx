@@ -20,7 +20,9 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     leftIcon?: ReactNode;
     rightIcon?: ReactNode;
     showPasswordToggle?: boolean;
+    showPasswordToggleOnlyWhenFilledOrFocused?: boolean;
     showClearButton?: boolean;
+    readOnlyStyle?: boolean;
 }
 
 const RADIX_BASE = 36;
@@ -34,7 +36,9 @@ export const Input = ({
     leftIcon,
     rightIcon,
     showPasswordToggle = false,
+    showPasswordToggleOnlyWhenFilledOrFocused = false,
     showClearButton = false,
+    readOnlyStyle = false,
     id,
     type,
     value,
@@ -49,8 +53,12 @@ export const Input = ({
     const inputId = id || `input-${Math.random().toString(RADIX_BASE).substr(ID_START_INDEX, ID_LENGTH)}`;
     const isPassword = type === 'password';
     const inputType = isPassword && showPassword ? 'text' : type;
-    const shouldShowEyeIcon = showPasswordToggle && isPassword;
     const hasValue = value !== undefined && value !== null && String(value).length > 0;
+    const eyeVisibleByFocusOrValue = isFocused || hasValue;
+    const shouldShowEyeIcon
+        = showPasswordToggle
+        && isPassword
+        && (showPasswordToggleOnlyWhenFilledOrFocused ? eyeVisibleByFocusOrValue : true);
     const shouldShowClearButton = showClearButton && !shouldShowEyeIcon && isFocused && hasValue;
     const hasError = error !== undefined && error !== null;
     const hasErrorText = typeof error === 'string' && error.length > 0;
@@ -89,6 +97,7 @@ export const Input = ({
                     hasLeftIcon={hasLeftIcon}
                     hasRightIcon={hasRightIcon}
                     hasError={hasError}
+                    readOnlyStyle={readOnlyStyle}
                     inputRef={inputRef}
                     inputProps={{
                         id: inputId,

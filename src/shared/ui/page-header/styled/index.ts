@@ -4,20 +4,28 @@ export const StyledHeader = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
+    width: '100%',
     gap: theme.spacing(theme.custom.spacing.gap.two),
-    marginBottom: theme.spacing(theme.custom.spacing.layout.headerToContentGap),
-    flex: 1
+    marginBottom: theme.spacing(theme.custom.spacing.layout.headerToContentGap)
 }));
 
 export const StyledHeaderLeft = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     gap: theme.spacing(theme.custom.spacing.list.paddingVertical),
-    minWidth: 0
+    minWidth: 0,
+    flexShrink: 0
+}));
+
+export const StyledHeaderCenter = styled(Box)<{ $alignRight?: boolean }>(({ $alignRight }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    flex: 1,
+    minWidth: 0,
+    justifyContent: $alignRight ? 'end' : 'flex-start'
 }));
 
 export const StyledHeaderRight = styled(Box)(() => ({
-    marginLeft: 'auto',
     display: 'flex',
     alignItems: 'center',
     flexShrink: 0
